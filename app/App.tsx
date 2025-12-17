@@ -1,5 +1,5 @@
-import React, { useEffect } from "react";
-import { View, Platform, TouchableOpacity } from "react-native";
+import React, { useEffect, useState } from "react";
+import { View, Platform, TouchableOpacity, Image } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { NavigationContainer } from "@react-navigation/native";
 import {
@@ -194,12 +194,16 @@ const ThemedApp: React.FC = () => {
 
   useEffect(() => {
     if (fontsLoaded) {
-      // Add a 1-second delay before hiding the splash screen to ensure smooth transition
-      const timer = setTimeout(async () => {
-        await SplashScreen.hideAsync();
-      }, 1000);
-
-      return () => clearTimeout(timer);
+      const hideSplash = async () => {
+        if (Platform.OS === "ios") {
+          setTimeout(async () => {
+            await SplashScreen.hideAsync();
+          }, 1000);
+        } else {
+          await SplashScreen.hideAsync();
+        }
+      };
+      hideSplash();
     }
   }, [fontsLoaded]);
 

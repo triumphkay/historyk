@@ -40,6 +40,11 @@ module.exports = {
         foregroundImage: "./assets/android-adaptive-icon.png",
         backgroundColor: "#d5d0c8",
       },
+      splash: {
+        image: "./assets/android-adaptive-icon.png",
+        resizeMode: "contain",
+        backgroundColor: "#d5d0c8",
+      },
       versionCode: versionCode,
       softwareKeyboardLayoutMode: "pan",
     },
