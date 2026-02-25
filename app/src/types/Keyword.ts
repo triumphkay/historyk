@@ -5,7 +5,7 @@ export interface Keyword {
   ref_id: string[];
   q_ref_id: string[];
   types: string[];
-  score: Array<string | number>;
+  scores: Array<string | number>;
   era?: string[];
   sub_era?: string[];
   det_era?: string[];

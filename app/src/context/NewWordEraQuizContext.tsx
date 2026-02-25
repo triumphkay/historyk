@@ -1,16 +1,16 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { NewWordEraItem } from '../types/NewWordEraItem';
-import { loadNewWordData } from '../utils/dataLoader';
+import { useData } from './DataContext';
 import { shuffle } from '../utils/random';
 import keywordTypes from '../../assets/keyword-types.json';
 import { TypeDetail } from '../types/TypeDetail';
 
 export type QuizMode = 'era-only' | 'sub-era' | 'det-era' | 'random-sub-or-det';
 
-export type ExtendedNewWordEraItem = NewWordEraItem & { 
+export type ExtendedNewWordEraItem = NewWordEraItem & {
   selectedEraIndex: number;
   quizMode: QuizMode;
-  selectedField: 'sub_era' | 'det_era' | null; // For random mode
+  selectedField: 'sub_era' | 'det_era' | null;
 };
 
 interface NewWordEraQuizContextValue {
@@ -32,85 +32,70 @@ interface NewWordEraQuizContextValue {
 const NewWordEraQuizContext = createContext<NewWordEraQuizContextValue | undefined>(undefined);
 
 const ageSensitiveSet: Set<string> = (() => {
-  const entries = (keywordTypes as { "type-set": TypeDetail[] })["type-set"] || [];
+  const entries = (keywordTypes as { 'type-set': TypeDetail[] })['type-set'] || [];
   const titles = entries
     .filter((entry) => entry?.age)
-    .map((entry) => (entry?.title || "").trim())
+    .map((entry) => (entry?.title || '').trim())
     .filter(Boolean);
   return new Set(titles);
 })();
 
-const hasEraType = (types: string[]): boolean => {
-  return types.some((type) => ageSensitiveSet.has(type.trim()));
-};
+const hasEraType = (types: string[]): boolean =>
+  types.some((type) => ageSensitiveSet.has(type.trim()));
 
-const hasValidEra = (item: NewWordEraItem): boolean => {
-  return item.era.length > 0 && item.era[0] !== '';
-};
+const hasValidEra = (item: NewWordEraItem): boolean =>
+  item.era.length > 0 && item.era[0] !== '';
 
 const selectRandomEraIndex = (eraArray: string[]): number => {
   if (eraArray.length === 0) return 0;
   return Math.floor(Math.random() * eraArray.length);
 };
 
-const determineQuizMode = (item: NewWordEraItem, eraIndex: number): { mode: QuizMode; selectedField: 'sub_era' | 'det_era' | null } => {
+const determineQuizMode = (
+  item: NewWordEraItem,
+  eraIndex: number
+): { mode: QuizMode; selectedField: 'sub_era' | 'det_era' | null } => {
   const hasSubEra = item.sub_era && item.sub_era[eraIndex] && item.sub_era[eraIndex].trim() !== '';
   const hasDetEra = item.det_era && item.det_era[eraIndex] && item.det_era[eraIndex].trim() !== '';
-  
+
   if (hasSubEra && hasDetEra) {
-    // Both exist: randomly choose one
     const selectedField = Math.random() < 0.5 ? 'sub_era' : 'det_era';
     return { mode: 'random-sub-or-det', selectedField };
   } else if (hasSubEra) {
-    // Only sub_era
     return { mode: 'sub-era', selectedField: null };
   } else if (hasDetEra) {
-    // Only det_era
     return { mode: 'det-era', selectedField: null };
   } else {
-    // Only era
     return { mode: 'era-only', selectedField: null };
   }
 };
 
 export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { rawData, dataLoading } = useData();
   const [problems, setProblems] = useState<ExtendedNewWordEraItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [resetKey, setResetKey] = useState(0);
   const [cardStates, setCardStates] = useState<Record<number, { country: string; leader: string; year: string; month: string; isFlipped: boolean }>>({});
 
   useEffect(() => {
-    const bootstrap = async () => {
-      const newWords = await loadNewWordData();
-      
-      // Filter: has era type and valid era data
-      const eligible = newWords.filter(item => 
-        hasEraType(item.types) && hasValidEra(item)
-      );
-      
-      const shuffled = shuffle(eligible);
-      
-      // Pre-calculate selectedEraIndex and quiz mode for all items
-      const extendedProblems = shuffled.map(item => {
-        const selectedEraIndex = selectRandomEraIndex(item.era);
-        const { mode, selectedField } = determineQuizMode(item, selectedEraIndex);
-        
-        return {
-          ...item,
-          selectedEraIndex,
-          quizMode: mode,
-          selectedField
-        };
-      });
-      
-      setProblems(extendedProblems);
-      setLoading(false);
-    };
-    bootstrap();
-  }, []);
+    if (dataLoading || rawData.length === 0) return;
 
-  const updateCardState = (index: number, state: Partial<{ country: string; leader: string; year: string; month: string; isFlipped: boolean }>) => {
+    const eligible = rawData.filter((item) => hasEraType(item.types) && hasValidEra(item));
+    const shuffled = shuffle(eligible);
+
+    const extendedProblems = shuffled.map((item) => {
+      const selectedEraIndex = selectRandomEraIndex(item.era);
+      const { mode, selectedField } = determineQuizMode(item, selectedEraIndex);
+      return { ...item, selectedEraIndex, quizMode: mode, selectedField };
+    });
+
+    setProblems(extendedProblems);
+  }, [rawData, dataLoading]);
+
+  const updateCardState = (
+    index: number,
+    state: Partial<{ country: string; leader: string; year: string; month: string; isFlipped: boolean }>
+  ) => {
     setCardStates((prev) => ({
       ...prev,
       [index]: {
@@ -125,33 +110,23 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
   };
 
   const currentProblem = useMemo(() => {
-    if (!problems.length) {
-      return null;
-    }
+    if (!problems.length) return null;
     return problems[currentIndex];
   }, [problems, currentIndex]);
 
   const goToNext = () => {
     if (currentIndex < problems.length - 1) {
-      const prevIndex = currentIndex;
+      updateCardState(currentIndex, { isFlipped: false });
       setCurrentIndex((prev) => prev + 1);
       setResetKey((prev) => prev + 1);
-      // Reset previous card to front after moving
-      setTimeout(() => {
-        updateCardState(prevIndex, { isFlipped: false });
-      }, 0);
     }
   };
 
   const goToPrevious = () => {
     if (currentIndex > 0) {
-      const prevIndex = currentIndex;
+      updateCardState(currentIndex, { isFlipped: false });
       setCurrentIndex((prev) => prev - 1);
       setResetKey((prev) => prev + 1);
-      // Reset previous card to front after moving
-      setTimeout(() => {
-        updateCardState(prevIndex, { isFlipped: false });
-      }, 0);
     }
   };
 
@@ -164,7 +139,7 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
     goToNext,
     goToPrevious,
     setCurrentIndex,
-    loading,
+    loading: dataLoading,
     resetKey,
     cardStates,
     updateCardState,

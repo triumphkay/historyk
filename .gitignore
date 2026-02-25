@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .expo/
 app/.expo/
+temp

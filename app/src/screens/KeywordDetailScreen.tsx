@@ -15,25 +15,25 @@ import texts from "../../assets/texts.json";
 
 type Props = NativeStackScreenProps<RootStackParamList, "KeywordDetail">;
 
+interface ExamChipProps {
+  id: string;
+  bgColor: string;
+  textColor: string;
+}
+
+const ExamChip: React.FC<ExamChipProps> = ({ id, bgColor, textColor }) => (
+  <Surface elevation={0} style={[styles.refChip, { backgroundColor: bgColor }]}>
+    <AppText style={[styles.refChipText, { color: textColor }]}>
+      {formatReferenceId(id)}
+    </AppText>
+  </Surface>
+);
+
 const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
   const theme = useAppTheme();
   const { keyword } = route.params;
 
-  // const importanceLabel = getScoreFrequencyLabel(keyword.score);
   const occurrenceCount = keyword.ref_id.length + keyword.q_ref_id.length;
-
-  const ExamChip = ({ id }: { id: string }) => {
-    return (
-      <Surface
-        elevation={0}
-        style={[styles.refChip, { backgroundColor: theme.colors.level3 }]}
-      >
-        <AppText style={[styles.refChipText, { color: theme.colors.level8 }]}>
-          {formatReferenceId(id)}
-        </AppText>
-      </Surface>
-    );
-  };
 
   return (
     <Surface
@@ -53,7 +53,7 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
               ]
             }
           >
-            <PriorityMark scores={keyword.score} />
+            <PriorityMark scores={keyword.scores} />
           </Surface>
         </View>
 
@@ -184,7 +184,7 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
             </AppText>
             <Surface elevation={0} style={styles.chipsContainer}>
               {keyword.q_ref_id.map((id, index) => (
-                <ExamChip key={index} id={id} />
+                <ExamChip key={index} id={id} bgColor={theme.colors.level3} textColor={theme.colors.level8} />
               ))}
             </Surface>
           </Surface>
@@ -202,7 +202,7 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
             </AppText>
             <Surface elevation={0} style={styles.chipsContainer}>
               {keyword.ref_id.map((id, index) => (
-                <ExamChip key={index} id={id} />
+                <ExamChip key={index} id={id} bgColor={theme.colors.level3} textColor={theme.colors.level8} />
               ))}
             </Surface>
           </Surface>

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo } from "react";
-import { StyleSheet, View, Dimensions } from "react-native";
-import { IconButton, TextInput, useTheme } from "react-native-paper";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { IconButton, TextInput } from "react-native-paper";
+import { useAppTheme } from "../hooks/useAppTheme";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import TypeLabel from "./TypeLabel";
@@ -31,10 +32,9 @@ interface Props {
   index: number;
 }
 
-const { width } = Dimensions.get("window");
-
 const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
-  const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { cardStates, updateCardState } = useNewWordEraQuiz();
@@ -232,7 +232,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
     </View>
   );
 
-  const backTextColor = (theme.colors as any).level3 || theme.colors.onSurface;
+  const backTextColor = theme.colors.level3;
 
   // --- Back Content ---
   const BackHeader = (
@@ -267,10 +267,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
           iconColor={backTextColor}
           onPress={() => {
             navigation.navigate("KeywordDetail", {
-              keyword: {
-                ...problem,
-                score: problem.scores,
-              } as any,
+              keyword: problem,
             });
           }}
           style={{ margin: 0 }}

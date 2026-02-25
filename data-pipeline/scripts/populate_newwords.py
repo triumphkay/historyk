@@ -261,9 +261,8 @@ def main():
             return
         
         if "UNKNOWN_ERA" in new_year:
-            print(f"[CRITICAL DEBUG] UNKNOWN_ERA passed to update_years! ID: {row_id}, Keyword: {keyword}, Value: {new_year}")
-            import traceback
-            traceback.print_stack()
+            print(f"[WARNING] UNKNOWN_ERA detected for ID: {row_id}, Keyword: {keyword}")
+            return
 
         current = entry.years
         if not current:

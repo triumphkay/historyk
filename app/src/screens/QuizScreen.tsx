@@ -1,15 +1,11 @@
-import React, { useRef, useEffect } from "react";
+import React, { useEffect } from "react";
 import {
   StyleSheet,
   View,
   FlatList,
-  Dimensions,
   Animated,
-  NativeSyntheticEvent,
-  NativeScrollEvent,
   KeyboardAvoidingView,
   Platform,
-  Keyboard,
 } from "react-native";
 
 import { ActivityIndicator, Surface, useTheme } from "react-native-paper";
@@ -21,16 +17,12 @@ import { spacing } from "../theme/spacing";
 import { quizScreenStyles } from "../theme/quizStyles";
 import QuizCard from "../components/QuizCard";
 import { QuizButton, QuizNavigation } from "../components/QuizLayout";
+import { useQuizScreenLogic } from "../hooks/useQuizScreenLogic";
 import texts from "../../assets/texts.json";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Quiz">;
 
-const { width, height } = Dimensions.get("window");
-
-// Adjust threshold as needed. iPhone 14 is ~844. SE is ~667.
-const SHOULD_AVOID_KEYBOARD = height < 900;
-
-const QuizScreen: React.FC<Props> = ({ navigation }) => {
+const QuizScreen: React.FC<Props> = () => {
   const {
     quizProblems,
     currentIndex,
@@ -49,117 +41,25 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
     resetAllCards();
   }, []);
 
-  // Dismiss keyboard when changing cards
-  useEffect(() => {
-    Keyboard.dismiss();
-  }, [currentIndex]);
-
-  const keyboardShift = useRef(new Animated.Value(0)).current;
-
-  const currentIndexRef = useRef(currentIndex);
-
-  useEffect(() => {
-    currentIndexRef.current = currentIndex;
-  }, [currentIndex]);
-
-  useEffect(() => {
-    if (Platform.OS !== "android") return;
-
-    const showEvent = "keyboardDidShow";
-    const hideEvent = "keyboardDidHide";
-
-    const onShow = () => {
-      // Only shift if screen is small
-      const shiftValue = SHOULD_AVOID_KEYBOARD ? -150 : 0;
-      Animated.timing(keyboardShift, {
-        toValue: shiftValue,
-        duration: 250,
-        useNativeDriver: true,
-      }).start();
-    };
-
-    const onHide = () => {
-      Animated.timing(keyboardShift, {
-        toValue: 0,
-        duration: 250,
-        useNativeDriver: true,
-      }).start();
-    };
-
-    const showListener = Keyboard.addListener(showEvent, onShow);
-    const hideListener = Keyboard.addListener(hideEvent, onHide);
-
-    return () => {
-      showListener.remove();
-      hideListener.remove();
-    };
-  }, []);
-
-  const flatListRef = useRef<FlatList>(null);
-  const isProgrammaticScroll = useRef(false);
-
-  // Sync scroll with currentIndex
-  useEffect(() => {
-    if (flatListRef.current && quizProblems.length > 0) {
-      if (isProgrammaticScroll.current) {
-        flatListRef.current.scrollToIndex({
-          index: currentIndex,
-          animated: true,
-        });
-        // Keep isProgrammaticScroll true until scroll completes
-        setTimeout(() => {
-          isProgrammaticScroll.current = false;
-        }, 300); // Adjust timing based on animation duration
-      }
-    }
-  }, [currentIndex, quizProblems.length]);
-
-  // Use onViewableItemsChanged for reliable page tracking
-  const onViewableItemsChanged = useRef(
-    ({ viewableItems }: { viewableItems: Array<{ index: number | null }> }) => {
-      if (isProgrammaticScroll.current) return;
-
-      if (viewableItems && viewableItems.length > 0) {
-        const firstVisible = viewableItems[0];
-        const currentIdx = currentIndexRef.current;
-        if (
-          firstVisible.index !== null &&
-          firstVisible.index !== undefined &&
-          firstVisible.index !== currentIdx
-        ) {
-          const newIndex = firstVisible.index;
-          const prevIndex = currentIdx;
-          setCurrentIndex(newIndex);
-          // Reset previous card to front
-          setTimeout(() => {
-            updateCardState(prevIndex, { isFlipped: false });
-          }, 0);
-        }
-      }
-    }
-  );
-
-  const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 50,
-    waitForInteraction: true,
+  const {
+    width,
+    flatListRef,
+    keyboardShift,
+    SHOULD_AVOID_KEYBOARD,
+    onViewableItemsChanged,
+    viewabilityConfig,
+    handleNext,
+    handlePrev,
+  } = useQuizScreenLogic({
+    currentIndex,
+    itemsLength: quizProblems.length,
+    setCurrentIndex,
+    updateCardState,
+    goToNext,
+    goToPrevious,
   });
 
-  const handleNext = () => {
-    isProgrammaticScroll.current = true;
-    goToNext();
-  };
-
-  const handlePrev = () => {
-    isProgrammaticScroll.current = true;
-    goToPrevious();
-  };
-
-  // Get current card state
-  // Get current card state
-  const currentCardState = cardStates[currentIndex] || {
-    answer: "",
-    isFlipped: false,
-  };
+  const currentCardState = cardStates[currentIndex] || { answer: "", isFlipped: false };
   const { isFlipped } = currentCardState;
 
   const handleFlip = () => {

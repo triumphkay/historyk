@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { StyleSheet, View, Dimensions } from "react-native";
+import { StyleSheet, View, useWindowDimensions } from "react-native";
 import { IconButton, TextInput } from "react-native-paper";
 import AppText from "./common/AppText";
 import { useNavigation } from "@react-navigation/native";
@@ -18,6 +18,7 @@ import { POINT_COLOR_1 } from "../theme";
 import { useAppTheme } from "../hooks/useAppTheme";
 import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
+import { shuffle } from "../utils/random";
 import texts from "../../assets/texts.json";
 
 interface Props {
@@ -25,13 +26,11 @@ interface Props {
   index: number;
 }
 
-const { width } = Dimensions.get("window");
-
 const selectRandomDescriptions = (descriptions: string[]) => {
   if (descriptions.length <= 3) {
     return descriptions;
   }
-  const shuffled = [...descriptions].sort(() => 0.5 - Math.random());
+  const shuffled = shuffle(descriptions);
   const selected: string[] = [];
 
   // 1. Try to pick distinct hints (filtering out substrings)
@@ -77,6 +76,7 @@ const selectRandomDescriptions = (descriptions: string[]) => {
 };
 
 const QuizCard: React.FC<Props> = ({ problem, index }) => {
+  const { width } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -118,7 +118,7 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
   // --- Front Content ---
   const FrontHeader = (
     <View style={styles.cardHeader}>
-      <PriorityMark scores={problem.score} style={styles.cardScore} />
+      <PriorityMark scores={problem.scores} style={styles.cardScore} />
       <TypeLabel types={problem.types} />
     </View>
   );
@@ -212,7 +212,7 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
   const BackFooter = (
     <View style={styles.infoRowBottom}>
       <PriorityMark
-        scores={problem.score}
+        scores={problem.scores}
         textStyle={[styles.importanceText, { color: backTextColor }]}
       />
       <AppText style={[styles.referenceCountText, { color: backTextColor }]}>

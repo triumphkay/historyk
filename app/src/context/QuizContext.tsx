@@ -1,24 +1,19 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { QuizItem } from '../types/QuizItem';
-import { loadNewWordData } from '../utils/dataLoader';
+import { useData } from './DataContext';
 import { prepareNewWordProblems, prepareNewWordQuizProblems } from '../utils/filters';
 
 interface QuizContextValue {
-  problems: QuizItem[]; // All problems for keyword list
-  quizProblems: QuizItem[]; // Filtered problems for quiz (descriptions >= 3)
+  problems: QuizItem[];
+  quizProblems: QuizItem[];
   currentProblem: QuizItem | null;
   currentIndex: number;
   totalProblems: number;
   goToNext: () => void;
   goToPrevious: () => void;
   setCurrentIndex: (index: number) => void;
-  answer: string;
-  setAnswer: (value: string) => void;
-  resetAnswer: () => void;
-  resetKey: number;
   loading: boolean;
   sortedProblems: Record<'alphabetical' | 'importance', QuizItem[]>;
-
   cardStates: Record<number, { answer: string; isFlipped: boolean }>;
   updateCardState: (index: number, state: Partial<{ answer: string; isFlipped: boolean }>) => void;
   resetAllCards: () => void;
@@ -27,51 +22,42 @@ interface QuizContextValue {
 const QuizContext = createContext<QuizContextValue | undefined>(undefined);
 
 export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [problems, setProblems] = useState<QuizItem[]>([]); // All problems
+  const { rawData, dataLoading } = useData();
+  const [problems, setProblems] = useState<QuizItem[]>([]);
   const [sortedProblems, setSortedProblems] = useState<Record<'alphabetical' | 'importance', QuizItem[]>>({
     alphabetical: [],
     importance: [],
   });
-  const [quizProblems, setQuizProblems] = useState<QuizItem[]>([]); // Filtered for quiz
+  const [quizProblems, setQuizProblems] = useState<QuizItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answer, setAnswer] = useState(''); // Deprecated, keep for compatibility if needed or remove
-  const [resetKey, setResetKey] = useState(0);
-  const [loading, setLoading] = useState(true);
   const [cardStates, setCardStates] = useState<Record<number, { answer: string; isFlipped: boolean }>>({});
 
   useEffect(() => {
-    const bootstrap = async () => {
-      const newWords = await loadNewWordData();
-      const allPrepared = prepareNewWordProblems(newWords); // All without filtering
-      const quizPrepared = prepareNewWordQuizProblems(newWords); // Filtered for quiz
-      
-      // Pre-calculate sorts
-      const alphabetical = [...allPrepared].sort((a, b) =>
-        a.keyword.localeCompare(b.keyword, "ko")
+    if (dataLoading || rawData.length === 0) return;
+
+    const allPrepared = prepareNewWordProblems(rawData);
+    const quizPrepared = prepareNewWordQuizProblems(rawData);
+
+    const alphabetical = [...allPrepared].sort((a, b) =>
+      a.keyword.localeCompare(b.keyword, 'ko')
+    );
+
+    const importance = [...allPrepared].sort((a, b) => {
+      const scoreA = (a.scores || []).reduce<number>(
+        (sum, val) => sum + (typeof val === 'number' ? val : Number(val) || 0),
+        0
       );
+      const scoreB = (b.scores || []).reduce<number>(
+        (sum, val) => sum + (typeof val === 'number' ? val : Number(val) || 0),
+        0
+      );
+      return scoreB - scoreA;
+    });
 
-      const importance = [...allPrepared].sort((a, b) => {
-        const scoreA = (a.score || []).reduce<number>(
-          (sum, val) =>
-            sum + (typeof val === "number" ? val : Number(val) || 0),
-          0
-        );
-        const scoreB = (b.score || []).reduce<number>(
-          (sum, val) =>
-            sum + (typeof val === "number" ? val : Number(val) || 0),
-          0
-        );
-        return scoreB - scoreA;
-      });
-
-      setProblems(allPrepared);
-      setSortedProblems({ alphabetical, importance });
-      setQuizProblems(quizPrepared);
-      setLoading(false);
-    };
-
-    bootstrap();
-  }, []);
+    setProblems(allPrepared);
+    setSortedProblems({ alphabetical, importance });
+    setQuizProblems(quizPrepared);
+  }, [rawData, dataLoading]);
 
   const updateCardState = (index: number, state: Partial<{ answer: string; isFlipped: boolean }>) => {
     setCardStates((prev) => ({
@@ -88,54 +74,35 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const currentProblem = useMemo(() => {
-    if (!quizProblems.length) {
-      return null;
-    }
+    if (!quizProblems.length) return null;
     return quizProblems[currentIndex];
   }, [currentIndex, quizProblems]);
 
-  const resetAnswer = () => {
-    setAnswer('');
-    setResetKey((prev) => prev + 1);
-  };
-
   const goToNext = () => {
     if (currentIndex < quizProblems.length - 1) {
-      const prevIndex = currentIndex;
+      updateCardState(currentIndex, { isFlipped: false });
       setCurrentIndex((prev) => prev + 1);
-      // Reset previous card to front after moving
-      setTimeout(() => {
-        updateCardState(prevIndex, { isFlipped: false });
-      }, 0);
     }
   };
 
   const goToPrevious = () => {
     if (currentIndex > 0) {
-      const prevIndex = currentIndex;
+      updateCardState(currentIndex, { isFlipped: false });
       setCurrentIndex((prev) => prev - 1);
-      // Reset previous card to front after moving
-      setTimeout(() => {
-        updateCardState(prevIndex, { isFlipped: false });
-      }, 0);
     }
   };
 
   const value: QuizContextValue = {
-    problems, // All problems for keyword list
-    quizProblems, // Filtered problems for quiz
+    problems,
+    quizProblems,
     currentProblem,
     currentIndex,
     totalProblems: quizProblems.length,
     goToNext,
     goToPrevious,
     setCurrentIndex,
-    answer,
-    setAnswer,
-    resetAnswer,
-    resetKey,
+    loading: dataLoading,
     sortedProblems,
-    loading,
     cardStates,
     updateCardState,
     resetAllCards,

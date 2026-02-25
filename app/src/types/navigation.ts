@@ -1,4 +1,4 @@
-import { QuizItem } from './QuizItem';
+import { Keyword } from './Keyword';
 
 export type RootStackParamList = {
   Home: undefined;
@@ -7,6 +7,6 @@ export type RootStackParamList = {
   Settings: undefined;
   KeywordEraQuizScreen: undefined;
   KeywordDetail: {
-    keyword: QuizItem;
+    keyword: Keyword;
   };
 };

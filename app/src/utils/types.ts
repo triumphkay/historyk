@@ -1,3 +1,5 @@
+import keywordTypes from "../../assets/keyword-types.json";
+
 export const normalizeTypeString = (typeString = ""): string =>
   typeString.toString().trim().toLowerCase().replace(/\s+/g, "");
 
@@ -12,10 +14,8 @@ export const pickDisplayType = (types: string[] = []): string | null => {
     return null;
   }
 
-  // Load type metadata to check age property
-  const typeMetadata = require("../../assets/keyword-types.json");
   const typeDetails =
-    (typeMetadata as { "type-set": Array<{ title: string; age?: boolean }> })[
+    (keywordTypes as { "type-set": Array<{ title: string; age?: boolean }> })[
       "type-set"
     ] || [];
 

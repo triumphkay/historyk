@@ -42,7 +42,7 @@ export const convertNewWordToQuizItem = (newWord: NewWord): QuizItem => {
     ref_id: newWord.ref_id,
     q_ref_id: newWord.q_ref_id,
     types: newWord.types,
-    score: newWord.scores,
+    scores: newWord.scores,
     era: newWord.era,
     sub_era: newWord.sub_era,
     det_era: newWord.det_era,

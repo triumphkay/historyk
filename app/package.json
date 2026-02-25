@@ -4,7 +4,7 @@
   "private": true,
   "main": "node_modules/expo/AppEntry.js",
   "scripts": {
-    "generate:db": "node ../data-pipeline/scripts/generate-db-json.js",
+    "generate:db": "node ../data-pipeline/scripts/generate-newwords-json.js",
     "copy:json": "node scripts/copy-json.js",
     "sync:data": "npm run generate:db && npm run copy:json",
     "prestart": "node scripts/prep-data.js",

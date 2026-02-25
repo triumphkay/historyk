@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { View, Platform, TouchableOpacity, Image } from "react-native";
+import React, { useEffect } from "react";
+import { View, Platform } from "react-native";
 import * as SplashScreen from "expo-splash-screen";
 import { NavigationContainer } from "@react-navigation/native";
 import {
   createNativeStackNavigator,
   NativeStackHeaderProps,
-  NativeStackNavigationProp,
 } from "@react-navigation/native-stack";
 import { Appbar, PaperProvider, Text } from "react-native-paper";
-import { LinearGradient } from "expo-linear-gradient";
 import { ThemeProvider } from "styled-components/native";
-import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { useFonts } from "expo-font";
 import {
   NotoSansKR_200ExtraLight,
@@ -28,6 +25,7 @@ import QuizScreen from "./src/screens/QuizScreen";
 import KeywordEraQuizScreen from "./src/screens/KeywordEraQuizScreen";
 import SettingsScreen from "./src/screens/SettingsScreen";
 import KeywordDetailScreen from "./src/screens/KeywordDetailScreen";
+import { DataProvider } from "./src/context/DataContext";
 import { QuizProvider } from "./src/context/QuizContext";
 import { NewWordEraQuizProvider } from "./src/context/NewWordEraQuizContext";
 import { RootStackParamList } from "./src/types/navigation";
@@ -74,12 +72,7 @@ const NavigationHeader: React.FC<NativeStackHeaderProps> = ({
   }
 
   return (
-    <LinearGradient
-      colors={[theme.colors.level4, theme.colors.level4]}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 0 }}
-      style={{ width: "100%" }}
-    >
+    <View style={{ width: "100%", backgroundColor: theme.colors.level4 }}>
       <Appbar.Header mode="small" style={{ backgroundColor: "transparent" }}>
         <Appbar.BackAction onPress={() => navigation.goBack()} />
         <View
@@ -106,7 +99,7 @@ const NavigationHeader: React.FC<NativeStackHeaderProps> = ({
           <View style={{ width: 48 }} />
         )}
       </Appbar.Header>
-    </LinearGradient>
+    </View>
   );
 };
 
@@ -217,11 +210,13 @@ const ThemedApp: React.FC = () => {
   return (
     <ThemeProvider theme={styledTheme}>
       <PaperProvider theme={currentTheme}>
-        <QuizProvider>
-          <NewWordEraQuizProvider>
-            <AppNavigator />
-          </NewWordEraQuizProvider>
-        </QuizProvider>
+        <DataProvider>
+          <QuizProvider>
+            <NewWordEraQuizProvider>
+              <AppNavigator />
+            </NewWordEraQuizProvider>
+          </QuizProvider>
+        </DataProvider>
       </PaperProvider>
     </ThemeProvider>
   );
