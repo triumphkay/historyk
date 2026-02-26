@@ -1,5 +1,6 @@
 import React, { useMemo } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { Fontisto } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import AppText from "./common/AppText";
 import { useNavigation } from "@react-navigation/native";
@@ -7,6 +8,7 @@ import { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import DescriptionList from "./DescriptionList";
 import PriorityMark from "./common/PriorityMark";
 import TypeLabel from "./TypeLabel";
+import MultipleChoiceOptions from "./MultipleChoiceOptions";
 import { QuizItem } from "../types/QuizItem";
 import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
@@ -14,16 +16,21 @@ import { typography } from "../theme/typography";
 import { mergeReferenceIds } from "../utils/references";
 import { quizScreenStyles } from "../theme/quizStyles";
 import { useQuiz } from "../context/QuizContext";
+import { useSettings } from "../context/SettingsContext";
 import { POINT_COLOR_1 } from "../theme";
 import { useAppTheme } from "../hooks/useAppTheme";
 import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
 import { shuffle } from "../utils/random";
+import { pickDisplayType } from "../utils/types";
+import typeMetadata from "../../assets/keyword-types.json";
 import texts from "../../assets/texts.json";
 
 interface Props {
   problem: QuizItem;
   index: number;
+  onNext?: () => void;
+  onPrev?: () => void;
 }
 
 const selectRandomDescriptions = (descriptions: string[]) => {
@@ -75,12 +82,64 @@ const selectRandomDescriptions = (descriptions: string[]) => {
   return selected;
 };
 
-const QuizCard: React.FC<Props> = ({ problem, index }) => {
-  const { width } = useWindowDimensions();
+const typeDetails = (typeMetadata as { "type-set": any[] })["type-set"];
+
+const generateOptions = (
+  problem: QuizItem,
+  allProblems: QuizItem[]
+): string[] => {
+  const primaryType = pickDisplayType(problem.types);
+  const detail = typeDetails.find((d) => d.title === primaryType);
+  const targetQuestion = detail?.question;
+
+  const others = allProblems.filter((p) => p.id !== problem.id);
+
+  // 1. Same exact question group (Best distractors)
+  // e.g. If question is "Who is the king?", pick other keywords that also result in "Who is the king?"
+  const sameQuestionGroup = others.filter((p) => {
+    const pType = pickDisplayType(p.types);
+    const pDetail = typeDetails.find((d) => d.title === pType);
+    return pDetail?.question === targetQuestion;
+  });
+
+  // 2. Same-nation group: for keywords like "신라 법흥왕", prioritize distractors
+  // from the same nation (e.g. other "신라 ..." keywords in the same question group)
+  const nationPrefix = problem.keyword.includes(" ")
+    ? problem.keyword.split(" ")[0]
+    : null;
+  const sameNationGroup = nationPrefix
+    ? sameQuestionGroup.filter((p) => p.keyword.startsWith(nationPrefix + " "))
+    : [];
+
+  const distractorsPool = [
+    ...shuffle(sameNationGroup),
+    ...shuffle(sameQuestionGroup),
+    ...shuffle(others),
+  ];
+
+  // Remove duplicates while maintaining order
+  const uniqueDistractors: string[] = [];
+  const seenKeywords = new Set<string>();
+  seenKeywords.add(problem.keyword);
+
+  for (const p of distractorsPool) {
+    if (uniqueDistractors.length >= 3) break;
+    if (!seenKeywords.has(p.keyword)) {
+      uniqueDistractors.push(p.keyword);
+      seenKeywords.add(p.keyword);
+    }
+  }
+
+  return shuffle([problem.keyword, ...uniqueDistractors]);
+};
+
+const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
+  const { width, height: screenHeight } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { cardStates, updateCardState } = useQuiz();
+  const { cardStates, updateCardState, quizProblems, totalProblems } = useQuiz();
+  const { quizInputMode } = useSettings();
   const cardState = cardStates[index] || { answer: "", isFlipped: false };
   const { answer, isFlipped } = cardState;
 
@@ -111,6 +170,13 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
     return problem.keyword.replace(/[ ·.]/g, "").length;
   }, [problem]);
 
+  const multipleChoiceOptions = useMemo(
+    () => generateOptions(problem, quizProblems),
+    [problem.id, quizProblems]
+  );
+
+  const cardHeight = 440;
+
   const setAnswer = (text: string) => {
     updateCardState(index, { answer: text });
   };
@@ -118,14 +184,28 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
   // --- Front Content ---
   const FrontHeader = (
     <View style={styles.cardHeader}>
-      <PriorityMark scores={problem.scores} style={styles.cardScore} />
+      <View style={styles.importanceRow}>
+        <PriorityMark scores={problem.scores} style={styles.cardScore} />
+        <AppText
+          style={[
+            styles.numberingText,
+            { color: theme.colors.onSurfaceVariant },
+          ]}
+        >
+          {index + 1} / {totalProblems}
+        </AppText>
+      </View>
       <TypeLabel types={problem.types} />
     </View>
   );
 
-  const FrontBody = <DescriptionList descriptions={displayDescriptions} />;
+  const FrontBody = <DescriptionList
+        descriptions={displayDescriptions}
+        variant="front"
+        centered={true}
+      />;
 
-  const FrontFooter = (
+  const TextFrontFooter = (
     <View>
       <AppText
         style={{
@@ -144,10 +224,7 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
         placeholder={texts.keywordQuiz.writeHere}
         placeholderTextColor={theme.colors.level4}
         textColor={POINT_COLOR_1}
-        // underlineColor={theme.colors.onPrimary}
-        // activeUnderlineColor={theme.colors.primary}
         style={{
-          // backgroundColor: "transparent",
           textAlign: "center",
           fontSize: typography.sizes.lg,
           height: 42,
@@ -194,6 +271,16 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
           style={{ margin: 0 }}
         />
       </View>
+
+      <IconButton
+        icon={({ color }) => (
+          <Fontisto name="undo" size={18} color={color} />
+        )}
+        size={24}
+        iconColor={backTextColor}
+        onPress={() => updateCardState(index, { isFlipped: false })}
+        style={styles.flipBackButton}
+      />
     </View>
   );
 
@@ -223,15 +310,46 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
   );
 
   return (
-    <View style={{ width: width, paddingHorizontal: spacing.md }}>
+    <View style={{ width: width, paddingHorizontal: spacing.md, justifyContent: "center" }}>
+      {/* Left Hint Arrow */}
+      {index > 0 && (
+        <View style={[styles.sideHint, styles.leftHint]}>
+          <IconButton
+            icon="chevron-left"
+            size={32}
+            iconColor={theme.colors.onSurfaceVariant}
+            style={styles.navIconHint}
+            onPress={onPrev}
+          />
+        </View>
+      )}
+
       <FlipCard
+        height={cardHeight}
         isFlipped={isFlipped}
         frontContent={
           <QuizCardLayout
             header={FrontHeader}
             body={FrontBody}
-            footer={FrontFooter}
+            footer={
+              quizInputMode === "multiple-choice" ? (
+                <MultipleChoiceOptions
+                  options={multipleChoiceOptions}
+                  selectedAnswer={answer}
+                  onSelect={(keyword) => {
+                    if (answer === keyword) {
+                      updateCardState(index, { isFlipped: true });
+                    } else {
+                      setAnswer(keyword);
+                    }
+                  }}
+                />
+              ) : (
+                TextFrontFooter
+              )
+            }
             variant="front"
+            style={styles.cardLayoutOverride}
           />
         }
         backContent={
@@ -240,19 +358,47 @@ const QuizCard: React.FC<Props> = ({ problem, index }) => {
             body={BackBody}
             footer={BackFooter}
             variant="back"
+            style={styles.cardLayoutOverride}
           />
         }
       />
-    </View>
-  );
+
+      {/* Right Hint Arrow */}
+      {index < totalProblems - 1 && (
+        <View style={[styles.sideHint, styles.rightHint]}>
+          <IconButton
+            icon="chevron-right"
+            size={32}
+            iconColor={theme.colors.onSurfaceVariant}
+            style={styles.navIconHint}
+            onPress={onNext}
+          />
+        </View>
+      )}
+      </View>
+    );
 };
 
 const styles = StyleSheet.create({
+  cardLayoutOverride: {
+    padding: 22,
+  },
   cardHeader: {
-    // paddingTop: spacing.sm,
+    // Removed paddingTop to keep total padding at exactly 22px
+    marginBottom: 0,
+  },
+  importanceRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  numberingText: {
+    fontSize: typography.sizes.xs,
+    fontWeight: "600",
   },
   cardScore: {
-    marginBottom: spacing.sm,
+    marginBottom: 0,
   },
   answerKeyword: {
     fontFamily: "NanumMyeongjo-800",
@@ -261,8 +407,6 @@ const styles = StyleSheet.create({
   keywordRow: {
     flexDirection: "row",
     alignItems: "center",
-    // justifyContent: "flex-start",
-    // marginBottom: spacing.md,
   },
   infoRowBottom: {
     flexDirection: "row",
@@ -280,6 +424,28 @@ const styles = StyleSheet.create({
   resultText: {
     fontSize: typography.sizes.md,
     marginBottom: spacing.xs,
+  },
+  sideHint: {
+    position: "absolute",
+    zIndex: 10,
+    top: "50%",
+    marginTop: -44, // Refined position
+  },
+  leftHint: {
+    left: 0,
+  },
+  rightHint: {
+    right: 0,
+  },
+  navIconHint: {
+    backgroundColor: "transparent",
+    opacity: 0.2,
+  },
+  flipBackButton: {
+    position: "absolute",
+    top: -spacing.sm,
+    right: -spacing.sm,
+    margin: 0,
   },
 });
 

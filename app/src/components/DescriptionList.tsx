@@ -8,16 +8,23 @@ interface DescriptionListProps {
   descriptions: string[];
   selected?: boolean;
   variant?: "front" | "back";
+  centered?: boolean;
 }
 
 const DescriptionList: React.FC<DescriptionListProps> = ({
   descriptions,
   selected,
   variant = "front",
+  centered = false,
 }) => {
   return (
     <Surface elevation={0} style={styles.container}>
-      <View style={styles.chipRow}>
+      <View
+        style={[
+          styles.chipRow,
+          { justifyContent: centered ? "center" : "flex-start" },
+        ]}
+      >
         {descriptions.map((description, index) => (
           <KeywordChip
             key={`${index}-${description.slice(0, 8)}`}

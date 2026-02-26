@@ -80,14 +80,14 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const goToNext = () => {
     if (currentIndex < quizProblems.length - 1) {
-      updateCardState(currentIndex, { isFlipped: false });
+      updateCardState(currentIndex, { isFlipped: false, answer: "" });
       setCurrentIndex((prev) => prev + 1);
     }
   };
 
   const goToPrevious = () => {
     if (currentIndex > 0) {
-      updateCardState(currentIndex, { isFlipped: false });
+      updateCardState(currentIndex, { isFlipped: false, answer: "" });
       setCurrentIndex((prev) => prev - 1);
     }
   };

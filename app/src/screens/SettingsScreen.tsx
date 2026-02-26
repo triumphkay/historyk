@@ -1,17 +1,19 @@
 import React from "react";
-import { StyleSheet } from "react-native";
-import { Surface, useTheme } from "react-native-paper";
+import { StyleSheet, View } from "react-native";
+import { Surface, SegmentedButtons, useTheme } from "react-native-paper";
 import AppText from "../components/common/AppText";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { typography } from "../theme/typography";
+import { useSettings, QuizInputMode } from "../context/SettingsContext";
 import texts from "../../assets/texts.json";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Settings">;
 
 const SettingsScreen: React.FC<Props> = () => {
   const theme = useTheme();
+  const { quizInputMode, setQuizInputMode } = useSettings();
 
   return (
     <Surface
@@ -20,11 +22,20 @@ const SettingsScreen: React.FC<Props> = () => {
       <AppText style={[styles.title, { color: theme.colors.onSurface }]}>
         {texts.settings.headTitle}
       </AppText>
-      <AppText
-        style={[styles.description, { color: theme.colors.onSurfaceVariant }]}
-      >
-        ---
-      </AppText>
+
+      <View style={styles.section}>
+        <AppText style={[styles.sectionLabel, { color: theme.colors.onSurfaceVariant }]}>
+          {texts.settings.quizModeLabel}
+        </AppText>
+        <SegmentedButtons
+          value={quizInputMode}
+          onValueChange={(value) => setQuizInputMode(value as QuizInputMode)}
+          buttons={[
+            { value: "text", label: texts.settings.quizModeText },
+            { value: "multiple-choice", label: texts.settings.quizModeMultipleChoice },
+          ]}
+        />
+      </View>
     </Surface>
   );
 };
@@ -37,11 +48,15 @@ const styles = StyleSheet.create({
   title: {
     fontSize: typography.sizes.xl,
     fontWeight: "bold",
-    marginBottom: spacing.md,
+    marginBottom: spacing.lg,
   },
-  description: {
-    fontSize: typography.sizes.md,
-    marginTop: spacing.sm,
+  section: {
+    marginBottom: spacing.lg,
+    gap: spacing.sm,
+  },
+  sectionLabel: {
+    fontSize: typography.sizes.sm,
+    marginBottom: spacing.xs,
   },
 });
 

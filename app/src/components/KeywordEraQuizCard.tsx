@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { Fontisto } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import { useAppTheme } from "../hooks/useAppTheme";
 import { useNavigation } from "@react-navigation/native";
@@ -26,18 +27,24 @@ import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
 import AppText from "./common/AppText";
 import texts from "../../assets/texts.json";
+import { useSettings } from "../context/SettingsContext";
+import MultipleChoiceOptions from "./MultipleChoiceOptions";
 
 interface Props {
   problem: ExtendedNewWordEraItem;
   index: number;
+  totalProblems: number;
+  onNext?: () => void;
+  onPrev?: () => void;
 }
 
-const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
+const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, onNext, onPrev }) => {
   const { width } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
   const { cardStates, updateCardState } = useNewWordEraQuiz();
+  const { quizInputMode } = useSettings();
   const cardState = cardStates[index] || {
     country: "",
     leader: "",
@@ -112,34 +119,6 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
     [problem]
   );
 
-  const isCorrect = useMemo(() => {
-    if (!problem) return false;
-
-    if (showEraDropdown) {
-      return country === selectedEra;
-    }
-
-    // For sub-era and det-era modes, we use the 'leader' state for the second dropdown
-    if (showSubEraDropdown) {
-      return leader === selectedSubEra;
-    }
-
-    if (showDetEraDropdown) {
-      return leader === selectedDetEra;
-    }
-
-    return false;
-  }, [
-    problem,
-    country,
-    leader,
-    selectedEra,
-    selectedSubEra,
-    selectedDetEra,
-    showEraDropdown,
-    showSubEraDropdown,
-    showDetEraDropdown,
-  ]);
 
   const handleNumericChange = (value: string, length: number) =>
     value.replace(/[^0-9]/g, "").slice(0, length);
@@ -155,7 +134,17 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
   // --- Front Content ---
   const FrontHeader = (
     <View style={styles.cardHeader}>
-      <PriorityMark scores={problem.scores} style={styles.cardScore} />
+      <View style={styles.importanceRow}>
+        <PriorityMark scores={problem.scores} style={styles.cardScore} />
+        <AppText
+          style={[
+            styles.numberingText,
+            { color: theme.colors.onSurfaceVariant },
+          ]}
+        >
+          {index + 1} / {totalProblems}
+        </AppText>
+      </View>
       <TypeLabel
         types={problem.types}
         preferEraType={true}
@@ -175,60 +164,110 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
     </AppText>
   );
 
-  const FrontFooter = (
-    <View>
-      <View style={styles.dropdownRow}>
-        {showEraDropdown ? (
-          // Mode 1: era-only - show single eras dropdown
+  const correctOption = useMemo(() => {
+    if (quizInputMode === "multiple-choice" && problem.correctAnswerLabel) {
+      return problem.correctAnswerLabel;
+    }
+    if (showEraDropdown) return selectedEra;
+    if (showSubEraDropdown) return selectedSubEra;
+    if (showDetEraDropdown) return selectedDetEra;
+    return "";
+  }, [
+    quizInputMode,
+    problem.correctAnswerLabel,
+    showEraDropdown,
+    selectedEra,
+    showSubEraDropdown,
+    selectedSubEra,
+    showDetEraDropdown,
+    selectedDetEra,
+  ]);
+
+  const currentAnswer = useMemo(() => {
+    if (showEraDropdown) return country;
+    if (showSubEraDropdown) return leader;
+    if (showDetEraDropdown) return leader;
+    return "";
+  }, [showEraDropdown, country, showSubEraDropdown, leader, showDetEraDropdown]);
+
+  const isCorrect = useMemo(() => {
+    return currentAnswer === correctOption;
+  }, [currentAnswer, correctOption]);
+
+  const handleSelectOption = (option: string) => {
+    if (currentAnswer === option) {
+      updateCardState(index, { isFlipped: true });
+    } else {
+      if (showEraDropdown) {
+        setCountry(option);
+      } else {
+        setLeader(option);
+      }
+    }
+  };
+
+  const MultipleChoiceFooter = (
+    <View style={{ marginTop: spacing.xs }}>
+      <MultipleChoiceOptions
+        options={problem.options}
+        selectedAnswer={currentAnswer}
+        onSelect={handleSelectOption}
+      />
+    </View>
+  );
+
+  const DropdownFooter = (
+    <View style={eraQuizStyles.dropdownRow}>
+      {showEraDropdown ? (
+        // Mode 1: era-only - show single eras dropdown
+        <DropdownSelect
+          label={texts.timelinedQuiz.era}
+          value={country}
+          options={countryOptions}
+          onSelect={setCountry}
+          disabled={false}
+        />
+      ) : showSubEraDropdown ? (
+        // Mode 2 or 4 (sub_era): show fixed era + active sub_era
+        <>
           <DropdownSelect
             label={texts.timelinedQuiz.era}
-            value={country}
+            value={selectedEra} // Uses the correct answer as fixed value
             options={countryOptions}
-            onSelect={setCountry}
+            onSelect={() => {}} // No-op
+            disabled={true}
+          />
+          <DropdownSelect
+            label={texts.timelinedQuiz.subEra}
+            value={leader}
+            options={leaderOptions}
+            onSelect={setLeader}
             disabled={false}
           />
-        ) : showSubEraDropdown ? (
-          // Mode 2 or 4 (sub_era): show fixed era + active sub_era
-          <>
-            <DropdownSelect
-              label={texts.timelinedQuiz.era}
-              value={selectedEra} // Uses the correct answer as fixed value
-              options={countryOptions}
-              onSelect={() => {}} // No-op
-              disabled={true}
-            />
-            <DropdownSelect
-              label={texts.timelinedQuiz.subEra}
-              value={leader}
-              options={leaderOptions}
-              onSelect={setLeader}
-              disabled={false}
-            />
-          </>
-        ) : showDetEraDropdown ? (
-          // Mode 3 or 4 (det_era): show fixed era + active det_era
-          <>
-            <DropdownSelect
-              label={texts.timelinedQuiz.era}
-              value={selectedEra} // Uses the correct answer as fixed value
-              options={countryOptions}
-              onSelect={() => {}} // No-op
-              disabled={true}
-            />
-            <DropdownSelect
-              label={
-                selectedEra === "대한민국"
-                  ? texts.componentContents.typeGoverment
-                  : texts.componentContents.typeKing
-              }
-              value={leader}
-              options={leaderOptions}
-              onSelect={setLeader}
-              disabled={false}
-            />
-          </>
-        ) : null}
-      </View>
+        </>
+      ) : showDetEraDropdown ? (
+        // Mode 3 or 4 (det_era): show fixed era + active det_era
+        <>
+          <DropdownSelect
+            label={texts.timelinedQuiz.era}
+            value={selectedEra} // Uses the correct answer as fixed value
+            options={countryOptions}
+            onSelect={() => {}} // No-op
+            disabled={true}
+          />
+          <DropdownSelect
+            label={
+              selectedEra === "대한민국"
+                ? texts.componentContents.typeGoverment
+                : texts.componentContents.typeKing
+            }
+            value={leader}
+            options={leaderOptions}
+            onSelect={setLeader}
+            disabled={false}
+          />
+        </>
+      ) : null}
     </View>
   );
 
@@ -273,6 +312,16 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
           style={{ margin: 0 }}
         />
       </View>
+
+      <IconButton
+        icon={({ color }) => (
+          <Fontisto name="undo" size={18} color={color} />
+        )}
+        size={24}
+        iconColor={backTextColor}
+        onPress={() => updateCardState(index, { isFlipped: false })}
+        style={styles.flipBackButton}
+      />
     </View>
   );
 
@@ -295,9 +344,9 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
     }
 
     return (
-      <View style={{ width: "100%" }}>
+      <View style={{ width: "100%", alignItems: "center" }}>
         <View style={styles.eraInfoContainer}>
-          <AppText style={[styles.eraText, { color: backTextColor }]}>
+          <AppText style={[styles.eraText, { color: backTextColor, textAlign: "center" }]}>
             {eraCombinations.join("\n")}
           </AppText>
           {problem.years && (
@@ -307,13 +356,14 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
                 fontSize: 24,
                 fontWeight: 200,
                 marginTop: 8,
+                textAlign: "center",
               }}
             >
               {problem.years}
             </AppText>
           )}
         </View>
-        {/* <DescriptionList descriptions={problem.descriptions} /> */}
+      {/* <DescriptionList descriptions={problem.descriptions} /> */}
       </View>
     );
   }, [problem, backTextColor]);
@@ -332,15 +382,27 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
   );
 
   return (
-    <View style={{ width: width, paddingHorizontal: spacing.md }}>
+    <View
+      style={{
+        width: width,
+        paddingHorizontal: spacing.md,
+        justifyContent: "center",
+      }}
+    >
       <FlipCard
+        height={440}
         isFlipped={isFlipped}
         frontContent={
           <QuizCardLayout
             header={FrontHeader}
             body={FrontBody}
-            footer={FrontFooter}
+            footer={
+              quizInputMode === "multiple-choice"
+                ? MultipleChoiceFooter
+                : DropdownFooter
+            }
             variant="front"
+            style={styles.cardLayoutOverride}
           />
         }
         backContent={
@@ -349,9 +411,36 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
             body={BackBody}
             footer={BackFooter}
             variant="back"
+            style={styles.cardLayoutOverride}
           />
         }
       />
+
+      {/* Left Hint Arrow */}
+      {index > 0 && (
+        <View style={[styles.sideHint, styles.leftHint]}>
+          <IconButton
+            icon="chevron-left"
+            size={32}
+            iconColor={theme.colors.onSurfaceVariant}
+            style={styles.navIconHint}
+            onPress={onPrev}
+          />
+        </View>
+      )}
+
+      {/* Right Hint Arrow */}
+      {index < totalProblems - 1 && (
+        <View style={[styles.sideHint, styles.rightHint]}>
+          <IconButton
+            icon="chevron-right"
+            size={32}
+            iconColor={theme.colors.onSurfaceVariant}
+            style={styles.navIconHint}
+            onPress={onNext}
+          />
+        </View>
+      )}
     </View>
   );
 };
@@ -359,11 +448,25 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index }) => {
 const styles = StyleSheet.create({
   ...quizScreenStyles,
   ...eraQuizStyles,
+  cardLayoutOverride: {
+    padding: 22,
+    // height: 440, // Controlled by FlipCard height prop
+  },
   cardHeader: {
-    // paddingTop: spacing.sm,
+    // marginBottom: 0,
+  },
+  importanceRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  numberingText: {
+    fontSize: typography.sizes.xs,
+    fontWeight: "600",
   },
   cardScore: {
-    marginBottom: spacing.sm,
+    marginBottom: 0,
   },
   answerKeyword: {
     fontFamily: "NanumMyeongjo-800",
@@ -372,13 +475,13 @@ const styles = StyleSheet.create({
   keywordRow: {
     flexDirection: "row",
     alignItems: "center",
-    // marginBottom: spacing.md,
   },
   infoRowBottom: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    color: "white",
+    marginTop: spacing.sm,
+    paddingHorizontal: spacing.sm,
   },
   importanceText: {
     // fontSize: typography.sizes.sm,
@@ -392,11 +495,33 @@ const styles = StyleSheet.create({
   },
   eraInfoContainer: {
     justifyContent: "center",
-    alignItems: "flex-start",
+    alignItems: "center",
   },
   eraText: {
     fontSize: typography.sizes.xxl,
     fontWeight: 600,
+  },
+  sideHint: {
+    position: "absolute",
+    zIndex: 10,
+    top: "50%",
+    marginTop: -44, // Refined position
+  },
+  leftHint: {
+    left: 0,
+  },
+  rightHint: {
+    right: 0,
+  },
+  navIconHint: {
+    backgroundColor: "transparent",
+    opacity: 0.2,
+  },
+  flipBackButton: {
+    position: "absolute",
+    top: -spacing.sm,
+    right: -spacing.sm,
+    margin: 0,
   },
 });
 

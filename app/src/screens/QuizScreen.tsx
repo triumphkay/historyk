@@ -8,15 +8,22 @@ import {
   Platform,
 } from "react-native";
 
-import { ActivityIndicator, Surface, useTheme } from "react-native-paper";
+import {
+  ActivityIndicator,
+  IconButton,
+  Surface,
+  useTheme,
+} from "react-native-paper";
 import AppText from "../components/common/AppText";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useQuiz } from "../context/QuizContext";
+import { useSettings } from "../context/SettingsContext";
 import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { quizScreenStyles } from "../theme/quizStyles";
 import QuizCard from "../components/QuizCard";
 import { QuizButton, QuizNavigation } from "../components/QuizLayout";
+import QuizScreenLayout from "../components/common/QuizScreenLayout";
 import { useQuizScreenLogic } from "../hooks/useQuizScreenLogic";
 import texts from "../../assets/texts.json";
 
@@ -36,10 +43,15 @@ const QuizScreen: React.FC<Props> = () => {
     resetAllCards,
   } = useQuiz();
   const theme = useTheme();
+  const { quizInputMode } = useSettings();
 
   useEffect(() => {
     resetAllCards();
   }, []);
+
+  useEffect(() => {
+    resetAllCards();
+  }, [quizInputMode]);
 
   const {
     width,
@@ -63,7 +75,11 @@ const QuizScreen: React.FC<Props> = () => {
   const { isFlipped } = currentCardState;
 
   const handleFlip = () => {
-    updateCardState(currentIndex, { isFlipped: !isFlipped });
+    if (isFlipped) {
+      handleNext();
+    } else {
+      updateCardState(currentIndex, { isFlipped: true });
+    }
   };
 
   if (loading) {
@@ -82,77 +98,38 @@ const QuizScreen: React.FC<Props> = () => {
     );
   }
 
-  const content = (
-    <>
-      <QuizNavigation
-        currentIndex={currentIndex}
-        totalProblems={totalProblems}
-        onPrevious={handlePrev}
-        onNext={handleNext}
-      />
-
-      <View style={[quizScreenStyles.scrollContent, { padding: 0 }]}>
-        <FlatList
-          ref={flatListRef}
-          data={quizProblems}
-          renderItem={({ item, index }) => (
-            <QuizCard problem={item} index={index} />
-          )}
-          keyExtractor={(item) => item.id.toString()}
-          horizontal
-          pagingEnabled
-          showsHorizontalScrollIndicator={false}
-          onViewableItemsChanged={onViewableItemsChanged.current}
-          viewabilityConfig={viewabilityConfig.current}
-          getItemLayout={(_, index) => ({
-            length: width,
-            offset: width * index,
-            index,
-          })}
-          initialScrollIndex={currentIndex}
-          initialNumToRender={1}
-          maxToRenderPerBatch={2}
-          windowSize={3}
-          removeClippedSubviews={true}
-          keyboardDismissMode="on-drag"
-        />
-      </View>
-
-      <View style={styles.fixedButtonContainer}>
-        <QuizButton isFlipped={isFlipped} onPress={handleFlip} />
-      </View>
-    </>
-  );
-
   return (
-    <Surface style={quizScreenStyles.container}>
-      {Platform.OS === "android" ? (
-        <Animated.View
-          style={{ flex: 1, transform: [{ translateY: keyboardShift }] }}
-        >
-          {content}
-        </Animated.View>
-      ) : (
-        <KeyboardAvoidingView
-          behavior="position"
-          enabled={SHOULD_AVOID_KEYBOARD}
-          style={{ flex: 1 }}
-          contentContainerStyle={{ flex: 1 }}
-          keyboardVerticalOffset={Platform.OS === "ios" ? -50 : 0}
-        >
-          {content}
-        </KeyboardAvoidingView>
+    <QuizScreenLayout
+      data={quizProblems}
+      renderItem={({ item, index }) => (
+        <QuizCard
+          problem={item}
+          index={index}
+          onNext={handleNext}
+          onPrev={handlePrev}
+        />
       )}
-    </Surface>
+      currentIndex={currentIndex}
+      totalProblems={totalProblems}
+      isFlipped={isFlipped}
+      onFlip={handleFlip}
+      onMomentumScrollEnd={(event) => {
+        const index = Math.round(event.nativeEvent.contentOffset.x / width);
+        if (index !== currentIndex) {
+          setCurrentIndex(index);
+          updateCardState(currentIndex, { isFlipped: false, answer: "" });
+        }
+      }}
+      width={width}
+      flatListRef={flatListRef}
+      keyboardShift={keyboardShift}
+      SHOULD_AVOID_KEYBOARD={SHOULD_AVOID_KEYBOARD}
+      onViewableItemsChanged={onViewableItemsChanged}
+      viewabilityConfig={viewabilityConfig}
+    />
   );
 };
 
-const styles = StyleSheet.create({
-  fixedButtonContainer: {
-    padding: spacing.md,
-    marginTop: spacing.lg,
-    alignItems: "center",
-  },
-});
+const styles = StyleSheet.create({});
 
 export default QuizScreen;

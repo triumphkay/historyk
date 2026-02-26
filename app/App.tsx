@@ -28,6 +28,7 @@ import KeywordDetailScreen from "./src/screens/KeywordDetailScreen";
 import { DataProvider } from "./src/context/DataContext";
 import { QuizProvider } from "./src/context/QuizContext";
 import { NewWordEraQuizProvider } from "./src/context/NewWordEraQuizContext";
+import { SettingsProvider } from "./src/context/SettingsContext";
 import { RootStackParamList } from "./src/types/navigation";
 import { lightTheme } from "./src/theme";
 import { styledTheme } from "./src/theme/styledTheme";
@@ -72,7 +73,7 @@ const NavigationHeader: React.FC<NativeStackHeaderProps> = ({
   }
 
   return (
-    <View style={{ width: "100%", backgroundColor: theme.colors.level4 }}>
+    <View style={{ width: "100%", backgroundColor: theme.colors.level3 }}>
       <Appbar.Header mode="small" style={{ backgroundColor: "transparent" }}>
         <Appbar.BackAction onPress={() => navigation.goBack()} />
         <View
@@ -210,13 +211,15 @@ const ThemedApp: React.FC = () => {
   return (
     <ThemeProvider theme={styledTheme}>
       <PaperProvider theme={currentTheme}>
-        <DataProvider>
-          <QuizProvider>
-            <NewWordEraQuizProvider>
-              <AppNavigator />
-            </NewWordEraQuizProvider>
-          </QuizProvider>
-        </DataProvider>
+        <SettingsProvider>
+          <DataProvider>
+            <QuizProvider>
+              <NewWordEraQuizProvider>
+                <AppNavigator />
+              </NewWordEraQuizProvider>
+            </QuizProvider>
+          </DataProvider>
+        </SettingsProvider>
       </PaperProvider>
     </ThemeProvider>
   );

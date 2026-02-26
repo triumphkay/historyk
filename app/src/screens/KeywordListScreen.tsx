@@ -164,7 +164,7 @@ const KeywordListScreen: React.FC<Props> = ({ navigation, route }) => {
         description={() => (
           <PriorityMark
             textStyle={{ color: colors.level6 }}
-            scores={item.score}
+            scores={item.scores}
           />
         )}
         titleNumberOfLines={1}

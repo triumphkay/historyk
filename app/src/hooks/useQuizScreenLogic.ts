@@ -9,7 +9,7 @@ interface UseQuizScreenLogicProps {
   currentIndex: number;
   itemsLength: number;
   setCurrentIndex: (index: number) => void;
-  updateCardState: (index: number, state: { isFlipped: boolean }) => void;
+  updateCardState: (index: number, state: Partial<{ answer: string; isFlipped: boolean }>) => void;
   goToNext: () => void;
   goToPrevious: () => void;
 }
@@ -87,14 +87,13 @@ export const useQuizScreenLogic = ({
       if (firstVisible.index !== null && firstVisible.index !== currentIdx) {
         const newIndex = firstVisible.index;
         setCurrentIndex(newIndex);
-        updateCardState(currentIdx, { isFlipped: false });
+        updateCardState(currentIdx, { isFlipped: false, answer: "" });
       }
     }
   );
 
   const viewabilityConfig = useRef({
-    itemVisiblePercentThreshold: 50,
-    waitForInteraction: true,
+    itemVisiblePercentThreshold: 40,
   });
 
   const handleNext = () => {

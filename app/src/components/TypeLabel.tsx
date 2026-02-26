@@ -1,5 +1,5 @@
 import React, { useMemo } from "react";
-import { StyleSheet } from "react-native";
+import { StyleSheet, View } from "react-native";
 import { Surface, useTheme } from "react-native-paper";
 import AppText from "./common/AppText";
 import { pickDisplayType } from "../utils/types";
@@ -55,27 +55,17 @@ const TypeLabel: React.FC<TypeLabelProps> = ({
   }
 
   return (
-    // <Surface
-    //   elevation={1}
-    //   style={[
-    //     styles.container,
-    //     // { backgroundColor: theme.colors.surfaceVariant },
-    //   ]}
-    // >
-    // </Surface>
-    <AppText style={[styles.text, { color: theme.colors.onSurface }]}>
-      {questionText}
-    </AppText>
+    <View style={styles.container}>
+      <AppText style={[styles.text, { color: theme.colors.onSurface }]}>
+        {questionText}
+      </AppText>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
-    // alignSelf: "stretch",
-    // paddingHorizontal: spacing.md,
-    // paddingVertical: spacing.sm,
-    // borderRadius: spacing.md,
-    // marginBottom: spacing.sm,
+    height: 60,
   },
   text: {
     fontSize: typography.sizes.xl,

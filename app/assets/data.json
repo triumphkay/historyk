@@ -1,5 +1,5 @@
 {
-  "id": "00109",
+  "id": "00111",
   "items": [
     {
       "id": "n0001",
@@ -5067,9 +5067,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1866년"
+        ""
       ],
-      "years": "",
+      "years": "1866년",
       "years_check": "true",
       "era_script": []
     },
@@ -5618,9 +5618,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1871년"
+        ""
       ],
-      "years": "",
+      "years": "1871년",
       "years_check": "true",
       "era_script": []
     },
@@ -6798,9 +6798,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1865년"
+        ""
       ],
-      "years": "",
+      "years": "1865년",
       "years_check": "",
       "era_script": []
     },
@@ -6910,9 +6910,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1866년"
+        ""
       ],
-      "years": "",
+      "years": "1866년",
       "years_check": "true",
       "era_script": []
     },
@@ -9879,9 +9879,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1871년"
+        ""
       ],
-      "years": "",
+      "years": "1871년",
       "years_check": "true",
       "era_script": [
         "건립"
@@ -13100,9 +13100,9 @@
         "하대"
       ],
       "det_era": [
-        "진성여왕 889년"
+        "진성여왕"
       ],
-      "years": "889년",
+      "years": "진성여왕 889년",
       "years_check": "",
       "era_script": []
     },
@@ -15998,9 +15998,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1864년"
+        ""
       ],
-      "years": "",
+      "years": "1864년",
       "years_check": "true",
       "era_script": []
     },
@@ -21573,9 +21573,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1863년"
+        ""
       ],
-      "years": "",
+      "years": "1863년",
       "years_check": "true",
       "era_script": []
     },
@@ -21624,9 +21624,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1868년"
+        ""
       ],
-      "years": "",
+      "years": "1868년",
       "years_check": "true",
       "era_script": []
     },
@@ -21692,9 +21692,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1871년"
+        ""
       ],
-      "years": "",
+      "years": "1871년",
       "years_check": "true",
       "era_script": []
     },
@@ -26313,9 +26313,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1866년"
+        ""
       ],
-      "years": "",
+      "years": "1866년",
       "years_check": "true",
       "era_script": []
     },
@@ -45141,9 +45141,9 @@
         "흥선대원군 섭정기"
       ],
       "det_era": [
-        "1864년"
+        ""
       ],
-      "years": "",
+      "years": "1864년",
       "years_check": "true",
       "era_script": []
     },
@@ -45318,7 +45318,7 @@
     },
     {
       "id": "n1097",
-      "keyword": "조선 사회",
+      "keyword": "조선 후기 사회",
       "descriptions": [
         "상품 화폐 경제",
         "신분제 동요"
@@ -45333,15 +45333,9 @@
       "scores": [
         "1"
       ],
-      "era": [
-        "조선"
-      ],
-      "sub_era": [
-        "후기"
-      ],
-      "det_era": [
-        "사회"
-      ],
+      "era": [],
+      "sub_era": [],
+      "det_era": [],
       "years": "",
       "years_check": "",
       "era_script": []
@@ -45675,7 +45669,7 @@
       "id": "n1108",
       "keyword": "신분제 동요",
       "descriptions": [
-        "조선 사회",
+        "조선 후기 사회",
         "통청 운동"
       ],
       "ref_id": [

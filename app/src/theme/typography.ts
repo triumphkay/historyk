@@ -13,4 +13,9 @@ export const typography = {
     medium: "600",
     bold: "800",
   },
+  iconSizes: {
+    sm: 16,
+    md: 24,
+    lg: 32,
+  },
 } as const;

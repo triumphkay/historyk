@@ -1,0 +1,111 @@
+import React from 'react';
+import { View, StyleSheet, TouchableOpacity } from 'react-native';
+import AppText from './common/AppText';
+import { useAppTheme } from '../hooks/useAppTheme';
+import { spacing } from '../theme/spacing';
+import { typography } from '../theme/typography';
+
+interface Props {
+  options: string[];
+  selectedAnswer: string;
+  onSelect: (keyword: string) => void;
+}
+
+const MultipleChoiceOptions: React.FC<Props> = ({ options, selectedAnswer, onSelect }) => {
+  const theme = useAppTheme();
+  const rows = [
+    [options[0], options[1]],
+    [options[2], options[3]],
+  ];
+
+  return (
+    <View style={styles.container}>
+      {rows.map((row, rowIndex) => (
+        <View key={rowIndex} style={styles.row}>
+          {row.map((option, colIndex) => {
+            if (!option) return <View key={colIndex} style={styles.option} />;
+            const isThisSelected = option === selectedAnswer;
+
+            return (
+              <TouchableOpacity
+                key={colIndex}
+                style={[
+                  styles.option,
+                  {
+                    backgroundColor: isThisSelected ? theme.colors.secondary : theme.colors.level2,
+                  },
+                ]}
+                onPress={() => onSelect(option)}
+                activeOpacity={0.7}
+              >
+                {(() => {
+                  const spaceIdx = option.indexOf(' ');
+                  const textColor = isThisSelected ? theme.colors.onSecondary : theme.colors.level8;
+                  if (spaceIdx === -1) {
+                    return (
+                      <AppText
+                        style={[styles.optionText, { color: textColor }]}
+                        numberOfLines={2}
+                        ellipsizeMode="tail"
+                      >
+                        {option}
+                      </AppText>
+                    );
+                  }
+                  const eraPart = option.slice(0, spaceIdx);
+                  const restPart = option.slice(spaceIdx + 1);
+                  return (
+                    <View style={{ alignItems: 'center' }}>
+                      <AppText style={[styles.eraPartText, { color: textColor }]}>
+                        {eraPart}
+                      </AppText>
+                      <AppText
+                        style={[styles.optionText, { color: textColor }]}
+                        numberOfLines={1}
+                        ellipsizeMode="tail"
+                      >
+                        {restPart}
+                      </AppText>
+                    </View>
+                  );
+                })()}
+              </TouchableOpacity>
+            );
+          })}
+        </View>
+      ))}
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  container: {
+    gap: spacing.sm,
+    paddingTop: 16,
+  },
+  row: {
+    flexDirection: 'row',
+    gap: spacing.sm,
+  },
+  option: {
+    flex: 1,
+    paddingVertical: spacing.sm / 2,
+    paddingHorizontal: spacing.xs,
+    borderRadius: spacing.xs,
+    alignItems: "center",
+    justifyContent: "center",
+    minHeight: 48,
+  },
+  optionText: {
+    fontSize: typography.sizes.md,
+    textAlign: "center",
+    fontWeight: "600",
+  },
+  eraPartText: {
+    fontSize: typography.sizes.xs,
+    fontWeight: "600",
+    opacity: 0.5,
+  },
+});
+
+export default MultipleChoiceOptions;

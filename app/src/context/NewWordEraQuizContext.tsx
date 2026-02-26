@@ -3,6 +3,8 @@ import { NewWordEraItem } from '../types/NewWordEraItem';
 import { useData } from './DataContext';
 import { shuffle } from '../utils/random';
 import keywordTypes from '../../assets/keyword-types.json';
+import keyTimelineStruct from '../../assets/key-timeline.json';
+import keyAgeStruct from '../../assets/key-age.json';
 import { TypeDetail } from '../types/TypeDetail';
 
 export type QuizMode = 'era-only' | 'sub-era' | 'det-era' | 'random-sub-or-det';
@@ -11,6 +13,8 @@ export type ExtendedNewWordEraItem = NewWordEraItem & {
   selectedEraIndex: number;
   quizMode: QuizMode;
   selectedField: 'sub_era' | 'det_era' | null;
+  options: string[];
+  correctAnswerLabel: string;
 };
 
 interface NewWordEraQuizContextValue {
@@ -70,6 +74,96 @@ const determineQuizMode = (
   }
 };
 
+const generateOptions = (
+  item: NewWordEraItem,
+  eraIndex: number,
+  mode: QuizMode,
+  selectedField: 'sub_era' | 'det_era' | null
+): { options: string[]; correctLabel: string } => {
+  const correctEra = item.era[eraIndex];
+  const correctSubEra = item.sub_era?.[eraIndex];
+  const correctDetEra = item.det_era?.[eraIndex];
+
+  if (mode === 'era-only') {
+    const allNations = keyTimelineStruct.map((n) => n.nation);
+    const distractors = shuffle(allNations.filter((n) => n !== correctEra)).slice(
+      0,
+      3
+    );
+    return {
+      options: shuffle([correctEra, ...distractors]),
+      correctLabel: correctEra,
+    };
+  }
+
+  const targetNation = correctEra;
+
+  if (mode === 'sub-era' || (mode === 'random-sub-or-det' && selectedField === 'sub_era')) {
+    const entry = keyAgeStruct.find((v) => v.nation === targetNation);
+    const pool = entry ? entry.periods : [];
+    const correctLabel = `${targetNation} ${correctSubEra || ""}`.trim();
+
+    // 같은 국가 시기를 오답으로 사용 (접두사: targetNation)
+    const sameNationDistractors = shuffle(pool.filter((p) => p !== correctSubEra))
+      .slice(0, 3)
+      .map((p) => `${targetNation} ${p}`.trim());
+
+    let allDistractors = [...sameNationDistractors];
+
+    // 일제강점기의 경우 부족한 오답은 반드시 대한제국으로 채움
+    if (allDistractors.length < 3 && targetNation === '일제강점기') {
+      allDistractors.push('대한제국');
+    }
+
+    // 그래도 부족하면 다른 국가의 시기를 해당 국가명과 함께 사용 (예: "고려 후기")
+    if (allDistractors.length < 3) {
+      const otherLabels = keyAgeStruct
+        .filter((v) => v.nation !== targetNation)
+        .flatMap((v) => v.periods.map((p) => `${v.nation} ${p}`.trim()));
+      const extra = shuffle(
+        otherLabels.filter((l) => l !== correctLabel && !allDistractors.includes(l))
+      ).slice(0, 3 - allDistractors.length);
+      allDistractors = [...allDistractors, ...extra];
+    }
+
+    return {
+      options: shuffle([correctLabel, ...allDistractors]),
+      correctLabel,
+    };
+  }
+
+  if (mode === 'det-era' || (mode === 'random-sub-or-det' && selectedField === 'det_era')) {
+    const entry = keyTimelineStruct.find((v) => v.nation === targetNation);
+    const pool = entry ? entry.list : [];
+    const correctLabel = `${targetNation} ${correctDetEra || ""}`.trim();
+
+    // 같은 국가 세부시기를 오답으로 사용
+    const sameNationDistractors = shuffle(pool.filter((l) => l !== correctDetEra))
+      .slice(0, 3)
+      .map((l) => `${targetNation} ${l}`.trim());
+
+    let allDistractors = [...sameNationDistractors];
+
+    // 부족하면 다른 국가의 세부시기를 해당 국가명과 함께 사용
+    if (allDistractors.length < 3) {
+      const otherLabels = keyTimelineStruct
+        .filter((v) => v.nation !== targetNation)
+        .flatMap((v) => v.list.map((l) => `${v.nation} ${l}`.trim()));
+      const extra = shuffle(
+        otherLabels.filter((l) => l !== correctLabel && !allDistractors.includes(l))
+      ).slice(0, 3 - allDistractors.length);
+      allDistractors = [...allDistractors, ...extra];
+    }
+
+    return {
+      options: shuffle([correctLabel, ...allDistractors]),
+      correctLabel,
+    };
+  }
+
+  return { options: [], correctLabel: "" };
+};
+
 export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { rawData, dataLoading } = useData();
   const [problems, setProblems] = useState<ExtendedNewWordEraItem[]>([]);
@@ -86,7 +180,20 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
     const extendedProblems = shuffled.map((item) => {
       const selectedEraIndex = selectRandomEraIndex(item.era);
       const { mode, selectedField } = determineQuizMode(item, selectedEraIndex);
-      return { ...item, selectedEraIndex, quizMode: mode, selectedField };
+      const { options, correctLabel } = generateOptions(
+        item,
+        selectedEraIndex,
+        mode,
+        selectedField
+      );
+      return {
+        ...item,
+        selectedEraIndex,
+        quizMode: mode,
+        selectedField,
+        options,
+        correctAnswerLabel: correctLabel,
+      };
     });
 
     setProblems(extendedProblems);
