@@ -15,7 +15,7 @@ def ensure_newwords_schema(cur: sqlite3.Cursor) -> None:
     if table_exists:
         cur.execute("PRAGMA table_info(newwords)")
         columns = {row[1] for row in cur.fetchall()}
-        required = {
+        required_core = {
             "id",
             "keyword",
             "descriptions",
@@ -30,14 +30,28 @@ def ensure_newwords_schema(cur: sqlite3.Cursor) -> None:
             "years_check",
             "era_script",
         }
-        if not required.issubset(columns):
-            missing = ", ".join(sorted(required - columns))
+        if not required_core.issubset(columns):
+            missing = ", ".join(sorted(required_core - columns))
             print(
                 f"Existing 'newwords' table is missing column(s): {missing}. "
                 "Dropping and recreating table."
             )
             cur.execute("DROP TABLE newwords")
             table_exists = False
+        else:
+            # Add newly introduced optional columns without dropping existing data.
+            if "summary" not in columns:
+                cur.execute("ALTER TABLE newwords ADD COLUMN summary TEXT DEFAULT ''")
+                print("Added column: newwords.summary")
+            if "links" not in columns:
+                cur.execute("ALTER TABLE newwords ADD COLUMN links TEXT DEFAULT '[]'")
+                print("Added column: newwords.links")
+            if "details" not in columns:
+                cur.execute("ALTER TABLE newwords ADD COLUMN details TEXT DEFAULT ''")
+                print("Added column: newwords.details")
+            if "key_desc" not in columns:
+                cur.execute("ALTER TABLE newwords ADD COLUMN key_desc TEXT DEFAULT '[]'")
+                print("Added column: newwords.key_desc")
 
     if not table_exists:
         cur.execute(
@@ -55,7 +69,11 @@ def ensure_newwords_schema(cur: sqlite3.Cursor) -> None:
                 det_era TEXT,
                 years TEXT,
                 years_check TEXT,
-                era_script TEXT
+                era_script TEXT,
+                summary TEXT DEFAULT '',
+                links TEXT DEFAULT '[]',
+                details TEXT DEFAULT '',
+                key_desc TEXT DEFAULT '[]'
             )
             """
         )

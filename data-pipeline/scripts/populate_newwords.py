@@ -190,7 +190,7 @@ def parse_era(text: str, age_list: list[str], key_age_map: dict, sub_eras: set[s
     return (era, sub_era, det_era), remaining
 
 class NewWordEntry:
-    def __init__(self, id_val):
+    def __init__(self, id_val, summary="", links=None, details="", key_desc=None):
         self.id = id_val
         self.keyword = ""
         self.descriptions = set()
@@ -202,6 +202,10 @@ class NewWordEntry:
         self.years = ""
         self.years_check = ""
         self.era_script = set()
+        self.summary = summary or ""
+        self.links = links if isinstance(links, list) else []
+        self.details = details or ""
+        self.key_desc = key_desc if isinstance(key_desc, list) else []
 
 def main():
     repo_root = Path(__file__).resolve().parent.parent
@@ -247,11 +251,43 @@ def main():
     # Fetch Sessions
     cur.execute("SELECT id, type, y_check, passage_result, passage_analyze, passage_result_detail, option_result, option_analyze, option_result_detail, answer FROM sessions")
     rows = cur.fetchall()
+    cur.execute("SELECT id, keyword, summary, links, details, key_desc FROM newwords")
+    existing_rows = cur.fetchall()
     conn.close() # Close read connection
     
     # Cache: keyword -> NewWordEntry
     newwords_cache = {}
-    id_counter = 1
+    existing_by_keyword = {}
+    max_id_num = 0
+    for existing_id, existing_keyword, summary, links_raw, details, key_desc_raw in existing_rows:
+        links = []
+        key_desc = []
+        if links_raw:
+            try:
+                parsed = json.loads(links_raw)
+                if isinstance(parsed, list):
+                    links = [str(v) for v in parsed]
+            except (json.JSONDecodeError, TypeError):
+                links = []
+        if key_desc_raw:
+            try:
+                parsed = json.loads(key_desc_raw)
+                if isinstance(parsed, list):
+                    key_desc = [str(v) for v in parsed]
+            except (json.JSONDecodeError, TypeError):
+                key_desc = []
+        existing_by_keyword[existing_keyword] = {
+            "id": existing_id,
+            "summary": summary or "",
+            "links": links,
+            "details": details or "",
+            "key_desc": key_desc,
+        }
+
+        if isinstance(existing_id, str) and re.fullmatch(r"n\d{4,}", existing_id):
+            max_id_num = max(max_id_num, int(existing_id[1:]))
+
+    id_counter = max_id_num + 1
     
     # Error collection
     errors = defaultdict(list)
@@ -290,9 +326,19 @@ def main():
     def get_or_create_entry(kw):
         nonlocal id_counter
         if kw not in newwords_cache:
-            new_id = f"n{id_counter:04d}"
-            id_counter += 1
-            entry = NewWordEntry(new_id)
+            existing = existing_by_keyword.get(kw)
+            if existing:
+                entry = NewWordEntry(
+                    existing["id"],
+                    summary=existing["summary"],
+                    links=existing["links"],
+                    details=existing["details"],
+                    key_desc=existing["key_desc"],
+                )
+            else:
+                new_id = f"n{id_counter:04d}"
+                id_counter += 1
+                entry = NewWordEntry(new_id)
             entry.keyword = kw
             newwords_cache[kw] = entry
         return newwords_cache[kw]
@@ -580,18 +626,28 @@ def main():
         # Sort by type_order index, types not in map go to the end
         return sorted(types_list, key=lambda t: type_order_map.get(t, 999))
     
-    # Write to DB
-    # Clear table first? The user said "korean-history.db의 테이블을 추가하고 싶다", 
-    # and we created it. It should be empty. But safe to clear or replace.
+    # Write to DB (upsert while preserving id/keyword/summary/links/details/key_desc for existing keywords)
     conn = sqlite3.connect(repo_root / DB_PATH)
     cur = conn.cursor()
-    cur.execute("DELETE FROM newwords")
     
     insert_sql = """
     INSERT INTO newwords (
         id, keyword, descriptions, ref_id, q_ref_id, types, scores,
-        era, sub_era, det_era, years, years_check, era_script
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        era, sub_era, det_era, years, years_check, era_script,
+        summary, links, details, key_desc
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+        descriptions=excluded.descriptions,
+        ref_id=excluded.ref_id,
+        q_ref_id=excluded.q_ref_id,
+        types=excluded.types,
+        scores=excluded.scores,
+        era=excluded.era,
+        sub_era=excluded.sub_era,
+        det_era=excluded.det_era,
+        years=excluded.years,
+        years_check=excluded.years_check,
+        era_script=excluded.era_script
     """
     
     data_to_insert = []
@@ -674,12 +730,26 @@ def main():
             json.dumps(final_det_era_list, ensure_ascii=False), # Processed
             entry.years.replace("_", " "), # Processed
             entry.years_check,
-            json.dumps(list(entry.era_script), ensure_ascii=False)
+            json.dumps(list(entry.era_script), ensure_ascii=False),
+            entry.summary,
+            json.dumps(entry.links, ensure_ascii=False),
+            entry.details,
+            json.dumps(sorted(final_descriptions), ensure_ascii=False),
         ))
         
     cur.executemany(insert_sql, data_to_insert)
+    # Remove stale keywords that are no longer produced by current source data.
+    current_keywords = [kw.replace("_", " ") for kw in newwords_cache.keys()]
+    if current_keywords:
+        placeholders = ",".join("?" for _ in current_keywords)
+        cur.execute(
+            f"DELETE FROM newwords WHERE keyword NOT IN ({placeholders})",
+            current_keywords,
+        )
+    else:
+        cur.execute("DELETE FROM newwords")
     conn.commit()
-    print(f"Inserted {len(data_to_insert)} rows into newwords (underscores removed).")
+    print(f"Upserted {len(data_to_insert)} rows into newwords (preserved id/keyword/summary/links/details/key_desc).")
     conn.close()
 
     if errors:
