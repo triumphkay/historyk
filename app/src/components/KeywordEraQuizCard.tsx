@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef } from "react";
-import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Fontisto, MaterialIcons, Octicons } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import { useAppTheme } from "../hooks/useAppTheme";
@@ -22,7 +22,7 @@ import keyTimelineStruct from "../../assets/key-timeline.json";
 import keyAgeStruct from "../../assets/key-age.json";
 import { TypeDetail } from "../types/TypeDetail";
 import { quizScreenStyles, eraQuizStyles } from "../theme/quizStyles";
-import { POINT_COLOR_1, POINT_COLOR_3 } from "../theme";
+import { POINT_COLOR_1, POINT_COLOR_2, POINT_COLOR_3 } from "../theme";
 import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
 import AppText from "./common/AppText";
@@ -334,6 +334,8 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   );
 
   const backTextColor = theme.colors.level3;
+  const summaryWordBreakStyle =
+    Platform.OS === "web" ? ({ wordBreak: "break-all" } as any) : null;
 
   // --- Back Content ---
   const BackHeader = (
@@ -347,12 +349,12 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
       <AppText
         style={{
           fontSize: typography.sizes.sm,
-          color: isCorrect ? POINT_COLOR_3 : POINT_COLOR_1,
+          color: POINT_COLOR_3,
           marginBottom: spacing.xs,
           fontWeight: "700",
         }}
       >
-        {isCorrect ? texts.componentContents.correct : texts.componentContents.notCorrect}
+        {isCorrect ? texts.componentContents.correct : ''}
       </AppText>
 
       <View style={styles.keywordRow}>
@@ -364,7 +366,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
         ? ` ${problem.era_script[0]}`
         : ""}
         </AppText>
-        <IconButton
+        {/* <IconButton
           icon="information-outline"
           size={20}
           iconColor={backTextColor}
@@ -374,7 +376,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
             });
           }}
           style={{ margin: 0 }}
-        />
+        /> */}
       </View>
 
       <IconButton
@@ -433,15 +435,53 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   }, [problem, backTextColor]);
 
   const BackFooter = (
-    <View style={styles.infoRowBottom}>
-      <PriorityMark
-        scores={problem.scores}
-        textStyle={[styles.importanceText, { color: backTextColor }]}
-      />
-      <AppText style={[styles.referenceCountText, { color: backTextColor }]}>
-        {texts.componentContents.count}: {referenceEntries.length}
-        {texts.componentContents.countTimes}
-      </AppText>
+    <View>
+      {problem.summary ? (
+        <>
+          <AppText
+            numberOfLines={3}
+            ellipsizeMode="tail"
+            style={[
+              {
+                marginBottom: spacing.sm,
+                lineHeight: typography.sizes.xxl,
+                fontSize: typography.sizes.sm,
+                color: backTextColor,
+                fontFamily: "NanumMyeongjo-400",
+              },
+              summaryWordBreakStyle,
+            ]}
+          >
+            {problem.summary}
+          </AppText>
+          <AppText
+            style={{
+              marginBottom: spacing.md,
+              fontSize: typography.sizes.xs,
+              color: backTextColor,
+              textAlign: "right",
+              textDecorationLine: "underline",
+            }}
+            onPress={() => {
+              navigation.navigate("KeywordDetail", {
+                keyword: problem,
+              });
+            }}
+          >
+            더보기
+          </AppText>
+        </>
+      ) : null}
+      <View style={styles.infoRowBottom}>
+        <PriorityMark
+          scores={problem.scores}
+          textStyle={[styles.importanceText, { color: backTextColor }]}
+        />
+        <AppText style={[styles.referenceCountText, { color: backTextColor }]}>
+          {texts.componentContents.count}: {referenceEntries.length}
+          {texts.componentContents.countTimes}
+        </AppText>
+      </View>
     </View>
   );
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef } from "react";
-import { StyleSheet, View, useWindowDimensions } from "react-native";
+import { Platform, StyleSheet, View, useWindowDimensions } from "react-native";
 import { Fontisto, MaterialIcons } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import AppText from "./common/AppText";
@@ -316,6 +316,8 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
   );
 
   const backTextColor = theme.colors.level3;
+  const summaryWordBreakStyle =
+    Platform.OS === "web" ? ({ wordBreak: "break-all" } as any) : null;
 
   // --- Back Content ---
   const BackHeader = (
@@ -334,7 +336,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
           fontWeight: "700",
         }}
       >
-        {isCorrect ? texts.componentContents.correct : texts.componentContents.notCorrect}
+        {isCorrect ? texts.componentContents.correct : ''}
       </AppText>
 
       <View style={styles.keywordRow}>
@@ -387,20 +389,22 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
           <AppText
             numberOfLines={3}
             ellipsizeMode="tail"
-            style={{
-              // height: 60,
-              marginBottom: spacing.sm,
-              lineHeight: typography.sizes.xxl,
-              fontSize: typography.sizes.sm,
-              color: backTextColor,
-              textAlign: "left",
-              
-            }}
+            style={[
+              {
+                marginTop: spacing.sm,
+                lineHeight: typography.sizes.xxl,
+                fontSize: typography.sizes.sm,
+                color: backTextColor,
+                textAlign: "left",
+                fontFamily: "NanumMyeongjo-400",
+              },
+              summaryWordBreakStyle,
+            ]}
           >
             {problem.summary}
           </AppText>
           <AppText style={{marginBottom: spacing.md,
-          fontSize: typography.sizes.sm,
+          fontSize: typography.sizes.xs,
               color: backTextColor,
               textAlign: "right",
               textDecorationLine: "underline"

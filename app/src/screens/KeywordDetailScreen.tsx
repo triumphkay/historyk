@@ -135,13 +135,15 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
                   </AppText>
                 ) : null}
 
-                {keyword.summary ? (
+              </View>
+              {keyword.summary ? (
                 <AppText
-                  style={[styles.summaryText, (keyword.years || keyword.era_script) ? {marginTop: 10}: {}, { color: theme.colors.onSurface }]}
+                  style={[styles.summaryText, (keyword.years || keyword.era_script?.[0]) ? {marginTop: 10}: {}, { color: theme.colors.onSurface }]}
                 >
                   {keyword.summary}
                 </AppText>
               ) : null}
+              
               {keyword.details ? (
                 <AppText
                   style={[styles.detailsText, { color: theme.colors.onSurfaceVariant }]}
@@ -149,7 +151,6 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
                   {keyword.details}
                 </AppText>
               ) : null}
-              </View>
             </Surface>
             <Divider style={styles.divider} />
           </>
@@ -348,12 +349,14 @@ const styles = StyleSheet.create({
   //   paddingVertical: spacing.sm,
   // },
   summaryText: {
+    fontFamily: "NanumMyeongjo",
     fontSize: typography.sizes.sm,
     // fontWeight: "600",
     lineHeight: 20,
-    // marginBottom: spacing.xs,
+    marginBottom: spacing.xs,
   },
   detailsText: {
+    fontFamily: "NanumMyeongjo",
     fontSize: typography.sizes.sm,
     // fontWeight: "600",
     lineHeight: 20,

@@ -13,12 +13,15 @@ import { typography } from "@theme/typography";
 import { colors, POINT_COLOR_1 } from "@theme/colors";
 import data from "../../assets/data.json";
 import LocoMotoIcon from "../../assets/locomoto_iconiq.svg";
+import { useQuizResult } from "../context/QuizResultContext";
 
 type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const theme = useAppTheme();
   const [visible, setVisible] = useState(false);
+  const { clearResults, results } = useQuizResult();
+  const hasKnownKeywords = Object.values(results).some((value) => value.correct > 0);
 
   const showModal = () => setVisible(true);
   const hideModal = () => setVisible(false);
@@ -112,6 +115,36 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
                   ))}
                 </View>
               </View>
+              <TouchableOpacity
+                style={[
+                  styles.resetKnownButton,
+                  {
+                    borderColor: hasKnownKeywords
+                      ? theme.colors.outline
+                      : theme.colors.outlineVariant,
+                    backgroundColor: hasKnownKeywords
+                      ? theme.colors.level1
+                      : theme.colors.level2,
+                    opacity: hasKnownKeywords ? 1 : 0.45,
+                  },
+                ]}
+                onPress={clearResults}
+                activeOpacity={0.7}
+                disabled={!hasKnownKeywords}
+              >
+                <AppText
+                  style={[
+                    styles.resetKnownButtonText,
+                    {
+                      color: hasKnownKeywords
+                        ? theme.colors.onSurface
+                        : theme.colors.onSurfaceVariant,
+                    },
+                  ]}
+                >
+                  아는 키워드 재설정
+                </AppText>
+              </TouchableOpacity>
               <View style={styles.versionText}>
                 <AppText style={{ color: theme.colors.outline }}>
                   Version{" "}
@@ -416,6 +449,18 @@ const styles = StyleSheet.create({
     // width: "100%",
     textAlign: "center",
     marginBottom: spacing.sm,
+  },
+  resetKnownButton: {
+    marginBottom: spacing.md,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs,
+    alignSelf: "center",
+  },
+  resetKnownButtonText: {
+    fontSize: typography.sizes.sm,
+    fontWeight: "700",
   },
   locomoto: {
     marginBottom: spacing.xl,
