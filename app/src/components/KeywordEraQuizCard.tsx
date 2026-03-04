@@ -1,6 +1,6 @@
-import React, { useEffect, useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
-import { Fontisto } from "@expo/vector-icons";
+import { Fontisto, MaterialIcons, Octicons } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import { useAppTheme } from "../hooks/useAppTheme";
 import { useNavigation } from "@react-navigation/native";
@@ -22,12 +22,13 @@ import keyTimelineStruct from "../../assets/key-timeline.json";
 import keyAgeStruct from "../../assets/key-age.json";
 import { TypeDetail } from "../types/TypeDetail";
 import { quizScreenStyles, eraQuizStyles } from "../theme/quizStyles";
-import { POINT_COLOR_1 } from "../theme";
+import { POINT_COLOR_1, POINT_COLOR_3 } from "../theme";
 import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
 import AppText from "./common/AppText";
 import texts from "../../assets/texts.json";
 import { useSettings } from "../context/SettingsContext";
+import { useQuizResult } from "../context/QuizResultContext";
 import MultipleChoiceOptions from "./MultipleChoiceOptions";
 
 interface Props {
@@ -43,8 +44,12 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { cardStates, updateCardState } = useNewWordEraQuiz();
+  const { cardStates, updateCardState, problems, deferKnownEnabled } =
+    useNewWordEraQuiz();
   const { quizInputMode } = useSettings();
+  const { recordResult, getResult, results } = useQuizResult();
+  const hasEverCorrect = getResult(problem.id).correct > 0;
+  const hasRecordedRef = useRef(false);
   const cardState = cardStates[index] || {
     country: "",
     leader: "",
@@ -123,6 +128,50 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   const handleNumericChange = (value: string, length: number) =>
     value.replace(/[^0-9]/g, "").slice(0, length);
 
+  const knownIds = useMemo(
+    () =>
+      new Set(
+        Object.entries(results)
+          .filter(([, value]) => value.correct > 0)
+          .map(([id]) => id)
+      ),
+    [results]
+  );
+
+  const numberingText = useMemo(() => {
+    if (!deferKnownEnabled) {
+      return `${index + 1} / ${totalProblems}`;
+    }
+
+    const isKnown = knownIds.has(problem.id);
+    let knownTotal = 0;
+    let unknownTotal = 0;
+    let knownPosition = 0;
+    let unknownPosition = 0;
+
+    for (const item of problems) {
+      const itemKnown = knownIds.has(item.id);
+      if (itemKnown) {
+        knownTotal += 1;
+        if (item.id === problem.id) knownPosition = knownTotal;
+      } else {
+        unknownTotal += 1;
+        if (item.id === problem.id) unknownPosition = unknownTotal;
+      }
+    }
+
+    const position = isKnown ? knownPosition : unknownPosition;
+    const total = isKnown ? knownTotal : unknownTotal;
+    return `${position > 0 ? position : 1} / ${total}`;
+  }, [
+    deferKnownEnabled,
+    index,
+    totalProblems,
+    problems,
+    problem.id,
+    knownIds,
+  ]);
+
   const setCountry = (val: string) => updateCardState(index, { country: val });
   const setLeader = (val: string) => updateCardState(index, { leader: val });
   const setYear = (val: string) => updateCardState(index, { year: val });
@@ -135,14 +184,14 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   const FrontHeader = (
     <View style={styles.cardHeader}>
       <View style={styles.importanceRow}>
-        <PriorityMark scores={problem.scores} style={styles.cardScore} />
+        <PriorityMark scores={problem.scores} style={[styles.cardScore, hasEverCorrect ? { marginLeft: 20 } : null]} />
         <AppText
           style={[
             styles.numberingText,
             { color: theme.colors.onSurfaceVariant },
           ]}
         >
-          {index + 1} / {totalProblems}
+          {numberingText}
         </AppText>
       </View>
       <TypeLabel
@@ -194,6 +243,18 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
     return currentAnswer === correctOption;
   }, [currentAnswer, correctOption]);
 
+  useEffect(() => {
+    if (isFlipped && hasAnswered && !hasRecordedRef.current) {
+      hasRecordedRef.current = true;
+      recordResult(problem.id, isCorrect);
+    }
+  }, [isFlipped]);
+
+  useEffect(() => {
+    // FlatList reuses item components; reset per-keyword record guard.
+    hasRecordedRef.current = false;
+  }, [problem.id]);
+
   const handleSelectOption = (option: string) => {
     if (currentAnswer === option) {
       updateCardState(index, { isFlipped: true });
@@ -212,6 +273,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
         options={problem.options}
         selectedAnswer={currentAnswer}
         onSelect={handleSelectOption}
+        splitAtSpace={true}
       />
     </View>
   );
@@ -276,19 +338,21 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   // --- Back Content ---
   const BackHeader = (
     <View>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, opacity: hasEverCorrect ? 0.5 : 0, marginBottom: hasEverCorrect ? 16 : spacing.xs }}>
+        <MaterialIcons name="check-circle-outline" size={16} color={backTextColor} />
+        <AppText style={{ fontSize: typography.sizes.sm, color: backTextColor }}>
+          아는 키워드
+        </AppText>
+      </View>
       <AppText
-        style={[
-          styles.resultText,
-          {
-            color: backTextColor,
-            // Show result text/opacity only if the user has answered the relevant field
-            opacity: hasAnswered ? 1 : 0,
-          },
-        ]}
+        style={{
+          fontSize: typography.sizes.sm,
+          color: isCorrect ? POINT_COLOR_3 : POINT_COLOR_1,
+          marginBottom: spacing.xs,
+          fontWeight: "700",
+        }}
       >
-        {isCorrect
-          ? texts.componentContents.correct
-          : texts.componentContents.notCorrect}
+        {isCorrect ? texts.componentContents.correct : texts.componentContents.notCorrect}
       </AppText>
 
       <View style={styles.keywordRow}>
@@ -403,6 +467,12 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
             }
             variant="front"
             style={styles.cardLayoutOverride}
+            cornerBadge={hasEverCorrect ? (
+              <View style={styles.cornerBadgeContainer} pointerEvents="none">
+                <View style={[styles.cornerTriangle, { borderTopColor: POINT_COLOR_3 }]} />
+                <MaterialIcons name="check-circle-outline" size={20} color="white" style={styles.cornerIcon} />
+              </View>
+            ) : undefined}
           />
         }
         backContent={
@@ -452,6 +522,23 @@ const styles = StyleSheet.create({
     padding: 22,
     // height: 440, // Controlled by FlipCard height prop
   },
+  cornerBadgeContainer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+  },
+  cornerTriangle: {
+    width: 0,
+    height: 0,
+    borderTopWidth: 60,
+    borderRightWidth: 60,
+    borderRightColor: "transparent",
+  },
+  cornerIcon: {
+    position: "absolute",
+    top: 7,
+    left: 7,
+  },
   cardHeader: {
     // marginBottom: 0,
   },
@@ -462,8 +549,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   numberingText: {
-    fontSize: typography.sizes.xs,
+    fontSize: typography.sizes.sm,
     fontWeight: "600",
+    opacity: 0.7,
   },
   cardScore: {
     marginBottom: 0,
@@ -475,6 +563,7 @@ const styles = StyleSheet.create({
   keywordRow: {
     flexDirection: "row",
     alignItems: "center",
+    marginBottom: 12,
   },
   infoRowBottom: {
     flexDirection: "row",

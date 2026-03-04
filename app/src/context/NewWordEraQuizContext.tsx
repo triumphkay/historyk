@@ -6,6 +6,7 @@ import keywordTypes from '../../assets/keyword-types.json';
 import keyTimelineStruct from '../../assets/key-timeline.json';
 import keyAgeStruct from '../../assets/key-age.json';
 import { TypeDetail } from '../types/TypeDetail';
+import { moveIndexToTail, partitionKnownIdsToTail } from '../utils/quizReorder';
 
 export type QuizMode = 'era-only' | 'sub-era' | 'det-era' | 'random-sub-or-det';
 
@@ -31,6 +32,13 @@ interface NewWordEraQuizContextValue {
   cardStates: Record<number, { country: string; leader: string; year: string; month: string; isFlipped: boolean }>;
   updateCardState: (index: number, state: Partial<{ country: string; leader: string; year: string; month: string; isFlipped: boolean }>) => void;
   resetAllCards: () => void;
+  deferKnownEnabled: boolean;
+  setDeferKnownEnabled: (enabled: boolean) => void;
+  sortByImportanceEnabled: boolean;
+  setSortByImportanceEnabled: (enabled: boolean) => void;
+  goToNextWithDeferral: (isKnown: boolean) => void;
+  deferIndexToKnownTail: (index: number) => void;
+  partitionKnownToTail: (knownIds: string[]) => void;
 }
 
 const NewWordEraQuizContext = createContext<NewWordEraQuizContextValue | undefined>(undefined);
@@ -170,6 +178,8 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
   const [currentIndex, setCurrentIndex] = useState(0);
   const [resetKey, setResetKey] = useState(0);
   const [cardStates, setCardStates] = useState<Record<number, { country: string; leader: string; year: string; month: string; isFlipped: boolean }>>({});
+  const [deferKnownEnabled, setDeferKnownEnabledState] = useState(false);
+  const [sortByImportanceEnabled, setSortByImportanceEnabledState] = useState(false);
 
   useEffect(() => {
     if (dataLoading || rawData.length === 0) return;
@@ -216,6 +226,46 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
     setCardStates({});
   };
 
+  const scoreSum = (item: ExtendedNewWordEraItem): number =>
+    ((item.scores as Array<string | number>) || []).reduce<number>(
+      (sum, val) => sum + (typeof val === 'number' ? val : Number(val) || 0),
+      0
+    );
+
+  const sortByImportanceWithRandomTies = (
+    items: ExtendedNewWordEraItem[]
+  ): ExtendedNewWordEraItem[] =>
+    [...items].sort((a, b) => {
+      const diff = scoreSum(b) - scoreSum(a);
+      return diff !== 0 ? diff : Math.random() - 0.5;
+    });
+
+  const setDeferKnownEnabled = (enabled: boolean) => {
+    setDeferKnownEnabledState(enabled);
+    if (!enabled && sortByImportanceEnabled) {
+      setProblems((prev) => {
+        const next = sortByImportanceWithRandomTies(prev);
+        resetAllCards();
+        setResetKey((value) => value + 1);
+        return next;
+      });
+    }
+  };
+
+  const setSortByImportanceEnabled = (enabled: boolean) => {
+    setSortByImportanceEnabledState(enabled);
+    setProblems((prev) => {
+      if (!prev.length) return prev;
+      const next = enabled ? sortByImportanceWithRandomTies(prev) : [...prev];
+      if (!enabled) {
+        next.sort(() => Math.random() - 0.5);
+      }
+      resetAllCards();
+      setResetKey((value) => value + 1);
+      return next;
+    });
+  };
+
   const currentProblem = useMemo(() => {
     if (!problems.length) return null;
     return problems[currentIndex];
@@ -227,6 +277,44 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
       setCurrentIndex((prev) => prev + 1);
       setResetKey((prev) => prev + 1);
     }
+  };
+
+  const goToNextWithDeferral = (isKnown: boolean) => {
+    if (isKnown) {
+      let reorderedLength = 0;
+      setProblems((prev) => {
+        if (prev.length <= 1) return prev;
+        const reordered = moveIndexToTail(prev, currentIndex);
+        reorderedLength = reordered.length;
+        return reordered;
+      });
+      setCurrentIndex((prev) => (reorderedLength > 0 ? Math.min(prev, reorderedLength - 1) : 0));
+      resetAllCards();
+      setResetKey((prev) => prev + 1);
+      return;
+    }
+    goToNext();
+  };
+
+  const deferIndexToKnownTail = (index: number) => {
+    let reorderedLength = 0;
+    setProblems((prev) => {
+      if (prev.length <= 1) return prev;
+      const reordered = moveIndexToTail(prev, index);
+      reorderedLength = reordered.length;
+      return reordered;
+    });
+    setCurrentIndex((prev) => (reorderedLength > 0 ? Math.min(prev, reorderedLength - 1) : 0));
+    resetAllCards();
+    setResetKey((prev) => prev + 1);
+  };
+
+  const partitionKnownToTail = (knownIds: string[]) => {
+    setProblems((prev) => {
+      return partitionKnownIdsToTail(prev, knownIds);
+    });
+    resetAllCards();
+    setResetKey((prev) => prev + 1);
   };
 
   const goToPrevious = () => {
@@ -251,6 +339,13 @@ export const NewWordEraQuizProvider: React.FC<{ children: React.ReactNode }> = (
     cardStates,
     updateCardState,
     resetAllCards,
+    deferKnownEnabled,
+    setDeferKnownEnabled,
+    sortByImportanceEnabled,
+    setSortByImportanceEnabled,
+    goToNextWithDeferral,
+    deferIndexToKnownTail,
+    partitionKnownToTail,
   };
 
   return <NewWordEraQuizContext.Provider value={value}>{children}</NewWordEraQuizContext.Provider>;

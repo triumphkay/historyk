@@ -23,6 +23,7 @@ export const LEVEL_11 = "#000000";
 // Point Colors
 export const POINT_COLOR_1 = "#D54942"; // Red (Emphasis, Secondary)
 export const POINT_COLOR_2 = "#5265F8"; // Blue (Tertiary)
+export const POINT_COLOR_3 = "#39904D"; // Green (Correct/Success Accent)
 
 // Frequency Colors
 export const frequency = {

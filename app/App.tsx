@@ -29,6 +29,7 @@ import { DataProvider } from "./src/context/DataContext";
 import { QuizProvider } from "./src/context/QuizContext";
 import { NewWordEraQuizProvider } from "./src/context/NewWordEraQuizContext";
 import { SettingsProvider } from "./src/context/SettingsContext";
+import { QuizResultProvider } from "./src/context/QuizResultContext";
 import { RootStackParamList } from "./src/types/navigation";
 import { lightTheme } from "./src/theme";
 import { styledTheme } from "./src/theme/styledTheme";
@@ -213,11 +214,13 @@ const ThemedApp: React.FC = () => {
       <PaperProvider theme={currentTheme}>
         <SettingsProvider>
           <DataProvider>
-            <QuizProvider>
-              <NewWordEraQuizProvider>
-                <AppNavigator />
-              </NewWordEraQuizProvider>
-            </QuizProvider>
+            <QuizResultProvider>
+              <QuizProvider>
+                  <NewWordEraQuizProvider>
+                  <AppNavigator />
+                </NewWordEraQuizProvider>
+              </QuizProvider>
+            </QuizResultProvider>
           </DataProvider>
         </SettingsProvider>
       </PaperProvider>

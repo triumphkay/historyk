@@ -11,6 +11,8 @@ interface QuizCardLayoutProps {
   footer?: React.ReactNode;
   variant?: "front" | "back";
   style?: ViewStyle;
+  cornerBadge?: React.ReactNode;
+  bodyJustifyContent?: "center" | "flex-start";
 }
 
 const QuizCardLayout: React.FC<QuizCardLayoutProps> = ({
@@ -19,6 +21,8 @@ const QuizCardLayout: React.FC<QuizCardLayoutProps> = ({
   footer,
   variant = "front",
   style,
+  cornerBadge,
+  bodyJustifyContent = "center",
 }) => {
   const theme = useTheme();
 
@@ -31,6 +35,7 @@ const QuizCardLayout: React.FC<QuizCardLayoutProps> = ({
           ? { backgroundColor: colors.greyContainer }
           : { backgroundColor: colors.level8 },
         style,
+        { overflow: "hidden" },
       ]}
       elevation={3}
     >
@@ -38,10 +43,15 @@ const QuizCardLayout: React.FC<QuizCardLayoutProps> = ({
       <View style={styles.header}>{header}</View>
 
       {/* Body Section (Centered) */}
-      <View style={styles.body}>{body}</View>
+      <View style={[styles.body, { justifyContent: bodyJustifyContent }]}>
+        {body}
+      </View>
 
       {/* Footer Section */}
       <View style={styles.footer}>{footer}</View>
+
+      {/* Corner Badge */}
+      {cornerBadge}
     </Surface>
   );
 };
@@ -60,7 +70,8 @@ const styles = StyleSheet.create({
     // paddingTop: spacing.sm,
   },
   body: {
-    flex: 1,
+    
+    // flex: 1,
     justifyContent: "center",
     alignItems: "center", // Default center, can be overridden by content style
   },

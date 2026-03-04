@@ -12,4 +12,6 @@ export interface NewWordEraItem {
   years_check: string;
   era_script: string[];
   descriptions: string[];
+  summary?: string;
+  details?: string;
 }

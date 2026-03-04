@@ -143,4 +143,5 @@ export const darkTheme: AppTheme = {
 export {
   POINT_COLOR_1,
   POINT_COLOR_2,
+  POINT_COLOR_3,
 } from "./colors";

@@ -9,10 +9,26 @@ interface Props {
   options: string[];
   selectedAnswer: string;
   onSelect: (keyword: string) => void;
+  splitAtSpace?: boolean;
+  splitGovernmentOrKingOnly?: boolean;
 }
 
-const MultipleChoiceOptions: React.FC<Props> = ({ options, selectedAnswer, onSelect }) => {
+const MultipleChoiceOptions: React.FC<Props> = ({
+  options,
+  selectedAnswer,
+  onSelect,
+  splitAtSpace = false,
+  splitGovernmentOrKingOnly = false,
+}) => {
   const theme = useAppTheme();
+  const shouldSplitByRole = (option: string): boolean => {
+    if (!splitGovernmentOrKingOnly) return false;
+    if (!option.includes(' ')) return false;
+    const parts = option.trim().split(/\s+/);
+    if (parts.length < 2) return false;
+    const tail = parts.slice(1).join(' ');
+    return /(?:왕|정부)$/.test(tail);
+  };
   const rows = [
     [options[0], options[1]],
     [options[2], options[3]],
@@ -39,7 +55,8 @@ const MultipleChoiceOptions: React.FC<Props> = ({ options, selectedAnswer, onSel
                 activeOpacity={0.7}
               >
                 {(() => {
-                  const spaceIdx = option.indexOf(' ');
+                  const shouldSplit = splitAtSpace || shouldSplitByRole(option);
+                  const spaceIdx = shouldSplit ? option.indexOf(' ') : -1;
                   const textColor = isThisSelected ? theme.colors.onSecondary : theme.colors.level8;
                   if (spaceIdx === -1) {
                     return (
@@ -102,7 +119,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   eraPartText: {
-    fontSize: typography.sizes.xs,
+    fontSize: typography.sizes.sm,
     fontWeight: "600",
     opacity: 0.5,
   },

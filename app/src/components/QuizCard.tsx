@@ -1,6 +1,6 @@
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { StyleSheet, View, useWindowDimensions } from "react-native";
-import { Fontisto } from "@expo/vector-icons";
+import { Fontisto, MaterialIcons } from "@expo/vector-icons";
 import { IconButton, TextInput } from "react-native-paper";
 import AppText from "./common/AppText";
 import { useNavigation } from "@react-navigation/native";
@@ -14,10 +14,10 @@ import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { typography } from "../theme/typography";
 import { mergeReferenceIds } from "../utils/references";
-import { quizScreenStyles } from "../theme/quizStyles";
 import { useQuiz } from "../context/QuizContext";
 import { useSettings } from "../context/SettingsContext";
-import { POINT_COLOR_1 } from "../theme";
+import { useQuizResult } from "../context/QuizResultContext";
+import { POINT_COLOR_1, POINT_COLOR_3 } from "../theme";
 import { useAppTheme } from "../hooks/useAppTheme";
 import FlipCard from "./common/FlipCard";
 import QuizCardLayout from "./common/QuizCardLayout";
@@ -33,12 +33,26 @@ interface Props {
   onPrev?: () => void;
 }
 
-const selectRandomDescriptions = (descriptions: string[]) => {
+const selectRandomDescriptions = (descriptions: string[], keyDesc: string[] = []) => {
   if (descriptions.length <= 3) {
     return descriptions;
   }
-  const shuffled = shuffle(descriptions);
+  const keySet = new Set(keyDesc);
+  const keyCandidates = descriptions.filter((d) => keySet.has(d));
+  const minKeyCount = Math.min(2, keyCandidates.length);
   const selected: string[] = [];
+
+  if (minKeyCount > 0) {
+    const shuffledKeys = shuffle(keyCandidates);
+    for (const candidate of shuffledKeys) {
+      if (selected.length >= minKeyCount) break;
+      if (!selected.includes(candidate)) {
+        selected.push(candidate);
+      }
+    }
+  }
+
+  const shuffled = shuffle(descriptions);
 
   // 1. Try to pick distinct hints (filtering out substrings)
   for (const candidate of shuffled) {
@@ -134,12 +148,21 @@ const generateOptions = (
 };
 
 const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
-  const { width, height: screenHeight } = useWindowDimensions();
+  const { width } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { cardStates, updateCardState, quizProblems, totalProblems } = useQuiz();
+  const {
+    cardStates,
+    updateCardState,
+    quizProblems,
+    totalProblems,
+    deferKnownEnabled,
+  } = useQuiz();
   const { quizInputMode } = useSettings();
+  const { recordResult, getResult, results } = useQuizResult();
+  const hasRecordedRef = useRef(false);
+  const hasEverCorrect = getResult(problem.id).correct > 0;
   const cardState = cardStates[index] || { answer: "", isFlipped: false };
   const { answer, isFlipped } = cardState;
 
@@ -151,6 +174,18 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
     [answer, problem]
   );
 
+  useEffect(() => {
+    if (isFlipped && answer && !hasRecordedRef.current) {
+      hasRecordedRef.current = true;
+      recordResult(problem.id, isCorrect);
+    }
+  }, [isFlipped]);
+
+  useEffect(() => {
+    // FlatList reuses item components; reset per-keyword record guard.
+    hasRecordedRef.current = false;
+  }, [problem.id]);
+
   const referenceEntries = useMemo(() => {
     if (!problem) {
       return [];
@@ -161,8 +196,8 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
   const referenceCount = referenceEntries.length;
 
   const displayDescriptions = useMemo(
-    () => selectRandomDescriptions(problem?.descriptions || []),
-    [problem?.id, problem?.descriptions]
+    () => selectRandomDescriptions(problem?.descriptions || [], problem?.key_desc || []),
+    [problem?.id, problem?.descriptions, problem?.key_desc]
   );
 
   const answerLength = useMemo(() => {
@@ -177,6 +212,50 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
 
   const cardHeight = 440;
 
+  const knownIds = useMemo(
+    () =>
+      new Set(
+        Object.entries(results)
+          .filter(([, value]) => value.correct > 0)
+          .map(([id]) => id)
+      ),
+    [results]
+  );
+
+  const numberingText = useMemo(() => {
+    if (!deferKnownEnabled) {
+      return `${index + 1} / ${totalProblems}`;
+    }
+
+    const isKnown = knownIds.has(problem.id);
+    let knownTotal = 0;
+    let unknownTotal = 0;
+    let knownPosition = 0;
+    let unknownPosition = 0;
+
+    for (const item of quizProblems) {
+      const itemKnown = knownIds.has(item.id);
+      if (itemKnown) {
+        knownTotal += 1;
+        if (item.id === problem.id) knownPosition = knownTotal;
+      } else {
+        unknownTotal += 1;
+        if (item.id === problem.id) unknownPosition = unknownTotal;
+      }
+    }
+
+    const position = isKnown ? knownPosition : unknownPosition;
+    const total = isKnown ? knownTotal : unknownTotal;
+    return `${position > 0 ? position : 1} / ${total}`;
+  }, [
+    deferKnownEnabled,
+    index,
+    totalProblems,
+    quizProblems,
+    problem.id,
+    knownIds,
+  ]);
+
   const setAnswer = (text: string) => {
     updateCardState(index, { answer: text });
   };
@@ -185,14 +264,14 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
   const FrontHeader = (
     <View style={styles.cardHeader}>
       <View style={styles.importanceRow}>
-        <PriorityMark scores={problem.scores} style={styles.cardScore} />
+        <PriorityMark scores={problem.scores} style={[styles.cardScore, hasEverCorrect ? { marginLeft: 20 } : null]} />
         <AppText
           style={[
             styles.numberingText,
             { color: theme.colors.onSurfaceVariant },
           ]}
         >
-          {index + 1} / {totalProblems}
+          {numberingText}
         </AppText>
       </View>
       <TypeLabel types={problem.types} />
@@ -241,25 +320,28 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
   // --- Back Content ---
   const BackHeader = (
     <View>
+      <View style={{ flexDirection: "row", alignItems: "center", gap: 4, opacity: hasEverCorrect ? 0.5 : 0, marginBottom: hasEverCorrect ? 16 : spacing.xs }}>
+        <MaterialIcons name="check-circle-outline" size={16} color={backTextColor} />
+        <AppText style={{ fontSize: typography.sizes.sm, color: backTextColor }}>
+          아는 키워드
+        </AppText>
+      </View>
       <AppText
-        style={[
-          styles.resultText,
-          {
-            color: backTextColor,
-            opacity: answer && answer.trim().length > 0 ? 1 : 0,
-          },
-        ]}
+        style={{
+          fontSize: typography.sizes.sm,
+          color: isCorrect ? POINT_COLOR_3 : POINT_COLOR_1,
+          marginBottom: spacing.xs,
+          fontWeight: "700",
+        }}
       >
-        {isCorrect
-          ? texts.componentContents.correct
-          : texts.componentContents.notCorrect}
+        {isCorrect ? texts.componentContents.correct : texts.componentContents.notCorrect}
       </AppText>
 
       <View style={styles.keywordRow}>
         <AppText style={[styles.answerKeyword, { color: theme.colors.secondary }]}>
           {problem.keyword}
         </AppText>
-        <IconButton
+        {/* <IconButton
           icon="information-outline"
           size={20}
           iconColor={backTextColor}
@@ -269,7 +351,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
             });
           }}
           style={{ margin: 0 }}
-        />
+        /> */}
       </View>
 
       <IconButton
@@ -285,27 +367,61 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
   );
 
   const BackBody = (
-    <View style={{ width: "100%", maxHeight: 150, overflow: "hidden" }}>
-      <DescriptionList
-        variant="back"
-        descriptions={[
-          ...problem.descriptions.slice(0, 7),
-          ...(problem.descriptions.length > 7 ? ["..."] : []),
-        ]}
-      />
+    <View style={{ width: "100%", height: 142, overflow: "hidden" }}>
+      <View style={{ height: 142, overflow: "hidden" }}>
+        <DescriptionList
+          variant="back"
+          descriptions={[
+            ...problem.descriptions.slice(0, 7),
+            ...(problem.descriptions.length > 7 ? ["..."] : []),
+          ]}
+        />
+      </View>
     </View>
   );
 
   const BackFooter = (
-    <View style={styles.infoRowBottom}>
-      <PriorityMark
-        scores={problem.scores}
-        textStyle={[styles.importanceText, { color: backTextColor }]}
-      />
-      <AppText style={[styles.referenceCountText, { color: backTextColor }]}>
-        {texts.componentContents.count}: {referenceCount}
-        {texts.componentContents.countTimes}
-      </AppText>
+    <View >
+      {problem.summary ? (
+        <>
+          <AppText
+            numberOfLines={3}
+            ellipsizeMode="tail"
+            style={{
+              // height: 60,
+              marginBottom: spacing.sm,
+              lineHeight: typography.sizes.xxl,
+              fontSize: typography.sizes.sm,
+              color: backTextColor,
+              textAlign: "left",
+              
+            }}
+          >
+            {problem.summary}
+          </AppText>
+          <AppText style={{marginBottom: spacing.md,
+          fontSize: typography.sizes.sm,
+              color: backTextColor,
+              textAlign: "right",
+              textDecorationLine: "underline"
+              }}
+              onPress={() => {
+            navigation.navigate("KeywordDetail", {
+              keyword: problem,
+            });
+          }}>더보기</AppText>
+        </>
+      ) : null}
+      <View style={styles.infoRowBottom}>
+        <PriorityMark
+          scores={problem.scores}
+          textStyle={[styles.importanceText, { color: backTextColor }]}
+        />
+        <AppText style={[styles.referenceCountText, { color: backTextColor }]}>
+          {texts.componentContents.count}: {referenceCount}
+          {texts.componentContents.countTimes}
+        </AppText>
+      </View>
     </View>
   );
 
@@ -336,6 +452,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
                 <MultipleChoiceOptions
                   options={multipleChoiceOptions}
                   selectedAnswer={answer}
+                  splitGovernmentOrKingOnly={true}
                   onSelect={(keyword) => {
                     if (answer === keyword) {
                       updateCardState(index, { isFlipped: true });
@@ -350,6 +467,12 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
             }
             variant="front"
             style={styles.cardLayoutOverride}
+            cornerBadge={hasEverCorrect ? (
+              <View style={styles.cornerBadgeContainer} pointerEvents="none">
+                <View style={[styles.cornerTriangle, { borderTopColor: POINT_COLOR_3 }]} />
+                <MaterialIcons name="check-circle-outline" size={20} color="white" style={styles.cornerIcon} />
+              </View>
+            ) : undefined}
           />
         }
         backContent={
@@ -359,6 +482,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
             footer={BackFooter}
             variant="back"
             style={styles.cardLayoutOverride}
+            bodyJustifyContent="flex-start"
           />
         }
       />
@@ -383,6 +507,23 @@ const styles = StyleSheet.create({
   cardLayoutOverride: {
     padding: 22,
   },
+  cornerBadgeContainer: {
+    position: "absolute",
+    top: 0,
+    left: 0,
+  },
+  cornerTriangle: {
+    width: 0,
+    height: 0,
+    borderTopWidth: 60,
+    borderRightWidth: 60,
+    borderRightColor: "transparent",
+  },
+  cornerIcon: {
+    position: "absolute",
+    top: 7,
+    left: 7,
+  },
   cardHeader: {
     // Removed paddingTop to keep total padding at exactly 22px
     marginBottom: 0,
@@ -394,8 +535,9 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   numberingText: {
-    fontSize: typography.sizes.xs,
+    fontSize: typography.sizes.sm,
     fontWeight: "600",
+    opacity: 0.7,
   },
   cardScore: {
     marginBottom: 0,
@@ -413,7 +555,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-between",
     alignItems: "center",
     marginTop: spacing.sm,
-    paddingHorizontal: spacing.sm,
   },
   importanceText: {
     fontSize: typography.sizes.sm,

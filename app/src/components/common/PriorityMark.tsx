@@ -63,11 +63,12 @@ const PriorityMark: React.FC<PriorityMarkProps> = ({
 
 const styles = StyleSheet.create({
   text: {
-    fontSize: typography.sizes.xs,
+    fontSize: typography.sizes.sm,
     fontWeight: "600",
+    opacity: 0.7,
   },
   point: {
-    fontSize: typography.sizes.xs,
+    fontSize: typography.sizes.sm,
     fontWeight: "bold",
   },
 });

@@ -29,6 +29,7 @@ export const useQuizScreenLogic = ({
   const currentIndexRef = useRef(currentIndex);
   const flatListRef = useRef<FlatList>(null);
   const isProgrammaticScroll = useRef(false);
+  const programmaticResetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     currentIndexRef.current = currentIndex;
@@ -76,6 +77,14 @@ export const useQuizScreenLogic = ({
     }
   }, [currentIndex, itemsLength]);
 
+  useEffect(() => {
+    return () => {
+      if (programmaticResetTimer.current) {
+        clearTimeout(programmaticResetTimer.current);
+      }
+    };
+  }, []);
+
   const onViewableItemsChanged = useRef(
     ({ viewableItems }: { viewableItems: Array<{ index: number | null }> }) => {
       if (isProgrammaticScroll.current) return;
@@ -106,6 +115,17 @@ export const useQuizScreenLogic = ({
     goToPrevious();
   };
 
+  const jumpToIndex = (index: number) => {
+    isProgrammaticScroll.current = true;
+    if (programmaticResetTimer.current) {
+      clearTimeout(programmaticResetTimer.current);
+    }
+    programmaticResetTimer.current = setTimeout(() => {
+      isProgrammaticScroll.current = false;
+    }, 250);
+    setCurrentIndex(index);
+  };
+
   return {
     width,
     flatListRef,
@@ -115,5 +135,6 @@ export const useQuizScreenLogic = ({
     viewabilityConfig,
     handleNext,
     handlePrev,
+    jumpToIndex,
   };
 };

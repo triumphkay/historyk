@@ -2,6 +2,7 @@ import React, { createContext, useContext, useEffect, useMemo, useState } from '
 import { QuizItem } from '../types/QuizItem';
 import { useData } from './DataContext';
 import { prepareNewWordProblems, prepareNewWordQuizProblems } from '../utils/filters';
+import { moveIndexToTail, partitionKnownIdsToTail } from '../utils/quizReorder';
 
 interface QuizContextValue {
   problems: QuizItem[];
@@ -17,6 +18,13 @@ interface QuizContextValue {
   cardStates: Record<number, { answer: string; isFlipped: boolean }>;
   updateCardState: (index: number, state: Partial<{ answer: string; isFlipped: boolean }>) => void;
   resetAllCards: () => void;
+  deferKnownEnabled: boolean;
+  setDeferKnownEnabled: (enabled: boolean) => void;
+  sortByImportanceEnabled: boolean;
+  setSortByImportanceEnabled: (enabled: boolean) => void;
+  goToNextWithDeferral: (isKnown: boolean) => void;
+  deferIndexToKnownTail: (index: number) => void;
+  partitionKnownToTail: (knownIds: string[]) => void;
 }
 
 const QuizContext = createContext<QuizContextValue | undefined>(undefined);
@@ -31,6 +39,8 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [quizProblems, setQuizProblems] = useState<QuizItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardStates, setCardStates] = useState<Record<number, { answer: string; isFlipped: boolean }>>({});
+  const [deferKnownEnabled, setDeferKnownEnabledState] = useState(false);
+  const [sortByImportanceEnabled, setSortByImportanceEnabledState] = useState(false);
 
   useEffect(() => {
     if (dataLoading || rawData.length === 0) return;
@@ -73,6 +83,43 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setCardStates({});
   };
 
+  const scoreSum = (item: QuizItem): number =>
+    (item.scores || []).reduce<number>(
+      (sum, val) => sum + (typeof val === 'number' ? val : Number(val) || 0),
+      0
+    );
+
+  const sortByImportanceWithRandomTies = (items: QuizItem[]): QuizItem[] =>
+    [...items].sort((a, b) => {
+      const diff = scoreSum(b) - scoreSum(a);
+      return diff !== 0 ? diff : Math.random() - 0.5;
+    });
+
+  const setDeferKnownEnabled = (enabled: boolean) => {
+    setDeferKnownEnabledState(enabled);
+    if (!enabled && sortByImportanceEnabled) {
+      setQuizProblems((prev) => {
+        const next = sortByImportanceWithRandomTies(prev);
+        resetAllCards();
+        return next;
+      });
+    }
+  };
+
+  const setSortByImportanceEnabled = (enabled: boolean) => {
+    setSortByImportanceEnabledState(enabled);
+    setQuizProblems((prev) => {
+      if (!prev.length) return prev;
+      const next = enabled ? sortByImportanceWithRandomTies(prev) : [...prev];
+      if (!enabled) {
+        // Turn-off behavior: return to randomized order.
+        next.sort(() => Math.random() - 0.5);
+      }
+      resetAllCards();
+      return next;
+    });
+  };
+
   const currentProblem = useMemo(() => {
     if (!quizProblems.length) return null;
     return quizProblems[currentIndex];
@@ -83,6 +130,41 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
       updateCardState(currentIndex, { isFlipped: false, answer: "" });
       setCurrentIndex((prev) => prev + 1);
     }
+  };
+
+  const goToNextWithDeferral = (isKnown: boolean) => {
+    if (isKnown) {
+      let reorderedLength = 0;
+      setQuizProblems((prev) => {
+        if (prev.length <= 1) return prev;
+        const reordered = moveIndexToTail(prev, currentIndex);
+        reorderedLength = reordered.length;
+        return reordered;
+      });
+      setCurrentIndex((prev) => (reorderedLength > 0 ? Math.min(prev, reorderedLength - 1) : 0));
+      resetAllCards();
+      return;
+    }
+    goToNext();
+  };
+
+  const deferIndexToKnownTail = (index: number) => {
+    let reorderedLength = 0;
+    setQuizProblems((prev) => {
+      if (prev.length <= 1) return prev;
+      const reordered = moveIndexToTail(prev, index);
+      reorderedLength = reordered.length;
+      return reordered;
+    });
+    setCurrentIndex((prev) => (reorderedLength > 0 ? Math.min(prev, reorderedLength - 1) : 0));
+    resetAllCards();
+  };
+
+  const partitionKnownToTail = (knownIds: string[]) => {
+    setQuizProblems((prev) => {
+      return partitionKnownIdsToTail(prev, knownIds);
+    });
+    resetAllCards();
   };
 
   const goToPrevious = () => {
@@ -106,6 +188,13 @@ export const QuizProvider: React.FC<{ children: React.ReactNode }> = ({ children
     cardStates,
     updateCardState,
     resetAllCards,
+    deferKnownEnabled,
+    setDeferKnownEnabled,
+    sortByImportanceEnabled,
+    setSortByImportanceEnabled,
+    goToNextWithDeferral,
+    deferIndexToKnownTail,
+    partitionKnownToTail,
   };
 
   return <QuizContext.Provider value={value}>{children}</QuizContext.Provider>;

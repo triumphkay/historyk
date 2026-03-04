@@ -39,6 +39,9 @@ export const convertNewWordToQuizItem = (newWord: NewWord): QuizItem => {
     id: newWord.id,
     keyword: newWord.keyword,
     descriptions: newWord.descriptions,
+    key_desc: newWord.key_desc,
+    summary: newWord.summary,
+    details: newWord.details,
     ref_id: newWord.ref_id,
     q_ref_id: newWord.q_ref_id,
     types: newWord.types,
@@ -80,4 +83,3 @@ export const prepareNewWordQuizProblems = (records: NewWord[] = []): QuizItem[] 
   const randomized = shuffle(eligible);
   return randomized.map(convertNewWordToQuizItem);
 };
-

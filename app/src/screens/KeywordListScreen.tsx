@@ -32,12 +32,13 @@ import {
 import AppText from "../components/common/AppText";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { useQuiz } from "../context/QuizContext";
+import { useQuizResult } from "../context/QuizResultContext";
 import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { QuizItem } from "../types/QuizItem";
 import { getScoreFrequencyLabel } from "../utils/score";
 import PriorityMark from "../components/common/PriorityMark";
-import { colors } from "../theme/colors";
+import { colors, POINT_COLOR_3 } from "../theme/colors";
 import { useAppTheme } from "../hooks/useAppTheme";
 import texts from "../../assets/texts.json";
 
@@ -45,6 +46,7 @@ type Props = NativeStackScreenProps<RootStackParamList, "KeywordList">;
 
 const KeywordListScreen: React.FC<Props> = ({ navigation, route }) => {
   const { sortedProblems: preSortedProblems, loading } = useQuiz();
+  const { getResult } = useQuizResult();
   const theme = useAppTheme();
   const [searchQuery, setSearchQuery] = useState("");
   const [searchVisible, setSearchVisible] = useState(false);
@@ -149,6 +151,7 @@ const KeywordListScreen: React.FC<Props> = ({ navigation, route }) => {
 
   // Render Item Function
   const renderItem = ({ item, index }: { item: QuizItem; index: number }) => {
+    const isKnownKeyword = getResult(item.id).correct > 0;
     return (
       <List.Item
         title={(props) => (
@@ -163,7 +166,7 @@ const KeywordListScreen: React.FC<Props> = ({ navigation, route }) => {
         )}
         description={() => (
           <PriorityMark
-            textStyle={{ color: colors.level6 }}
+            textStyle={{ color: colors.level6, fontSize: 12 }}
             scores={item.scores}
           />
         )}
@@ -178,12 +181,23 @@ const KeywordListScreen: React.FC<Props> = ({ navigation, route }) => {
             style={[
               styles.indexBadge,
               {
-                backgroundColor: theme.colors.primaryContainer,
+                backgroundColor: isKnownKeyword
+                  ? POINT_COLOR_3
+                  : theme.colors.primaryContainer,
                 alignSelf: "center",
               },
             ]}
           >
-            <AppText style={[styles.indexText, { color: colors.level8 }]}>
+            <AppText
+              style={[
+                styles.indexText,
+                {
+                  color: isKnownKeyword
+                    ? theme.colors.onPrimary
+                    : colors.level8,
+                },
+              ]}
+            >
               {index + 1}
             </AppText>
           </Surface>
@@ -361,7 +375,7 @@ const styles = StyleSheet.create({
   },
   titleText: {
     fontSize: 20,
-    fontFamily: "NotoSansKR-800",
+    fontFamily: "NanumMyeongjo-800",
     marginBottom: 2,
   },
   iconButtons: {

@@ -2,6 +2,9 @@ export interface Keyword {
   id: string;
   keyword: string;
   descriptions: string[];
+  key_desc?: string[];
+  summary?: string;
+  details?: string;
   ref_id: string[];
   q_ref_id: string[];
   types: string[];

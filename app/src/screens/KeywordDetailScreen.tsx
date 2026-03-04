@@ -6,6 +6,8 @@ import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { typography } from "../theme/typography";
 import { useAppTheme } from "../hooks/useAppTheme";
+import { useQuizResult } from "../context/QuizResultContext";
+import { POINT_COLOR_3 } from "../theme";
 // import { getScoreFrequencyLabel } from "../utils/score";
 import { formatReferenceId } from "../utils/referenceFormatter";
 import PriorityMark from "@components/common/PriorityMark";
@@ -31,7 +33,9 @@ const ExamChip: React.FC<ExamChipProps> = ({ id, bgColor, textColor }) => (
 
 const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
   const theme = useAppTheme();
+  const { getResult } = useQuizResult();
   const { keyword } = route.params;
+  const isKnownKeyword = getResult(keyword.id).correct > 0;
 
   const occurrenceCount = keyword.ref_id.length + keyword.q_ref_id.length;
 
@@ -41,26 +45,40 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
     >
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <View style={styles.headerContainer}>
-          <AppText style={[styles.title, { color: theme.colors.primary }]}>
-            {keyword.keyword}
-          </AppText>
-          <Surface
-            elevation={0}
-            style={
-              [
-                // styles.importanceBadge,
-                // { backgroundColor: theme.colors.secondaryContainer },
-              ]
-            }
-          >
-            <PriorityMark scores={keyword.scores} />
-          </Surface>
+          <View style={styles.titleColumn}>
+            <AppText style={[styles.title, { color: theme.colors.primary }]}>
+              {keyword.keyword}
+            </AppText>
+          </View>
+          <View style={styles.metaColumn}>
+            <Surface
+              elevation={0}
+              style={
+                [
+                  // styles.importanceBadge,
+                  // { backgroundColor: theme.colors.secondaryContainer },
+                ]
+              }
+            >
+              <PriorityMark scores={keyword.scores} />
+            </Surface>
+            {isKnownKeyword ? (
+              <Surface
+                elevation={0}
+                style={[styles.knownChipRight, { backgroundColor: POINT_COLOR_3 }]}
+              >
+                <AppText style={[styles.knownChipText, { color: "#FFFFFF" }]}>
+                  아는 키워드
+                </AppText>
+              </Surface>
+            ) : null}
+          </View>
         </View>
 
         <Divider style={styles.divider} />
 
         {/* Era Information Block */}
-        {(keyword.era && keyword.era.length > 0) || keyword.years ? (
+        {(keyword.era && keyword.era.length > 0) || keyword.years || keyword.summary || keyword.details ? (
           <>
             <Surface
               elevation={1}
@@ -116,6 +134,21 @@ const KeywordDetailScreen: React.FC<Props> = ({ route }) => {
                     {keyword.years}
                   </AppText>
                 ) : null}
+
+                {keyword.summary ? (
+                <AppText
+                  style={[styles.summaryText, (keyword.years || keyword.era_script) ? {marginTop: 10}: {}, { color: theme.colors.onSurface }]}
+                >
+                  {keyword.summary}
+                </AppText>
+              ) : null}
+              {keyword.details ? (
+                <AppText
+                  style={[styles.detailsText, { color: theme.colors.onSurfaceVariant }]}
+                >
+                  {keyword.details}
+                </AppText>
+              ) : null}
               </View>
             </Surface>
             <Divider style={styles.divider} />
@@ -223,7 +256,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: typography.sizes.xxl,
-    fontWeight: "bold",
+    fontFamily: "NanumMyeongjo-800",
     flex: 1,
   },
   headerContainer: {
@@ -309,6 +342,22 @@ const styles = StyleSheet.create({
     textAlign: "center",
     marginVertical: spacing.lg,
   },
+  // summaryBox: {
+  //   borderRadius: spacing.sm,
+  //   paddingHorizontal: spacing.md,
+  //   paddingVertical: spacing.sm,
+  // },
+  summaryText: {
+    fontSize: typography.sizes.sm,
+    // fontWeight: "600",
+    lineHeight: 20,
+    // marginBottom: spacing.xs,
+  },
+  detailsText: {
+    fontSize: typography.sizes.sm,
+    // fontWeight: "600",
+    lineHeight: 20,
+  },
   refSection: {
     marginTop: spacing.md,
   },
@@ -326,6 +375,31 @@ const styles = StyleSheet.create({
   refChipText: {
     fontSize: typography.sizes.xs,
     // lineHeight: 16,
+  },
+  knownChip: {
+    marginTop: spacing.xs,
+    alignSelf: "flex-start",
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: 999,
+  },
+  knownChipText: {
+    fontSize: typography.sizes.xs,
+    fontWeight: "700",
+  },
+  metaColumn: {
+    alignItems: "flex-start",
+  },
+  titleColumn: {
+    flex: 1,
+    alignItems: "flex-start",
+  },
+  knownChipRight: {
+    alignSelf: "flex-end",
+    marginTop: spacing.xs,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: 999,
   },
 });
 

@@ -44,7 +44,7 @@ const main = () => {
   let raw;
   try {
     raw = execSync(
-      `sqlite3 -json ${JSON.stringify(DB_PATH)} "SELECT id, keyword, descriptions, ref_id, q_ref_id, types, scores, era, sub_era, det_era, years, years_check, era_script FROM newwords"`,
+      `sqlite3 -json ${JSON.stringify(DB_PATH)} "SELECT id, keyword, descriptions, ref_id, q_ref_id, types, scores, era, sub_era, det_era, years, years_check, era_script, summary, details FROM newwords"`,
       { encoding: 'utf8' }
     );
   } catch (error) {
@@ -66,7 +66,9 @@ const main = () => {
     det_era: ensureArray(row.det_era),
     years: row.years || '',
     years_check: row.years_check || '',
-    era_script: ensureArray(row.era_script)
+    era_script: ensureArray(row.era_script),
+    summary: row.summary || '',
+    details: row.details || ''
   }));
 
   // Determine Version ID
