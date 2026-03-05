@@ -29,6 +29,8 @@ import texts from "../../assets/texts.json";
 interface Props {
   problem: QuizItem;
   index: number;
+  sourceIndex: number;
+  displayTotal: number;
   onNext?: () => void;
   onPrev?: () => void;
 }
@@ -147,7 +149,7 @@ const generateOptions = (
   return shuffle([problem.keyword, ...uniqueDistractors]);
 };
 
-const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
+const QuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, onNext, onPrev }) => {
   const { width } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
@@ -156,14 +158,12 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
     cardStates,
     updateCardState,
     quizProblems,
-    totalProblems,
-    deferKnownEnabled,
   } = useQuiz();
   const { quizInputMode } = useSettings();
-  const { recordResult, getResult, results } = useQuizResult();
+  const { recordResult, getResult } = useQuizResult();
   const hasRecordedRef = useRef(false);
   const hasEverCorrect = getResult(problem.id).correct > 0;
-  const cardState = cardStates[index] || { answer: "", isFlipped: false };
+  const cardState = cardStates[sourceIndex] || { answer: "", isFlipped: false };
   const { answer, isFlipped } = cardState;
 
   const isCorrect = useMemo(
@@ -212,52 +212,10 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
 
   const cardHeight = 440;
 
-  const knownIds = useMemo(
-    () =>
-      new Set(
-        Object.entries(results)
-          .filter(([, value]) => value.correct > 0)
-          .map(([id]) => id)
-      ),
-    [results]
-  );
-
-  const numberingText = useMemo(() => {
-    if (!deferKnownEnabled) {
-      return `${index + 1} / ${totalProblems}`;
-    }
-
-    const isKnown = knownIds.has(problem.id);
-    let knownTotal = 0;
-    let unknownTotal = 0;
-    let knownPosition = 0;
-    let unknownPosition = 0;
-
-    for (const item of quizProblems) {
-      const itemKnown = knownIds.has(item.id);
-      if (itemKnown) {
-        knownTotal += 1;
-        if (item.id === problem.id) knownPosition = knownTotal;
-      } else {
-        unknownTotal += 1;
-        if (item.id === problem.id) unknownPosition = unknownTotal;
-      }
-    }
-
-    const position = isKnown ? knownPosition : unknownPosition;
-    const total = isKnown ? knownTotal : unknownTotal;
-    return `${position > 0 ? position : 1} / ${total}`;
-  }, [
-    deferKnownEnabled,
-    index,
-    totalProblems,
-    quizProblems,
-    problem.id,
-    knownIds,
-  ]);
+  const numberingText = `${index + 1} / ${displayTotal}`;
 
   const setAnswer = (text: string) => {
-    updateCardState(index, { answer: text });
+    updateCardState(sourceIndex, { answer: text });
   };
 
   // --- Front Content ---
@@ -459,7 +417,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
                   splitGovernmentOrKingOnly={true}
                   onSelect={(keyword) => {
                     if (answer === keyword) {
-                      updateCardState(index, { isFlipped: true });
+                      updateCardState(sourceIndex, { isFlipped: true });
                     } else {
                       setAnswer(keyword);
                     }
@@ -492,7 +450,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, onNext, onPrev }) => {
       />
 
       {/* Right Hint Arrow */}
-      {index < totalProblems - 1 && (
+      {index < displayTotal - 1 && (
         <View style={[styles.sideHint, styles.rightHint]}>
           <IconButton
             icon="chevron-right"

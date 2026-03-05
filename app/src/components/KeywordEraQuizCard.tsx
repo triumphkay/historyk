@@ -34,23 +34,24 @@ import MultipleChoiceOptions from "./MultipleChoiceOptions";
 interface Props {
   problem: ExtendedNewWordEraItem;
   index: number;
-  totalProblems: number;
+  sourceIndex: number;
+  displayTotal: number;
   onNext?: () => void;
   onPrev?: () => void;
 }
 
-const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, onNext, onPrev }) => {
+const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, onNext, onPrev }) => {
   const { width } = useWindowDimensions();
   const theme = useAppTheme();
   const navigation =
     useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const { cardStates, updateCardState, problems, deferKnownEnabled } =
+  const { cardStates, updateCardState, problems } =
     useNewWordEraQuiz();
   const { quizInputMode } = useSettings();
-  const { recordResult, getResult, results } = useQuizResult();
+  const { recordResult, getResult } = useQuizResult();
   const hasEverCorrect = getResult(problem.id).correct > 0;
   const hasRecordedRef = useRef(false);
-  const cardState = cardStates[index] || {
+  const cardState = cardStates[sourceIndex] || {
     country: "",
     leader: "",
     year: "",
@@ -111,9 +112,9 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   // Auto-initialize country when era is fixed
   useEffect(() => {
     if (!showEraDropdown && !country) {
-      updateCardState(index, { country: selectedEra });
+      updateCardState(sourceIndex, { country: selectedEra });
     }
-  }, [showEraDropdown, selectedEra, country, index, updateCardState]);
+  }, [showEraDropdown, selectedEra, country, sourceIndex, updateCardState]);
 
   const yearParts = useMemo(
     () => parseYearParts(problem?.years || ""),
@@ -128,54 +129,12 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
   const handleNumericChange = (value: string, length: number) =>
     value.replace(/[^0-9]/g, "").slice(0, length);
 
-  const knownIds = useMemo(
-    () =>
-      new Set(
-        Object.entries(results)
-          .filter(([, value]) => value.correct > 0)
-          .map(([id]) => id)
-      ),
-    [results]
-  );
+  const numberingText = `${index + 1} / ${displayTotal}`;
 
-  const numberingText = useMemo(() => {
-    if (!deferKnownEnabled) {
-      return `${index + 1} / ${totalProblems}`;
-    }
-
-    const isKnown = knownIds.has(problem.id);
-    let knownTotal = 0;
-    let unknownTotal = 0;
-    let knownPosition = 0;
-    let unknownPosition = 0;
-
-    for (const item of problems) {
-      const itemKnown = knownIds.has(item.id);
-      if (itemKnown) {
-        knownTotal += 1;
-        if (item.id === problem.id) knownPosition = knownTotal;
-      } else {
-        unknownTotal += 1;
-        if (item.id === problem.id) unknownPosition = unknownTotal;
-      }
-    }
-
-    const position = isKnown ? knownPosition : unknownPosition;
-    const total = isKnown ? knownTotal : unknownTotal;
-    return `${position > 0 ? position : 1} / ${total}`;
-  }, [
-    deferKnownEnabled,
-    index,
-    totalProblems,
-    problems,
-    problem.id,
-    knownIds,
-  ]);
-
-  const setCountry = (val: string) => updateCardState(index, { country: val });
-  const setLeader = (val: string) => updateCardState(index, { leader: val });
-  const setYear = (val: string) => updateCardState(index, { year: val });
-  const setMonth = (val: string) => updateCardState(index, { month: val });
+  const setCountry = (val: string) => updateCardState(sourceIndex, { country: val });
+  const setLeader = (val: string) => updateCardState(sourceIndex, { leader: val });
+  const setYear = (val: string) => updateCardState(sourceIndex, { year: val });
+  const setMonth = (val: string) => updateCardState(sourceIndex, { month: val });
 
   // Has the user provided an answer for the active field?
   const hasAnswered = showEraDropdown ? Boolean(country) : Boolean(leader);
@@ -540,7 +499,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, totalProblems, on
       )}
 
       {/* Right Hint Arrow */}
-      {index < totalProblems - 1 && (
+      {index < displayTotal - 1 && (
         <View style={[styles.sideHint, styles.rightHint]}>
           <IconButton
             icon="chevron-right"

@@ -22,9 +22,9 @@ import { useNewWordEraQuiz } from "../context/NewWordEraQuizContext";
 import { useQuizResult } from "../context/QuizResultContext";
 import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
-import { quizScreenStyles, eraQuizStyles } from "../theme/quizStyles";
+import { quizScreenStyles } from "../theme/quizStyles";
 import KeywordEraQuizCard from "../components/KeywordEraQuizCard";
-import { QuizButton, QuizNavigation } from "../components/QuizLayout";
+
 import QuizScreenLayout from "../components/common/QuizScreenLayout";
 import { useQuizScreenLogic } from "../hooks/useQuizScreenLogic";
 import texts from "../../assets/texts.json";
@@ -53,9 +53,20 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
   } = useNewWordEraQuiz();
   const { getResult } = useQuizResult();
   const [isDeferModalVisible, setIsDeferModalVisible] = useState(false);
+  const [knownOnlyEnabled, setKnownOnlyEnabled] = useState(false);
   const opacity = useState(new Animated.Value(1))[0];
   const isAnimatingRef = React.useRef(false);
   const pendingSortCheckRef = React.useRef(false);
+
+  const displayProblems = React.useMemo(() => {
+    if (deferKnownEnabled) {
+      return problems.filter((item) => getResult(item.id).correct === 0);
+    }
+    if (knownOnlyEnabled) {
+      return problems.filter((item) => getResult(item.id).correct > 0);
+    }
+    return problems;
+  }, [problems, deferKnownEnabled, knownOnlyEnabled, getResult]);
 
   useEffect(() => {
     resetAllCards();
@@ -107,8 +118,6 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     SHOULD_AVOID_KEYBOARD,
     onViewableItemsChanged,
     viewabilityConfig,
-    handleNext,
-    handlePrev,
     jumpToIndex,
   } = useQuizScreenLogic({
     currentIndex,
@@ -124,10 +133,25 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleFlip = () => {
     if (isFlipped) {
-      handleNext();
+      updateCardState(currentIndex, { isFlipped: false });
+      handleNextPress();
     } else {
       updateCardState(currentIndex, { isFlipped: true });
     }
+  };
+
+  const handleNextPress = (target?: number) => {
+    const next = typeof target === 'number' ? target : currentIndex + 1;
+    if (next < 0 || next >= displayProblems.length) return;
+    updateCardState(currentIndex, { isFlipped: false });
+    jumpToIndex(next);
+  };
+
+  const handlePrevPress = (target?: number) => {
+    const prev = typeof target === 'number' ? target : currentIndex - 1;
+    if (prev < 0 || prev >= displayProblems.length) return;
+    updateCardState(currentIndex, { isFlipped: false });
+    jumpToIndex(prev);
   };
 
   const runDissolve = (action: () => void) => {
@@ -150,23 +174,18 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
   };
 
   const handleDeferToggle = (enabled: boolean) => {
-    jumpToIndex(0);
+    if (enabled) setKnownOnlyEnabled(false);
     setDeferKnownEnabled(enabled);
-    if (enabled) {
-      const knownIds = problems
-        .filter((item) => getResult(item.id).correct > 0)
-        .map((item) => item.id);
-      runDissolve(() => {
-        partitionKnownToTail(knownIds);
-        jumpToIndex(0);
-      });
-      return;
-    }
+    runDissolve(() => jumpToIndex(0));
+  };
+
+  const handleKnownOnlyToggle = (enabled: boolean) => {
+    if (enabled) setDeferKnownEnabled(false);
+    setKnownOnlyEnabled(enabled);
     runDissolve(() => jumpToIndex(0));
   };
 
   const handleSortToggle = (enabled: boolean) => {
-    jumpToIndex(0);
     pendingSortCheckRef.current = true;
     setSortByImportanceEnabled(enabled);
   };
@@ -188,21 +207,7 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     runDissolve(() => jumpToIndex(0));
   }, [problems, currentIndex, deferKnownEnabled, isFlipped, getResult]);
 
-  const jumpToKnownSection = () => {
-    const knownIds = problems
-      .filter((item) => getResult(item.id).correct > 0)
-      .map((item) => item.id);
-    if (knownIds.length === 0) return;
-    const firstKnownIndex = problems.findIndex((item) =>
-      knownIds.includes(item.id)
-    );
-    if (firstKnownIndex < 0) return;
-    runDissolve(() => jumpToIndex(firstKnownIndex));
-  };
 
-  const canViewKnown =
-    deferKnownEnabled &&
-    problems.some((item) => getResult(item.id).correct > 0);
 
   if (loading) {
     return (
@@ -266,31 +271,20 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           <View style={[styles.divider, { backgroundColor: theme.colors.outlineVariant }]} />
           <View style={styles.modalRow}>
-            <View
-              style={[
-                styles.labelWithIcon,
-                !canViewKnown ? styles.disabledLabel : null,
-              ]}
-            >
+            <View style={styles.labelWithIcon}>
               <MaterialCommunityIcons
-                name="view-carousel-outline"
+                name="eye-outline"
                 size={18}
                 color={theme.colors.onSurface}
               />
               <AppText style={[styles.modalLabel, { color: theme.colors.onSurface }]}>
-                아는 키워드 보기
+                아는 키워드만 보기
               </AppText>
             </View>
-            <Button
-              mode="outlined"
-              onPress={jumpToKnownSection}
-              compact
-              style={styles.viewButton}
-              contentStyle={styles.viewButtonContent}
-              disabled={!canViewKnown}
-            >
-              보기
-            </Button>
+            <Switch
+              value={knownOnlyEnabled}
+              onValueChange={handleKnownOnlyToggle}
+            />
           </View>
           <Button
             mode="contained"
@@ -303,35 +297,24 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
       </Portal>
       <Animated.View style={{ flex: 1, opacity }}>
         <QuizScreenLayout
-          data={problems}
-          renderItem={({ item, index }) => (
-            <KeywordEraQuizCard
-              problem={item}
-              index={index}
-              totalProblems={totalProblems}
-              onNext={handleNext}
-              onPrev={handlePrev}
-            />
-          )}
+          data={displayProblems}
+          renderItem={({ item, index }) => {
+            const sourceIndex = problems.findIndex(p => p.id === item.id);
+            return (
+              <KeywordEraQuizCard
+                problem={item}
+                index={index}
+                sourceIndex={sourceIndex}
+                displayTotal={displayProblems.length}
+                onNext={handleNextPress}
+                onPrev={handlePrevPress}
+              />
+            );
+          }}
           currentIndex={currentIndex}
           totalProblems={totalProblems}
           isFlipped={isFlipped}
           onFlip={handleFlip}
-          onMomentumScrollEnd={(event) => {
-            const index = Math.round(event.nativeEvent.contentOffset.x / width);
-            if (index !== currentIndex) {
-              setCurrentIndex(index);
-              updateCardState(currentIndex, { isFlipped: false });
-              if (deferKnownEnabled) {
-                const current = problems[index];
-                const isKnown = current ? getResult(current.id).correct > 0 : false;
-                const hasUnknown = problems.some((item) => getResult(item.id).correct === 0);
-                if (isKnown && hasUnknown) {
-                  runDissolve(() => deferIndexToKnownTail(index));
-                }
-              }
-            }
-          }}
           width={width}
           flatListRef={flatListRef}
           keyboardShift={keyboardShift}
