@@ -57,6 +57,7 @@ const QuizScreenLayout = <T extends { id: string | number }>({
           data={data}
           renderItem={renderItem}
           keyExtractor={(item) => item.id.toString()}
+          style={{paddingBottom: 40}}
           horizontal
           pagingEnabled
           showsHorizontalScrollIndicator={false}
@@ -108,7 +109,7 @@ const QuizScreenLayout = <T extends { id: string | number }>({
 
 const styles = StyleSheet.create({
   quizContentContainer: {
-    height: 480,
+    // height: 480,
     position: "relative",
     justifyContent: "center",
     marginTop: spacing.md,

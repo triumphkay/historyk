@@ -35,23 +35,35 @@ const QuizCardLayout: React.FC<QuizCardLayoutProps> = ({
           ? { backgroundColor: colors.greyContainer }
           : { backgroundColor: colors.level8 },
         style,
-        { overflow: "hidden" },
+        { padding: 0 } // Move padding to inner view
       ]}
       elevation={3}
     >
-      {/* Header Section */}
-      <View style={styles.header}>{header}</View>
+      <View 
+        style={[
+          { 
+            flex: 1, 
+            borderRadius: quizScreenStyles.card.borderRadius, 
+            overflow: "hidden",
+            padding: quizScreenStyles.card.padding,
+            justifyContent: styles.card.justifyContent
+          }
+        ]}
+      >
+        {/* Header Section */}
+        <View style={styles.header}>{header}</View>
 
-      {/* Body Section (Centered) */}
-      <View style={[styles.body, { justifyContent: bodyJustifyContent }]}>
-        {body}
+        {/* Body Section (Centered) */}
+        <View style={[styles.body, { justifyContent: bodyJustifyContent }]}>
+          {body}
+        </View>
+
+        {/* Footer Section */}
+        <View style={styles.footer}>{footer}</View>
+
+        {/* Corner Badge */}
+        {cornerBadge}
       </View>
-
-      {/* Footer Section */}
-      <View style={styles.footer}>{footer}</View>
-
-      {/* Corner Badge */}
-      {cornerBadge}
     </Surface>
   );
 };

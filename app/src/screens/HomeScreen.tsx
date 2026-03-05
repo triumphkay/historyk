@@ -33,6 +33,7 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <Surface style={[styles.stage, { backgroundColor: theme.colors.level3 }]}>
+
       <LinearGradient
         colors={[theme.colors.level9, theme.colors.level8]}
         start={GRADIENT_START}
