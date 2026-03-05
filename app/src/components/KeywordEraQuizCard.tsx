@@ -98,7 +98,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
 
     if (showSubEraDropdown) {
       // Use key-age.json for eras/periods
-      const entry = (keyAgeStruct as any[]).find(
+      const entry = (keyAgeStruct as Array<{ nation: string; periods: string[] }>).find(
         (item) => item.nation === targetEra
       );
       return entry ? entry.periods : [];
@@ -207,14 +207,14 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
       hasRecordedRef.current = true;
       recordResult(problem.id, isCorrect);
     }
-  }, [isFlipped]);
+  }, [isFlipped, hasAnswered, problem.id, isCorrect, recordResult]);
 
   useEffect(() => {
     // FlatList reuses item components; reset per-keyword record guard.
     hasRecordedRef.current = false;
   }, [problem.id]);
 
-  const handleSelectOption = (option: string) => {
+  const handleSelectOption = React.useCallback((option: string) => {
     if (currentAnswer === option) {
       updateCardState(sourceIndex, { isFlipped: true });
     } else {
@@ -224,7 +224,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
         setLeader(option);
       }
     }
-  };
+  }, [currentAnswer, updateCardState, sourceIndex, showEraDropdown, setCountry, setLeader]);
 
   const MultipleChoiceFooter = (
     <View style={{ marginTop: spacing.xs }}>
@@ -388,7 +388,6 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
             </AppText>
           )}
         </View>
-      {/* <DescriptionList descriptions={problem.descriptions} /> */}
       </View>
     );
   }, [problem, backTextColor]);

@@ -14,10 +14,16 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [dataLoading, setDataLoading] = useState(true);
 
   useEffect(() => {
-    loadNewWordData().then((data) => {
-      setRawData(data);
-      setDataLoading(false);
-    });
+    loadNewWordData()
+      .then((data) => {
+        setRawData(data);
+      })
+      .catch((err) => {
+        console.error('Failed to load quiz data:', err);
+      })
+      .finally(() => {
+        setDataLoading(false);
+      });
   }, []);
 
   return (

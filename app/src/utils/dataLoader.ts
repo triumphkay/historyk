@@ -4,9 +4,9 @@ import { TypeDetail } from "../types/TypeDetail";
 import { NewWord } from "../types/NewWord";
 
 export const loadNewWordData = async (): Promise<NewWord[]> => {
-  const data = newWordsData as any;
-  if (data.items && Array.isArray(data.items)) {
-    return data.items as NewWord[];
+  const data = newWordsData as unknown as { items?: NewWord[] } | NewWord[];
+  if (data && typeof data === 'object' && 'items' in data && Array.isArray(data.items)) {
+    return data.items;
   }
   return data as NewWord[];
 };

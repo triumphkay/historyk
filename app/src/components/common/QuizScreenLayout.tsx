@@ -26,8 +26,10 @@ interface QuizScreenLayoutProps<T> {
   flatListRef: React.RefObject<FlatList<T> | null>;
   keyboardShift: Animated.Value;
   SHOULD_AVOID_KEYBOARD: boolean;
-  onViewableItemsChanged: React.MutableRefObject<((info: any) => void) | undefined>;
-  viewabilityConfig: React.MutableRefObject<any>;
+  onViewableItemsChanged: React.MutableRefObject<
+    ((info: { viewableItems: import('react-native').ViewToken[]; changed: import('react-native').ViewToken[] }) => void) | undefined
+  >;
+  viewabilityConfig: React.MutableRefObject<import('react-native').ViewabilityConfig | undefined>;
 }
 
 const QuizScreenLayout = <T extends { id: string | number }>({

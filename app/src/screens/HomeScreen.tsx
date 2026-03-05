@@ -19,6 +19,9 @@ type Props = NativeStackScreenProps<RootStackParamList, "Home">;
 
 const HomeScreen: React.FC<Props> = ({ navigation }) => {
   const theme = useAppTheme();
+  
+  const GRADIENT_START = React.useMemo(() => ({ x: 0, y: 0 }), []);
+  const GRADIENT_END = React.useMemo(() => ({ x: 0, y: 1 }), []);
   const [visible, setVisible] = useState(false);
   const { clearResults, results } = useQuizResult();
   const hasKnownKeywords = Object.values(results).some((value) => value.correct > 0);
@@ -32,8 +35,8 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
     <Surface style={[styles.stage, { backgroundColor: theme.colors.level3 }]}>
       <LinearGradient
         colors={[theme.colors.level9, theme.colors.level8]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 0, y: 1 }}
+        start={GRADIENT_START}
+        end={GRADIENT_END}
         style={styles.container}
       >
         <Portal>
@@ -188,21 +191,6 @@ const HomeScreen: React.FC<Props> = ({ navigation }) => {
             </ScrollView>
           </Modal>
         </Portal>
-        {/* Settings Icon - Top Right */}
-        {/* 
-          [NOTE] 설정 버튼 기능은 임시적으로 비활성화되었습니다. 
-          추후 설정 스크린(SettingsScreen) 기능이 다시 사용될 예정이므로 
-          이 코드를 삭제하지 마십시오. (DO NOT DELETE THIS CODE)
-        
-        <View style={styles.settingsButtonContainer}>
-          <IconButton
-            icon="cog"
-            size={28}
-            iconColor={theme.colors.primaryContainer}
-            onPress={() => navigation.navigate("Settings")}
-          />
-        </View>
-        */}
         <View style={styles.headWrapper}>
           <View style={[styles.headBlock, { backgroundColor: POINT_COLOR_1 }]}>
             <AppText style={[styles.headTitle, { color: theme.colors.level1 }]}>

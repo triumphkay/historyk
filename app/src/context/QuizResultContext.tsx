@@ -31,17 +31,31 @@ export const QuizResultProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const recordResult = (id: string, isCorrect: boolean) => {
     setResults((prev) => {
       const cur = prev[id] ?? { correct: 0, incorrect: 0 };
-      const next: QuizResults = {
+      return {
         ...prev,
         [id]: {
           correct: cur.correct + (isCorrect ? 1 : 0),
           incorrect: cur.incorrect + (isCorrect ? 0 : 1),
         },
       };
-      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      return next;
     });
   };
+
+  useEffect(() => {
+    // skip initial empty state persistence if we haven't loaded yet? 
+    // Actually results starts as {}, and getItem sets it. 
+    // To be safe, only persist if it's not the very first render before load.
+    if (Object.keys(results).length === 0) return; 
+
+    const persist = async () => {
+      try {
+        await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+      } catch (err) {
+        console.error('Failed to save quiz results:', err);
+      }
+    };
+    persist();
+  }, [results]);
 
   const getResult = (id: string): KeywordResult =>
     results[id] ?? { correct: 0, incorrect: 0 };

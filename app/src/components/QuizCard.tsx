@@ -214,9 +214,9 @@ const QuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, 
 
   const numberingText = `${index + 1} / ${displayTotal}`;
 
-  const setAnswer = (text: string) => {
+  const setAnswer = React.useCallback((text: string) => {
     updateCardState(sourceIndex, { answer: text });
-  };
+  }, [sourceIndex, updateCardState]);
 
   // --- Front Content ---
   const FrontHeader = (
@@ -301,17 +301,6 @@ const QuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, 
         <AppText style={[styles.answerKeyword, { color: theme.colors.secondary }]}>
           {problem.keyword}
         </AppText>
-        {/* <IconButton
-          icon="information-outline"
-          size={20}
-          iconColor={backTextColor}
-          onPress={() => {
-            navigation.navigate("KeywordDetail", {
-              keyword: problem,
-            });
-          }}
-          style={{ margin: 0 }}
-        /> */}
       </View>
 
       <IconButton

@@ -90,8 +90,10 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     },
   });
 
-  const _src = displayToSourceIndex[currentIndex];
-  const currentSourceIndex = _src !== undefined && _src >= 0 ? _src : currentIndex;
+  const currentSourceIndex = React.useMemo(() => {
+    const _src = displayToSourceIndex[currentIndex];
+    return _src !== undefined && _src >= 0 ? _src : currentIndex;
+  }, [displayToSourceIndex, currentIndex]);
   const currentCardState = cardStates[currentSourceIndex] || { isFlipped: false };
   const { isFlipped } = currentCardState;
 
