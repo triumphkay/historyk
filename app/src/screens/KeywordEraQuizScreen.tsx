@@ -67,6 +67,10 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     () => displayProblems.map(item => sourceIndexById.get(item.id) ?? -1),
     [displayProblems, sourceIndexById]
   );
+  const knownKeywordCount = useMemo(
+    () => problems.filter((item) => getResult(item.id).correct > 0).length,
+    [problems, getResult]
+  );
 
   const {
     width,
@@ -275,19 +279,28 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
           </View>
           <View style={[styles.divider, { backgroundColor: theme.colors.outlineVariant }]} />
           <View style={styles.modalRow}>
-            <View style={styles.labelWithIcon}>
+            <View
+              style={[
+                styles.labelWithIcon,
+                knownKeywordCount === 0 ? styles.disabledLabel : null,
+              ]}
+            >
               <MaterialCommunityIcons
                 name="eye-outline"
                 size={18}
                 color={theme.colors.onSurface}
               />
               <AppText style={[styles.modalLabel, { color: theme.colors.onSurface }]}>
-                아는 키워드만 보기
+                아는 키워드만 보기{" "}
+                <AppText style={[styles.modalCount, { color: theme.colors.onSurfaceVariant }]}>
+                  ({knownKeywordCount})
+                </AppText>
               </AppText>
             </View>
             <Switch
               value={knownOnlyEnabled}
               onValueChange={handleKnownOnlyToggle}
+              disabled={knownKeywordCount === 0}
             />
           </View>
           <Button
@@ -345,6 +358,12 @@ const styles = StyleSheet.create({
   },
   modalLabel: {
     fontWeight: "700",
+  },
+  modalCount: {
+    fontWeight: "400",
+  },
+  disabledLabel: {
+    opacity: 0.45,
   },
   labelWithIcon: {
     flexDirection: "row",

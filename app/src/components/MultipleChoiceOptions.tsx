@@ -26,8 +26,24 @@ const MultipleChoiceOptions: React.FC<Props> = ({
     if (!option.includes(' ')) return false;
     const parts = option.trim().split(/\s+/);
     if (parts.length < 2) return false;
+    const head = parts[0];
     const tail = parts.slice(1).join(' ');
-    return /(?:왕|정부)$/.test(tail);
+
+    // 기존 규칙: '왕' 또는 '정부'로 끝나는 경우
+    if (/(?:왕|정부)$/.test(tail)) return true;
+
+    // 추가 규칙: 조선/고려/대한제국 + '조', '종', '군'으로 끝나는 경우
+    if ((head === '조선' || head === '고려' || head === '대한제국') && /(?:조|종|군)$/.test(tail)) {
+      return true;
+    }
+
+    // 특정 예외 사례: 후백제 견훤, 후고구려 궁예
+    const fullTrimmed = option.trim();
+    if (fullTrimmed === '후백제 견훤' || fullTrimmed === '후고구려 궁예') {
+      return true;
+    }
+
+    return false;
   };
   const rows = [
     [options[0], options[1]],
