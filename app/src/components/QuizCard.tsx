@@ -179,7 +179,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, 
       hasRecordedRef.current = true;
       recordResult(problem.id, isCorrect);
     }
-  }, [isFlipped]);
+  }, [isFlipped, answer, problem.id, isCorrect, recordResult]);
 
   useEffect(() => {
     // FlatList reuses item components; reset per-keyword record guard.
