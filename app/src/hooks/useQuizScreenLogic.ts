@@ -9,18 +9,12 @@ interface UseQuizScreenLogicProps {
   currentIndex: number;
   itemsLength: number;
   setCurrentIndex: (index: number) => void;
-  updateCardState: (index: number, state: Partial<{ answer: string; isFlipped: boolean }>) => void;
-  goToNext: () => void;
-  goToPrevious: () => void;
 }
 
 export const useQuizScreenLogic = ({
   currentIndex,
   itemsLength,
   setCurrentIndex,
-  updateCardState,
-  goToNext,
-  goToPrevious,
 }: UseQuizScreenLogicProps) => {
   const { width, height } = useWindowDimensions();
   const SHOULD_AVOID_KEYBOARD = height < SCREEN_HEIGHT_THRESHOLD;
@@ -69,11 +63,16 @@ export const useQuizScreenLogic = ({
     };
   }, [SHOULD_AVOID_KEYBOARD, keyboardShift]);
 
-  // Sync FlatList scroll position with currentIndex
+  // Sync FlatList scroll position when currentIndex changes programmatically
   useEffect(() => {
     if (flatListRef.current && itemsLength > 0 && isProgrammaticScroll.current) {
       flatListRef.current.scrollToIndex({ index: currentIndex, animated: true });
-      isProgrammaticScroll.current = false;
+      if (programmaticResetTimer.current) {
+        clearTimeout(programmaticResetTimer.current);
+      }
+      programmaticResetTimer.current = setTimeout(() => {
+        isProgrammaticScroll.current = false;
+      }, 350);
     }
   }, [currentIndex, itemsLength]);
 
@@ -94,9 +93,7 @@ export const useQuizScreenLogic = ({
       const currentIdx = currentIndexRef.current;
 
       if (firstVisible.index !== null && firstVisible.index !== currentIdx) {
-        const newIndex = firstVisible.index;
-        setCurrentIndex(newIndex);
-        updateCardState(currentIdx, { isFlipped: false, answer: "" });
+        setCurrentIndex(firstVisible.index);
       }
     }
   );
@@ -105,16 +102,6 @@ export const useQuizScreenLogic = ({
     itemVisiblePercentThreshold: 40,
   });
 
-  const handleNext = () => {
-    isProgrammaticScroll.current = true;
-    goToNext();
-  };
-
-  const handlePrev = () => {
-    isProgrammaticScroll.current = true;
-    goToPrevious();
-  };
-
   const jumpToIndex = (index: number) => {
     isProgrammaticScroll.current = true;
     if (programmaticResetTimer.current) {
@@ -122,8 +109,19 @@ export const useQuizScreenLogic = ({
     }
     programmaticResetTimer.current = setTimeout(() => {
       isProgrammaticScroll.current = false;
-    }, 250);
+    }, 350);
     setCurrentIndex(index);
+  };
+
+  // Release programmatic scroll lock when momentum scroll finishes
+  const onMomentumScrollEnd = () => {
+    if (isProgrammaticScroll.current) {
+      if (programmaticResetTimer.current) {
+        clearTimeout(programmaticResetTimer.current);
+        programmaticResetTimer.current = null;
+      }
+      isProgrammaticScroll.current = false;
+    }
   };
 
   return {
@@ -133,8 +131,7 @@ export const useQuizScreenLogic = ({
     SHOULD_AVOID_KEYBOARD,
     onViewableItemsChanged,
     viewabilityConfig,
-    handleNext,
-    handlePrev,
+    onMomentumScrollEnd,
     jumpToIndex,
   };
 };

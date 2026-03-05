@@ -216,7 +216,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
 
   const handleSelectOption = (option: string) => {
     if (currentAnswer === option) {
-      updateCardState(index, { isFlipped: true });
+      updateCardState(sourceIndex, { isFlipped: true });
     } else {
       if (showEraDropdown) {
         setCountry(option);
@@ -344,7 +344,7 @@ const KeywordEraQuizCard: React.FC<Props> = ({ problem, index, sourceIndex, disp
         )}
         size={24}
         iconColor={backTextColor}
-        onPress={() => updateCardState(index, { isFlipped: false })}
+        onPress={() => updateCardState(sourceIndex, { isFlipped: false })}
         style={styles.flipBackButton}
       />
     </View>

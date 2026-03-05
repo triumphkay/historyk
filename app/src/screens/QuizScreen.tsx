@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   Animated,
@@ -25,7 +25,6 @@ import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { quizScreenStyles } from "../theme/quizStyles";
 import QuizCard from "../components/QuizCard";
-
 import QuizScreenLayout from "../components/common/QuizScreenLayout";
 import { useQuizScreenLogic } from "../hooks/useQuizScreenLogic";
 import texts from "../../assets/texts.json";
@@ -35,9 +34,7 @@ type Props = NativeStackScreenProps<RootStackParamList, "Quiz">;
 const QuizScreen: React.FC<Props> = ({ navigation }) => {
   const {
     quizProblems,
-    currentIndex,
     totalProblems,
-    goToPrevious,
     setCurrentIndex,
     loading,
     cardStates,
@@ -47,9 +44,6 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
     setDeferKnownEnabled,
     sortByImportanceEnabled,
     setSortByImportanceEnabled,
-    goToNextWithDeferral,
-    deferIndexToKnownTail,
-    partitionKnownToTail,
   } = useQuiz();
   const theme = useTheme();
   const { quizInputMode } = useSettings();
@@ -58,17 +52,47 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
   const [knownOnlyEnabled, setKnownOnlyEnabled] = useState(false);
   const opacity = useState(new Animated.Value(1))[0];
   const isAnimatingRef = React.useRef(false);
-  const pendingSortCheckRef = React.useRef(false);
 
-  const displayProblems = React.useMemo(() => {
-    if (deferKnownEnabled) {
-      return quizProblems.filter((item) => getResult(item.id).correct === 0);
-    }
-    if (knownOnlyEnabled) {
-      return quizProblems.filter((item) => getResult(item.id).correct > 0);
-    }
-    return quizProblems;
-  }, [quizProblems, deferKnownEnabled, knownOnlyEnabled, getResult]);
+  // Snapshot: computed once at toggle time, not live.
+  // Prevents cards from disappearing while user is answering.
+  const [displayProblems, setDisplayProblems] = useState(quizProblems);
+
+  // currentIndex is always relative to displayProblems.
+  const [currentIndex, setLocalCurrentIndex] = useState(0);
+
+  // O(1) id→sourceIndex map
+  const sourceIndexById = useMemo(
+    () => new Map(quizProblems.map((p, i) => [p.id, i])),
+    [quizProblems]
+  );
+
+  const displayToSourceIndex = useMemo(
+    () => displayProblems.map(item => sourceIndexById.get(item.id) ?? -1),
+    [displayProblems, sourceIndexById]
+  );
+
+  const {
+    width,
+    flatListRef,
+    keyboardShift,
+    SHOULD_AVOID_KEYBOARD,
+    onViewableItemsChanged,
+    viewabilityConfig,
+    onMomentumScrollEnd,
+    jumpToIndex,
+  } = useQuizScreenLogic({
+    currentIndex,
+    itemsLength: displayProblems.length,
+    setCurrentIndex: (idx) => {
+      setLocalCurrentIndex(idx);
+      setCurrentIndex(idx);
+    },
+  });
+
+  const _src = displayToSourceIndex[currentIndex];
+  const currentSourceIndex = _src !== undefined && _src >= 0 ? _src : currentIndex;
+  const currentCardState = cardStates[currentSourceIndex] || { answer: "", isFlipped: false };
+  const { isFlipped } = currentCardState;
 
   useEffect(() => {
     resetAllCards();
@@ -78,8 +102,20 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
     resetAllCards();
   }, [quizInputMode]);
 
+  // When currentIndex changes due to drag, reset the previous card flip state.
+  // Uses sourceIndex to correctly target the original cardStates array.
+  const prevSourceIndexRef = React.useRef<number>(-1);
+  useEffect(() => {
+    const prevSrc = prevSourceIndexRef.current;
+    if (prevSrc >= 0) {
+      updateCardState(prevSrc, { isFlipped: false });
+    }
+    prevSourceIndexRef.current = currentSourceIndex;
+  }, [currentIndex]);
+
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
+      setLocalCurrentIndex(0);
       setCurrentIndex(0);
       resetAllCards();
     });
@@ -97,70 +133,6 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
       ),
     });
   }, [navigation]);
-
-  const goToNextWithCurrentDeferral = () => {
-    const current = quizProblems[currentIndex];
-    const isKnown = current ? getResult(current.id).correct > 0 : false;
-    const knownIds = quizProblems
-      .filter((item) => getResult(item.id).correct > 0)
-      .map((item) => item.id);
-    const firstKnownIndex = quizProblems.findIndex((item) =>
-      knownIds.includes(item.id)
-    );
-    const inKnownSection =
-      firstKnownIndex >= 0 && currentIndex >= firstKnownIndex;
-    const hasUnknown = quizProblems.some(
-      (item) => getResult(item.id).correct === 0
-    );
-    if (deferKnownEnabled && isKnown && hasUnknown && !inKnownSection) {
-      runDissolve(() => deferIndexToKnownTail(currentIndex));
-      return;
-    }
-    goToNextWithDeferral(false);
-  };
-
-  const {
-    width,
-    flatListRef,
-    keyboardShift,
-    SHOULD_AVOID_KEYBOARD,
-    onViewableItemsChanged,
-    viewabilityConfig,
-    jumpToIndex,
-  } = useQuizScreenLogic({
-    currentIndex,
-    itemsLength: quizProblems.length,
-    setCurrentIndex,
-    updateCardState,
-    goToNext: goToNextWithCurrentDeferral,
-    goToPrevious,
-  });
-
-  const currentCardState = cardStates[currentIndex] || { answer: "", isFlipped: false };
-  const { isFlipped } = currentCardState;
-
-  const handleFlip = () => {
-    if (isFlipped) {
-      updateCardState(currentIndex, { isFlipped: false });
-      handleNextPress();
-    } else {
-      updateCardState(currentIndex, { isFlipped: true });
-    }
-  };
-
-  const handleNextPress = (target?: number) => {
-    const next = typeof target === 'number' ? target : currentIndex + 1;
-    if (next < 0 || next >= displayProblems.length) return;
-    updateCardState(currentIndex, { isFlipped: false });
-    jumpToIndex(next);
-  };
-
-  const handlePrevPress = (target?: number) => {
-    const prev = typeof target === 'number' ? target : currentIndex - 1;
-    if (prev < 0 || prev >= displayProblems.length) return;
-    updateCardState(currentIndex, { isFlipped: false });
-    jumpToIndex(prev);
-  };
 
   const runDissolve = (action: () => void) => {
     if (isAnimatingRef.current) return;
@@ -181,41 +153,77 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
+  // Compute and freeze the display list at toggle time
+  const applyFilter = (deferred: boolean, knownOnly: boolean) => {
+    let filtered = quizProblems;
+    if (deferred) {
+      filtered = quizProblems.filter(item => getResult(item.id).correct === 0);
+    } else if (knownOnly) {
+      filtered = quizProblems.filter(item => getResult(item.id).correct > 0);
+    }
+    return filtered;
+  };
+
   const handleDeferToggle = (enabled: boolean) => {
-    if (enabled) setKnownOnlyEnabled(false);
+    const newKnownOnly = enabled ? false : knownOnlyEnabled;
     setDeferKnownEnabled(enabled);
-    runDissolve(() => jumpToIndex(0));
+    setKnownOnlyEnabled(newKnownOnly);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(enabled, newKnownOnly));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
   const handleKnownOnlyToggle = (enabled: boolean) => {
-    if (enabled) setDeferKnownEnabled(false);
+    const newDeferred = enabled ? false : deferKnownEnabled;
     setKnownOnlyEnabled(enabled);
-    runDissolve(() => jumpToIndex(0));
+    setDeferKnownEnabled(newDeferred);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(newDeferred, enabled));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
   const handleSortToggle = (enabled: boolean) => {
-    pendingSortCheckRef.current = true;
     setSortByImportanceEnabled(enabled);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(deferKnownEnabled, knownOnlyEnabled));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
+  // Update snapshot when quizProblems (sort order) changes
   useEffect(() => {
-    if (!pendingSortCheckRef.current) return;
-    pendingSortCheckRef.current = false;
-    if (!quizProblems.length || isFlipped) return;
-    if (deferKnownEnabled) {
-      const knownIds = quizProblems
-        .filter((item) => getResult(item.id).correct > 0)
-        .map((item) => item.id);
-      runDissolve(() => {
-        partitionKnownToTail(knownIds);
-        jumpToIndex(0);
-      });
-      return;
+    setDisplayProblems(applyFilter(deferKnownEnabled, knownOnlyEnabled));
+  }, [quizProblems]);
+
+  const handleFlip = () => {
+    if (isFlipped) {
+      handleNextPress();
+    } else {
+      updateCardState(currentSourceIndex, { isFlipped: true });
     }
-    runDissolve(() => jumpToIndex(0));
-  }, [quizProblems, currentIndex, deferKnownEnabled, isFlipped, getResult]);
+  };
 
+  const handleNextPress = (target?: number) => {
+    const next = typeof target === "number" ? target : currentIndex + 1;
+    if (next < 0 || next >= displayProblems.length) return;
+    updateCardState(currentSourceIndex, { isFlipped: false });
+    jumpToIndex(next);
+  };
 
+  const handlePrevPress = (target?: number) => {
+    const prev = typeof target === "number" ? target : currentIndex - 1;
+    if (prev < 0 || prev >= displayProblems.length) return;
+    updateCardState(currentSourceIndex, { isFlipped: false });
+    jumpToIndex(prev);
+  };
 
   if (loading) {
     return (
@@ -306,23 +314,21 @@ const QuizScreen: React.FC<Props> = ({ navigation }) => {
       <Animated.View style={{ flex: 1, opacity }}>
         <QuizScreenLayout
           data={displayProblems}
-          renderItem={({ item, index }) => {
-            const sourceIndex = quizProblems.findIndex(p => p.id === item.id);
-            return (
-              <QuizCard
-                problem={item}
-                index={index}
-                sourceIndex={sourceIndex}
-                displayTotal={displayProblems.length}
-                onNext={handleNextPress}
-                onPrev={handlePrevPress}
-              />
-            );
-          }}
+          renderItem={({ item, index }) => (
+            <QuizCard
+              problem={item}
+              index={index}
+              sourceIndex={displayToSourceIndex[index] ?? index}
+              displayTotal={displayProblems.length}
+              onNext={handleNextPress}
+              onPrev={handlePrevPress}
+            />
+          )}
           currentIndex={currentIndex}
           totalProblems={totalProblems}
           isFlipped={isFlipped}
           onFlip={handleFlip}
+          onMomentumScrollEnd={onMomentumScrollEnd}
           width={width}
           flatListRef={flatListRef}
           keyboardShift={keyboardShift}
@@ -364,17 +370,6 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     marginTop: spacing.xl,
-  },
-  viewButton: {
-    borderRadius: 4,
-  },
-  viewButtonContent: {
-    height: 28,
-    paddingHorizontal: spacing.xs,
-    paddingVertical: 0,
-  },
-  disabledLabel: {
-    opacity: 0.4,
   },
 });
 

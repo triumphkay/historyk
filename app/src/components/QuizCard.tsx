@@ -320,7 +320,7 @@ const QuizCard: React.FC<Props> = ({ problem, index, sourceIndex, displayTotal, 
         )}
         size={24}
         iconColor={backTextColor}
-        onPress={() => updateCardState(index, { isFlipped: false })}
+        onPress={() => updateCardState(sourceIndex, { isFlipped: false })}
         style={styles.flipBackButton}
       />
     </View>

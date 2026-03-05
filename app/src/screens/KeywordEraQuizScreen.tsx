@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import React, { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {
   Animated,
@@ -24,7 +24,6 @@ import { RootStackParamList } from "../types/navigation";
 import { spacing } from "../theme/spacing";
 import { quizScreenStyles } from "../theme/quizStyles";
 import KeywordEraQuizCard from "../components/KeywordEraQuizCard";
-
 import QuizScreenLayout from "../components/common/QuizScreenLayout";
 import { useQuizScreenLogic } from "../hooks/useQuizScreenLogic";
 import texts from "../../assets/texts.json";
@@ -35,9 +34,7 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
   const theme = useTheme();
   const {
     problems,
-    currentIndex,
     totalProblems,
-    goToPrevious,
     setCurrentIndex,
     loading,
     cardStates,
@@ -47,33 +44,71 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     setDeferKnownEnabled,
     sortByImportanceEnabled,
     setSortByImportanceEnabled,
-    goToNextWithDeferral,
-    deferIndexToKnownTail,
-    partitionKnownToTail,
   } = useNewWordEraQuiz();
   const { getResult } = useQuizResult();
   const [isDeferModalVisible, setIsDeferModalVisible] = useState(false);
   const [knownOnlyEnabled, setKnownOnlyEnabled] = useState(false);
   const opacity = useState(new Animated.Value(1))[0];
   const isAnimatingRef = React.useRef(false);
-  const pendingSortCheckRef = React.useRef(false);
 
-  const displayProblems = React.useMemo(() => {
-    if (deferKnownEnabled) {
-      return problems.filter((item) => getResult(item.id).correct === 0);
-    }
-    if (knownOnlyEnabled) {
-      return problems.filter((item) => getResult(item.id).correct > 0);
-    }
-    return problems;
-  }, [problems, deferKnownEnabled, knownOnlyEnabled, getResult]);
+  // Snapshot: computed once at toggle time, not live.
+  const [displayProblems, setDisplayProblems] = useState(problems);
+
+  // currentIndex is always relative to displayProblems.
+  const [currentIndex, setLocalCurrentIndex] = useState(0);
+
+  // O(1) id→sourceIndex map
+  const sourceIndexById = useMemo(
+    () => new Map(problems.map((p, i) => [p.id, i])),
+    [problems]
+  );
+
+  const displayToSourceIndex = useMemo(
+    () => displayProblems.map(item => sourceIndexById.get(item.id) ?? -1),
+    [displayProblems, sourceIndexById]
+  );
+
+  const {
+    width,
+    flatListRef,
+    keyboardShift,
+    SHOULD_AVOID_KEYBOARD,
+    onViewableItemsChanged,
+    viewabilityConfig,
+    onMomentumScrollEnd,
+    jumpToIndex,
+  } = useQuizScreenLogic({
+    currentIndex,
+    itemsLength: displayProblems.length,
+    setCurrentIndex: (idx) => {
+      setLocalCurrentIndex(idx);
+      setCurrentIndex(idx);
+    },
+  });
+
+  const _src = displayToSourceIndex[currentIndex];
+  const currentSourceIndex = _src !== undefined && _src >= 0 ? _src : currentIndex;
+  const currentCardState = cardStates[currentSourceIndex] || { isFlipped: false };
+  const { isFlipped } = currentCardState;
 
   useEffect(() => {
     resetAllCards();
   }, []);
 
+  // When currentIndex changes due to drag, reset the previous card flip state.
+  // Uses sourceIndex to correctly target the original cardStates array.
+  const prevSourceIndexRef = React.useRef<number>(-1);
+  useEffect(() => {
+    const prevSrc = prevSourceIndexRef.current;
+    if (prevSrc >= 0) {
+      updateCardState(prevSrc, { isFlipped: false });
+    }
+    prevSourceIndexRef.current = currentSourceIndex;
+  }, [currentIndex]);
+
   useEffect(() => {
     const unsubscribe = navigation.addListener("focus", () => {
+      setLocalCurrentIndex(0);
       setCurrentIndex(0);
       resetAllCards();
     });
@@ -91,68 +126,6 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
       ),
     });
   }, [navigation]);
-
-  const goToNextWithCurrentDeferral = () => {
-    const current = problems[currentIndex];
-    const isKnown = current ? getResult(current.id).correct > 0 : false;
-    const knownIds = problems
-      .filter((item) => getResult(item.id).correct > 0)
-      .map((item) => item.id);
-    const firstKnownIndex = problems.findIndex((item) =>
-      knownIds.includes(item.id)
-    );
-    const inKnownSection =
-      firstKnownIndex >= 0 && currentIndex >= firstKnownIndex;
-    const hasUnknown = problems.some((item) => getResult(item.id).correct === 0);
-    if (deferKnownEnabled && isKnown && hasUnknown && !inKnownSection) {
-      runDissolve(() => deferIndexToKnownTail(currentIndex));
-      return;
-    }
-    goToNextWithDeferral(false);
-  };
-
-  const {
-    width,
-    flatListRef,
-    keyboardShift,
-    SHOULD_AVOID_KEYBOARD,
-    onViewableItemsChanged,
-    viewabilityConfig,
-    jumpToIndex,
-  } = useQuizScreenLogic({
-    currentIndex,
-    itemsLength: problems.length,
-    setCurrentIndex,
-    updateCardState,
-    goToNext: goToNextWithCurrentDeferral,
-    goToPrevious,
-  });
-
-  const currentCardState = cardStates[currentIndex] || { isFlipped: false };
-  const { isFlipped } = currentCardState;
-
-  const handleFlip = () => {
-    if (isFlipped) {
-      updateCardState(currentIndex, { isFlipped: false });
-      handleNextPress();
-    } else {
-      updateCardState(currentIndex, { isFlipped: true });
-    }
-  };
-
-  const handleNextPress = (target?: number) => {
-    const next = typeof target === 'number' ? target : currentIndex + 1;
-    if (next < 0 || next >= displayProblems.length) return;
-    updateCardState(currentIndex, { isFlipped: false });
-    jumpToIndex(next);
-  };
-
-  const handlePrevPress = (target?: number) => {
-    const prev = typeof target === 'number' ? target : currentIndex - 1;
-    if (prev < 0 || prev >= displayProblems.length) return;
-    updateCardState(currentIndex, { isFlipped: false });
-    jumpToIndex(prev);
-  };
 
   const runDissolve = (action: () => void) => {
     if (isAnimatingRef.current) return;
@@ -173,41 +146,72 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
     });
   };
 
+  const applyFilter = (deferred: boolean, knownOnly: boolean) => {
+    if (deferred) return problems.filter(item => getResult(item.id).correct === 0);
+    if (knownOnly) return problems.filter(item => getResult(item.id).correct > 0);
+    return problems;
+  };
+
   const handleDeferToggle = (enabled: boolean) => {
-    if (enabled) setKnownOnlyEnabled(false);
+    const newKnownOnly = enabled ? false : knownOnlyEnabled;
     setDeferKnownEnabled(enabled);
-    runDissolve(() => jumpToIndex(0));
+    setKnownOnlyEnabled(newKnownOnly);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(enabled, newKnownOnly));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
   const handleKnownOnlyToggle = (enabled: boolean) => {
-    if (enabled) setDeferKnownEnabled(false);
+    const newDeferred = enabled ? false : deferKnownEnabled;
     setKnownOnlyEnabled(enabled);
-    runDissolve(() => jumpToIndex(0));
+    setDeferKnownEnabled(newDeferred);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(newDeferred, enabled));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
   const handleSortToggle = (enabled: boolean) => {
-    pendingSortCheckRef.current = true;
     setSortByImportanceEnabled(enabled);
+    runDissolve(() => {
+      setDisplayProblems(applyFilter(deferKnownEnabled, knownOnlyEnabled));
+      setLocalCurrentIndex(0);
+      setCurrentIndex(0);
+      jumpToIndex(0);
+    });
   };
 
+  // Update snapshot when problems (sort order) changes
   useEffect(() => {
-    if (!pendingSortCheckRef.current) return;
-    pendingSortCheckRef.current = false;
-    if (!problems.length || isFlipped) return;
-    if (deferKnownEnabled) {
-      const knownIds = problems
-        .filter((item) => getResult(item.id).correct > 0)
-        .map((item) => item.id);
-      runDissolve(() => {
-        partitionKnownToTail(knownIds);
-        jumpToIndex(0);
-      });
-      return;
+    setDisplayProblems(applyFilter(deferKnownEnabled, knownOnlyEnabled));
+  }, [problems]);
+
+  const handleFlip = () => {
+    if (isFlipped) {
+      handleNextPress();
+    } else {
+      updateCardState(currentSourceIndex, { isFlipped: true });
     }
-    runDissolve(() => jumpToIndex(0));
-  }, [problems, currentIndex, deferKnownEnabled, isFlipped, getResult]);
+  };
 
+  const handleNextPress = (target?: number) => {
+    const next = typeof target === "number" ? target : currentIndex + 1;
+    if (next < 0 || next >= displayProblems.length) return;
+    updateCardState(currentSourceIndex, { isFlipped: false });
+    jumpToIndex(next);
+  };
 
+  const handlePrevPress = (target?: number) => {
+    const prev = typeof target === "number" ? target : currentIndex - 1;
+    if (prev < 0 || prev >= displayProblems.length) return;
+    updateCardState(currentSourceIndex, { isFlipped: false });
+    jumpToIndex(prev);
+  };
 
   if (loading) {
     return (
@@ -298,23 +302,21 @@ const KeywordEraQuizScreen: React.FC<Props> = ({ navigation }) => {
       <Animated.View style={{ flex: 1, opacity }}>
         <QuizScreenLayout
           data={displayProblems}
-          renderItem={({ item, index }) => {
-            const sourceIndex = problems.findIndex(p => p.id === item.id);
-            return (
-              <KeywordEraQuizCard
-                problem={item}
-                index={index}
-                sourceIndex={sourceIndex}
-                displayTotal={displayProblems.length}
-                onNext={handleNextPress}
-                onPrev={handlePrevPress}
-              />
-            );
-          }}
+          renderItem={({ item, index }) => (
+            <KeywordEraQuizCard
+              problem={item}
+              index={index}
+              sourceIndex={displayToSourceIndex[index] ?? index}
+              displayTotal={displayProblems.length}
+              onNext={handleNextPress}
+              onPrev={handlePrevPress}
+            />
+          )}
           currentIndex={currentIndex}
           totalProblems={totalProblems}
           isFlipped={isFlipped}
           onFlip={handleFlip}
+          onMomentumScrollEnd={onMomentumScrollEnd}
           width={width}
           flatListRef={flatListRef}
           keyboardShift={keyboardShift}
@@ -356,17 +358,6 @@ const styles = StyleSheet.create({
   },
   closeButton: {
     marginTop: spacing.xl,
-  },
-  viewButton: {
-    borderRadius: 4,
-  },
-  viewButtonContent: {
-    height: 28,
-    paddingHorizontal: spacing.xs,
-    paddingVertical: 0,
-  },
-  disabledLabel: {
-    opacity: 0.4,
   },
 });
 

@@ -20,6 +20,7 @@ interface QuizScreenLayoutProps<T> {
   totalProblems: number;
   isFlipped: boolean;
   onFlip: () => void;
+  onMomentumScrollEnd: () => void;
   // Shared logic from useQuizScreenLogic
   width: number;
   flatListRef: React.RefObject<FlatList<T> | null>;
@@ -36,6 +37,7 @@ const QuizScreenLayout = <T extends { id: string | number }>({
   totalProblems,
   isFlipped,
   onFlip,
+  onMomentumScrollEnd,
   width,
   flatListRef,
   keyboardShift,
@@ -58,6 +60,7 @@ const QuizScreenLayout = <T extends { id: string | number }>({
           showsHorizontalScrollIndicator={false}
           onViewableItemsChanged={onViewableItemsChanged.current}
           viewabilityConfig={viewabilityConfig.current}
+          onMomentumScrollEnd={onMomentumScrollEnd}
           getItemLayout={(_, index) => ({
             length: width,
             offset: width * index,
