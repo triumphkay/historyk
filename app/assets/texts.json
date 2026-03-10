@@ -82,9 +82,6 @@
     "optionCount": "보기 출제"
   },
   "settings": {
-    "headTitle": "설정",
-    "quizModeLabel": "키워드 퀴즈 방식",
-    "quizModeText": "직접 입력",
-    "quizModeMultipleChoice": "객관식"
+    "headTitle": "설정"
   }
 }
