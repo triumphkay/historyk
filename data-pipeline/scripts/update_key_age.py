@@ -2,6 +2,7 @@ import json
 import sqlite3
 from collections import defaultdict
 from pathlib import Path
+from typing import Optional
 
 # Allowed nations that can be attached to parsed entries.
 ALLOWED_NATIONS = {
@@ -101,7 +102,7 @@ def load_key_age_json():
         print(f"[Warning] Failed to load key-age.json: {e}")
         return {}
 
-def _find_matching_sub_era_index(nation: str, entry: str, sub_era_map: dict) -> int | None:
+def _find_matching_sub_era_index(nation: str, entry: str, sub_era_map: dict) -> Optional[int]:
     """Find index of entry in sub_era list for a nation."""
     if nation not in sub_era_map:
         return None

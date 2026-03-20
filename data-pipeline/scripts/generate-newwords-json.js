@@ -45,7 +45,10 @@ const main = () => {
   try {
     raw = execSync(
       `sqlite3 -json ${JSON.stringify(DB_PATH)} "SELECT id, keyword, descriptions, ref_id, q_ref_id, types, scores, era, sub_era, det_era, years, years_check, era_script, summary, details FROM newwords"`,
-      { encoding: 'utf8' }
+      {
+        encoding: 'utf8',
+        maxBuffer: 1024 * 1024 * 64
+      }
     );
   } catch (error) {
     console.error('Failed to execute sqlite3:', error.message);

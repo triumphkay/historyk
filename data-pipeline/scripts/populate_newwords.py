@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Populate the newwords table from sessions data."""
+"""Populate a newwords-like table from sessions data."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sqlite3
 import re
 from pathlib import Path
 from collections import defaultdict
+import argparse
 
 # Configuration
 DB_PATH = "database/korean-history.db"
@@ -20,6 +21,18 @@ KEY_AGE_PATH = "app/assets/key-timeline.json"
 def load_json(path: str):
     with open(path, "r", encoding="utf-8") as f:
         return json.load(f)
+
+
+def extract_analyze_keyword_parts(analyze_str: str) -> list[str]:
+    if not analyze_str:
+        return []
+    if " - " in analyze_str:
+        rhs = analyze_str.split(" - ", 1)[1]
+    elif "-" in analyze_str:
+        rhs = analyze_str.split("-", 1)[1]
+    else:
+        return []
+    return [part.strip() for part in rhs.split(",") if part.strip()]
 
 def collect_sub_eras(timetable_data):
     """Collect all unique 'age' values from timetable.json to build dynamic SUB_ERAS set."""
@@ -208,6 +221,36 @@ class NewWordEntry:
         self.key_desc = key_desc if isinstance(key_desc, list) else []
 
 def main():
+    parser = argparse.ArgumentParser(description="Populate a newwords-like table from sessions data")
+    parser.add_argument(
+        "--db",
+        default=DB_PATH,
+        help="SQLite database path (default: database/korean-history.db)",
+    )
+    parser.add_argument(
+        "--table",
+        default="newwords",
+        help="채울 대상 테이블 이름 (기본값: newwords)",
+    )
+    parser.add_argument(
+        "--session-min",
+        type=int,
+        default=None,
+        help="포함할 최소 session 값",
+    )
+    parser.add_argument(
+        "--session-max",
+        type=int,
+        default=None,
+        help="포함할 최대 session 값",
+    )
+    parser.add_argument(
+        "--include-analyze-keywords",
+        action="store_true",
+        help="passage-analyze / option-analyze의 '-' 뒤 키워드도 생성 대상으로 포함",
+    )
+    args = parser.parse_args()
+
     repo_root = Path(__file__).resolve().parent.parent
     
     # Load Data
@@ -245,13 +288,34 @@ def main():
         key_age_map[nation] = rulers
 
     # Connect DB
-    conn = sqlite3.connect(repo_root / DB_PATH)
+    db_path = repo_root / args.db
+    target_table = args.table
+
+    conn = sqlite3.connect(db_path)
     cur = conn.cursor()
-    
+
     # Fetch Sessions
-    cur.execute("SELECT id, type, y_check, passage_result, passage_analyze, passage_result_detail, option_result, option_analyze, option_result_detail, answer FROM sessions")
+    session_sql = (
+        "SELECT id, type, y_check, passage_result, passage_analyze, "
+        "passage_result_detail, option_result, option_analyze, option_result_detail, "
+        "answer FROM sessions"
+    )
+    session_params = []
+    if args.session_min is not None or args.session_max is not None:
+        clauses = []
+        if args.session_min is not None:
+            clauses.append("CAST(session AS INTEGER) >= ?")
+            session_params.append(args.session_min)
+        if args.session_max is not None:
+            clauses.append("CAST(session AS INTEGER) <= ?")
+            session_params.append(args.session_max)
+        session_sql += " WHERE " + " AND ".join(clauses)
+    cur.execute(session_sql, session_params)
     rows = cur.fetchall()
-    cur.execute("SELECT id, keyword, summary, links, details, key_desc FROM newwords")
+
+    cur.execute(
+        f"SELECT id, keyword, summary, links, details, key_desc FROM {target_table}"
+    )
     existing_rows = cur.fetchall()
     conn.close() # Close read connection
     
@@ -376,6 +440,36 @@ def main():
         # If no match found, append
         existing_tuples.append(new_tuple)
 
+    def normalize_keyword(raw_keyword, row_type):
+        final_keyword = raw_keyword
+        script_to_add = None
+
+        should_process = row_type == "사건" or row_type in age_types
+        if should_process:
+            for tk in times_keys:
+                if raw_keyword.endswith(tk):
+                    final_keyword = raw_keyword[:-len(tk)].strip()
+                    script_to_add = tk
+                    break
+
+        if not final_keyword:
+            return None, None, None, None
+
+        final_keyword = final_keyword.replace("_", " ")
+        final_keyword_clean = final_keyword
+
+        parsed_kw, kw_info = parse_era(final_keyword_clean, age_list, key_age_map, SUB_ERAS)
+        extra_sub_era = None
+        parsed_tuple = None
+        if parsed_kw:
+            p_era, p_sub, p_det = parsed_kw
+            parsed_tuple = (p_era, p_sub, p_det)
+            if not kw_info and p_era and p_sub and p_det:
+                final_keyword = f"{p_era} {p_det}"
+                extra_sub_era = p_sub
+
+        return final_keyword, script_to_add, extra_sub_era, parsed_tuple
+
     def process_result_set(row_id, row_type, row_y_check, result_json, analyze_json, detail_json, answer_val=None, is_option=False):
         if not result_json:
             return
@@ -408,38 +502,9 @@ def main():
             
             for raw_keyword in raw_keywords:
                 # 1. Keyword Processing
-                final_keyword = raw_keyword
-                script_to_add = None
-                
-                # Check if row_type has age:true or is "사건"
-                should_process = row_type == "사건" or row_type in age_types
-                if should_process:
-                    for tk in times_keys:
-                        if raw_keyword.endswith(tk):
-                            # Remove tk from end
-                            final_keyword = raw_keyword[:-len(tk)].strip()
-                            script_to_add = tk
-                            break
-                
+                final_keyword, script_to_add, extra_sub_era, parsed_tuple = normalize_keyword(raw_keyword, row_type)
                 if not final_keyword:
                     continue
-
-                # Clean underscores for better matching with ref-timeline
-                final_keyword = final_keyword.replace("_", " ")
-                final_keyword_clean = final_keyword
-
-                # New Logic: Check for "Nation SubEra Ruler" pattern in keyword
-                # parse_era returns ((era, sub, det), remaining) or (None, error_msg)
-                parsed_kw, kw_info = parse_era(final_keyword_clean, age_list, key_age_map, SUB_ERAS)
-                extra_sub_era = None
-                
-                if parsed_kw:
-                    p_era, p_sub, p_det = parsed_kw
-                    # Check if exact match (no remaining text) and has all three components
-                    if not kw_info and p_era and p_sub and p_det:
-                        # Use clean keyword
-                        final_keyword = f"{p_era} {p_det}"
-                        extra_sub_era = p_sub
 
                 entry = get_or_create_entry(final_keyword)
                 
@@ -448,7 +513,9 @@ def main():
                 
                 if extra_sub_era:
                     # Add as tuple with the extracted sub_era using merge logic
-                    merge_era_tuples(entry.era_tuples, (p_era, extra_sub_era, p_det))
+                    if parsed_tuple:
+                        p_era, _, p_det = parsed_tuple
+                        merge_era_tuples(entry.era_tuples, (p_era, extra_sub_era, p_det))
                 
                 # 2. Descriptions
                 if i < len(analyzes) and analyzes[i]:
@@ -533,6 +600,39 @@ def main():
                 if row_y_check == "true":
                     entry.years_check = "true"
 
+    def process_analyze_set(row_id, row_type, analyze_json, is_option=False):
+        if not args.include_analyze_keywords or not analyze_json:
+            return
+        try:
+            analyzes = json.loads(analyze_json)
+        except (json.JSONDecodeError, TypeError):
+            return
+
+        for analyze_str in analyzes:
+            if not analyze_str:
+                continue
+            for raw_keyword in extract_analyze_keyword_parts(analyze_str):
+                final_keyword, script_to_add, extra_sub_era, parsed_tuple = normalize_keyword(raw_keyword, row_type)
+                if not final_keyword:
+                    continue
+
+                entry = get_or_create_entry(final_keyword)
+                if script_to_add:
+                    entry.era_script.add(script_to_add)
+                if extra_sub_era:
+                    if parsed_tuple:
+                        p_era, _, p_det = parsed_tuple
+                        merge_era_tuples(entry.era_tuples, (p_era, extra_sub_era, p_det))
+
+                if is_option:
+                    entry.ref_id.add(row_id)
+                    entry.scores.append("1")
+                else:
+                    entry.q_ref_id.add(row_id)
+                    entry.scores.append("3")
+                if row_type:
+                    entry.types.add(row_type)
+
     for row in rows:
         (r_id, r_type, r_y_check, 
          p_res, p_an, p_det, 
@@ -543,6 +643,10 @@ def main():
         
         # Process Options (is_option=True)
         process_result_set(r_id, r_type, r_y_check, o_res, o_an, o_det, answer_val=r_answer, is_option=True)
+
+        # Optionally generate keywords directly from analyze fields.
+        process_analyze_set(r_id, r_type, p_an, is_option=False)
+        process_analyze_set(r_id, r_type, o_an, is_option=True)
 
     # Post-processing: Analyze descriptions to update ref_ids and scores
     print("Post-processing analyze fields...")
@@ -620,6 +724,17 @@ def main():
             
     print(f"Updated descriptions for {count_updates} keywords based on cross-references.")
 
+    # Ensure every description value also exists as its own keyword entry.
+    print("Ensuring every description is also a keyword...")
+    all_description_keywords = set()
+    for entry in list(newwords_cache.values()):
+        for desc in entry.descriptions:
+            clean_desc = desc.strip().replace("_", " ")
+            if clean_desc:
+                all_description_keywords.add(clean_desc)
+    for desc_keyword in sorted(all_description_keywords):
+        get_or_create_entry(desc_keyword)
+
     # Helper function to sort types according to type-set order
     def sort_types(types_set, type_order_map):
         types_list = list(types_set)
@@ -627,11 +742,11 @@ def main():
         return sorted(types_list, key=lambda t: type_order_map.get(t, 999))
     
     # Write to DB (upsert while preserving id/keyword/summary/links/details/key_desc for existing keywords)
-    conn = sqlite3.connect(repo_root / DB_PATH)
+    conn = sqlite3.connect(db_path)
     cur = conn.cursor()
-    
-    insert_sql = """
-    INSERT INTO newwords (
+
+    insert_sql = f"""
+    INSERT INTO {target_table} (
         id, keyword, descriptions, ref_id, q_ref_id, types, scores,
         era, sub_era, det_era, years, years_check, era_script,
         summary, links, details, key_desc
@@ -743,13 +858,16 @@ def main():
     if current_keywords:
         placeholders = ",".join("?" for _ in current_keywords)
         cur.execute(
-            f"DELETE FROM newwords WHERE keyword NOT IN ({placeholders})",
+            f"DELETE FROM {target_table} WHERE keyword NOT IN ({placeholders})",
             current_keywords,
         )
     else:
-        cur.execute("DELETE FROM newwords")
+        cur.execute(f"DELETE FROM {target_table}")
     conn.commit()
-    print(f"Upserted {len(data_to_insert)} rows into newwords (preserved id/keyword/summary/links/details/key_desc).")
+    print(
+        f"Upserted {len(data_to_insert)} rows into {target_table} "
+        "(preserved id/keyword/summary/links/details/key_desc)."
+    )
     conn.close()
 
     if errors:
