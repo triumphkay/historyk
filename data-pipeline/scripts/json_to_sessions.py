@@ -53,6 +53,8 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 "Existing 'sessions' table is missing column(s): "
                 f"{missing}. Please migrate or remove the current database before re-running."
             )
+        if "actual_answer" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN actual_answer TEXT")
     else:
         cur.execute(
             """
@@ -74,7 +76,8 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 option_analyze TEXT,
                 option_result TEXT,
                 option_result_detail TEXT,
-                answer INTEGER
+                answer INTEGER,
+                actual_answer TEXT
             )
             """
         )
@@ -287,8 +290,9 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             option_analyze,
             option_result,
             option_result_detail,
-            answer
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            answer,
+            actual_answer
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             problem_id,
@@ -309,6 +313,7 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             json.dumps(option_right, ensure_ascii=False),
             json.dumps(option_detail, ensure_ascii=False),
             row.get("answer"),
+            json.dumps(row.get("actual-answer", []), ensure_ascii=False),
         ),
     )
 

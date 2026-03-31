@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "historyk/source-schema.json",
+  "title": "HistoryK Source Schema",
+  "description": "Schema for data-pipeline/sources/*.json question files.",
+  "type": "array",
+  "items": { "$ref": "#/$defs/question" },
+  "$defs": {
+    "stringArray": { "type": "array", "items": { "type": "string" } },
+    "question": {
+      "type": "object",
+      "required": [
+        "number",
+        "form",
+        "score",
+        "question",
+        "type",
+        "passage",
+        "passage-analyze",
+        "options",
+        "answer"
+      ],
+      "properties": {
+        "number": { "type": "integer", "minimum": 1 },
+        "form": {
+          "type": "string",
+          "enum": ["지문형식", "이미지형식", "보기형식", "연표형식", "순서형식"]
+        },
+        "score": { "type": "integer", "minimum": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "type": {
+          "anyOf": [
+            {
+              "enum": [
+                "선사시대",
+                "사건-시기",
+                "제도-시기",
+                "군사조직-시기",
+                "개혁",
+                "조약",
+                "제도",
+                "정부",
+                "상대국가",
+                "국가",
+                "궁궐",
+                "신문",
+                "시기",
+                "운동",
+                "왕",
+                "인물",
+                "지역",
+                "종교",
+                "주제",
+                "사건",
+                "기구",
+                "단체",
+                "군사조직",
+                "의병",
+                "문화유산",
+                "역사서",
+                "세시풍속",
+                "사절단",
+                "신분",
+                "헌법"
+              ]
+            },
+            {
+              "type": "string",
+              "pattern": "^(선사시대|개혁|조약|제도|정부|상대국가|국가|궁궐|신문|운동|왕|인물|지역|종교|주제|사건|기구|단체|군사조직|의병|문화유산|역사서|세시풍속|사절단|신분|헌법)-시기$"
+            }
+          ]
+        },
+        "passage": { "$ref": "#/$defs/stringArray" },
+        "passage-analyze": { "$ref": "#/$defs/stringArray" },
+        "options": { "$ref": "#/$defs/stringArray" },
+        "statements": { "$ref": "#/$defs/stringArray" },
+        "analyze": { "$ref": "#/$defs/stringArray" },
+        "timeline": { "$ref": "#/$defs/stringArray" },
+        "answer": { "type": "integer", "minimum": 1 },
+        "years": { "type": "boolean" },
+        "actual-answer": {
+          "type": "array",
+          "items": { "type": "integer" },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "form": { "const": "지문형식" } } },
+          "then": {
+            "required": ["options", "analyze"],
+            "properties": {
+              "analyze": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form": { "const": "이미지형식" } } },
+          "then": {
+            "required": ["options", "analyze"],
+            "properties": {
+              "analyze": {
+                "type": "array",
+                "minItems": 5,
+                "maxItems": 5
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form": { "const": "보기형식" } } },
+          "then": {
+            "required": ["options", "analyze", "actual-answer"],
+            "properties": {
+              "analyze": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4
+              },
+              "actual-answer": {
+                "type": "array",
+                "items": { "type": "integer" },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form": { "const": "연표형식" } } },
+          "then": {
+            "required": ["options", "analyze", "timeline"],
+            "properties": {
+              "analyze": {
+                "type": "array",
+                "minItems": 11,
+                "maxItems": 11
+              },
+              "timeline": {
+                "type": "array",
+                "minItems": 11,
+                "maxItems": 11
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "form": { "const": "순서형식" } } },
+          "then": {
+            "required": ["options", "analyze"],
+            "properties": {
+              "analyze": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "additionalProperties": true
+    }
+  }
+}

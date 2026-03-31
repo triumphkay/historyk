@@ -108,6 +108,12 @@ def main() -> None:
     age_list = load_json(repo_root / AGE_LIST_PATH)
     keyword_types = load_json(repo_root / KEYWORD_TYPES_PATH)
     times_keys = [str(item).strip() for item in keyword_types.get("times-key", []) if str(item).strip()]
+    type_set = keyword_types.get("type-set", [])
+    type_priority = {
+        str(item.get("title", "")).strip(): idx
+        for idx, item in enumerate(type_set)
+        if str(item.get("title", "")).strip()
+    }
     timetable_data = load_json(repo_root / TIMETABLE_PATH)
     sub_eras = collect_sub_eras(timetable_data)
     key_age_data = load_json(repo_root.parent / KEY_AGE_PATH)
@@ -125,7 +131,7 @@ def main() -> None:
 
         cur.execute(
             """
-            SELECT id, type, answer,
+            SELECT id, type, answer, actual_answer,
                    passage_result, passage_analyze, passage_result_detail,
                    option_result, option_analyze, option_result_detail
             FROM sessions
@@ -133,43 +139,18 @@ def main() -> None:
         )
         rows = cur.fetchall()
 
-        keyword_to_desc_items: dict[str, list[str]] = defaultdict(list)
-        keyword_to_desc_seen: dict[str, set[str]] = defaultdict(set)
-        keyword_to_desc_index: dict[str, dict[str, int]] = defaultdict(dict)
-        keyword_to_types: dict[str, list[str]] = defaultdict(list)
-        keyword_to_part_scores: dict[str, list[list[str]]] = defaultdict(list)
-        keyword_to_qref: dict[str, set[str]] = defaultdict(set)
-        keyword_to_ref: dict[str, set[str]] = defaultdict(set)
-        keyword_to_scores: dict[str, list[str]] = defaultdict(list)
-        keyword_to_keytypes: dict[str, set[str]] = defaultdict(set)
-        keyword_to_era_tuples: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
-        keyword_to_years: dict[str, str] = defaultdict(str)
-        keyword_to_era_script: dict[str, set[str]] = defaultdict(set)
-        keyword_to_raw_variants: dict[str, set[str]] = defaultdict(set)
-        desc_to_parent_keywords: dict[str, set[str]] = defaultdict(set)
-        desc_to_time_sources: dict[str, list[str]] = defaultdict(list)
+        row_keys: set[tuple[str, str, str]] = set()
+        row_to_qref: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+        row_to_ref: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+        row_to_scores: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+        row_to_part_scores: dict[tuple[str, str, str], list[str]] = defaultdict(list)
+        row_to_era_tuples: dict[tuple[str, str, str], list[tuple[str, str, str]]] = defaultdict(list)
+        row_to_years: dict[tuple[str, str, str], str] = defaultdict(str)
+        row_to_era_script: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+        row_to_raw_variants: dict[tuple[str, str, str], set[str]] = defaultdict(set)
         all_keywords: set[str] = set()
 
-        def add_description(keyword: str, description: str, row_type: str, score: str) -> None:
-            if not description:
-                return
-            normalized_description, times_suffix = strip_times_key_suffix(description, times_keys)
-            if row_type:
-                keyword_to_keytypes[normalized_description].add(normalize_keytype_value(row_type))
-            if times_suffix:
-                keyword_to_era_script[normalized_description].add(times_suffix)
-                keyword_to_raw_variants[normalized_description].add(description.strip().replace("_", " "))
-            desc_to_parent_keywords[normalized_description].add(keyword)
-            if description not in keyword_to_desc_seen[keyword]:
-                keyword_to_desc_seen[keyword].add(description)
-                keyword_to_desc_index[keyword][description] = len(keyword_to_desc_items[keyword])
-                keyword_to_desc_items[keyword].append(description)
-                keyword_to_types[keyword].append(row_type or "")
-                keyword_to_part_scores[keyword].append([])
-            desc_index = keyword_to_desc_index[keyword][description]
-            keyword_to_part_scores[keyword][desc_index].append(score)
-
-        def apply_time_info(keyword: str, source_text: str, allow_partial_years: bool = False) -> None:
+        def apply_time_info(row_key: tuple[str, str, str], source_text: str, allow_partial_years: bool = False) -> None:
             if not source_text:
                 return
             parsed, info = parse_era(source_text.replace("_", " "), age_list, key_age_map, sub_eras)
@@ -181,7 +162,7 @@ def main() -> None:
             last_valid_era = ""
 
             p_era, p_sub, p_det = parsed
-            merge_era_tuples(keyword_to_era_tuples[keyword], (p_era or "", p_sub or "", p_det or ""))
+            merge_era_tuples(row_to_era_tuples[row_key], (p_era or "", p_sub or "", p_det or ""))
             last_valid_era = p_era or ""
 
             while remaining_text:
@@ -191,44 +172,20 @@ def main() -> None:
                     final_r_era = r_era or last_valid_era or ""
                     if r_era:
                         last_valid_era = r_era
-                    merge_era_tuples(keyword_to_era_tuples[keyword], (final_r_era, r_sub or "", r_det or ""))
+                    merge_era_tuples(row_to_era_tuples[row_key], (final_r_era, r_sub or "", r_det or ""))
                     remaining_text = info_remaining
                 else:
                     break
 
             if remaining_text and re.search(r"\d", remaining_text):
                 years_val = remaining_text.replace("UNKNOWN_ERA: ", "").strip()
-                keyword_to_years[keyword] = update_year(keyword_to_years[keyword], years_val)
-
-        def remember_time_source(description: str, row_type: str, detail_text: str, fallback_text: str) -> None:
-            if not description or not row_type.endswith("-시기"):
-                return
-            normalized_description, _ = strip_times_key_suffix(description, times_keys)
-            source_text = detail_text.strip() if detail_text and detail_text.strip() else fallback_text.strip()
-            if source_text:
-                desc_to_time_sources[normalized_description].append(source_text.replace("_", " "))
-
-        def remember_result_time_source(result_text: str, detail_text: str) -> None:
-            if not result_text:
-                return
-            normalized_result, times_suffix = strip_times_key_suffix(result_text, times_keys)
-            if not normalized_result or not times_suffix:
-                return
-            source_text = detail_text.strip() if detail_text and detail_text.strip() else result_text.strip()
-            if source_text:
-                desc_to_time_sources[normalized_result].append(source_text.replace("_", " "))
-                keyword_to_era_script[normalized_result].add(times_suffix)
-                keyword_to_raw_variants[normalized_result].add(result_text.strip().replace("_", " "))
-                apply_time_info(
-                    normalized_result,
-                    source_text.replace("_", " "),
-                    allow_partial_years=bool(detail_text and detail_text.strip()),
-                )
+                row_to_years[row_key] = update_year(row_to_years[row_key], years_val)
 
         for (
             row_id,
             row_type,
             answer_raw,
+            actual_answer_raw,
             p_result_raw,
             p_analyze_raw,
             p_detail_raw,
@@ -241,9 +198,21 @@ def main() -> None:
             except (TypeError, ValueError):
                 parsed_answer = None
 
+            actual_answer_numbers: set[int] = set()
+            try:
+                parsed_actual_answer = json.loads(actual_answer_raw) if actual_answer_raw else []
+            except (TypeError, ValueError, json.JSONDecodeError):
+                parsed_actual_answer = []
+            if isinstance(parsed_actual_answer, list):
+                for value in parsed_actual_answer:
+                    try:
+                        actual_answer_numbers.add(int(value))
+                    except (TypeError, ValueError):
+                        continue
+
             field_pairs = (
-                (p_result_raw, p_analyze_raw, p_detail_raw, keyword_to_qref, True),
-                (o_result_raw, o_analyze_raw, o_detail_raw, keyword_to_ref, False),
+                (p_result_raw, p_analyze_raw, p_detail_raw, row_to_qref, True),
+                (o_result_raw, o_analyze_raw, o_detail_raw, row_to_ref, False),
             )
             for result_raw, analyze_raw, detail_raw, ref_bucket, is_passage in field_pairs:
                 result_arr = parse_json_list(result_raw)
@@ -261,103 +230,134 @@ def main() -> None:
                         if not normalized_keyword:
                             continue
                         analyze_parts.append(normalized_keyword)
-                        if times_suffix:
-                            keyword_to_era_script[normalized_keyword].add(times_suffix)
-                            keyword_to_raw_variants[normalized_keyword].add(raw_keyword.strip().replace("_", " "))
-                            time_source = detail_text.strip() if detail_text and detail_text.strip() else result_text
-                            if time_source:
-                                apply_time_info(normalized_keyword, time_source, allow_partial_years=bool(detail_text and detail_text.strip()))
                     if not analyze_parts:
                         continue
 
                     result_parts = split_parts(result_arr[i])
-                    score = "2" if is_passage else "1"
-                    if not is_passage and parsed_answer is not None and i == parsed_answer - 1:
-                        score = "3"
-                    remember_result_time_source(result_arr[i].strip().replace("_", " "), detail_text)
-                    for keyword in analyze_parts:
-                        all_keywords.add(keyword)
-                        ref_bucket[keyword].add(str(row_id))
-                        keyword_to_scores[keyword].append(score)
-
+                    score = "3" if is_passage else "1"
+                    if not is_passage and actual_answer_numbers:
+                        if (i + 1) in actual_answer_numbers:
+                            score = "2"
+                    elif not is_passage and parsed_answer is not None and i == parsed_answer - 1:
+                        score = "2"
                     if len(result_parts) == len(analyze_parts) and result_parts:
-                        for keyword, desc in zip(analyze_parts, result_parts):
-                            add_description(keyword, desc, row_type, score)
-                            remember_time_source(desc, row_type or "", detail_text, desc)
-                            if not is_passage and row_type == "시기":
-                                has_detail = i < len(detail_arr) and detail_arr[i].strip()
-                                time_source = detail_arr[i].strip() if has_detail else desc
-                                apply_time_info(keyword, time_source, allow_partial_years=bool(has_detail))
+                        pairs = zip(analyze_parts, result_parts)
                     elif result_arr[i].strip():
                         description = result_arr[i].strip().replace("_", " ")
-                        for keyword in analyze_parts:
-                            add_description(keyword, description, row_type, score)
-                            remember_time_source(description, row_type or "", detail_text, description)
-                            if not is_passage and row_type == "시기":
-                                has_detail = i < len(detail_arr) and detail_arr[i].strip()
-                                time_source = detail_arr[i].strip() if has_detail else description
-                                apply_time_info(keyword, time_source, allow_partial_years=bool(has_detail))
+                        pairs = ((keyword, description) for keyword in analyze_parts)
+                    else:
+                        pairs = ()
 
-        missing_desc_keywords = sorted(desc for desc in desc_to_parent_keywords if desc not in all_keywords)
-        for desc in missing_desc_keywords:
-            all_keywords.add(desc)
-            keyword_to_desc_items[desc] = sorted(desc_to_parent_keywords.get(desc, set()))
-            keyword_to_desc_seen[desc] = set(keyword_to_desc_items[desc])
-            keyword_to_desc_index[desc] = {
-                parent: idx for idx, parent in enumerate(keyword_to_desc_items[desc])
-            }
-            keyword_to_types[desc] = []
-            keyword_to_part_scores[desc] = [[] for _ in keyword_to_desc_items[desc]]
-            keyword_to_scores[desc] = []
-            keyword_to_ref[desc] = set()
-            keyword_to_qref[desc] = set()
+                    for raw_keyword, desc in pairs:
+                        if not desc:
+                            continue
+                        keyword, keyword_times_suffix = strip_times_key_suffix(raw_keyword, times_keys)
+                        description = desc.strip().replace("_", " ")
+                        row_key = (keyword, row_type or "", description)
+                        row_keys.add(row_key)
+                        all_keywords.add(keyword)
+                        row_to_scores[row_key].append(score)
+                        row_to_part_scores[row_key].append(score)
+                        ref_bucket[row_key].add(str(row_id))
+                        if keyword_times_suffix:
+                            row_to_era_script[row_key].add(keyword_times_suffix)
+                            row_to_raw_variants[row_key].add(raw_keyword.strip().replace("_", " "))
+                        time_source = detail_text.strip() if detail_text and detail_text.strip() else description
+                        if keyword_times_suffix and time_source:
+                            apply_time_info(row_key, time_source, allow_partial_years=bool(detail_text and detail_text.strip()))
+                        if row_type == "시기" and time_source:
+                            apply_time_info(row_key, time_source, allow_partial_years=bool(detail_text and detail_text.strip()))
 
-            if desc in keyword_to_keytypes:
-                candidate_types = sorted(keyword_to_keytypes[desc])
-                keyword_to_keytypes[desc] = set(candidate_types)
-
-            if desc_to_time_sources.get(desc):
-                for source_text in desc_to_time_sources.get(desc, []):
-                    apply_time_info(desc, source_text, allow_partial_years=True)
-
-        for keyword in sorted(all_keywords):
-            if keyword in missing_desc_keywords:
-                continue
-            if desc_to_time_sources.get(keyword):
-                for source_text in desc_to_time_sources.get(keyword, []):
-                    apply_time_info(keyword, source_text, allow_partial_years=True)
-
-        final_keyword_map: dict[str, str] = {}
-        suppressed_keywords: set[str] = set()
-        for keyword in sorted(all_keywords):
-            has_time_sources = bool(desc_to_time_sources.get(keyword))
-            if keyword_to_era_script.get(keyword) and not keyword_to_era_tuples.get(keyword) and not has_time_sources:
-                raw_variants = sorted(keyword_to_raw_variants.get(keyword, set()))
+        final_row_keyword: dict[tuple[str, str, str], str] = {}
+        for row_key in sorted(row_keys):
+            keyword, row_type, description = row_key
+            if row_to_era_script.get(row_key) and not row_to_era_tuples.get(row_key):
+                raw_variants = sorted(row_to_raw_variants.get(row_key, set()))
                 if raw_variants:
-                    final_keyword_map[keyword] = raw_variants[0]
-                    suppressed_keywords.add(keyword)
+                    final_row_keyword[row_key] = raw_variants[0]
                     continue
-            final_keyword_map[keyword] = keyword
+            final_row_keyword[row_key] = keyword
 
-        ordered_keywords = sorted(all_keywords, key=lambda kw: final_keyword_map[kw])
+        grouped_rows: dict[tuple[str, str], list[tuple[str, str, str]]] = defaultdict(list)
+        for row_key in row_keys:
+            keyword, _, description = row_key
+            grouped_rows[(final_row_keyword[row_key], description)].append(row_key)
+
+        merged_rows = []
+        for (final_keyword, description), grouped in grouped_rows.items():
+            sorted_group = sorted(
+                grouped,
+                key=lambda rk: type_priority.get(rk[1], len(type_priority) + 1000),
+            )
+            representative = sorted_group[0]
+            merged_type = representative[1]
+            merged_type_candidates = sorted({rk[1] for rk in grouped if rk[1]}, key=lambda t: type_priority.get(t, len(type_priority) + 1000))
+            merged_scores: list[str] = []
+            merged_part_scores: list[str] = []
+            merged_ref: set[str] = set()
+            merged_qref: set[str] = set()
+            merged_era_tuples: list[tuple[str, str, str]] = []
+            merged_year = ""
+            merged_era_script: set[str] = set()
+
+            for rk in grouped:
+                merged_scores.extend(row_to_scores.get(rk, []))
+                merged_part_scores.extend(row_to_part_scores.get(rk, []))
+                merged_ref.update(row_to_ref.get(rk, set()))
+                merged_qref.update(row_to_qref.get(rk, set()))
+                for era_tuple in row_to_era_tuples.get(rk, []):
+                    merge_era_tuples(merged_era_tuples, era_tuple)
+                merged_year = update_year(merged_year, row_to_years.get(rk, ""))
+                merged_era_script.update(row_to_era_script.get(rk, set()))
+
+            merged_rows.append(
+                (
+                    final_keyword,
+                    merged_type,
+                    description,
+                    merged_type_candidates,
+                    merged_scores,
+                    merged_part_scores,
+                    merged_ref,
+                    merged_qref,
+                    merged_era_tuples,
+                    merged_year,
+                    merged_era_script,
+                )
+            )
+
+        ordered_merged_rows = sorted(merged_rows, key=lambda row: (row[0], type_priority.get(row[1], len(type_priority) + 1000), row[2]))
         cur.execute(f"DELETE FROM {args.table}")
         insert_rows = []
-        for i, keyword in enumerate(ordered_keywords, start=1):
-            final_keyword = final_keyword_map[keyword]
-            descriptions = json.dumps(keyword_to_desc_items.get(keyword, []), ensure_ascii=False)
-            ref_id = json.dumps(sorted(keyword_to_ref.get(keyword, set()), key=int), ensure_ascii=False)
-            q_ref_id = json.dumps(sorted(keyword_to_qref.get(keyword, set()), key=int), ensure_ascii=False)
-            scores = json.dumps(keyword_to_scores.get(keyword, []), ensure_ascii=False)
-            types = json.dumps(keyword_to_types.get(keyword, []), ensure_ascii=False)
-            part_score = json.dumps(keyword_to_part_scores.get(keyword, []), ensure_ascii=False)
-            type_candidates = json.dumps(sorted(set(keyword_to_types.get(keyword, []))), ensure_ascii=False)
-            keytype = json.dumps(sorted(keyword_to_keytypes.get(keyword, set())), ensure_ascii=False)
-            era_tuples = keyword_to_era_tuples.get(keyword, [])
+        for i, merged_row in enumerate(ordered_merged_rows, start=1):
+            (
+                final_keyword,
+                row_type,
+                description,
+                merged_type_candidates,
+                merged_scores,
+                merged_part_scores,
+                merged_ref,
+                merged_qref,
+                merged_era_tuples,
+                merged_year,
+                merged_era_script,
+            ) = merged_row
+            descriptions = description
+            ref_id = json.dumps(sorted(merged_ref, key=int), ensure_ascii=False)
+            q_ref_id = json.dumps(sorted(merged_qref, key=int), ensure_ascii=False)
+            scores = json.dumps(merged_scores, ensure_ascii=False)
+            types = row_type
+            part_score = json.dumps(merged_part_scores, ensure_ascii=False)
+            type_candidates = json.dumps(merged_type_candidates, ensure_ascii=False)
+            normalized_row_type = normalize_keytype_value(row_type) if row_type else ""
+            keytype = json.dumps(([normalized_row_type] if normalized_row_type else []), ensure_ascii=False)
+            era_tuples = merged_era_tuples
             era = json.dumps([t[0] for t in era_tuples], ensure_ascii=False)
             sub_era = json.dumps([t[1] for t in era_tuples], ensure_ascii=False)
             det_era = json.dumps([t[2] for t in era_tuples], ensure_ascii=False)
-            years = keyword_to_years.get(keyword, "")
-            era_script_values = [] if keyword in suppressed_keywords else sorted(keyword_to_era_script.get(keyword, set()))
+            years = merged_year
+            era_script_values = sorted(merged_era_script)
             era_script = json.dumps(era_script_values, ensure_ascii=False)
             insert_rows.append(
                 (
