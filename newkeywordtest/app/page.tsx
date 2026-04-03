@@ -9,6 +9,8 @@ type Problem = {
   form: string;
   question: string;
   type: string;
+  timeline: string[];
+  statements: string[];
   passage: string[];
   passageEmphasize: string[];
   passageAnalyze: string[];
@@ -244,7 +246,121 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="space-y-1">
+          {problem.form === "보기형식" && problem.statements.length > 0 && (
+            <div className="mb-8 rounded-xl bg-stone-50 p-5">
+              <div className="space-y-2">
+                {problem.statements.map((statement, statementIndex) => {
+                  const analyzeKeywords = getDisplayKeywords(
+                    problem.optionAnalyze[statementIndex]
+                      ? [problem.optionAnalyze[statementIndex]]
+                      : [],
+                  );
+                  const resultText = (problem.optionResult[statementIndex] || "").trim();
+
+                  return (
+                    <div
+                      key={`${problem.id}-statement-${statementIndex}`}
+                      className="rounded-md bg-white px-3 py-2 text-sm text-stone-700"
+                    >
+                      <div className="leading-6">
+                        {renderHighlightedText(
+                          statement,
+                          problem.optionEmphasize[statementIndex]
+                            ? [problem.optionEmphasize[statementIndex]]
+                            : [],
+                          true,
+                        )}
+                      </div>
+                      {(analyzeKeywords.length > 0 || resultText) && (
+                        <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                          {analyzeKeywords.map((keyword, keywordIndex) => (
+                            <span
+                              key={`${problem.id}-sk-${statementIndex}-${keywordIndex}`}
+                              className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs text-stone-700"
+                            >
+                              {keyword}
+                            </span>
+                          ))}
+                          {analyzeKeywords.length > 0 && resultText && (
+                            <span
+                              aria-hidden="true"
+                              className="flex items-center px-1 text-xs text-stone-400"
+                            >
+                              →
+                            </span>
+                          )}
+                          {resultText && (
+                            <span className="rounded-md bg-sky-100 px-1.5 py-0.5 text-xs text-sky-800">
+                              {resultText}
+                            </span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          {problem.form === "연표형식" && problem.timeline.length > 0 && (
+            <div className="mb-8 rounded-xl bg-stone-50 p-5">
+              <div className="space-y-0">
+                {problem.timeline.map((item, itemIndex) => {
+                  const analyzeKeywords = getDisplayKeywords(
+                    problem.optionAnalyze[itemIndex]
+                      ? [problem.optionAnalyze[itemIndex]]
+                      : [],
+                  );
+                  const resultText = (problem.optionResult[itemIndex] || "").trim();
+
+                  return (
+                    <div
+                      key={`${problem.id}-timeline-${itemIndex}`}
+                      className="rounded-none bg-white px-2.5 py-1 text-sm text-stone-700"
+                    >
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <div className="leading-6">{item}</div>
+                        {(analyzeKeywords.length > 0 || resultText) && (
+                          <div className="flex flex-wrap items-center gap-1.5">
+                            {analyzeKeywords.map((keyword, keywordIndex) => (
+                              <span
+                                key={`${problem.id}-tk-${itemIndex}-${keywordIndex}`}
+                                className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs text-stone-700"
+                              >
+                                {keyword}
+                              </span>
+                            ))}
+                            {analyzeKeywords.length > 0 && resultText && (
+                              <span
+                                aria-hidden="true"
+                                className="flex items-center px-1 text-xs text-stone-400"
+                              >
+                                →
+                              </span>
+                            )}
+                            {resultText && (
+                              <span className="rounded-md bg-sky-100 px-1.5 py-0.5 text-xs text-sky-800">
+                                {resultText}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
+          <div
+            className={
+              problem.form === "연표형식" || problem.form === "보기형식"
+                ? "flex flex-wrap gap-x-4 gap-y-1"
+                : "space-y-1"
+            }
+          >
             {problem.options.map((option, optionIndex) => {
               const number = optionIndex + 1;
               const active = picked === number;
@@ -257,7 +373,9 @@ export default function Home() {
                   type="button"
                   onClick={() => setPicked(number)}
                   className={[
-                    'flex w-full items-start gap-1 rounded-lg px-0.5 py-1 text-left transition-colors',
+                    problem.form === "연표형식" || problem.form === "보기형식"
+                      ? 'flex items-start gap-1 rounded-lg px-0.5 py-1 text-left transition-colors'
+                      : 'flex w-full items-start gap-1 rounded-lg px-0.5 py-1 text-left transition-colors',
                     showCorrect
                       ? 'bg-emerald-50'
                       : showWrong
@@ -279,8 +397,10 @@ export default function Home() {
                       true,
                     )}
 
-                    {((problem.optionAnalyze[optionIndex] || "").trim().length > 0 ||
-                      (problem.optionResult[optionIndex] || "").trim().length > 0) && (
+                    {problem.form !== "연표형식" &&
+                      problem.form !== "보기형식" &&
+                      ((problem.optionAnalyze[optionIndex] || "").trim().length > 0 ||
+                        (problem.optionResult[optionIndex] || "").trim().length > 0) && (
                       <div className="mt-1 flex flex-wrap items-center gap-2">
                         {getDisplayKeywords(
                           problem.optionAnalyze[optionIndex]

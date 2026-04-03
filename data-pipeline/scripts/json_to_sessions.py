@@ -44,11 +44,19 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
         if "option_emphasize" not in columns:
             cur.execute("ALTER TABLE sessions ADD COLUMN option_emphasize TEXT")
             columns.add("option_emphasize")
+        if "timeline" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN timeline TEXT")
+            columns.add("timeline")
+        if "statements" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN statements TEXT")
+            columns.add("statements")
         required = {
             "id",
             "session",
             "number",
             "y_check",
+            "timeline",
+            "statements",
             "passage_emphasize",
             "passage_analyze",
             "passage_result",
@@ -76,6 +84,8 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 question TEXT,
                 type TEXT,
                 y_check TEXT NOT NULL DEFAULT '',
+                timeline TEXT,
+                statements TEXT,
                 passage TEXT,
                 passage_emphasize TEXT,
                 passage_analyze TEXT,
@@ -306,6 +316,8 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             question,
             type,
             y_check,
+            timeline,
+            statements,
             passage,
             passage_emphasize,
             passage_analyze,
@@ -319,7 +331,7 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             option_result_detail,
             answer,
             actual_answer
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             problem_id,
@@ -330,6 +342,8 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             row.get("question"),
             row.get("type"),
             y_check,
+            json.dumps(row.get("timeline", []), ensure_ascii=False),
+            json.dumps(row.get("statements", []), ensure_ascii=False),
             json.dumps(row.get("passage"), ensure_ascii=False),
             json.dumps(processed_passage_emphasize, ensure_ascii=False),
             json.dumps(processed_passage_left, ensure_ascii=False),

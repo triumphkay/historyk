@@ -9,6 +9,8 @@ type SessionRow = {
   form: string;
   question: string;
   type: string;
+  timeline: string | null;
+  statements: string | null;
   passage: string;
   passage_emphasize: string | null;
   passage_analyze: string;
@@ -52,7 +54,7 @@ export async function GET() {
 
     db.all(
       `
-      SELECT id, session, number, form, question, type, passage, passage_emphasize, passage_analyze, passage_result, options, analyze, option_emphasize, option_analyze, option_result, answer, actual_answer
+      SELECT id, session, number, form, question, type, timeline, statements, passage, passage_emphasize, passage_analyze, passage_result, options, analyze, option_emphasize, option_analyze, option_result, answer, actual_answer
       FROM sessions
       ORDER BY CAST(session AS INTEGER), number
       `,
@@ -73,6 +75,8 @@ export async function GET() {
           form: row.form,
           question: row.question,
           type: row.type,
+          timeline: parseJsonArray(row.timeline),
+          statements: parseJsonArray(row.statements),
           passage: parseJsonArray(row.passage),
           passageEmphasize: parseJsonArray(row.passage_emphasize),
           passageAnalyze: parseJsonArray(row.passage_analyze),
