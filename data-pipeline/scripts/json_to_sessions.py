@@ -35,14 +35,25 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
     if table_exists:
         cur.execute("PRAGMA table_info(sessions)")
         columns = {row[1] for row in cur.fetchall()}
+        if "actual_answer" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN actual_answer TEXT")
+            columns.add("actual_answer")
+        if "passage_emphasize" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN passage_emphasize TEXT")
+            columns.add("passage_emphasize")
+        if "option_emphasize" not in columns:
+            cur.execute("ALTER TABLE sessions ADD COLUMN option_emphasize TEXT")
+            columns.add("option_emphasize")
         required = {
             "id",
             "session",
             "number",
             "y_check",
+            "passage_emphasize",
             "passage_analyze",
             "passage_result",
             "passage_result_detail",
+            "option_emphasize",
             "option_analyze",
             "option_result",
             "option_result_detail",
@@ -53,8 +64,6 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 "Existing 'sessions' table is missing column(s): "
                 f"{missing}. Please migrate or remove the current database before re-running."
             )
-        if "actual_answer" not in columns:
-            cur.execute("ALTER TABLE sessions ADD COLUMN actual_answer TEXT")
     else:
         cur.execute(
             """
@@ -68,11 +77,13 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 type TEXT,
                 y_check TEXT NOT NULL DEFAULT '',
                 passage TEXT,
+                passage_emphasize TEXT,
                 passage_analyze TEXT,
                 passage_result TEXT,
                 passage_result_detail TEXT,
                 options TEXT,
                 analyze TEXT,
+                option_emphasize TEXT,
                 option_analyze TEXT,
                 option_result TEXT,
                 option_result_detail TEXT,
@@ -238,6 +249,18 @@ def process_analysis_entries(left_entries: list[str], right_entries: list[str]) 
     return result
 
 
+def process_emphasize_entries(left_entries: list[str]) -> list[str]:
+    result: list[str] = []
+    for left in left_entries:
+        value = left.strip()
+        match = _SQUARE_BRACKET_PATTERN.search(value)
+        if match:
+            result.append(value[: match.start()].strip())
+        else:
+            result.append(value)
+    return result
+
+
 def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_number: int) -> None:
     number = resolve_number(row.get("number"), fallback_number)
     session = derive_session(file_name)
@@ -268,6 +291,8 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
         raise ValueError(
             f"{file_name} 문제 {row.get('number')}의 analyze 좌/우 항목 수가 다릅니다."
         )
+    processed_passage_emphasize = process_emphasize_entries(passage_left)
+    processed_option_emphasize = process_emphasize_entries(option_left)
     processed_passage_left = process_analysis_entries(passage_left, passage_right)
     processed_option_left = process_analysis_entries(option_left, option_right)
     cur.execute(
@@ -282,17 +307,19 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             type,
             y_check,
             passage,
+            passage_emphasize,
             passage_analyze,
             passage_result,
             passage_result_detail,
             options,
             analyze,
+            option_emphasize,
             option_analyze,
             option_result,
             option_result_detail,
             answer,
             actual_answer
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         (
             problem_id,
@@ -304,11 +331,13 @@ def upsert_problem(cur: sqlite3.Cursor, file_name: str, row: dict, fallback_numb
             row.get("type"),
             y_check,
             json.dumps(row.get("passage"), ensure_ascii=False),
+            json.dumps(processed_passage_emphasize, ensure_ascii=False),
             json.dumps(processed_passage_left, ensure_ascii=False),
             json.dumps(passage_right, ensure_ascii=False),
             json.dumps(passage_detail, ensure_ascii=False),
             json.dumps(row.get("options"), ensure_ascii=False),
             json.dumps(analyze, ensure_ascii=False),
+            json.dumps(processed_option_emphasize, ensure_ascii=False),
             json.dumps(processed_option_left, ensure_ascii=False),
             json.dumps(option_right, ensure_ascii=False),
             json.dumps(option_detail, ensure_ascii=False),

@@ -1,204 +1,357 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 
-interface KeywordData {
+type Problem = {
   id: string;
-  keyword: string;
-  descriptions: string[];
-  types: string[];
+  session: string;
+  number: number;
+  form: string;
+  question: string;
+  type: string;
+  passage: string[];
+  passageEmphasize: string[];
+  passageAnalyze: string[];
+  passageResult: string[];
+  options: string[];
+  analyze: string[];
+  optionEmphasize: string[];
+  optionAnalyze: string[];
+  optionResult: string[];
+  answer: number;
+  actualAnswer: string[];
+};
+
+const CIRCLED_NUMBERS = ['①', '②', '③', '④', '⑤'];
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function buildHighlightTerms(rawTerms: string[]): string[] {
+  const parts = rawTerms
+    .flatMap((term) => [term, ...term.split(/[,\u00b7/]/g)])
+    .map((term) => term.trim())
+    .filter((term) => term.length >= 1);
+
+  return Array.from(new Set(parts)).sort((a, b) => b.length - a.length);
+}
+
+function renderHighlightedText(
+  text: string,
+  rawTerms: string[],
+  enabled: boolean,
+  firstOnly = false,
+  sharedSeen?: Set<string>,
+) {
+  if (!enabled) return text;
+  const terms = buildHighlightTerms(rawTerms).filter((term) => text.includes(term));
+  if (terms.length === 0) return text;
+
+  const pattern = new RegExp(`(${terms.map(escapeRegExp).join('|')})`, 'g');
+  const seen = sharedSeen ?? new Set<string>();
+  const pieces = text.split(pattern);
+
+  return pieces.map((piece, index) => {
+    const shouldHighlight = terms.includes(piece) && (!firstOnly || !seen.has(piece));
+    if (shouldHighlight) {
+      seen.add(piece);
+      return (
+        <mark
+          key={`${piece}-${index}`}
+          className="inline-block rounded bg-amber-200 py-0.5 leading-none"
+        >
+          {piece}
+        </mark>
+      );
+    }
+
+    return <Fragment key={`${piece}-${index}`}>{piece}</Fragment>;
+  });
+}
+
+function getDisplayKeywords(values: string[]): string[] {
+  return Array.from(
+    new Set(
+      values
+        .flatMap((value) => value.split(","))
+        .map((value) => value.trim().replace(/:[^:]+$/, ""))
+        .filter((value) => value.length > 0),
+    ),
+  );
 }
 
 export default function Home() {
-  const [keywords, setKeywords] = useState<KeywordData[]>([]);
-  const [filteredKeywords, setFilteredKeywords] = useState<KeywordData[]>([]);
-  const [allTypes, setAllTypes] = useState<string[]>([]);
-  const [selectedType, setSelectedType] = useState<string>('All');
+  const [problems, setProblems] = useState<Problem[]>([]);
+  const [selectedSession, setSelectedSession] = useState('57');
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
-  const [isReloading, setIsReloading] = useState(false);
 
-  const fetchData = (showLoading = true) => {
-    if (showLoading) {
-      setLoading(true);
-    }
-    fetch('/api/keywords')
+  useEffect(() => {
+    fetch('/api/problems')
       .then((res) => res.json())
       .then((data) => {
-        if (Array.isArray(data)) {
-            setKeywords(data);
-            setFilteredKeywords(data);
-            
-            // Extract unique types
-            const types = new Set<string>();
-            data.forEach((item: KeywordData) => {
-            if (Array.isArray(item.types)) {
-                item.types.forEach((t) => types.add(t));
-            }
-            });
-            setAllTypes(Array.from(types).sort());
-        }
+        setProblems(Array.isArray(data) ? data : []);
         setLoading(false);
-        setIsReloading(false);
       })
-      .catch((err) => {
-        console.error(err);
+      .catch(() => {
+        setProblems([]);
         setLoading(false);
-        setIsReloading(false);
       });
-  };
-
-  useEffect(() => {
-    fetchData();
   }, []);
 
+  const sessions = useMemo(
+    () =>
+      Array.from(new Set(problems.map((problem) => problem.session))).sort(
+        (a, b) => Number(a) - Number(b),
+      ),
+    [problems],
+  );
+
+  const sessionProblems = useMemo(
+    () => problems.filter((problem) => problem.session === selectedSession),
+    [problems, selectedSession],
+  );
+
+  const problem = sessionProblems[index];
+
   useEffect(() => {
-    if (selectedType === 'All') {
-      setFilteredKeywords(keywords);
-    } else {
-      setFilteredKeywords(keywords.filter((k) => k.types.includes(selectedType)));
-    }
-  }, [selectedType, keywords]);
+    setIndex(0);
+    setPicked(null);
+    setSubmitted(false);
+  }, [selectedSession]);
 
-  const toggleSelection = (id: string) => {
-    setSelectedIds(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(id)) {
-        newSet.delete(id);
-      } else {
-        newSet.add(id);
-      }
-      return newSet;
-    });
-  };
+  useEffect(() => {
+    setPicked(null);
+    setSubmitted(false);
+  }, [index]);
 
-  const toggleSelectAll = () => {
-    if (selectedIds.size === filteredKeywords.length) {
-      setSelectedIds(new Set());
-    } else {
-      setSelectedIds(new Set(filteredKeywords.map(k => k.id)));
-    }
-  };
+  if (loading) {
+    return <main className="min-h-screen p-8">Loading...</main>;
+  }
 
-  const handleReload = () => {
-    setSelectedIds(new Set()); // Clear selections on reload
-    setIsReloading(true);
-    fetchData(false); // Don't show full loading screen
-  };
+  if (!problem) {
+    return <main className="min-h-screen p-8">문제를 찾을 수 없습니다.</main>;
+  }
 
-  if (loading) return <div className="p-8 text-center text-gray-500">Loading keywords...</div>;
-
-  const allSelected = filteredKeywords.length > 0 && selectedIds.size === filteredKeywords.length;
-  const someSelected = selectedIds.size > 0 && selectedIds.size < filteredKeywords.length;
+  const isCorrect = submitted && picked === problem.answer;
+  const passageSeen = new Set<string>();
 
   return (
-    <main className="min-h-screen p-4 bg-gray-100 font-sans">
-      <div className="w-full">
-        <header className="mb-6 sticky top-0 bg-gray-100 py-4 z-10 flex flex-col sm:flex-row justify-between items-center border-b border-gray-300 gap-3">
-            <h1 className="text-2xl font-bold text-gray-800">
-              Korean History Keywords ({filteredKeywords.length})
-              {selectedIds.size > 0 && <span className="text-blue-600 ml-2">({selectedIds.size} selected)</span>}
-            </h1>
-            
-            <div className="flex items-center gap-3">
-              <button
-                onClick={handleReload}
-                disabled={isReloading}
-                className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 active:bg-blue-800 transition-colors shadow-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                <svg 
-                  className={`w-4 h-4 ${isReloading ? 'animate-spin' : ''}`} 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                </svg>
-                {isReloading ? 'Reloading...' : 'Reload'}
-              </button>
-              
-              <div className="flex items-center gap-2">
-                <label className="font-medium text-gray-700">Filter Type:</label>
-                <select 
-                    className="border border-gray-300 rounded px-3 py-2 bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                    value={selectedType}
-                    onChange={(e) => setSelectedType(e.target.value)}
-                >
-                    <option value="All">All Types</option>
-                    {allTypes.map((t) => (
-                    <option key={t} value={t}>{t}</option>
-                    ))}
-                </select>
-              </div>
-            </div>
-        </header>
+    <main className="min-h-screen bg-stone-100 text-stone-900">
+      <div className="mx-auto max-w-4xl p-6 md:p-10">
+        <div className="mb-6 flex items-center justify-between rounded-2xl border border-stone-300 bg-white p-5 shadow-sm">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIndex((value) => Math.max(0, value - 1))}
+              disabled={index === 0}
+              className="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              이전
+            </button>
 
-        <div className="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
-                <tr>
-                  <th className="px-4 py-3 text-center" style={{width: '50px'}}>
-                    <input 
-                      type="checkbox" 
-                      checked={allSelected}
-                      ref={input => {
-                        if (input) input.indeterminate = someSelected;
-                      }}
-                      onChange={toggleSelectAll}
-                      className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                    />
-                  </th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700" style={{width: '180px'}}>키워드</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700" style={{width: '180px'}}>타입</th>
-                  <th className="px-4 py-3 text-left text-sm font-semibold text-gray-700">설명</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-gray-200">
-                {filteredKeywords.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-4 py-3 text-center" style={{width: '50px'}}>
-                      <input 
-                        type="checkbox" 
-                        checked={selectedIds.has(item.id)}
-                        onChange={() => toggleSelection(item.id)}
-                        className="w-4 h-4 text-blue-600 rounded focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                      />
-                    </td>
-                    <td className="px-4 py-3 text-sm font-medium text-gray-900" style={{width: '180px'}}>
-                      <div>
-                        <div className="font-semibold">{item.keyword}</div>
-                        <div className="text-xs text-gray-500 mt-0.5">{item.id}</div>
+            <button
+              type="button"
+              onClick={() =>
+                setIndex((value) => Math.min(sessionProblems.length - 1, value + 1))
+              }
+              disabled={index >= sessionProblems.length - 1}
+              className="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              다음
+            </button>
+          </div>
+
+          <select
+            className="rounded-lg border border-stone-300 bg-white px-3 py-2"
+            value={selectedSession}
+            onChange={(e) => setSelectedSession(e.target.value)}
+          >
+            {sessions.map((session) => (
+              <option key={session} value={session}>
+                {session}회
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <section className="rounded-2xl border border-stone-300 bg-white p-6 shadow-sm">
+          <h2 className="mb-6 text-xl font-semibold leading-8">
+            {problem.number}. {problem.question}
+          </h2>
+
+          <div className="mb-8 rounded-xl bg-stone-50 p-5">
+            <div className="space-y-5">
+              {problem.passage.map((line, lineIndex) => {
+                const analyzeKeywords = getDisplayKeywords(
+                  problem.passageAnalyze[lineIndex]
+                    ? [problem.passageAnalyze[lineIndex]]
+                    : [],
+                );
+                const resultText = (problem.passageResult[lineIndex] || "").trim();
+
+                return (
+                  <div key={`${problem.id}-passage-block-${lineIndex}`} className="space-y-3">
+                    <div className="space-y-3 leading-7">
+                      {line.split("\n").map((segment, segmentIndex) => (
+                        <p key={`${problem.id}-p-${lineIndex}-${segmentIndex}`}>
+                          {renderHighlightedText(
+                            segment,
+                            problem.passageEmphasize[lineIndex]
+                              ? [problem.passageEmphasize[lineIndex]]
+                              : [],
+                            true,
+                            true,
+                            passageSeen,
+                          )}
+                        </p>
+                      ))}
+                    </div>
+
+                    {(analyzeKeywords.length > 0 || resultText) && (
+                      <div className="flex flex-wrap gap-2">
+                        {analyzeKeywords.map((keyword, keywordIndex) => (
+                          <span
+                            key={`${problem.id}-pk-${lineIndex}-${keywordIndex}`}
+                            className="rounded-md bg-amber-100 px-2 py-1 text-sm text-stone-700"
+                          >
+                            {keyword}
+                          </span>
+                        ))}
+                        {analyzeKeywords.length > 0 && resultText && (
+                          <span
+                            aria-hidden="true"
+                            className="flex items-center px-1 text-sm text-stone-400"
+                          >
+                            →
+                          </span>
+                        )}
+                        {resultText && (
+                          <span
+                            className="rounded-md bg-sky-100 px-2 py-1 text-sm text-sky-800"
+                          >
+                            {resultText}
+                          </span>
+                        )}
                       </div>
-                    </td>
-                    <td className="px-4 py-3" style={{width: '180px'}}>
-                      <div className="flex flex-wrap gap-1">
-                        {item.types.map((t, i) => (
-                          <span key={i} className="px-2 py-0.5 bg-blue-50 text-blue-700 text-xs font-semibold rounded-md border border-blue-100 whitespace-nowrap">
-                            {t}
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            {problem.options.map((option, optionIndex) => {
+              const number = optionIndex + 1;
+              const active = picked === number;
+              const showCorrect = submitted && number === problem.answer;
+              const showWrong = submitted && active && number !== problem.answer;
+
+              return (
+                <button
+                  key={`${problem.id}-o-${optionIndex}`}
+                  type="button"
+                  onClick={() => setPicked(number)}
+                  className={[
+                    'flex w-full items-start gap-1 rounded-lg px-0.5 py-1 text-left transition-colors',
+                    showCorrect
+                      ? 'bg-emerald-50'
+                      : showWrong
+                        ? 'bg-rose-50'
+                        : active
+                          ? 'bg-blue-50'
+                          : 'bg-transparent hover:bg-stone-50',
+                  ].join(' ')}
+                >
+                  <div className="pt-0.5 text-base font-semibold text-stone-600">
+                    {CIRCLED_NUMBERS[optionIndex] ?? `${number}.`}
+                  </div>
+                  <div className="leading-7">
+                    {renderHighlightedText(
+                      option,
+                      problem.optionEmphasize[optionIndex]
+                        ? [problem.optionEmphasize[optionIndex]]
+                        : [],
+                      true,
+                    )}
+
+                    {((problem.optionAnalyze[optionIndex] || "").trim().length > 0 ||
+                      (problem.optionResult[optionIndex] || "").trim().length > 0) && (
+                      <div className="mt-1 flex flex-wrap items-center gap-2">
+                        {getDisplayKeywords(
+                          problem.optionAnalyze[optionIndex]
+                            ? [problem.optionAnalyze[optionIndex]]
+                            : [],
+                        ).map((keyword, keywordIndex) => (
+                          <span
+                            key={`${problem.id}-ok-${optionIndex}-${keywordIndex}`}
+                            className="rounded-md bg-amber-100 px-2 py-1 text-xs text-stone-700"
+                          >
+                            {keyword}
+                          </span>
+                        ))}
+                        {(problem.optionAnalyze[optionIndex] || "").trim().length > 0 &&
+                          (problem.optionResult[optionIndex] || "").trim().length > 0 && (
+                            <span
+                              aria-hidden="true"
+                              className="flex items-center px-1 text-xs text-stone-400"
+                            >
+                              →
+                            </span>
+                          )}
+                        {((problem.optionResult[optionIndex] || "").trim().length > 0
+                          ? [problem.optionResult[optionIndex]]
+                          : []
+                        ).map((result, resultIndex) => (
+                          <span
+                            key={`${problem.id}-or-${optionIndex}-${resultIndex}`}
+                            className="rounded-md bg-sky-100 px-2 py-1 text-xs text-sky-800"
+                          >
+                            {result}
                           </span>
                         ))}
                       </div>
-                    </td>
-                    <td className="px-4 py-3">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.descriptions.length > 0 ? (
-                          item.descriptions.map((desc, i) => (
-                            <span key={i} className="px-2.5 py-1 bg-gray-100 text-gray-700 text-sm rounded-full border border-gray-200 hover:bg-gray-200 transition-colors">
-                              {desc}
-                            </span>
-                          ))
-                        ) : (
-                          <span className="text-gray-400 italic text-xs">No description available</span>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+                    )}
+                  </div>
+                </button>
+              );
+            })}
           </div>
-        </div>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => setSubmitted(true)}
+              disabled={picked === null}
+              className="rounded-lg bg-stone-900 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              정답 확인
+            </button>
+
+          </div>
+
+          {submitted && (
+            <div
+              className={[
+                'mt-6 rounded-xl border px-4 py-4',
+                isCorrect
+                  ? 'border-emerald-400 bg-emerald-50 text-emerald-900'
+                  : 'border-rose-400 bg-rose-50 text-rose-900',
+              ].join(' ')}
+            >
+              <div className="font-semibold">
+                {isCorrect ? '정답입니다.' : `오답입니다. 정답은 ${problem.answer}번입니다.`}
+              </div>
+              <div className="mt-2 text-sm text-stone-700">
+                선택한 보기: {picked ?? '-'}번
+              </div>
+            </div>
+          )}
+        </section>
       </div>
     </main>
   );
