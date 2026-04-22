@@ -197,7 +197,7 @@ export default function Home() {
 
                 return (
                   <div key={`${problem.id}-passage-block-${lineIndex}`} className="space-y-3">
-                    <div className="space-y-3 leading-7">
+                    <div className="space-y-1 leading-6">
                       {line.split("\n").map((segment, segmentIndex) => (
                         <p key={`${problem.id}-p-${lineIndex}-${segmentIndex}`}>
                           {renderHighlightedText(
