@@ -380,11 +380,13 @@ def rebuild_event_table(db_path: Path) -> None:
                     )
 
             correct_idx: int | None = None
-            try:
-                if answer is not None:
-                    correct_idx = int(answer)
-            except (ValueError, TypeError):
-                correct_idx = None
+            if answer is not None:
+                try:
+                    parsed_answer = int(answer)
+                    if 1 <= parsed_answer <= 5:
+                        correct_idx = parsed_answer
+                except (ValueError, TypeError):
+                    correct_idx = None
             fixed_length = len(option_items)
             for idx, (keyword_raw, detail_text) in enumerate(
                 zip(option_items, option_detail_items), start=1

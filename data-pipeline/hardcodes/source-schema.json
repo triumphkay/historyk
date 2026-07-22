@@ -76,7 +76,7 @@
         "statements": { "$ref": "#/$defs/stringArray" },
         "analyze": { "$ref": "#/$defs/stringArray" },
         "timeline": { "$ref": "#/$defs/stringArray" },
-        "answer": { "type": "integer", "minimum": 1 },
+        "answer": { "type": "integer", "minimum": 0, "maximum": 5 },
         "years": { "type": "boolean" },
         "actual-answer": {
           "type": "array",

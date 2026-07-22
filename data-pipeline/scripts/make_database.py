@@ -3,9 +3,10 @@
 Generate korean-history.db with the tables that are still in use.
 
 Pipeline order:
-1. sessions (json_to_sessions.py)
-2. newwords table creation (create_newwords_table.py)
-3. newwords population (populate_newwords.py)
+1. source JSON validation (json_valideate.py)
+2. sessions (json_to_sessions.py)
+3. newwords table creation (create_newwords_table.py)
+4. newwords population (populate_newwords.py)
 """
 
 from __future__ import annotations
@@ -49,10 +50,21 @@ def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
     scripts_dir = repo_root / "scripts"
 
+    validate_script = scripts_dir / "json_valideate.py"
     timeline_script = scripts_dir / "timeline_setting.py"
     session_script = scripts_dir / "json_to_sessions.py"
     newwords_script = scripts_dir / "create_newwords_table.py"
     populate_script = scripts_dir / "populate_newwords.py"
+
+    run_command(
+        "source JSON 스키마 검증",
+        [
+            sys.executable,
+            str(validate_script),
+            "--input",
+            str(args.input),
+        ],
+    )
 
     run_command(
         "연표 JSON 생성",

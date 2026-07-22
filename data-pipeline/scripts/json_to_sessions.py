@@ -34,7 +34,9 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
 
     if table_exists:
         cur.execute("PRAGMA table_info(sessions)")
-        columns = {row[1] for row in cur.fetchall()}
+        table_info = cur.fetchall()
+        columns = {row[1] for row in table_info}
+        column_types = {row[1]: str(row[2] or "").upper() for row in table_info}
         if "actual_answer" not in columns:
             cur.execute("ALTER TABLE sessions ADD COLUMN actual_answer TEXT")
             columns.add("actual_answer")
@@ -72,7 +74,11 @@ def ensure_sessions_schema(cur: sqlite3.Cursor) -> None:
                 "Existing 'sessions' table is missing column(s): "
                 f"{missing}. Please migrate or remove the current database before re-running."
             )
-    else:
+        if column_types.get("answer") and column_types["answer"] != "INTEGER":
+            cur.execute("DROP TABLE sessions")
+            table_exists = False
+
+    if not table_exists:
         cur.execute(
             """
             CREATE TABLE sessions (

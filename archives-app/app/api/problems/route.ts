@@ -34,6 +34,11 @@ function parseJsonArray(raw: string | null): string[] {
   }
 }
 
+function parseAnswer(raw: number | string): number {
+  const parsed = Number(raw);
+  return Number.isInteger(parsed) && parsed >= 0 && parsed <= 5 ? parsed : 0;
+}
+
 export async function GET() {
   const dbPath = path.resolve(
     process.cwd(),
@@ -86,7 +91,7 @@ export async function GET() {
           optionEmphasize: parseJsonArray(row.option_emphasize),
           optionAnalyze: parseJsonArray(row.option_analyze),
           optionResult: parseJsonArray(row.option_result),
-          answer: row.answer,
+          answer: parseAnswer(row.answer),
           actualAnswer: parseJsonArray(row.actual_answer),
         }));
 

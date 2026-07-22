@@ -13,6 +13,16 @@ from pathlib import Path
 ALLOWED_FORMS = {"지문형식", "이미지형식", "보기형식", "연표형식", "순서형식"}
 LABEL_ONLY_RE = re.compile(r"^\([가-힣]\)$|^㉠$|^㉡$|^㉢$|^㉣$|^㉤$")
 ANALYZE_RE = re.compile(r"^(?P<left>.*?)\s*-\s*(?P<right>.+?)\s*$")
+BRACKET_TEXT_RE = re.compile(r"\[[^\]]*\]")
+
+
+def extract_unbracketed_terms(analyze_text: str) -> list[str]:
+    match = ANALYZE_RE.match(analyze_text.strip())
+    if not match:
+        return []
+
+    left_text = BRACKET_TEXT_RE.sub("", match.group("left"))
+    return [term.strip() for term in left_text.split(",") if term.strip()]
 
 
 def load_schema_rules(base_dir: Path) -> tuple[set[str], set[str]]:
@@ -50,6 +60,10 @@ def validate_file(path: Path, allowed_types: set[str], allowed_type_patterns: se
         for key in ("number", "form", "score", "question", "type", "passage", "passage-analyze", "answer"):
             if key not in item:
                 errors.append(f"{path.name}:{idx}: missing required field '{key}'")
+
+        answer = item.get("answer")
+        if not (isinstance(answer, int) and 0 <= answer <= 5):
+            errors.append(f"{path.name}:{idx}: 'answer' must be an integer from 0 to 5")
 
         form = item.get("form")
         if form not in ALLOWED_FORMS:
@@ -113,6 +127,18 @@ def validate_file(path: Path, allowed_types: set[str], allowed_type_patterns: se
         if form == "연표형식" and isinstance(item.get("timeline"), list):
             if len(item["timeline"]) != 11:
                 errors.append(f"{path.name}:{idx}: form '연표형식' requires timeline length 11")
+
+        passage_text = "\n".join(str(value) for value in item.get("passage", []) if value is not None)
+        passage_analyze = item.get("passage-analyze", [])
+        if isinstance(passage_analyze, list):
+            for item_idx, value in enumerate(passage_analyze, start=1):
+                if value in ("", "-", None):
+                    continue
+                for term in extract_unbracketed_terms(str(value)):
+                    if term not in passage_text:
+                        errors.append(
+                            f"{path.name}:{idx}:passage-analyze[{item_idx}]: term '{term}' not found in passage"
+                        )
 
         for field in ("passage-analyze", "analyze"):
             arr = item.get(field, [])

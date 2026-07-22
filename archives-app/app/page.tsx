@@ -119,16 +119,10 @@ export default function Home() {
 
   const problem = sessionProblems[index];
 
-  useEffect(() => {
-    setIndex(0);
+  const resetAnswerState = () => {
     setPicked(null);
     setSubmitted(false);
-  }, [selectedSession]);
-
-  useEffect(() => {
-    setPicked(null);
-    setSubmitted(false);
-  }, [index]);
+  };
 
   if (loading) {
     return <main className="min-h-screen p-8">Loading...</main>;
@@ -138,7 +132,8 @@ export default function Home() {
     return <main className="min-h-screen p-8">문제를 찾을 수 없습니다.</main>;
   }
 
-  const isCorrect = submitted && picked === problem.answer;
+  const hasAnswer = problem.answer !== 0;
+  const isCorrect = submitted && hasAnswer && picked === problem.answer;
   const passageSeen = new Set<string>();
 
   return (
@@ -148,7 +143,10 @@ export default function Home() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setIndex((value) => Math.max(0, value - 1))}
+              onClick={() => {
+                setIndex((value) => Math.max(0, value - 1));
+                resetAnswerState();
+              }}
               disabled={index === 0}
               className="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -157,9 +155,10 @@ export default function Home() {
 
             <button
               type="button"
-              onClick={() =>
-                setIndex((value) => Math.min(sessionProblems.length - 1, value + 1))
-              }
+              onClick={() => {
+                setIndex((value) => Math.min(sessionProblems.length - 1, value + 1));
+                resetAnswerState();
+              }}
               disabled={index >= sessionProblems.length - 1}
               className="rounded-lg border border-stone-300 bg-white px-3 py-2 disabled:cursor-not-allowed disabled:opacity-40"
             >
@@ -170,7 +169,11 @@ export default function Home() {
           <select
             className="rounded-lg border border-stone-300 bg-white px-3 py-2"
             value={selectedSession}
-            onChange={(e) => setSelectedSession(e.target.value)}
+            onChange={(e) => {
+              setSelectedSession(e.target.value);
+              setIndex(0);
+              resetAnswerState();
+            }}
           >
             {sessions.map((session) => (
               <option key={session} value={session}>
@@ -364,8 +367,8 @@ export default function Home() {
             {problem.options.map((option, optionIndex) => {
               const number = optionIndex + 1;
               const active = picked === number;
-              const showCorrect = submitted && number === problem.answer;
-              const showWrong = submitted && active && number !== problem.answer;
+              const showCorrect = submitted && hasAnswer && number === problem.answer;
+              const showWrong = submitted && active && (!hasAnswer || number !== problem.answer);
 
               return (
                 <button
@@ -464,7 +467,11 @@ export default function Home() {
               ].join(' ')}
             >
               <div className="font-semibold">
-                {isCorrect ? '정답입니다.' : `오답입니다. 정답은 ${problem.answer}번입니다.`}
+                {hasAnswer
+                  ? isCorrect
+                    ? '정답입니다.'
+                    : `오답입니다. 정답은 ${problem.answer}번입니다.`
+                  : '정답 번호가 지정되지 않은 문제입니다.'}
               </div>
               <div className="mt-2 text-sm text-stone-700">
                 선택한 보기: {picked ?? '-'}번

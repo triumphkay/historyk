@@ -470,6 +470,15 @@ def main():
 
         return final_keyword, script_to_add, extra_sub_era, parsed_tuple
 
+    def parse_answer_index(answer_val):
+        if answer_val is None:
+            return None
+        try:
+            parsed = int(answer_val)
+        except (TypeError, ValueError):
+            return None
+        return parsed if 1 <= parsed <= 5 else None
+
     def process_result_set(row_id, row_type, row_y_check, result_json, analyze_json, detail_json, answer_val=None, is_option=False):
         if not result_json:
             return
@@ -485,12 +494,7 @@ def main():
         count = len(results)
         
         # Parse answer if needed
-        parsed_answer = None
-        if is_option and answer_val is not None:
-            try:
-                parsed_answer = int(answer_val)
-            except (ValueError, TypeError):
-                pass
+        parsed_answer = parse_answer_index(answer_val) if is_option else None
         
         for i in range(count):
             raw_keyword_str = results[i]

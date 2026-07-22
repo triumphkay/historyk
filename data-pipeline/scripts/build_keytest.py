@@ -201,10 +201,14 @@ def main() -> None:
             o_analyze_raw,
             o_detail_raw,
         ) in rows:
-            try:
-                parsed_answer = int(answer_raw) if answer_raw is not None else None
-            except (TypeError, ValueError):
-                parsed_answer = None
+            parsed_answer = None
+            if answer_raw is not None:
+                try:
+                    parsed_value = int(answer_raw)
+                    if 1 <= parsed_value <= 5:
+                        parsed_answer = parsed_value
+                except (TypeError, ValueError):
+                    parsed_answer = None
 
             actual_answer_numbers: set[int] = set()
             try:

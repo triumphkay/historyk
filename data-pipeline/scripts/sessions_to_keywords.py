@@ -234,6 +234,15 @@ def rebuild_keywords(db_path: Path) -> None:
         keywords: Dict[str, dict] = {}
         next_id_counter = 1
 
+        def parse_answer_index(answer_value) -> int | None:
+            if answer_value is None:
+                return None
+            try:
+                parsed = int(answer_value)
+            except (ValueError, TypeError):
+                return None
+            return parsed if 1 <= parsed <= 5 else None
+
         for row in sessions:
             session_id = row[0]
             passage_result = parse_array(row[1], session_id, "passage_result")
@@ -241,6 +250,7 @@ def rebuild_keywords(db_path: Path) -> None:
             passage_analyze = parse_array(row[3], session_id, "passage_analyze")
             option_analyze = parse_array(row[4], session_id, "option_analyze")
             answer = row[5]
+            answer_index = parse_answer_index(answer)
             session_type = row[6].strip() if isinstance(row[6], str) else str(row[6]).strip() if row[6] is not None else ""
 
             if len(passage_result) != len(passage_analyze):
@@ -271,12 +281,8 @@ def rebuild_keywords(db_path: Path) -> None:
                     keyword = apply_times_suffix(keyword_raw, session_type, config, session_id)
                     keyword, age_value = apply_age_rule(keyword, config, session_id, session_type)
                     score_val = 1
-                    if opt_len == 5:
-                        try:
-                            if answer is not None and (idx + 1) == int(answer):
-                                score_val = 2
-                        except (ValueError, TypeError):
-                            score_val = 1
+                    if opt_len == 5 and answer_index is not None and (idx + 1) == answer_index:
+                        score_val = 2
                     process_keyword(
                         keywords,
                         keyword,
