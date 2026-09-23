@@ -211,6 +211,9 @@ def strip_leading_marker(text: str) -> str:
     return cleaned
 
 
+_ANSWER_SEP_PATTERN = re.compile(r"-\s")
+
+
 def split_dash_entries(
     entries,
 ) -> tuple[list[str], list[str], list[str], list[list[str]]]:
@@ -223,8 +226,11 @@ def split_dash_entries(
     for entry in entries:
         if isinstance(entry, str):
             normalized = strip_leading_marker(entry)
-            if "-" in normalized:
-                left, right = normalized.split("-", 1)
+            # 힌트/정답 구분자는 "-" 뒤에 공백이 오는 경우만 인정한다.
+            # ("서울-부산"처럼 힌트 텍스트 안에 붙어 있는 하이픈과 구분하기 위함)
+            sep_match = _ANSWER_SEP_PATTERN.search(normalized)
+            if sep_match:
+                left, right = normalized[: sep_match.start()], normalized[sep_match.end() :]
                 left_parts.append(left.strip())
                 cleaned_right = right.strip()
                 segments = extract_parenthetical_segments(cleaned_right)
@@ -255,7 +261,13 @@ def process_analysis_entries(left_entries: list[str], right_entries: list[str]) 
         match = _SQUARE_BRACKET_PATTERN.search(value)
         if match:
             content = match.group(1).strip()
-            result.append(content if content else "")
+            if not content:
+                result.append("")
+                continue
+            # 대괄호 안의 "A > B"는 A를 보면 B가 생각나고 B가 실마리로 이어지는
+            # 순차적 연결 표기이므로, 그 순서 정보(">")를 그대로 보존해 둔다
+            # (콤마로 뭉개면 "A, B"가 병렬 관계로 오해되어 순서가 사라진다).
+            result.append(content)
             continue
         keyword = right_entries[idx].strip() if idx < len(right_entries) else ""
         if value.replace(" ", "") == keyword.replace(" ", ""):

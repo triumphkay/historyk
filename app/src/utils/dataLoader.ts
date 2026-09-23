@@ -1,5 +1,5 @@
 import keywordTypes from "../../assets/keyword-types.json";
-import newWordsData from "../../assets/data.json";
+import newWordsData from "../../assets/data.core.json";
 import { TypeDetail } from "../types/TypeDetail";
 import { NewWord } from "../types/NewWord";
 

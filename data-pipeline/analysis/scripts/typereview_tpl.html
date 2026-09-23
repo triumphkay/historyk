@@ -1,0 +1,95 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>타입 검토</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1d1d1f;--mute:#777;--line:#e4e2dc;--ok:#1f7a4d;--okbg:#e6f4ec;--acc:#2b59c3;--accbg:#e8eefb;--warn:#a15c00;--warnbg:#fdf1de;--hl:#fff3b0}
+@media (prefers-color-scheme:dark){:root{--bg:#161616;--card:#222;--ink:#eee;--mute:#999;--line:#333;--ok:#6fd39d;--okbg:#1d3528;--acc:#8ab0ff;--accbg:#1f2a44;--warn:#f0b35a;--warnbg:#3a2a12;--hl:#5a4d10}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+header b{margin-right:auto}
+button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:var(--acc)}button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.bar{height:4px;background:var(--line)}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.wrap{display:grid;grid-template-columns:230px 1fr;gap:16px;max-width:1150px;margin:0 auto;padding:16px}
+nav{position:sticky;top:70px;align-self:start;max-height:calc(100vh - 90px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+nav div{padding:5px 8px;border-radius:6px;cursor:pointer;display:flex;gap:6px;font-size:13px}
+nav div.cur{background:var(--accbg)}nav div .d{margin-left:auto;font-size:11px;color:var(--mute)}nav div.done .d{color:var(--ok)}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.meta{color:var(--mute);font-size:13px}.kw{font-size:26px;font-weight:700;margin:4px 0 8px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:14px;margin-bottom:12px}.facts span{color:var(--mute)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:6px 10px;font-size:13px;margin-bottom:10px}
+h3{font-size:13px;color:var(--mute);margin:16px 0 6px;font-weight:600}
+.grp{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:6px}.grp em{font-style:normal;width:36px;color:var(--mute);font-size:12px}
+.grp button{font-size:14px;padding:4px 10px;position:relative}
+.grp button.sug:not(.on){border-color:var(--acc);border-style:dashed}
+.prev{background:var(--accbg);border-radius:8px;padding:8px 12px;margin-top:10px;font-size:14px}.prev b{font-size:15px}
+.ctx{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:13.5px}
+.ctx .h{font-weight:600;margin-bottom:4px}.ctx .h small{color:var(--mute);font-weight:400;margin-left:6px}
+.ctx p{margin:2px 0;color:var(--mute)}.ctx ol{margin:6px 0 0;padding-left:0;list-style:none}.ctx li{padding:2px 6px;border-radius:5px}
+.ctx li.me{background:var(--hl);color:var(--ink)}.ctx li.ans{font-weight:600}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.row .flag.on{background:var(--warn);border-color:var(--warn)}
+textarea{width:100%;margin-top:8px;font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:6px 8px;min-height:40px;resize:vertical}
+.nav2{display:flex;justify-content:space-between;margin-top:14px}.kb{color:var(--mute);font-size:12px}
+@media (max-width:760px){.wrap{grid-template-columns:1fr;padding:12px}nav{position:static;max-height:180px}}
+</style></head><body>
+<header><b>타입 검토 <span id="cnt"></span></b>
+<button id="only">안 한 것만: 끔</button><button id="dl">CSV 저장</button></header>
+<div class="bar"><i id="bar"></i></div>
+<div class="wrap"><nav id="nav"></nav><main id="m"></main></div>
+<script>
+const R=__ROWS__,T=__TYPES__;
+const KEY="tr_"+R.map(r=>r.k).join("|").split("").reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7);
+let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+R.forEach(r=>{const s=st[r.k]||{};r.t=s.t||"";r.m=s.m||"";r.f=!!s.f});
+let cur=0,only=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const done=r=>!!(r.t||r.f);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(Object.fromEntries(R.map(r=>[r.k,{t:r.t,m:r.m,f:r.f}]))))}catch(e){}};
+function mk(s,h){if(!h)return esc(s);const i=s.indexOf(h);return i<0?esc(s):esc(s.slice(0,i))+"<mark>"+esc(h)+"</mark>"+esc(s.slice(i+h.length))}
+function nav(){const n=document.getElementById("nav");n.innerHTML="";
+ R.forEach((r,i)=>{if(only&&done(r)&&i!==cur)return;const d=document.createElement("div");
+  d.className=(i===cur?"cur ":"")+(done(r)?"done":"");d.innerHTML=`${esc(r.k)}<span class="d">${r.f?"점검":r.t?esc(r.t):"·"}</span>`;
+  d.onclick=()=>{cur=i;show()};n.appendChild(d)});
+ const k=R.filter(done).length;document.getElementById("cnt").textContent=`· ${k}/${R.length}`;
+ document.getElementById("bar").style.width=(k*100/R.length)+"%";
+ const c=n.querySelector(".cur");if(c)c.scrollIntoView({block:"nearest"})}
+function show(){const r=R[cur],m=document.getElementById("m");
+ const pick=r.t||r.sug;
+ let h=`<div class="c"><div class="meta">${cur+1} / ${R.length} · ${esc(r.gu)} · 매핑 ID ${esc(r.map)}</div>
+ <div class="kw">${esc(r.k)}</div>
+ <div class="facts"><span>요구조건</span><div>${esc(r.req)}${r.sub&&r.sub!=="-"?" > "+esc(r.sub):""}</div><span>정답</span><div><b>${esc(r.a)}</b></div></div>
+ ${r.sug?`<div class="note">후보: <b>${esc(r.sug)}</b>${r.note?" — "+esc(r.note):""} <small>(점선 테두리. 틀릴 수 있음)</small></div>`:""}
+ <h3>타입 고르기</h3>`;
+ T.forEach(([g,ts])=>{h+=`<div class="grp"><em>${esc(g)}</em>`+ts.map(t=>`<button data-t="${esc(t)}" class="${r.t===t?"on":""} ${r.sug===t?"sug":""}">${esc(t.includes(">")?t.split(">")[1]:t)}</button>`).join("")+`</div>`});
+ h+=`<div class="prev" id="pv"></div>
+ <div class="row"><button class="flag ${r.f?"on":""}" id="fl">키워드 점검 필요</button>${r.sug&&!r.t?`<button id="acc">후보 그대로 (Enter)</button>`:""}<button id="clr">지우기</button></div>
+ <textarea id="memo" placeholder="메모 (키워드를 바꿔야 한다면 여기에)">${esc(r.m)}</textarea>
+ <h3>나온 문항</h3>`;
+ r.ctx.forEach(c=>{h+=`<div class="ctx"><div class="h">${esc(c.id)}<small>힌트: ${esc(c.hint||"-")}</small></div><div>${esc(c.q)}</div>`;
+  h+=(c.p||[]).map(p=>`<p>${c.on===0?mk(String(p),c.hint):esc(p)}</p>`).join("");
+  h+=`<ol>`+(c.o||[]).map((o,i)=>`<li class="${c.on===i+1?"me":""} ${c.ans===i+1?"ans":""}">${"①②③④⑤"[i]} ${esc(o)}${c.ans===i+1?" ✓":""}</li>`).join("")+`</ol></div>`});
+ h+=`<div class="nav2"><button id="pr">← 이전</button><span class="kb">← → 이동 · Enter 후보 채택</span><button id="nx">다음 →</button></div></div>`;
+ m.innerHTML=h;
+ const pv=t=>{document.getElementById("pv").innerHTML=t?`<b>${esc(t)}</b> 이면 질문: 「${esc(r.k)}」 <b>${esc(r.qs[t]||"")}</b>`:"타입을 고르면 문제 질문이 어떻게 나오는지 여기 보입니다"};
+ pv(pick);
+ m.querySelectorAll(".grp button").forEach(b=>{b.onclick=()=>{r.t=r.t===b.dataset.t?"":b.dataset.t;save();show();nav()};
+  b.onmouseenter=()=>pv(b.dataset.t);b.onmouseleave=()=>pv(r.t||r.sug)});
+ document.getElementById("fl").onclick=()=>{r.f=!r.f;save();show();nav()};
+ document.getElementById("clr").onclick=()=>{r.t="";r.f=false;save();show();nav()};
+ const a=document.getElementById("acc");if(a)a.onclick=()=>{r.t=r.sug;save();go(1)};
+ document.getElementById("memo").oninput=e=>{r.m=e.target.value;save()};
+ document.getElementById("pr").onclick=()=>go(-1);document.getElementById("nx").onclick=()=>go(1);
+ nav();window.scrollTo({top:0})}
+function go(d){let i=cur;for(let n=0;n<R.length;n++){i=(i+d+R.length)%R.length;if(!only||!done(R[i]))break}cur=i;show()}
+document.addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;
+ if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);
+ else if(e.key==="Enter"){const r=R[cur];if(r.sug&&!r.t){r.t=r.sug;save();go(1)}}});
+document.getElementById("only").onclick=e=>{only=!only;e.target.textContent="안 한 것만: "+(only?"켬":"끔");e.target.classList.toggle("on",only);nav()};
+document.getElementById("dl").onclick=()=>{const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
+ const L=[["고유 키워드","타입","점검","메모","구분","요구조건","정답","매핑 ID"].map(q).join(",")];
+ R.forEach(r=>L.push([r.k,r.t,r.f?"점검":"",r.m,r.gu,r.req,r.a,r.map].map(q).join(",")));
+ const b=new Blob(["﻿"+L.join("\n")],{type:"text/csv"});const u=URL.createObjectURL(b);
+ const x=document.createElement("a");x.href=u;x.download="TYPE_REVIEW_checked.csv";x.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+show();
+</script></body></html>

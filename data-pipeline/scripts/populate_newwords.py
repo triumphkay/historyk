@@ -440,6 +440,20 @@ def main():
         # If no match found, append
         existing_tuples.append(new_tuple)
 
+    # "고려 고종 1232년"처럼 동일 실체 이름 뒤에 연도가 붙어 있으면, 그 연도를
+    # 별도 필드(years)로 분리하고 키워드 자체는 "고려 고종"으로 통합한다.
+    _YEAR_SUFFIX_PATTERN = re.compile(
+        r"^(.*\S)\s+(\d{1,4}년(?:\s\d{1,2}월)?(?:\s\d{1,2}일)?)$"
+    )
+
+    def strip_type_tag(text):
+        # 힌트 텍스트에 "주자감:기구"처럼 타입 태그가 붙어 있으면 떼어낸다.
+        if ":" in text:
+            base, _, tag = text.rpartition(":")
+            if base and tag in type_order:
+                return base
+        return text
+
     def normalize_keyword(raw_keyword, row_type):
         final_keyword = raw_keyword
         script_to_add = None
@@ -453,9 +467,28 @@ def main():
                     break
 
         if not final_keyword:
-            return None, None, None, None
+            return None, None, None, None, None, None
 
         final_keyword = final_keyword.replace("_", " ")
+
+        # "향약:제도"처럼 원문에 "키워드:타입" 형태로 타입이 붙어 있으면,
+        # 태그를 떼어내 entry.types로 옮기고 키워드는 "향약"으로 통합한다
+        # (그렇지 않으면 "향약"과 "향약:제도"가 서로 다른 키워드로 쪼개짐).
+        tag_type = None
+        if ":" in final_keyword:
+            base, _, tag = final_keyword.rpartition(":")
+            if base and tag in type_order:
+                final_keyword = base
+                tag_type = tag
+
+        year_suffix = None
+        year_match = _YEAR_SUFFIX_PATTERN.match(final_keyword)
+        if year_match:
+            base, year_part = year_match.group(1).strip(), year_match.group(2).strip()
+            if base:
+                final_keyword = base
+                year_suffix = year_part
+
         final_keyword_clean = final_keyword
 
         parsed_kw, kw_info = parse_era(final_keyword_clean, age_list, key_age_map, SUB_ERAS)
@@ -468,7 +501,7 @@ def main():
                 final_keyword = f"{p_era} {p_det}"
                 extra_sub_era = p_sub
 
-        return final_keyword, script_to_add, extra_sub_era, parsed_tuple
+        return final_keyword, script_to_add, extra_sub_era, parsed_tuple, year_suffix, tag_type
 
     def parse_answer_index(answer_val):
         if answer_val is None:
@@ -506,26 +539,41 @@ def main():
             
             for raw_keyword in raw_keywords:
                 # 1. Keyword Processing
-                final_keyword, script_to_add, extra_sub_era, parsed_tuple = normalize_keyword(raw_keyword, row_type)
+                final_keyword, script_to_add, extra_sub_era, parsed_tuple, year_suffix, tag_type = normalize_keyword(raw_keyword, row_type)
                 if not final_keyword:
                     continue
 
                 entry = get_or_create_entry(final_keyword)
-                
+
                 if script_to_add:
                     entry.era_script.add(script_to_add)
-                
+
+                if tag_type:
+                    entry.types.add(tag_type)
+
                 if extra_sub_era:
                     # Add as tuple with the extracted sub_era using merge logic
                     if parsed_tuple:
                         p_era, _, p_det = parsed_tuple
                         merge_era_tuples(entry.era_tuples, (p_era, extra_sub_era, p_det))
-                
+
                 # 2. Descriptions
+                desc_parts = []
                 if i < len(analyzes) and analyzes[i]:
-                    desc_parts = [p.strip().replace("_", " ") for p in analyzes[i].split(",") if p.strip()]
+                    desc_parts = [strip_type_tag(p.strip().replace("_", " ")) for p in analyzes[i].split(",") if p.strip()]
+                    desc_parts = [p for p in desc_parts if p]
                     entry.descriptions.update(desc_parts)
-                
+
+                # 연도는 "고려 고종" 같은 인물/시대가 아니라, 그 순간 실제로 벌어진
+                # 사건(힌트 키워드, 예: "강화도 천도") 쪽에 붙여야 의미가 있다.
+                if year_suffix:
+                    if desc_parts:
+                        for desc_part in desc_parts:
+                            desc_entry = get_or_create_entry(desc_part)
+                            update_years(desc_entry, year_suffix, row_id, desc_part)
+                    else:
+                        update_years(entry, year_suffix, row_id, final_keyword)
+
                 # 3. ref_id / q_ref_id
                 if is_option:
                     entry.ref_id.add(row_id)
@@ -616,17 +664,21 @@ def main():
             if not analyze_str:
                 continue
             for raw_keyword in extract_analyze_keyword_parts(analyze_str):
-                final_keyword, script_to_add, extra_sub_era, parsed_tuple = normalize_keyword(raw_keyword, row_type)
+                final_keyword, script_to_add, extra_sub_era, parsed_tuple, year_suffix, tag_type = normalize_keyword(raw_keyword, row_type)
                 if not final_keyword:
                     continue
 
                 entry = get_or_create_entry(final_keyword)
                 if script_to_add:
                     entry.era_script.add(script_to_add)
+                if tag_type:
+                    entry.types.add(tag_type)
                 if extra_sub_era:
                     if parsed_tuple:
                         p_era, _, p_det = parsed_tuple
                         merge_era_tuples(entry.era_tuples, (p_era, extra_sub_era, p_det))
+                if year_suffix:
+                    update_years(entry, year_suffix, row_id, final_keyword)
 
                 if is_option:
                     entry.ref_id.add(row_id)
@@ -733,9 +785,12 @@ def main():
     all_description_keywords = set()
     for entry in list(newwords_cache.values()):
         for desc in entry.descriptions:
-            clean_desc = desc.strip().replace("_", " ")
-            if clean_desc:
-                all_description_keywords.add(clean_desc)
+            # 방어적 처리: "A > B" 형태로 뭉친 인과관계 표기가 남아있으면
+            # 하나의 가짜 키워드로 승격시키지 말고 A, B로 분리한다.
+            for piece in re.split(r"\s*>\s*", desc):
+                clean_desc = strip_type_tag(piece.strip().replace("_", " "))
+                if clean_desc:
+                    all_description_keywords.add(clean_desc)
     for desc_keyword in sorted(all_description_keywords):
         get_or_create_entry(desc_keyword)
 
