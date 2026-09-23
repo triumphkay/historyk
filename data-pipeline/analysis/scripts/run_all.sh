@@ -32,3 +32,4 @@ python3 exclude.py                               # 학습제외 표시
 python3 tier.py                                  # 학습등급(필수/참고) 표시
 python3 distpool.py                              # 오답 풀 굳히기 -> analysis/distractors.json
 python3 build_db.py                              # 카드·문제 DB -> output/historyk.db
+python3 order.py                                 # 학습 순서 -> cards.study_order

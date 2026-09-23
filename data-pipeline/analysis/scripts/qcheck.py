@@ -16,11 +16,15 @@ for c in Q.study:
     if len(ds) < 4 and c["정답"] not in Q.PREHIST: short.append((c, ds))   # 선사는 4지선다가 정상
     if Y is None: noyear.append(c); continue
     if c["정답"] in Q.PREHIST: continue
+    # 왕·나라·시대를 묻는 문제는 먼 왕/나라가 보기로 나오는 것이 정상(그게 곧 문제다).
+    # 신분·종교도 연도가 뜻이 없다 — distpool.flags() 와 같은 기준.
+    if Q.kind(c["정답"], c["요구조건"]) in ("왕", "나라·시대", "정부") \
+       or c["요구조건"] in ("신분/사회", "종교/사상"): continue
     lim = 400 if Y < 1850 else 60
     # 출제자가 고른 기출 보기는 판정에서 뺀다
     bad = [d for d, s_ in zip(ds, ss) if s_ != "기출" and Q.year_of(d) is not None and abs(Q.year_of(d) - Y) > lim]
     if bad: far.append((c, bad))
-N = len(Q.cards)
+N = len(Q.study)
 print(f"카드 {N}장")
 print(f"  보기 출처          {dict(src)}")
 print(f"  보기 4개 미만       {len(short):4d}장 ({len(short)*100//N}%)")

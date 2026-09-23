@@ -36,6 +36,9 @@ def clash(a, b):
 
 _all = list(csv.DictReader(open(f"{B}/sources/original/all.csv", encoding="utf-8-sig")))
 _allw = list(csv.DictReader(open(f"{B}/sources/original/all_wrong.csv", encoding="utf-8-sig")))
+# 보기로 쓰면 안 되는 이름 (실재하지 않거나 주제를 적어 둔 말) — analysis/ban_options.json
+_bp = f"{B}/analysis/ban_options.json"
+BAN = {x["이름"] for x in json.load(open(_bp, encoding="utf-8"))} if os.path.exists(_bp) else set()
 live = lambda r: not r.get("학습제외")          # 학습제외 카드는 문제로 내지 않는다 (보기 풀에도 안 쓴다)
 cards = [r for r in _all if live(r)]
 wrong = [r for r in _allw if live(r)]
@@ -93,6 +96,10 @@ SAME = [{"조선 고종", "대한제국 고종"}, {"노비", "천민"}, {"왜구
 def same_group(a, b):
     return any(a in g and b in g for g in SAME)
 PREHIST = {"구석기", "신석기", "청동기", "철기"}
+# 우리 연표에 없는 바깥 세력 — 이름만으로는 '나라' 로 안 잡힌다
+FOREIGN = {"여진", "몽골", "일본", "왜구", "거란", "홍건적", "명나라", "청나라", "원나라", "당나라",
+           "수나라", "요나라", "금나라", "후금", "송나라", "한나라", "미국", "영국", "프랑스",
+           "러시아", "독일", "네덜란드", "돌궐", "말갈", "왜"}
 TIMEREQ = {"해당 국가", "해당 시대"}      # '해당 시대/국가' 를 둘로 가른 것 (2026-09-23)
 ENTITY_REQ = {"소속 단체/부대", "주도/관련 인물", "종교/사상", "관련 지역/장소", "대립 상대", "문화유산 명칭"}
 def kind(a, req=None):
@@ -101,14 +108,17 @@ def kind(a, req=None):
     if a in PREHIST: return "선사"
     xs = a.split("·")
     if len(xs) > 1 and all(len(x) >= 2 for x in xs): a = xs[0]
-    if re.search(r"개헌$", a): return "개헌"
-    if re.search(r"(조약|협약|장정|늑약|협정|조규|밀약|선언)$", a): return "조약"
+    if re.search(r"(개헌|헌법)$", a): return "개헌"
+    if re.search(r"(조약|협약|장정|늑약|협정|조규|밀약|선언|약조|각서|의정서)$", a): return "조약"
     if re.search(r"(정부|군정기)$", a): return "정부"
     t = a.split()
     if t and t[0] in STATES:
-        if ruler_of(a) and (t[0], t[-1]) in SPAN: return "왕"
-        return "나라·시대"
-    if re.search(r"가야$", a): return "나라·시대"
+        r = ruler_of(a)
+        if r and r in SPAN: return "왕"
+        # '조선 건국 준비 위원회'·'백제 부흥 운동' 처럼 나라 이름으로 시작할 뿐인 것을
+        # 나라·시대로 보면 보기가 엉뚱해진다. 연표에 있는 시기 이름일 때만 나라·시대로 친다.
+        if len(t) == 1 or (t[0], " ".join(t[1:])) in AGESTART: return "나라·시대"
+    if re.search(r"가야$", a) or a in FOREIGN: return "나라·시대"
     if re.search(r"(날|석|절|동지|단오|한식|추석|설|삼짇날|유두|백중|정월 대보름)$", a): return "세시"
     return "기타"
 def span_of(a):
@@ -141,14 +151,22 @@ def year_of(a):
         st = t[0]
         for i in range(1, len(t)):                       # '박정희 정부' 처럼 이름에 빈칸이 있다
             if (st, " ".join(t[i:])) in START: return START[(st, " ".join(t[i:]))]
+        r = ruler_of(a0)                                  # 연표 표기와 다른 왕 이름(발해 대조영 등)
+        if r and r in START: return START[r]
         for i in range(len(t), 1, -1):
             ag = " ".join(t[1:i])
             if (st, ag) in AGESTART: return AGESTART[(st, ag)]
-        if st in STSTART: return STSTART[st]
+        if len(t) == 1 and st in STSTART: return STSTART[st]   # 나라 이름 하나일 때만
     return ANCHOR.get(a)
+KING_ALIAS = {("발해", "대조영"): "고왕"}       # 연표 표기와 다른 왕 이름
 def ruler_of(a):
+    """'신라 내물 마립간' 처럼 왕 이름이 두 낱말인 경우까지 잡는다 — 연표에 있는 가장 긴 꼬리"""
     t = a.split()
     if not t or t[0] not in STATES or len(t) < 2: return None
+    for i in range(1, len(t)):
+        tail = " ".join(t[i:])
+        if (t[0], tail) in SPAN: return t[0], tail
+        if (t[0], tail) in KING_ALIAS: return t[0], KING_ALIAS[(t[0], tail)]
     return t[0], t[-1]
 def near(ans):
     """같은 나라 앞뒤 왕, 모자라면 연표상 가까운 다른 나라 왕"""
@@ -239,10 +257,13 @@ def mode(card, rng=random):
         return "image" if rng.random() < im / max(1, tx + im) else "text"
     return "text"
 WARE = ["청자", "상감 청자", "백자", "청화 백자", "분청사기", "청동기토기", "빗살무늬 토기", "민무늬 토기", "덧무늬 토기"]
+SHRINE = {"종묘", "문묘", "만동묘", "충렬사", "도동서원", "경기전"}    # 이름은 묘로 끝나지만 사당·서원
 def cat(name):
     """문화유산 갈래 — 사진 이름 문제의 오답은 같은 갈래(탑이면 탑)부터"""
     n = re.sub(r"\s", "", name)
-    for c, pat in [("탑", r"탑$"), ("불상", r"(불|상|좌상|입상|존상)$"), ("그림", r"(도|도병|화)$"),
+    if n in SHRINE: return "건축"                                  # 종묘·문묘·만동묘는 사당이지 무덤이 아니다
+    for c, pat in [("무덤", r"(릉|총|고분|고분군|묘$|의총)$"),          # 왕릉·고분은 따로 (건축과 섞이면 안 된다)
+                   ("탑", r"탑$"), ("불상", r"(불|상|좌상|입상|존상)$"), ("그림", r"(도|도병|화)$"),
                    ("도자기", r"(자|청자|백자|항아리|병|매병|연적|주전자|향로|잔|제기|그릇|합)$"),
                    ("건축", r"(묘|궁|정|헌|루|단|전)$")]:
         if re.search(pat, n): return c
@@ -309,7 +330,7 @@ def auto_build(card, n=4, rng=random, target=None):
     SB = card.get("세부") if card.get("세부") not in ("", "-", "관련") else None
     strict = [True]
     same_sub = lambda x: (not strict[0]) or SB is None or sub_of(x, req) in (None, SB)
-    usable = lambda x: (x and len(parts(x)) == 1 and same_kind(x) and same_top(x) and same_sub(x) and not in_era(x)
+    usable = lambda x: (x and x not in BAN and len(parts(x)) == 1 and same_kind(x) and same_top(x) and same_sub(x) and not in_era(x)
                         and all(not clash(x, b) and not same_group(x, b) for b in bad))
     picked, src = [], []
     def take(xs, tag):
