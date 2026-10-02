@@ -31,7 +31,7 @@ for k, c in enumerate(pick, 1):
     items = [(ans, "정답")] + list(zip(ds, ss))
     rng.shuffle(items)
     oi = None   # 보기는 항상 글자 (사진 보기는 공간을 너무 차지함 — 사진은 [사진] 명칭 카드로 묻는다)
-    row = {"번호": k, "키워드": c["키워드"], "질문": Q.ask(c, m, m == "text" and bool(Q.img_of(ans)), ans), "형식": "사진" if m == "image" else "글자",
+    row = {"번호": k, "키워드": Q.front(c), "질문": Q.ask(c, m, m == "text" and bool(Q.img_of(ans)), ans), "형식": "사진" if m == "image" else "글자",
            "이미지": c.get("이미지", "") if m == "image" else "",
            "요구조건": f"{c['요구조건']} > {c.get('세부','-')}",
            "정답번호": [x for x, _ in items].index(ans) + 1, "정답": ans,

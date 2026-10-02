@@ -4,14 +4,19 @@ import json
 import os
 from pathlib import Path
 
-FIELDS = ('키워드', '타입', '요구조건', '세부', '정답', '연월일')
-# 타입은 types_hand.json(+ktype.py), 세부는 req_hand.json(+subreq.py) 이 유일한 기준이다.
-# 검토 웹 기록에 남은 옛 값이 파이프라인이 새로 정한 값을 되씌우면 규칙을 고쳐도 반영되지 않으므로
-# 이 둘은 여기서 쓰지 않는다. 웹에서 사람이 바꾼 값은 review_edits_sync.py 가 hand 파일로 옮긴다.
-APPLY = tuple(f for f in FIELDS if f not in ('타입', '세부'))
+FIELDS = ('키워드', '행위', '타입', '요구조건', '세부', '정답', '연월일')
+# 타입은 types_hand.json(+ktype.py), 세부는 req_hand.json(+subreq.py), 행위는 act_hand.json(+act.py) 이
+# 유일한 기준이다. 검토 웹 기록에 남은 옛 값이 파이프라인이 새로 정한 값을 되씌우면 규칙을 고쳐도
+# 반영되지 않으므로 이 셋은 여기서 쓰지 않는다. 웹에서 사람이 바꾼 값은 review_edits_sync.py 가 hand 파일로 옮긴다.
+APPLY = tuple(f for f in FIELDS if f not in ('타입', '세부', '행위'))
 
 def identity(row):
-    return tuple(row[k] for k in ('키워드', '요구조건', '정답'))
+    # 카드 신원 — 행위도 열쇠다 (청해진 설치 / 청해진 폐지는 서로 다른 카드)
+    return tuple(row.get(k, '') or '' for k in ('키워드', '행위', '요구조건', '정답'))
+
+def key_str(row):
+    """card_id 를 만드는 글자. 행위가 비면 예전 '키워드|요구조건|정답' 과 같다."""
+    return '|'.join(x for x in identity(row) if x)
 
 REQ_HAND = {}
 def apply_edits(root, entries):

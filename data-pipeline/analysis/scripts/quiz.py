@@ -62,9 +62,11 @@ TOP = {}
 for r in cards + wrong:
     t = r.get("타입", "")
     if t and t != "미분류": TOP.setdefault(r["키워드"], t.split(">")[0])
-# 같은 키워드·요구조건에서 정답이었던 것 (보기로 쓰면 안 됨)
+# 같은 키워드·행위·요구조건에서 정답이었던 것 (보기로 쓰면 안 됨)
+#   행위까지 봐야 한다 — '청해진 설치 → 흥덕왕' 과 '청해진 폐지 → 문성왕' 은 서로 오답이 될 수 있다
+act_of = lambda r: (r.get("행위") or "")
 ok_ans = collections.defaultdict(set)
-for r in cards + wrong: ok_ans[(r["키워드"], r["요구조건"])].add(r["정답"])
+for r in cards + wrong: ok_ans[(r["키워드"], act_of(r), r["요구조건"])].add(r["정답"])
 # 문항 -> 선택지 답 (verified)
 opt = {}
 for s in range(57, 78):
@@ -280,6 +282,12 @@ IMG_ASK = {
  ("해당 시대", "-"):         "어느 시대의 문화유산인가?",
  ("문화유산 명칭", "-"):     "이 문화유산의 이름은?",
 }
+def front(card):
+    """카드 앞면에 보일 글 — 키워드 + 행위. (행위 칸 2026-10-02)
+       키워드는 실체의 이름만 두고('훈련도감'), 그 카드가 묻는 일은 행위 칸에 둔다('창설').
+       앞면은 둘을 붙여 '훈련도감 창설' 로 보이므로 ASK 의 '이 일을 한 왕은?' 과 맞물린다."""
+    a = (card.get("행위") or "").strip()
+    return f"{card['키워드']} {a}" if a else card["키워드"]
 def ask(card, m="text", photo_opts=False, shown_ans=None):
     key = (card["요구조건"], card.get("세부") or "-")
     if key == ("해당 시대", "왕") and shown_ans and kind(shown_ans, "해당 시대") != "왕":
@@ -311,7 +319,7 @@ def auto_build(card, n=4, rng=random, target=None):
        target: 화면에 보일 정답 (병기 답이면 그중 한 쪽). 보기는 이것과 같은 종류로 맞춘다."""
     full, req, kw = card["정답"], card["요구조건"], card["키워드"]
     ans = target or full
-    bad = {full, ans} if kw == "[사진]" else ok_ans[(kw, req)] | {full, ans}   # [사진] 카드는 키워드가 모두 같아서 따로
+    bad = {full, ans} if kw == "[사진]" else ok_ans[(kw, act_of(card), req)] | {full, ans}   # [사진] 카드는 키워드가 모두 같아서 따로
     K = kind(ans, req)
     Y = year_of(ans)
     TIMEK = {"왕", "나라·시대", "정부"}
@@ -399,7 +407,7 @@ if __name__ == "__main__":
     for c in sample:
         ds, src = build(c, rng=rng)
         stat.update(src); short += len(ds) < 4
-        print(f"■ {c['키워드']}  —  {ask(c)}      [{c['요구조건']} > {c.get('세부')}]  ({len(c['매핑 ID'].split())}회 출제)")
+        print(f"■ {front(c)}  —  {ask(c)}      [{c['요구조건']} > {c.get('세부')}]  ({len(c['매핑 ID'].split())}회 출제)")
         print(f"     정답  {c['정답']}")
         for d, s in zip(ds, src): print(f"     오답  {d:28s} ({s})")
         print()
@@ -410,7 +418,9 @@ if __name__ == "__main__":
 # 문제를 낼 때는 그 풀에서 뽑고, 풀에 없으면 규칙으로 즉석에서 만든다.
 DISTP = f"{B}/analysis/distractors.json"
 def card_key(c):
-    return f"{c['키워드']}|{c['요구조건']}|{c['정답']}"
+    """카드의 신원 글자. 행위가 있으면 키워드 뒤에 끼운다 —
+       행위가 비면 예전과 똑같은 '키워드|요구조건|정답' 이므로 card_id 가 바뀌지 않는다."""
+    return "|".join(x for x in (c['키워드'], c.get('행위') or '', c['요구조건'], c['정답']) if x)
 try:
     DIST = json.load(open(DISTP, encoding="utf-8"))
     DIST.pop("_사라짐", None)

@@ -53,10 +53,22 @@ def inst(a):
     if re.search(r"(개혁|개화 정책|경장|유신)$", a): return "개혁"
     if re.search(r"(청|감|부|원|서|창|도감|아문|국|소|관|사|성|대|각|청사|회의|위원회|기무처)$", a): return "기구"
     return "제도"
+# 이름 모양으로 기록·유산을 가른다 — 타입을 모를 때만 쓴다.
+#   '수덕사 대웅전'(殿)·'당백전'(錢) 처럼 '전' 으로 끝나는 건물·화폐가 기록으로 잡히던 문제를
+#   건물·물건 꼬리를 먼저 보게 해서 막는다.
+RELIC = re.compile(r"(전$|당$|각$|루$|정$|궁$|문$|탑$|비$|상$|총$|릉$|분$|성$|대$|단$|사$|암$|관$|원$"
+                   r"|토기|청자|백자|자기|항아리|병$|호$|그릇|검$|거울|관$|불$|종$|경판|활자|"
+                   r"유적|고분|도성|산성|석수|깃발|화$|도$|첩$)")
+BOOK  = re.compile(r"(사기|유사|사략|통감|실록|의궤|보감|요람|사$|고$|지$|집$|론$|서$|기$|경$|편$"
+                   r"|요절|대장경|다라니경|신문|주보|일보|록$|도설|방$|법$)")
 def heritage(a, top):
     if top == "문화>기록": return "기록"
     if top == "문화>유산": return "유산"
-    if re.search(r"(사기|유사|사략|통감|실록|의궤|보감|요람|록|기|지|집|론|서|전|경|편|문|신문|보|도설|방|법)$", first(a)): return "기록"
+    if top == "문화>풍속": return "유산"            # 춤·놀이는 쪼개지 않는다 (타입이 풍속으로 남는다)
+    a0 = first(a)
+    if BOOK.search(a0) and not RELIC.search(a0): return "기록"
+    if RELIC.search(a0): return "유산"
+    if BOOK.search(a0): return "기록"
     return "유산"
 def law(a):
     a = first(a)
@@ -91,6 +103,13 @@ def cause(kw, ids):
 files = {(s, w): list(csv.DictReader(open(f"{B}/{s}{w}.csv", encoding="utf-8-sig"))) for s in S for w in ("", "_오답")}
 allr = [r for v in files.values() for r in v]
 TOPT = {r["고유 키워드"]: r["키워드 타입"] for r in allr}
+# 답으로만 쓰이는 이름(고려사·독립신문처럼 키워드가 아닌 것)은 위 표에 없다.
+# types_hand.json 은 손으로 정한 타입표이므로 이름 그대로 가져와 보탠다 — 이름 규칙보다 먼저 쓴다.
+_tj = os.path.expanduser("~/mnt/historyk/data-pipeline/analysis/types_hand.json")
+if os.path.exists(_tj):
+    import re as _re
+    for _k, _v in json.load(open(_tj, encoding="utf-8")).items():
+        TOPT.setdefault(_k, _re.sub(r"\s*>\s*", ">", _v.strip()))
 def decide(r):
     req, ans, kw = r["표준 요구조건"], r["정답"], r["고유 키워드"]
     h = HAND.get(f"{kw}|{req}|{ans}")
@@ -101,7 +120,7 @@ def decide(r):
     if req == "해당 시대/국가": return era(ans)
     if req == "촉발/관련 사건": return cause(kw, [r["매핑 ID"]])
     if req == "해당 제도/기구": return inst(ans)
-    if req == "문화유산/양식": return heritage(ans, TOPT.get(ans, ""))
+    if req == "문화유산/양식": return heritage(ans, TOPT.get(ans) or TOPT.get(first(ans), ""))
     if req == "체결 조약/법령": return law(ans)
     if req == "소속 단체/부대": return troop(ans)
     if req == "신분/사회": return status(ans)

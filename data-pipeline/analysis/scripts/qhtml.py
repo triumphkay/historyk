@@ -44,7 +44,7 @@ Object.entries(g).sort((a,b)=>b[1].length-a[1].length).forEach(([k,rs])=>{
  m.insertAdjacentHTML("beforeend",`<h2>${esc(k)} <span>${rs.length}</span></h2><div class="grid">${rs.map(r=>{
   const sub=r["요구조건"].split(" > ")[1];
   const ops=[1,2,3,4,5].map(i=>r["보기"+i]?`<li data-i="${i}" class="${i==r["정답번호"]?"a":""}"><span class="n">${i}</span>${r["보기이미지"+i]?`<img class="oi" src="${IM(r["보기이미지"+i])}"><span class="cap">${esc(r["보기"+i])}</span>`:esc(r["보기"+i])}<span class="s">${esc(r["출처"+i])}</span></li>`:"").join("");
-  const stem=r["이미지"]?`<div class="qi"><img src="${IM(r["이미지"])}"></div>`:`<div class="kw">${esc(r["키워드"])}</div>`;
+  const stem=r["이미지"]?`<div class="qi"><img src="${IM(r["이미지"])}"></div>`:`<div class="kw">${esc(r["앞면"]||r["키워드"])}</div>`;
   return `<div class="c" data-no="${r["번호"]}"><div class="top"><span>#${r["번호"]} · ${esc(r["고유넘버"])}${sub&&sub!="-"?" · "+esc(sub):""}</span><span>${r["형식"]&&r["형식"]!="글자"?`<span class="tag">${esc(r["형식"])}</span> `:""}기출 ${r["출제횟수"]}회</span></div>
   ${stem}<div class="q">${esc(r["질문"])}</div><ol>${ops}</ol>
   <div class="ev">${EV.map(e=>`<button class="${r["평가"]==e?"on":""}">${e}</button>`).join("")}</div>

@@ -20,16 +20,29 @@ from urllib.parse import urlparse, unquote
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / 'analysis/scripts'
 sys.path.insert(0, str(SCRIPTS))
-from review_edits import FIELDS, apply_edits, identity
+from review_edits import FIELDS, apply_edits, identity, key_str
+import actlib
 
 FILES = ['sources/original/all.csv', 'sources/original/all_wrong.csv',
-         'analysis/distractors.json', 'analysis/review_edits.json', 'output/historyk.db']
-REQUIREMENTS = ['해당 시대/국가','실시한 국왕','주도/관련 인물','촉발/관련 사건',
+         'analysis/distractors.json', 'analysis/review_edits.json',
+         'analysis/act_hand.json', 'output/historyk.db']
+# 행위는 카드 신원의 한 칸이지만(키워드|행위|요구조건|정답), 값의 기준은 review_edits 가 아니라
+# analysis/act_hand.json 이다 (파이프라인은 act.py 가 회차별 CSV 단계에서 적용한다).
+ACTS = ['', '창설', '설치', '설립', '제정', '편찬', '간행', '주조', '발행', '시행', '실시', '도입',
+    '지급', '편성', '조직', '결성', '창립', '저술', '체결', '출범', '승격', '반포', '공포', '선포',
+    '파견', '개설', '건립', '축조', '개편', '정비', '폐지', '혁파', '철폐', '해소', '창간', '개최', '완성·반포',
+    '처음 설치', '재실시', '왕족 파견']
+# 2026-09-23 '해당 시대/국가' 를 '해당 국가'(어디) 와 '해당 시대'(언제) 로 갈랐다 — 15종
+REQUIREMENTS = ['해당 국가','해당 시대','실시한 국왕','주도/관련 인물','촉발/관련 사건',
     '해당 제도/기구','소속 단체/부대','문화유산/양식','체결 조약/법령','관련 지역/장소',
     '종교/사상','신분/사회','대립 상대','문화유산 명칭','설명']
 TYPES = ['인물','인물>별칭','단체','단체>국가','단체>기관','단체>신분','사건','사건>활동',
-    '제도','제도>정책','제도>법령','제도>조약','제도>기구','문화','문화>유산','문화>기록',
+    '개혁','제도','제도>정책','제도>법령','제도>조약','제도>기구','문화','문화>유산','문화>기록',
     '문화>풍속','문화>사상','장소','장소>지역','시대','시대>왕','시대>정권','설명','설명>연호','미분류']
+
+def read_acts(root):
+    p = root / 'analysis/act_hand.json'
+    return json.loads(p.read_text()) if p.exists() else {}
 
 def read_store(root):
     p = root / 'analysis/review_edits.json'
@@ -53,8 +66,28 @@ def connect(root):
         db.close()
 
 def snapshot(card):
-    return dict(zip(FIELDS, [card['keyword'], '>'.join(filter(None, [card['type'], card['type_sub']])),
+    return dict(zip(FIELDS, [card['keyword'], card.get('act') or '',
+        '>'.join(filter(None, [card['type'], card['type_sub']])),
         card['req'], card['sub'] or '-', card['answer'], card['date'] or '']))
+
+def write_act(stage, mids, values, act):
+    """검토 웹은 ~/hk 의 회차별 CSV 가 없어 act.py 를 돌릴 수 없다.
+       고친 그 카드의 행위만 임시 폴더의 all.csv 에 직접 써 넣는다.
+       (전체를 다시 계산하면 act_strip.json 으로 떼어낸 행위가 날아간다)"""
+    want = identity(values)
+    for name in ('all.csv', 'all_wrong.csv'):
+        p = stage / 'sources/original' / name
+        with p.open(encoding='utf-8-sig', newline='') as f:
+            reader = csv.DictReader(f); fields = reader.fieldnames; rows = list(reader)
+        hit = 0
+        same = lambda t: (t[0], t[2], t[3])          # 행위를 뺀 신원 (키워드·요구조건·정답)
+        for r in rows:
+            if same(identity(r)) != same(want): continue
+            if mids and not (set(r['매핑 ID'].split()) & set(mids)): continue
+            if r['행위'] != act: r['행위'] = act; hit += 1
+        if hit:
+            with p.open('w', encoding='utf-8-sig', newline='') as f:
+                w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
 
 def find_edit(store, card):
     target = identity(snapshot(card))
@@ -94,7 +127,8 @@ class Review:
                 c['status'] = e.get('status', '미검토')
                 c['note'] = e.get('note', '')
                 c['edited'] = bool(e and e['before'] != e['after'])
-            return {'cards': cards, 'revision': revision(self.root), 'requirements': REQUIREMENTS, 'types': TYPES}
+            return {'cards': cards, 'revision': revision(self.root), 'requirements': REQUIREMENTS,
+                'types': TYPES, 'acts': ACTS}
 
     def detail(self, cid):
         with self.lock, connect(self.root) as db:
@@ -114,7 +148,8 @@ class Review:
                 s['actual_answers'] = question.get('actual-answer', [])
             _, edit = find_edit(read_store(self.root), c)
             img = db.execute('SELECT file FROM images WHERE image_id=?', (c['image_id'],)).fetchone()
-            return {'card': c, 'values': snapshot(c), 'sources': sources, 'edit': edit,
+            return {'card': c, 'values': snapshot(c), 'act': c.get('act') or '',
+                'sources': sources, 'edit': edit,
                 'image': img[0] if img else None,
                 'distractors': [dict(r) for r in db.execute('SELECT * FROM distractors WHERE card_id=? ORDER BY shown_answer,rank',(cid,))],
                 'revision': revision(self.root)}
@@ -130,20 +165,23 @@ class Review:
                 raise ValueError('수정 항목의 형식이 잘못되었습니다.')
             values = {k: v.strip() for k, v in values.items()}
             values['세부'] = values['세부'] or '-'
-            if any(not values[k] for k in FIELDS if k != '연월일'):
-                raise ValueError('연월일을 제외한 항목을 모두 입력해 주세요.')
+            if any(not values[k] for k in FIELDS if k not in ('연월일', '행위')):
+                raise ValueError('연월일·행위를 제외한 항목을 모두 입력해 주세요.')
             if any('|' in v or '\n' in v for v in values.values()):
                 raise ValueError('카드 항목에는 줄바꿈이나 | 문자를 사용할 수 없습니다.')
             if values['요구조건'] not in REQUIREMENTS or values['타입'] not in TYPES:
                 raise ValueError('목록에 있는 타입과 요구조건을 선택해 주세요.')
+            act = values['행위']
+            if act and act not in ACTS:
+                raise ValueError('목록에 있는 행위를 선택해 주세요.')
             status = data.get('status', '미검토')
             note = data.get('note', '')
             if status not in ['미검토','확인 완료','재검토'] or not isinstance(note, str) or len(note) > 5000:
                 raise ValueError('검토 상태 또는 메모가 올바르지 않습니다.')
-            new_id = hashlib.sha1('|'.join(identity(values)).encode()).hexdigest()[:12]
+            new_id = hashlib.sha1(key_str(values).encode()).hexdigest()[:12]
             with connect(self.root) as db:
                 if new_id != data['card_id'] and db.execute('SELECT 1 FROM cards WHERE card_id=?',(new_id,)).fetchone():
-                    raise ValueError('같은 키워드·요구조건·정답의 카드가 이미 있습니다. 자동으로 합치지 않았습니다.')
+                    raise ValueError('같은 키워드·행위·요구조건·정답의 카드가 이미 있습니다. 자동으로 합치지 않았습니다.')
             store = read_store(self.root)
             key, old = find_edit(store, detail['card'])
             key = key or data['card_id']
@@ -155,6 +193,14 @@ class Review:
             edit.update(after=values, status=status, note=note)
             store['entries'][key] = edit
             changed = values != detail['values']
+            # 행위는 이 카드의 출처(매핑 ID)마다 적는다 — 같은 요구조건·정답에 행위가 갈리는 카드가
+            # 있으므로(별기군 창설 / 별기군 폐지 → 둘 다 조선 고종) 키워드 단위 키로는 둘을 못 가린다.
+            acts = read_acts(self.root)
+            mids = [t['map_id'] for t in detail['sources']]
+            acts.pop('|'.join(x for x in identity(detail['values']) if x), None)
+            acts.pop(f"{detail['values']['키워드']}|{detail['values']['요구조건']}|{detail['values']['정답']}", None)
+            for m in mids: acts[m] = act
+            if not mids and act: acts[f"{values['키워드']}|{values['요구조건']}|{values['정답']}"] = act
             with tempfile.TemporaryDirectory(prefix='historyk-review-') as tmp:
                 stage = Path(tmp)
                 for directory in ['sources/original','analysis/verified','hardcodes']:
@@ -162,6 +208,7 @@ class Review:
                 (stage / 'sources/images').mkdir(parents=True)
                 shutil.copyfile(self.root / 'sources/images/IMAGE_MAP.csv', stage / 'sources/images/IMAGE_MAP.csv')
                 shutil.copyfile(self.root / 'analysis/distractors.json', stage / 'analysis/distractors.json')
+                (stage / 'analysis/act_hand.json').write_text(json.dumps(acts, ensure_ascii=False, indent=1, sort_keys=True))
                 (stage / 'analysis/review_edits.json').write_text(json.dumps(store, ensure_ascii=False, indent=2))
                 if changed:
                     # Current exports already contain older corrections: match against their current identity.
@@ -170,8 +217,9 @@ class Review:
                     # The key may not change when only type/subcategory/date changes. Refresh its quiz choices.
                     pools_path = stage / 'analysis/distractors.json'
                     pools = json.loads(pools_path.read_text())
-                    pools.pop('|'.join(identity(values)), None)
+                    pools.pop(key_str(values), None)
                     pools_path.write_text(json.dumps(pools, ensure_ascii=False))
+                    write_act(stage, mids, values, act)
                     env = dict(os.environ, HISTORYK_PIPELINE=str(stage))
                     for script in ['distpool.py', 'build_db.py']:
                         result = subprocess.run([sys.executable, str(SCRIPTS / script)], env=env,

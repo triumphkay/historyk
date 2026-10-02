@@ -21,6 +21,8 @@ python3 kingname.py                              # 왕 이름을 '국가 왕이�
 python3 ktype.py                                 # (2차) 이름이 바뀐 키워드의 타입 다시 산정
 python3 dropself.py                              # 자기참조 행 제거
 python3 subreq.py                                # 세부 요구조건
+python3 requnify.py                              # 같은 답을 해당 시대(왕)·실시한 국왕 둘로 묻는 카드를 실시한 국왕으로 통일
+python3 act.py                                   # 행위 칸 (키워드는 실체 이름, 묻는 일은 행위로). 카드 신원에 들어가므로 build_all 앞
 python3 hold.py $S | head -3                     # 상태/비고 + sources/original 배포 + HOLD.csv
 python3 build_all.py                             # all.csv / all_wrong.csv
 python3 imgmap.py                                # 사진 -> 유물별 대표 사진

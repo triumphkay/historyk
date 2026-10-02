@@ -21,7 +21,7 @@ class ReviewTests(unittest.TestCase):
             shutil.copyfile(server.ROOT / file, self.root / file)
         self.review = server.Review(self.root)
         self.cards = self.review.catalog()['cards']
-        self.card = next(c for c in self.cards if c['keyword']=='경주 사심관 임명' and '경순왕' in c['answer'])
+        self.card = next(c for c in self.cards if c['keyword']=='경주 사심관 임명' and '태조' in c['answer'])
 
     def tearDown(self):
         self.tmp.cleanup()

@@ -6,7 +6,7 @@ allr=[(s,r) for s in SES for r in R[s]]
 d=collections.defaultdict(set)
 for s,r in allr:
     if r['고유 키워드']!=r['정답']:   # 힌트와 답이 같은 행은 카드 구실을 못하므로 충돌 판정에서 제외
-        d[(r['고유 키워드'],r['표준 요구조건'])].add(r['정답'])
+        d[(r['고유 키워드'],r.get('행위') or '',r['표준 요구조건'])].add(r['정답'])
 def prefix(v):
     v=sorted(v,key=len); return all(b.startswith(a) for a,b in zip(v,v[1:]))
 hold={k:('상세도 차이' if prefix(v) else '답이 갈림') for k,v in d.items() if len(v)>1}
@@ -23,15 +23,15 @@ KWNOTE={('총사령관 지청천','소속 단체/부대'):
         ('7재 개설','해당 제도/기구'):
           '세부가 다름 — 국자감(기구, 5문항) / 관학진흥책(제도, 71회). 7재는 예종의 관학 진흥책으로 국자감에 둔 것 (타입 검토 2026-09-22, K 확인 / 2026-09-23 이름을 7재 개설 로 통일)'}
 for s,r in allr:
-    k=(r['고유 키워드'],r['표준 요구조건']); q=int(r['매핑 ID'][2:4])
+    k=(r['고유 키워드'],r['표준 요구조건']); kc=(r['고유 키워드'],r.get('행위') or '',r['표준 요구조건']); q=int(r['매핑 ID'][2:4])
     st,note='검토됨',''
     if (s,q,None) in NOTE: st,note='확인',NOTE[(s,q,None)]
     elif (s,q,None) in MAN: st,note='보류',MAN[(s,q,None)]
     elif (s,q,r['고유 키워드']) in MAN: st,note='보류',MAN[(s,q,r['고유 키워드'])]
     elif k in KWNOTE: st,note='확인',KWNOTE[k]
-    elif k in hold:
-        st='보류' if hold[k]=='답이 갈림' else '확인'
-        note=f"{hold[k]}: {' / '.join(sorted(d[k]))}"
+    elif kc in hold:
+        st='보류' if hold[kc]=='답이 갈림' else '확인'
+        note=f"{hold[kc]}: {' / '.join(sorted(d[kc]))}"
     r['상태'],r['비고']=st,note
 for s in SES:
     fn=list(R[s][0].keys())

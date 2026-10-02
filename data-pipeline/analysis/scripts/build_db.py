@@ -17,7 +17,9 @@ db.executescript("""
 CREATE TABLE requirements (req TEXT, sub TEXT, question TEXT, PRIMARY KEY (req, sub));
 CREATE TABLE cards (
   card_id TEXT PRIMARY KEY,          -- sha1('키워드|요구조건|정답') 앞 12자리. 실행할 때마다 같다
-  keyword TEXT, type TEXT, type_sub TEXT,
+  keyword TEXT,                      -- 실체의 이름만 (훈련도감). 카드 앞면은 keyword + act
+  act TEXT,                          -- 그 카드가 묻는 행위 (창설·제정·편찬 …). 없으면 NULL. 카드 신원에는 안 들어간다
+  type TEXT, type_sub TEXT,
   req TEXT, sub TEXT, answer TEXT,
   question TEXT,                     -- 글자 문제 질문 (키워드 타입 규칙 적용)
   question_image TEXT,               -- 사진 문제 질문
@@ -82,11 +84,11 @@ def hint(m):
     if o == 0:
         ps = v.get("passage", []); return ps[p - 1]["hint"] if 0 < p <= len(ps) else ""
     return next((x["hint"] for x in v.get("options", []) if x["n"] == o), "")
-# 카드 — 정답덱과 오답풀에 같은 사실(키워드|요구조건|정답)이 있으면 한 장으로 합친다
+# 카드 — 정답덱과 오답풀에 같은 사실(키워드|행위|요구조건|정답)이 있으면 한 장으로 합친다
 C = collections.OrderedDict()
 for deck, f in (("정답", "all.csv"), ("오답", "all_wrong.csv")):
     for r in csv.DictReader(open(f"{D}/{f}", encoding="utf-8-sig")):
-        k = f"{r['키워드']}|{r['요구조건']}|{r['정답']}"
+        k = Q.card_key(r)
         e = C.setdefault(k, {"row": r, "maps": {}, "decks": set()})
         e["decks"].add(deck)
         for m in r["매핑 ID"].split(): e["maps"].setdefault(m, deck)
@@ -95,11 +97,11 @@ SCORE = {(v["number"], s): int(v.get("score") or 1) for s in range(57, 78)
 nd = 0
 for k, e in C.items():
     r = e["row"]; i = cid(k); t = r["타입"] or ""
-    card = {"키워드": r["키워드"], "타입": t, "요구조건": r["요구조건"], "세부": r["세부"] or "-", "정답": r["정답"], "매핑 ID": " ".join(e["maps"])}
+    card = {"키워드": r["키워드"], "행위": r.get("행위") or "", "타입": t, "요구조건": r["요구조건"], "세부": r["세부"] or "-", "정답": r["정답"], "매핑 ID": " ".join(e["maps"])}
     sess = sorted(int(m[:2]) for m in e["maps"]) or [None]   # 손으로 더한 카드는 출처가 없다
     pe = Q.DIST.get(k)
-    db.execute("INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-               (i, r["키워드"], t.split(">")[0] if t else None, t.split(">")[1] if ">" in t else None,
+    db.execute("INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+               (i, r["키워드"], r.get("행위") or None, t.split(">")[0] if t else None, t.split(">")[1] if ">" in t else None,
                 r["요구조건"], r["세부"] or "-", r["정답"], Q.ask(card, "text"), Q.ask(card, "image"),
                 r["연월일"] or None, r.get("출제형태") or "텍스트만", IMG.get(r.get("이미지") or ""),
                 int("정답" in e["decks"]), int("오답" in e["decks"]), len(e["maps"]),
@@ -120,7 +122,7 @@ try: commit = subprocess.run(["git", "-C", f"{B}/..", "rev-parse", "--short", "H
 except Exception: commit = ""
 cnt = lambda t: db.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0]
 meta = {"built_at": datetime.datetime.now().isoformat(timespec="seconds"), "git_commit": commit, "sessions": "57-77",
-        "schema_version": "3", "importance_rule": json.dumps(IMPORTANCE, ensure_ascii=False)}
+        "schema_version": "4", "importance_rule": json.dumps(IMPORTANCE, ensure_ascii=False)}
 for t in ("cards", "card_answers", "distractors", "exam_questions", "card_sources", "images", "requirements"): meta[f"count_{t}"] = str(cnt(t))
 for kk, v in meta.items(): db.execute("INSERT INTO meta VALUES (?,?)", (kk, v))
 db.commit(); db.close()

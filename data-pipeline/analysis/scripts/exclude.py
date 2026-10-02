@@ -29,7 +29,7 @@ if miss: print("  ! 목록에 있는데 카드가 없다:", miss)
 SP = f"{B}/analysis/review_edits.json"
 if os.path.exists(SP):
     store = json.load(open(SP, encoding="utf-8")); E = store["entries"]
-    ident = lambda r: (r["키워드"], r["요구조건"], r["정답"])
+    ident = lambda r: (r["키워드"], r.get("행위","") or "", r["요구조건"], r["정답"])
     done = 0
     for r in excluded:
         for k, e in E.items():
