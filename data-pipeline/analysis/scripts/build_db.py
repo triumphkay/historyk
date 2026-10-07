@@ -2,16 +2,15 @@
 """카드·문제 데이터를 SQLite 한 파일로 만든다 -> data-pipeline/output/historyk.db
    원본은 파일(verified, all.csv, all_wrong.csv, distractors.json ...)이고 DB 는 매번 새로 만드는 결과물이다.
    학습 기록은 이 DB 에 넣지 않는다 (앱 쪽 DB 에서 card_id 로 연결)."""
-import sys, os, csv, json, sqlite3, hashlib, ast, re, shutil, subprocess, datetime, collections
+import sys, os, csv, json, sqlite3, hashlib, ast, re, shutil, subprocess, datetime, collections, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quiz as Q
 B = Q.B; D = f"{B}/sources/original"
 OUT = f"{B}/output/historyk.db"
 os.makedirs(os.path.dirname(OUT), exist_ok=True)
 # 마운트된 폴더에서는 sqlite 가 잠금을 못 걸어 "disk I/O error" 가 난다 -> 로컬에서 만들고 옮긴다
-TMP = os.path.expanduser("~/hk/historyk.db.building")
-os.makedirs(os.path.dirname(TMP), exist_ok=True)
-if os.path.exists(TMP): os.remove(TMP)
+_fd, TMP = tempfile.mkstemp(prefix="historyk-", suffix=".db.building")
+os.close(_fd)
 db = sqlite3.connect(TMP)
 db.executescript("""
 CREATE TABLE requirements (req TEXT, sub TEXT, question TEXT, PRIMARY KEY (req, sub));

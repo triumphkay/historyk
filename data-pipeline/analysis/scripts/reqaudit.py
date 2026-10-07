@@ -13,7 +13,9 @@ rows = []
 for n, deck in (("all.csv", "정답덱"), ("all_wrong.csv", "오답풀")):
     for r in csv.DictReader(open(f"{B}/sources/original/{n}", encoding="utf-8-sig")):
         r["_덱"] = deck; rows.append(r)
-live = [r for r in rows if not r.get("학습제외") and (r.get("학습등급") or "필수") == "필수"]
+# 참고 카드도 검사한다 — 지금은 문제로 안 내지만 데이터 오류는 그대로 남고, 나중에 등급이 바뀔 수 있다 (2026-10-02)
+ONLY = os.environ.get("REQAUDIT_SCOPE", "all") == "must"
+live = [r for r in rows if not r.get("학습제외") and (not ONLY or (r.get("학습등급") or "필수") == "필수")]
 _k = set(); _u = []
 for r in live:                                   # 정답덱·오답풀에 같은 카드가 있으면 한 장으로
     k3 = (r["키워드"], r["요구조건"], r["정답"])
@@ -148,7 +150,7 @@ P = f"{B}/analysis/REQ_AUDIT.csv"
 with open(P, "w", encoding="utf-8-sig", newline="") as fp:
     w = csv.DictWriter(fp, fieldnames=list(uniq[0].keys())); w.writeheader(); w.writerows(uniq)
 c = collections.Counter(o["사유코드"] for o in uniq)
-print(f"학습 대상 {len(live)}장 검사 / 걸린 카드 {len(uniq)}장 {dict(c)} -> analysis/REQ_AUDIT.csv")
+print(f"검사 대상 {len(live)}장 / 걸린 카드 {len(uniq)}장 {dict(c)} -> analysis/REQ_AUDIT.csv")
 flag = collections.Counter(o["요구조건"] for o in uniq)
 tot = collections.Counter(r["요구조건"] for r in live)
 known = collections.Counter(r["요구조건"] for r in live if TOP.get(Q.parts(r["정답"])[0]))

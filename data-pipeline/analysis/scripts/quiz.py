@@ -67,6 +67,11 @@ for r in cards + wrong:
 act_of = lambda r: (r.get("행위") or "")
 ok_ans = collections.defaultdict(set)
 for r in cards + wrong: ok_ans[(r["키워드"], act_of(r), r["요구조건"])].add(r["정답"])
+# Additional verified answers protect against plausible-but-valid distractors.
+_valid_path = f"{B}/analysis/reviewed_valid_answers.json"
+if os.path.exists(_valid_path):
+    for rule in json.load(open(_valid_path, encoding="utf-8"))["rules"]:
+        ok_ans[tuple(rule["identity"])].update(rule["answers"])
 # 문항 -> 선택지 답 (verified)
 opt = {}
 for s in range(57, 78):
@@ -288,16 +293,94 @@ def front(card):
        앞면은 둘을 붙여 '훈련도감 창설' 로 보이므로 ASK 의 '이 일을 한 왕은?' 과 맞물린다."""
     a = (card.get("행위") or "").strip()
     return f"{card['키워드']} {a}" if a else card["키워드"]
+_question_path = os.path.join(B, "analysis/card_questions.json")
+CARD_QUESTIONS = json.load(open(_question_path, encoding="utf-8")) if os.path.exists(_question_path) else {}
+
 def ask(card, m="text", photo_opts=False, shown_ans=None):
+    if not photo_opts and card_key(card) in CARD_QUESTIONS:
+        return CARD_QUESTIONS[card_key(card)]
     key = (card["요구조건"], card.get("세부") or "-")
     if key == ("해당 시대", "왕") and shown_ans and kind(shown_ans, "해당 시대") != "왕":
         key = ("해당 국가", "-")                 # 병기 답에서 나라 쪽이 보이면 '어느 나라' 로 묻는다
     if photo_opts:                               # 보기가 사진이면 무엇을 고르는지 분명하게
         return "관련된 작품은?" if cat(card["정답"]) == "그림" else "관련된 문화유산은?"
+    # 원문에서 묻는 왕의 역할을 재위 시기와 구별한다.
+    role_questions = {('금석과안록', '', '실시한 국왕', '신라 진흥왕'): '이 책에서 고증한 순수비를 세운 왕은?', ('위화도 회군', '', '실시한 국왕', '조선 태조'): '회군을 주도하고 이후 조선을 건국한 왕은?'}
+    role_key = (card["키워드"], card.get("행위") or "", card["요구조건"], card["정답"])
+    if role_key in role_questions: return role_questions[role_key]
     if m == "image":
         return IMG_ASK.get(key) or IMG_ASK.get((card["요구조건"], "-")) or "사진 속 문화유산 — " + ASK.get(key, card["요구조건"])
-    if card["요구조건"] == "실시한 국왕" and card.get("타입", "").startswith(("사건", "개혁")):
-        return "어느 왕 때의 일인가?"
+    # 대립 상대에 포함된 교역·외교 관계: 원문에 맞는 질문을 사용한다.
+    if card["요구조건"] == "대립 상대":
+        relation_questions = {
+            ('관동대학살', '일본'): '이 학살이 일어난 나라는?',
+            ('만부교 사건', '거란'): '낙타를 선물로 보낸 나라는?',
+            ('서희 외교담판', '거란'): '외교담판을 벌인 상대 나라는?',
+            ('초조대장경', '거란'): '조판의 계기가 된 침입을 한 나라는?',
+            ('팔만대장경', '몽골'): '조판으로 극복하고자 했던 침입의 주체는?',
+            ('결혼도감', '원나라'): '공녀를 보낸 나라는?',
+            ('경성·경원 무역소 설치', '여진'): '무역소를 설치하여 회유한 세력은?',
+            ('계해약조', '일본'): '이 약조를 맺은 상대 나라는?',
+            ('기유약조', '일본'): '이 약조를 맺은 상대 나라는?',
+            ('나선 정벌', '청나라'): '조선에 파병을 요청한 나라는?',
+            ('대보단', '명나라'): '이 제단에서 기린 황제의 나라는?',
+            ('동평관', '일본'): '이곳에서 접대한 사신의 나라는?',
+            ('만권당', '몽골'): '만권당을 통한 학문 교류의 상대 나라는?',
+            ('만상', '청나라'): '원문에서 만상이 교역한 나라는?',
+            ('백두산정계비', '청나라'): '함께 국경을 정한 상대 나라는?',
+            ('북평관', '여진'): '이곳에서 접대한 사절의 세력은?',
+            ('삼포 개항', '일본'): '삼포를 개방한 교역 상대 나라는?',
+            ('청방인문표', '당나라'): '인질 석방을 요청한 상대 나라는?',
+            ('하정사', '명나라'): '원문에서 사절단을 보낸 상대 나라는?',
+            ('회답 겸 쇄환사', '일본'): '포로 송환을 위해 사절을 보낸 나라는?',
+        }
+        specific = relation_questions.get((card["키워드"], card["정답"]))
+        if specific: return specific
+    # 관련 지역/장소에 포함된 교역·외교 관계: 원문에 맞는 질문을 사용한다.
+    if card["요구조건"] == "관련 지역/장소":
+        relation_questions = {
+            ('국채 보상 운동', '대구'): '이 운동이 처음 시작된 지역은?',
+            ('금동 대향로', '충남 부여'): '백제 금동 대향로가 출토된 지역은?',
+            ('김윤후 몽골군 격퇴', '충주'): '김윤후가 노비 등을 이끌고 몽골군을 격퇴한 지역은?',
+            ('김주열 사망', '마산'): '김주열의 시신이 발견된 지역은?',
+            ('박용만', '하와이'): '박용만이 대조선 국민군단을 창설한 지역은?',
+            ('반계수록', '부안'): '유형원이 이 책을 저술한 지역은?',
+            ('보빙사', '미국'): '보빙사가 파견된 나라는?',
+            ('송상현', '부산'): '임진왜란 때 송상현이 성을 지키며 항전한 지역은?',
+            ('신립', '충주'): '신립이 배수의 진을 치고 왜군과 맞선 지역은?',
+            ('온조', '서울'): '온조가 도읍으로 삼은 곳의 오늘날 지역은?',
+            ('유관순', '천안'): '유관순이 아우내 만세 시위를 주도한 지역은?',
+            ('유인석', '충북 제천'): '유인석이 의병을 일으킨 지역은?',
+            ('임술농민봉기', '진주'): '유계춘이 백낙신의 수탈에 맞서 봉기한 지역은?',
+            ('장용영', '수원'): '장용영의 외영이 설치된 지역은?',
+            ('전라도 지명 유래', '나주'): '전주와 함께 전라도라는 이름의 유래가 된 지역은?',
+            ('황제 즉위', '환구단'): '고종의 황제 즉위식이 거행된 장소는?',
+            ('이괄의 난', '공주'): '이 난으로 인조가 피란한 곳은?',
+            ('중앙아시아 강제 이주', '연해주'): '강제 이주 이전 한인들이 살던 지역은?',
+            ('소련 강제 이주', '중앙아시아'): '한인들이 강제로 이주된 목적지는?',
+            ('경천사지 십층석탑', '개성'): '이 석탑이 원래 건립된 지역은?',
+        }
+        specific = relation_questions.get((card["키워드"], card["정답"]))
+        if specific: return specific
+    if card["요구조건"] == "실시한 국왕":
+        # 왕이 한 일이라고 단정할 수 있는 것은 행위가 적혀 있을 때뿐이다 (K 결정 2026-10-02).
+        #   보안회·포츠머스 조약·기유각서 처럼 왕이 하지 않은 일을 "이 일을 한 왕은?" 으로 묻던
+        #   카드 167장이 여기서 걸러진다. 정답은 그대로고 문구만 바뀐다.
+        # 원문상 주체가 왕이 아닌 경우: 행위 값이 있어도 재위 시기를 묻는다.
+        # 60-36② 베델, 60-18(가) 몽골, 59-3①·71-8 본문 당.
+        time_relations = {
+            ("대한매일신보", "창간", "대한제국 고종"),
+            ("쌍성총관부", "설치", "고려 고종"),
+            ("안동도호부", "설치", "신라 문무왕"),
+            ("정동행성", "설치", "고려 충렬왕"),
+        }
+        if (card["키워드"], card.get("행위") or "", card["정답"]) in time_relations:
+            return "어느 왕 때의 일인가?"
+        t = card.get("타입", "") or ""
+        if t.startswith(("사건", "개혁")): return "어느 왕 때의 일인가?"
+        if card.get("행위"):               return "이 일을 한 왕은?"
+        if t.startswith("인물"):           return "어느 왕 때의 인물인가?"
+        return "어느 왕 때의 것인가?"
     return ASK.get(key, card["요구조건"])
 def option_images(opts):
     """보기가 모두 사진이 있는 문화유산이면 사진으로 보여준다 (글자 → 사진 고르기)"""
@@ -433,6 +516,8 @@ def build(card, n=4, rng=random, target=None):
         pools = e.get("보기", {})
         xs = pools.get(target or card["정답"]) or (list(pools.values())[0] if pools else [])
         xs = [(d, s) for d, s in xs]
+        valid = {card['정답']} if card['키워드'] == '[사진]' else ok_ans[(card['키워드'], act_of(card), card['요구조건'])]
+        xs = [(d, s) for d, s in xs if not any(clash(d, a) for a in valid)]
         if len(xs) > n:
             head = [x for x in xs if x[1] == "기출"][:n]
             rest = [x for x in xs if x not in head]

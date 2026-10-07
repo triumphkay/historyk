@@ -28,6 +28,7 @@ python3 build_all.py                             # all.csv / all_wrong.csv
 python3 imgmap.py                                # 사진 -> 유물별 대표 사진
 python3 imglink.py                               # 카드에 사진 연결 + [사진] 카드
 python3 extra_cards.py                           # 손으로 더한 연결 고리 카드
+python3 card_consolidation.py                   # 승인된 출처별 교정·통합
 python3 review_edits_sync.py                     # 검토 기록을 지금 카드에 맞춤 (이름·요구조건이 바뀐 경우)
 python3 review_edits.py                          # 검토 웹에서 고친 것 재적용
 python3 exclude.py                               # 학습제외 표시

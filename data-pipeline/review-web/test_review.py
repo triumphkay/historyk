@@ -19,6 +19,9 @@ class ReviewTests(unittest.TestCase):
         (self.root / 'sources/images').mkdir(parents=True)
         for file in ['sources/images/IMAGE_MAP.csv','analysis/distractors.json','output/historyk.db']:
             shutil.copyfile(server.ROOT / file, self.root / file)
+        questions = server.ROOT / 'analysis/card_questions.json'
+        if questions.exists():
+            shutil.copyfile(questions, self.root / 'analysis/card_questions.json')
         self.review = server.Review(self.root)
         self.cards = self.review.catalog()['cards']
         self.card = next(c for c in self.cards if c['keyword']=='경주 사심관 임명' and '태조' in c['answer'])
@@ -75,6 +78,16 @@ class ReviewTests(unittest.TestCase):
             self.review.save(self.payload(d))
         self.assertEqual(before,(self.root / 'output/historyk.db').read_bytes())
         self.assertEqual(self.review.detail(self.card['card_id'])['edit']['status'],'확인 완료')
+
+    def test_web_rebuild_preserves_specific_question_and_new_actions(self):
+        self.assertIn('비준', server.ACTS)
+        self.assertIn('수상', server.ACTS)
+        target = next(c for c in self.cards if c['keyword'] == '소 주민 차별')
+        question = self.review.detail(target['card_id'])['card']['question']
+        self.assertEqual(question, '이 차별에 저항하여 일어난 사건은?')
+        d = self.review.detail(self.card['card_id'])
+        self.review.save(self.payload(d, 키워드='경주 사심관 임명 검증'))
+        self.assertEqual(self.review.detail(target['card_id'])['card']['question'], question)
 
     def test_cleared_note_is_kept_in_history(self):
         d = self.review.detail(self.card['card_id'])

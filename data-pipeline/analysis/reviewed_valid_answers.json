@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "identity": [
+        "양나라 교류",
+        "",
+        "실시한 국왕"
+      ],
+      "answers": [
+        "백제 무령왕",
+        "백제 성왕"
+      ],
+      "source": "https://db.history.go.kr/item/compareViewer.do?levelId=sg_026r_0060_0120"
+    },
+    {
+      "identity": [
+        "형사취수제",
+        "",
+        "해당 국가"
+      ],
+      "answers": [
+        "부여",
+        "고구려"
+      ],
+      "source": "https://encykorea.aks.ac.kr/Article/E0063547"
+    },
+    {
+      "identity": [
+        "한인 애국단",
+        "",
+        "주도/관련 인물"
+      ],
+      "answers": [
+        "윤봉길",
+        "김구",
+        "이봉창",
+        "안공근"
+      ],
+      "source": "https://db.history.go.kr/modern/level.do?levelId=hdsr_004_0040_0030_0010"
+    }
+  ]
+}

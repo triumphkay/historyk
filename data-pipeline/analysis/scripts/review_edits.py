@@ -21,6 +21,8 @@ def key_str(row):
 REQ_HAND = {}
 def apply_edits(root, entries):
     global REQ_HAND
+    from card_consolidation import consolidate
+    consolidate(root)
     _rp = Path(root) / 'analysis/req_hand.json'
     REQ_HAND = json.loads(_rp.read_text(encoding='utf-8')) if _rp.exists() else {}
     """Match source positions AND original identity; never edit unrelated hints.

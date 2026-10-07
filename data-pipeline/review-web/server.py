@@ -29,9 +29,9 @@ FILES = ['sources/original/all.csv', 'sources/original/all_wrong.csv',
 # 행위는 카드 신원의 한 칸이지만(키워드|행위|요구조건|정답), 값의 기준은 review_edits 가 아니라
 # analysis/act_hand.json 이다 (파이프라인은 act.py 가 회차별 CSV 단계에서 적용한다).
 ACTS = ['', '창설', '설치', '설립', '제정', '편찬', '간행', '주조', '발행', '시행', '실시', '도입',
-    '지급', '편성', '조직', '결성', '창립', '저술', '체결', '출범', '승격', '반포', '공포', '선포',
+    '지급', '편성', '조직', '결성', '구성', '창립', '저술', '체결', '채택', '출범', '승격', '반포', '공포', '선포',
     '파견', '개설', '건립', '축조', '개편', '정비', '폐지', '혁파', '철폐', '해소', '창간', '개최', '완성·반포',
-    '처음 설치', '재실시', '왕족 파견']
+    '처음 설치', '재실시', '왕족 파견', '비준', '수상']
 # 2026-09-23 '해당 시대/국가' 를 '해당 국가'(어디) 와 '해당 시대'(언제) 로 갈랐다 — 15종
 REQUIREMENTS = ['해당 국가','해당 시대','실시한 국왕','주도/관련 인물','촉발/관련 사건',
     '해당 제도/기구','소속 단체/부대','문화유산/양식','체결 조약/법령','관련 지역/장소',
@@ -208,6 +208,13 @@ class Review:
                 (stage / 'sources/images').mkdir(parents=True)
                 shutil.copyfile(self.root / 'sources/images/IMAGE_MAP.csv', stage / 'sources/images/IMAGE_MAP.csv')
                 shutil.copyfile(self.root / 'analysis/distractors.json', stage / 'analysis/distractors.json')
+                # Keep source-specific question wording during a web-triggered rebuild.
+                question_rules = self.root / 'analysis/card_questions.json'
+                if question_rules.exists():
+                    shutil.copyfile(question_rules, stage / 'analysis/card_questions.json')
+                valid_answers = self.root / 'analysis/reviewed_valid_answers.json'
+                if valid_answers.exists():
+                    shutil.copyfile(valid_answers, stage / 'analysis/reviewed_valid_answers.json')
                 (stage / 'analysis/act_hand.json').write_text(json.dumps(acts, ensure_ascii=False, indent=1, sort_keys=True))
                 (stage / 'analysis/review_edits.json').write_text(json.dumps(store, ensure_ascii=False, indent=2))
                 if changed:
