@@ -41,3 +41,6 @@ output/
 # handchecked: K 가 쓴 회차 분석(analyze·passage-analyze). verified 정본의 출처이자
 # original 의 상위 집합이라 유일본이다 — 2026-10-07 부터 추적한다 (2.1MB)
 data-pipeline/database/
+
+# 지울 것 모아 둔 곳 (2026-10-07). K 가 확인한 뒤 Finder 에서 휴지통으로 보낸다
+_to_delete/

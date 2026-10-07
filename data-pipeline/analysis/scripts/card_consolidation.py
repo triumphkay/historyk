@@ -38,7 +38,9 @@ def consolidate(root):
                 if not matched:
                     continue
                 updated = dict(row)
-                updated.update(rule['after'])
+                # 학습제외·학습등급은 뒤의 exclude.py·tier.py 가 정한다.
+                # 이 단계의 CSV 에는 그 칸이 아직 없으므로 헤더에 있는 칸만 반영한다.
+                updated.update({k: v for k, v in rule['after'].items() if k in fields})
                 updated['매핑 ID'] = ' '.join(sorted(matched))
                 converted.append(updated)
                 remaining -= matched

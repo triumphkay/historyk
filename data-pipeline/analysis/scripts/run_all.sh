@@ -7,6 +7,7 @@ cd "$(dirname "$0")"
 mkdir -p ~/hk
 cp *.py ~/hk/ 2>/dev/null || true
 S="57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77"
+python3 ../extract_original.py                     # handchecked -> sources/original (원문 원본은 handchecked 하나다)
 for s in $S; do python3 mkcsv.py $s; done        # 회차 JSON -> 회차 CSV (정답/오답 분리)
 python3 mg.py $S                                    # 정답 표기 통일 + 안전한 키워드 병합
 python3 mg2.py --apply                           # 키워드 추가 병합

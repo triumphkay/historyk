@@ -11,8 +11,10 @@
 - [ ] **`REQ_AUDIT` 52건 개별 판정** — 검사 범위를 참고 카드까지 넓혀 5건 → 52건이 됐다 (2026-10-02).
       `안중근 순국 + 해당 제도/기구 → 뤼순`, `서당 규칙 → 조선총독부`, `형평 운동 → 신분해방운동` 등
       실제 오류와, `2군 → 응양군·용호군` 처럼 정상인 것이 섞여 있다.
-- [ ] **검수 정답 ≠ 카드 정답 600자리 훑기** — 대부분 `finegrain.py` 가 의도적으로 상세하게 만든 정상이지만,
-      주자감처럼 국가형 문항이 시대 카드로 넘어간 어긋남이 더 있을 수 있다.
+- [ ] **검수 정답 교정 30장 / 40자리** — 전수 대조를 끝냈다. 카드 68장이 어긋나는데
+      A 축 차이 18 · B 굵기 차이 19 는 둘 다 맞고, **C 검수 오류 21 · D 표기 차이 9** 를 고친다.
+      카드 오류는 0장. 목록·근거는 [VERIFIED_DIFF_REVIEW_2026-10-07.md](sources/original/VERIFIED_DIFF_REVIEW_2026-10-07.md).
+      고친 뒤 `ver.py` 21회차 재검증이 필요하다.
 - [ ] **`DIST_AUDIT` 48건**(D6 21 · D7 27) 과 `audit_all_cards.py` 결과도 참고 카드까지 넓혀 다시 본다.
 - [ ] **세부 검사축** — 세부는 아직 아무 검사도 받지 않는다. `reqaudit.py` 에 축을 추가한다.
 
@@ -31,6 +33,11 @@
 - [ ] **`handchecked` 를 git 에 넣는다** — 2.1MB. `.gitignore` 에 있어 지금 이 컴퓨터 한 곳에만 있다.
       `original` 의 9개 필드를 모두 포함하는 상위 집합이고 `verified` 정본의 출처다.
 - [ ] **`original` ↔ `handchecked` 어긋남 검사**를 스크립트로 만든다. 62회 38번이 조용히 갈라져 있었다(2026-10-07 교정).
+      `extract_original.py` 가 `handchecked` → `original` 을 생성하도록 바뀌어 대부분 해소됐다. `--check` 로 확인한다.
+- [ ] **들여쓰기 churn** — `types_hand.json`·`63.json` 은 커밋본이 2칸, 스크립트 출력이 1칸이라
+      파이프라인을 돌릴 때마다 전체 파일이 git diff 에 뜬다. 내용은 동일하다. 한 번 맞춰 두면 끝난다.
+- [ ] **호우총 청동그릇 학습등급** — `card_consolidation.json` 규칙은 `고구려`(6315201 7604301)를 `참고` 로
+      지정했지만 `tier.py` 는 두 문항에 나온다는 이유로 `필수` 로 매긴다. 필수로 둘지 손 예외를 넣을지 미결.
 - [ ] **1단계 — 재생성 가능한 것 정리** 약 2.5GB. `analysis/review_backups/` 2.1GB(1,677개) ·
       `analysis/*.bak-*` 17MB · `temp/` 392MB. 백업 보관 개수 상한을 `review-web/server.py` 와 apply 스크립트에 넣는다.
 - [ ] **2단계 — 멈춘 것을 `_archive/` 로** `database/`(옛 korean-history.db) · 루트 `output/` ·
@@ -57,6 +64,7 @@
 
 ## K 가 직접 할 것
 
-- [ ] `data-pipeline/output/_to_delete/stale/` · `.git/_stale_locks/` 삭제 (Finder)
+- [ ] `data-pipeline/output/_to_delete/stale/` · `.git/_stale_locks/` · 루트 `_to_delete/`(2.2GB) 삭제 (Finder)
+- [ ] `sources/pdf/`(280MB) · `analysis/ocr_cache.tgz` 는 git 에 없다 — 외부 백업이 필요하다
 - [ ] 커밋 `2a4d4ab` 메시지가 내용과 안 맞는다 (푸시 전이면 `git rebase -i` 로 고칠 수 있다)
 - [ ] `feature/keyword-graph` 가 원격에 없다 — main 보다 99 커밋 앞서 있고 **이 컴퓨터에만 있다**
