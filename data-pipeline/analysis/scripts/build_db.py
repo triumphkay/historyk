@@ -2,6 +2,17 @@
 """카드·문제 데이터를 SQLite 한 파일로 만든다 -> data-pipeline/output/historyk.db
    원본은 파일(verified, all.csv, all_wrong.csv, distractors.json ...)이고 DB 는 매번 새로 만드는 결과물이다.
    학습 기록은 이 DB 에 넣지 않는다 (앱 쪽 DB 에서 card_id 로 연결)."""
+# Final cards are authoritative after migration, including direct invocation of this old entry point.
+from pathlib import Path as _Path
+import os as _os, sys as _sys
+_master_root = _Path(_os.environ.get('HISTORYK_PIPELINE', str(_Path(__file__).resolve().parents[2])))
+if (_master_root / 'canonical/cards.sqlite3').exists():
+    _sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / 'canonical'))
+    import store as _master
+    _master.export(_master_root)
+    print('카드 최종본에서 내보냈습니다. 옛 분석은 재적용하지 않았습니다.')
+    raise SystemExit(0)
+
 import sys, os, csv, json, sqlite3, hashlib, ast, re, shutil, subprocess, datetime, collections, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import quiz as Q

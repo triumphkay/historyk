@@ -22,6 +22,8 @@ SCRIPTS = ROOT / 'analysis/scripts'
 sys.path.insert(0, str(SCRIPTS))
 from review_edits import FIELDS, apply_edits, identity, key_str
 import actlib
+sys.path.insert(0, str(ROOT / "canonical"))
+import store as master
 
 FILES = ['sources/original/all.csv', 'sources/original/all_wrong.csv',
          'analysis/distractors.json', 'analysis/review_edits.json',
@@ -45,10 +47,12 @@ def read_acts(root):
     return json.loads(p.read_text()) if p.exists() else {}
 
 def read_store(root):
+    if master.enabled(root): return master.read_store(root)
     p = root / 'analysis/review_edits.json'
     return json.loads(p.read_text()) if p.exists() else {'version': 1, 'entries': {}}
 
 def revision(root):
+    if master.enabled(root): return master.revision(root)
     h = hashlib.sha256()
     for name in FILES:
         p = root / name
@@ -58,7 +62,8 @@ def revision(root):
 
 @contextmanager
 def connect(root):
-    db = sqlite3.connect(f'file:{root / "output/historyk.db"}?mode=ro', uri=True)
+    dbpath = master.path(root) if master.enabled(root) else root / 'output/historyk.db'
+    db = sqlite3.connect(f'file:{dbpath}?mode=ro', uri=True)
     db.row_factory = sqlite3.Row
     try:
         yield db
@@ -97,7 +102,10 @@ class Review:
     def __init__(self, root):
         self.root = root
         self.lock = threading.RLock()
-        self.recover()
+        if master.enabled(root):
+            master.export(root)
+        else:
+            self.recover()
 
     def recover(self):
         journal = self.root / 'analysis/review_pending.json'
@@ -128,7 +136,9 @@ class Review:
                 c['note'] = e.get('note', '')
                 c['edited'] = bool(e and e['before'] != e['after'])
             return {'cards': cards, 'revision': revision(self.root), 'requirements': REQUIREMENTS,
-                'types': TYPES, 'acts': ACTS}
+                'types': TYPES, 'acts': ACTS, 'canonical': master.enabled(self.root),
+                'images': [dict(r) for r in db.execute('SELECT image_id,name,file FROM images ORDER BY name')],
+                'source_changes': master.source_changes(self.root) if master.enabled(self.root) else []}
 
     def detail(self, cid):
         with self.lock, connect(self.root) as db:
@@ -142,8 +152,12 @@ class Review:
             for s in sources:
                 s['passage'] = json.loads(s['passage'])
                 s['options'] = json.loads(s['options'])
-                raw = json.loads((self.root / f'sources/original/{s["session"]}.json').read_text())
-                question = next((q for q in raw if q['number'] == s['qnum']), {})
+                if master.enabled(self.root):
+                    rawrow = db.execute('SELECT payload FROM raw_questions WHERE session=? AND qnum=?',(s['session'],s['qnum'])).fetchone()
+                    question = json.loads(rawrow[0]) if rawrow else {}
+                else:
+                    raw = json.loads((self.root / f'sources/original/{s["session"]}.json').read_text())
+                    question = next((q for q in raw if q['number'] == s['qnum']), {})
                 s['statements'] = question.get('statements', [])
                 s['actual_answers'] = question.get('actual-answer', [])
             _, edit = find_edit(read_store(self.root), c)
@@ -155,6 +169,8 @@ class Review:
                 'revision': revision(self.root)}
 
     def save(self, data):
+        if master.enabled(self.root):
+            with self.lock: return master.save(self.root,data,REQUIREMENTS,TYPES,ACTS)
         with self.lock:
             current_revision = revision(self.root)
             if data.get('revision') != current_revision:

@@ -1,0 +1,81 @@
+{
+  "at": "2026-10-14T11:16:01",
+  "operations": [
+    {
+      "card_id": "2830e3181103",
+      "status": "keep",
+      "target_card_id": null
+    },
+    {
+      "card_id": "acd7fa72dd4b",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "aceef4c735ff",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "64ad611352c4",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "6555e3df9871",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "ff3c940583a7",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "7613bf7c2aba",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "328b9e04e7d5",
+      "status": "merged",
+      "target_card_id": "5576495919ee"
+    },
+    {
+      "card_id": "83451f475556",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "94c22bf9040f",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "55681e598471",
+      "status": "keep",
+      "target_card_id": null
+    },
+    {
+      "card_id": "a386c9cefbe1",
+      "status": "update",
+      "target_card_id": null
+    },
+    {
+      "card_id": "cdab708f6427",
+      "status": "update",
+      "target_card_id": null
+    }
+  ],
+  "older_records": 223,
+  "caveats": [
+    "향촌 자치 연결 출처는 57회 19번·64회 19번. 요청한 57회 17번이 없어 출처 삭제 안 함.",
+    "이전 223건은 누적 메모이며 이번 13건과 별도로 보존."
+  ],
+  "check": {
+    "cards": 2640,
+    "sources": 6460,
+    "reviews": 2640,
+    "revision": "199"
+  }
+}

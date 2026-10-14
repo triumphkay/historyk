@@ -1,0 +1,1196 @@
+{
+  "final_state": {
+    "latest_request_records": 153,
+    "remaining_source_conflicts": ["3165a45f810c"],
+    "injong_followup": "사용자가 원문 설명에 동의하여 1d0687d27204는 인종 답 유지로 확정했습니다.",
+    "stage_unresolved_lists_are_not_final": true,
+    "original_notes_and_status_preserved": true,
+    "original_questions_unchanged": true,
+    "merged_source_map_ids_preserved": true,
+    "logic_review_report": "LOGIC_RECHECK_FULL_2026-10-13.json",
+    "active_learning_cards": 1846,
+    "active_held_cards": 686,
+    "excluded_or_archived_cards": 108,
+    "prior_hold_count_note": "이전 715장 집계는 제외된 참고 카드까지 포함한 값이었습니다. 이번 집계는 제외·통합 보관 카드를 분리했습니다.",
+    "author_attribution_caveat": "단연보국채는 신채호로 반영했으나 장지연 귀속 공공 자료와의 불일치는 LATEST_REQUEST_CONFLICTS_2026-10-13.json에 보존했습니다. 사실 전면 재검증 완료라는 뜻이 아닙니다."
+  },
+  "requests": {
+    "at": "2026-10-13T21:35:29",
+    "applied": [
+      {
+        "card_id": "56176a037ac8",
+        "name": "이자겸의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "b23bab4054e8",
+        "name": "러일 전쟁",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "0bf4354b7f3e",
+        "name": "관산성 전투 전사",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "69d7e5174cec",
+        "name": "나선 정벌",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "fe45f9f09f9d",
+        "name": "중광단",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "619d4d2228a6",
+        "name": "정우회 선언",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "c9cc9608e3a6",
+        "name": "조선 총독부 청사",
+        "status": "held",
+        "changes": {}
+      },
+      {
+        "card_id": "17c2bb48370a",
+        "name": "조병갑",
+        "status": "update",
+        "changes": {
+          "keyword": "군수 조병갑의 탐학에 맞선 농민 봉기",
+          "req": "촉발/관련 사건",
+          "sub": "사건 식별",
+          "answer": "고부 민란",
+          "question": "군수 조병갑의 탐학에 맞서 일어난 농민 봉기는?",
+          "question_image": "군수 조병갑의 탐학에 맞서 일어난 농민 봉기는?"
+        }
+      },
+      {
+        "card_id": "558eada8fc5d",
+        "name": "함경도",
+        "status": "held",
+        "changes": {}
+      },
+      {
+        "card_id": "2e7c9d1b7a7f",
+        "name": "금산사 유폐",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ae529ac0d58a",
+        "name": "고부 민란",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "6047a74635b9",
+        "name": "고구려의 신라 구원",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "270986ae8075",
+        "name": "8.15 광복",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "aa8ba6ad5990",
+        "name": "공산 전투",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ee9e472080ca",
+        "name": "원종·애노의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "c1b7662905b4",
+        "name": "이인좌의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "5dd0b83858ed",
+        "name": "조위총의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ddcc28f09810",
+        "name": "연개소문 정변",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "3cc8dd30069e",
+        "name": "진포 대첩",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "77cafee2da42",
+        "name": "경부선 철도 개통",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕·연도",
+          "answer": "대한제국 고종 1905년",
+          "date": "1905",
+          "question": "경부선 철도 개통은 어느 왕 때이며 몇 년인가?",
+          "question_image": "경부선 철도 개통은 어느 왕 때이며 몇 년인가?"
+        }
+      },
+      {
+        "card_id": "eb4abd155983",
+        "name": "제국 대장 공주",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "시대",
+          "answer": "고려 원간섭기",
+          "question": "제국 대장 공주: 어느 시대인가?",
+          "question_image": "제국 대장 공주: 어느 시대인가?"
+        }
+      },
+      {
+        "card_id": "d0174839e562",
+        "name": "처인성 전투",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "1a545a054d19",
+        "name": "박연",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "3c7480f73237",
+        "name": "황토현 전투",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "53655bcade06",
+        "name": "묘청의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "b98a179b86f1",
+        "name": "기유각서",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "12cb414e0982",
+        "name": "이시애의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "84aa0e0c316f",
+        "name": "황국 중앙 총상회",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "6ce51909b667",
+        "name": "대한매일신보",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "93d4804bf993",
+        "name": "을사사화",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "13fc2c75c907",
+        "name": "부여풍 추대",
+        "status": "sequence_deferred",
+        "changes": {}
+      },
+      {
+        "card_id": "a38a82a07be1",
+        "name": "대한제국 군대 해산",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "7c5b9c208f51",
+        "name": "안승 추대",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "aedbc5912060",
+        "name": "정동행성",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "7d281ec110c9",
+        "name": "경성·경원 무역소 설치",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "132a9c088c04",
+        "name": "강조의 정변",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "f9c1b2fe3020",
+        "name": "시무책 10여 조",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "5bae75162f6c",
+        "name": "독도 불법 편입",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "2830e3181103",
+        "name": "유엔 한국 임시 위원단",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "1e88a937ece5",
+        "name": "아관파천",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "b74acb1229a4",
+        "name": "임술농민봉기",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "be078e63511c",
+        "name": "안동도호부",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "327948939edf",
+        "name": "정방",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "6f9acca4a689",
+        "name": "고종 강제 퇴위",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "78aecf9fbe97",
+        "name": "중종반정으로 폐위",
+        "status": "update",
+        "changes": {
+          "req": "해당 주체",
+          "sub": "왕",
+          "question": "중종반정으로 폐위된 왕은?",
+          "question_image": "중종반정으로 폐위된 왕은?"
+        }
+      },
+      {
+        "card_id": "90af842aae3d",
+        "name": "고려 귀부",
+        "status": "update",
+        "changes": {
+          "keyword": "견훤의 고려 귀부",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "견훤의 고려 귀부: 어느 왕 때의 일인가?",
+          "question_image": "견훤의 고려 귀부: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "4d1f72400a8d",
+        "name": "오산 학교",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "c323ec5cd780",
+        "name": "홍경래의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "376ee9136359",
+        "name": "홍건적 침입",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "f0af678defd1",
+        "name": "황사영 백서 사건",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "0ad3ad0567ed",
+        "name": "인조반정",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "5d60737a25db",
+        "name": "동서 분당",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "57467adcd9fc",
+        "name": "하정사",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "8b5432768e1f",
+        "name": "성삼문 상왕 복위",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "8210e2f70975",
+        "name": "정도전 숙청",
+        "status": "update",
+        "changes": {
+          "keyword": "민무구·민무질 제거",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "민무구·민무질 제거: 어느 왕 때의 일인가?",
+          "question_image": "민무구·민무질 제거: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "ffb6ee38b7bf",
+        "name": "흑치상지 봉기",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "0aff71f9adb4",
+        "name": "조선 독립 동맹",
+        "status": "update",
+        "changes": {
+          "keyword": "조선 독립 동맹 산하 군사 조직으로 개편",
+          "req": "소속 단체/부대",
+          "sub": "개편 전 부대",
+          "question": "조선 독립 동맹 산하 군사 조직으로 개편되기 전 부대는?",
+          "question_image": "조선 독립 동맹 산하 군사 조직으로 개편되기 전 부대는?"
+        }
+      },
+      {
+        "card_id": "e231edd70f2e",
+        "name": "기기창 설치",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "a299c0d506ad",
+        "name": "은세계 공연",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "30fa4adac905",
+        "name": "왕자의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ca035439e6a1",
+        "name": "양길 격파",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "8a315acc31a0",
+        "name": "포츠머스 조약",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "e180c9082ec8",
+        "name": "을사의병",
+        "status": "update",
+        "changes": {
+          "keyword": "민종식의 의병부대 홍주성 점령",
+          "req": "설명",
+          "sub": "사건",
+          "answer": "을사의병",
+          "question": "민종식의 의병부대가 홍주성을 점령한 것은 어떤 의병 운동인가?",
+          "question_image": "민종식의 의병부대가 홍주성을 점령한 것은 어떤 의병 운동인가?"
+        }
+      },
+      {
+        "card_id": "438524df02b8",
+        "name": "경인선 개통",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "4463c212677f",
+        "name": "김흠돌의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "611001cb0a4c",
+        "name": "금석과안록",
+        "status": "exclude",
+        "changes": {
+          "excluded": "사용자 최신 메모에 따른 학습 제외"
+        }
+      },
+      {
+        "card_id": "de41d96192f9",
+        "name": "해인사 묘길상탑기",
+        "status": "exclude",
+        "changes": {
+          "excluded": "사용자 최신 메모에 따른 학습 제외"
+        }
+      },
+      {
+        "card_id": "76ddaacb774e",
+        "name": "봉사 10조",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "8736c12cbf9e",
+        "name": "사병 혁파",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "737694addc7f",
+        "name": "[사진]",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "9eead7cc75e5",
+        "name": "삼포왜란",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "8f0fb7f91589",
+        "name": "혼일강리역대국도지도",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ad5dc514f817",
+        "name": "대문예",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "대문예: 어느 왕 때의 일인가?",
+          "question_image": "대문예: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "a4a71bbab320",
+        "name": "미륵불",
+        "status": "update",
+        "changes": {
+          "keyword": "미륵불 자처",
+          "req": "해당 주체",
+          "sub": "인물",
+          "question": "미륵불을 자처한 인물은?",
+          "question_image": "미륵불을 자처한 인물은?"
+        }
+      },
+      {
+        "card_id": "5a54e2b38e9c",
+        "name": "[사진]",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "6b01da77b79c",
+        "name": "견훤 경주 침입",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "7947429cd597",
+        "name": "삼포 개항",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "89d860b95a44",
+        "name": "만상",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "93a11c363e2b",
+        "name": "계해약조",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "267386e246c0",
+        "name": "전주 화약",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "a9ca239cfb47",
+        "name": "신숭겸 전사",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "9f997733cb3d",
+        "name": "거문도 점령",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "2b5eac6e643e",
+        "name": "이괄의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "3accfd2db8c1",
+        "name": "국권 피탈",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "7a81c99b40f7",
+        "name": "이종무 대마도 정벌",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "dd79dbd98965",
+        "name": "김보당의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "e54089f2c2c4",
+        "name": "소 이용 깊이갈이",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "357e5692bf1e",
+        "name": "망이·망소이의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "4264dc15db88",
+        "name": "귀주 대첩",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "778f23b92967",
+        "name": "동북항일연군",
+        "status": "update",
+        "changes": {
+          "keyword": "동북항일연군 개편",
+          "question": "동북항일연군으로 개편되기 전 조직은?",
+          "question_image": "동북항일연군으로 개편되기 전 조직은?"
+        }
+      },
+      {
+        "card_id": "2b2678f2af21",
+        "name": "보은 집회",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "774f5504e480",
+        "name": "용암포 조차 요구",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "28b1c97f67fb",
+        "name": "최충헌 집권",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "최충헌 집권: 어느 왕 때의 일인가?",
+          "question_image": "최충헌 집권: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "85e4c0072a54",
+        "name": "국채 보상 운동",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "91f9c3196a07",
+        "name": "저고여 피살",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "a5f7e365e4f9",
+        "name": "강홍립",
+        "status": "update",
+        "changes": {
+          "keyword": "강홍립 출전",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "강홍립 출전: 어느 왕 때의 일인가?",
+          "question_image": "강홍립 출전: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "5d18730c6d0d",
+        "name": "통리기무아문",
+        "status": "update",
+        "changes": {
+          "keyword": "통리기무아문 설치",
+          "req": "촉발/관련 사건",
+          "sub": "원인",
+          "question": "통리기무아문 설치의 배경이 된 조약은?",
+          "question_image": "통리기무아문 설치의 배경이 된 조약은?"
+        }
+      },
+      {
+        "card_id": "385c5366ea22",
+        "name": "왕실 외척 다툼",
+        "status": "update",
+        "changes": {
+          "keyword": "왕실 외척 다툼으로 윤임 제거",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "왕실 외척 다툼으로 윤임 제거: 어느 왕 때의 일인가?",
+          "question_image": "왕실 외척 다툼으로 윤임 제거: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "791b1803ff32",
+        "name": "여권통문",
+        "status": "update",
+        "changes": {
+          "keyword": "여권통문 발표",
+          "question": "여권통문 발표와 관련된 여성 단체는?",
+          "question_image": "여권통문 발표와 관련된 여성 단체는?"
+        }
+      },
+      {
+        "card_id": "5e945b20e2f2",
+        "name": "허적",
+        "status": "update",
+        "changes": {
+          "keyword": "허적 제거",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "허적 제거: 어느 왕 때의 일인가?",
+          "question_image": "허적 제거: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "db3b3137edfe",
+        "name": "국가 재건 최고 회의",
+        "status": "update",
+        "changes": {
+          "act": "구성",
+          "req": "해당 시대",
+          "sub": "연도",
+          "answer": "1961년",
+          "date": "1961-05-19",
+          "question": "국가 재건 최고 회의가 구성된 연도는?",
+          "question_image": "국가 재건 최고 회의가 구성된 연도는?"
+        }
+      },
+      {
+        "card_id": "982232eeb394",
+        "name": "비담·염종의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "e273d63bb360",
+        "name": "가례집람",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "3314c59c9c82",
+        "name": "도평의사사",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "9ee17224c427",
+        "name": "신돈",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "b427163b1eab",
+        "name": "중추원 개편",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "602d53914aad",
+        "name": "서경 천도 주장",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "서경 천도 주장: 어느 왕 때의 일인가?",
+          "question_image": "서경 천도 주장: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "2a0fd8872286",
+        "name": "박문국",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "fa10b824d6f2",
+        "name": "신문지법",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕·연도",
+          "answer": "대한제국 순종 1907년",
+          "question": "신문지법이 제정·공포된 것은 어느 황제 때이며 몇 년인가?",
+          "question_image": "신문지법이 제정·공포된 것은 어느 황제 때이며 몇 년인가?"
+        }
+      },
+      {
+        "card_id": "09ce75ee7a1a",
+        "name": "탄금대 전투",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "탄금대 전투: 어느 왕 때의 일인가?",
+          "question_image": "탄금대 전투: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "041793b47688",
+        "name": "동몽선습",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "6ce31fa2f093",
+        "name": "영국 상인 100리 활동 제약",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "46b2c1e989ca",
+        "name": "9재 학당",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "f3fd0e81858c",
+        "name": "일본 육군 대장 저격",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "09141e3ce0cd",
+        "name": "금나라 형제관계 요구",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "b8ce9b6ea3b6",
+        "name": "금나라 정벌 주장",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "3d2bbf8f27df",
+        "name": "태인 의병 봉기",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "태인 의병 봉기: 어느 왕 때의 일인가?",
+          "question_image": "태인 의병 봉기: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "9fd91c8333d8",
+        "name": "진묘수",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "d57f674cba93",
+        "name": "[사진]",
+        "status": "update",
+        "changes": {
+          "req": "문화유산 명칭",
+          "sub": "유물",
+          "answer": "농경문 청동기",
+          "question": "사진 속 유물의 이름은?",
+          "type": "문화",
+          "type_sub": "유산",
+          "question_image": "사진 속 유물의 이름은?"
+        }
+      },
+      {
+        "card_id": "c4298873cb0f",
+        "name": "보안회",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "ef846c4f1571",
+        "name": "회답 겸 쇄환사",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "56bb2acbe1b9",
+        "name": "중앙정보부",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "4f1aa181e36a",
+        "name": "김사미·효심의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "0d9cc5183d36",
+        "name": "금나라 사대 요구",
+        "status": "update",
+        "changes": {
+          "keyword": "금나라 사대 요구 수용",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "금나라 사대 요구 수용: 어느 왕 때의 일인가?",
+          "question_image": "금나라 사대 요구 수용: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "e220f4de1225",
+        "name": "정여립",
+        "status": "update",
+        "changes": {
+          "keyword": "정여립 모반 사건",
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "정여립 모반 사건: 어느 왕 때의 일인가?",
+          "question_image": "정여립 모반 사건: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "f0bad776f3ef",
+        "name": "조선책략 소개",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "answer": "조선 고종",
+          "question": "조선책략 소개: 어느 왕 때의 일인가?",
+          "question_image": "조선책략 소개: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "193e8195ef51",
+        "name": "단연보국채",
+        "status": "update",
+        "changes": {
+          "act": "집필",
+          "req": "주도/관련 인물",
+          "sub": "작성자",
+          "answer": "신채호",
+          "question": "논설 단연보국채의 작성자는?",
+          "question_image": "논설 단연보국채의 작성자는?"
+        }
+      },
+      {
+        "card_id": "04eb3f084026",
+        "name": "발해 멸망",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "발해 멸망: 어느 왕 때의 일인가?",
+          "question_image": "발해 멸망: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "c28479d95a79",
+        "name": "결혼도감",
+        "status": "update",
+        "changes": {
+          "req": "상대 국가",
+          "sub": "국가",
+          "question": "고려에 공녀를 요구한 상대 국가는?",
+          "question_image": "고려에 공녀를 요구한 상대 국가는?"
+        }
+      },
+      {
+        "card_id": "d8023b6c244d",
+        "name": "조일신의 난",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "82bc1f174647",
+        "name": "인현황후 복위",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "4566a9fd607a",
+        "name": "재정 고문 부임",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "재정 고문 부임: 어느 왕 때의 일인가?",
+          "question_image": "재정 고문 부임: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "27cebf772ccb",
+        "name": "신유박해",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "1ad3d3926219",
+        "name": "만국 평화 회의",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "59f007052588",
+        "name": "한성 은행·대한 천일 은행 설립",
+        "status": "keep",
+        "changes": {}
+      },
+      {
+        "card_id": "c00fd91929e1",
+        "name": "보장왕 항복",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "보장왕 항복: 어느 왕 때의 일인가?",
+          "question_image": "보장왕 항복: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "0b9c70a1656d",
+        "name": "최의 살해",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "e57d50c3ad80",
+        "name": "충주산성 전투",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "d6d1ffc8e59e",
+        "name": "을사늑약",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "c2666b9f69e2",
+        "name": "쌍성총관부",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "6bf04afa683a",
+        "name": "불씨잡변",
+        "status": "update",
+        "changes": {
+          "req": "해당 시대",
+          "sub": "왕",
+          "question": "불씨잡변: 어느 왕 때의 일인가?",
+          "question_image": "불씨잡변: 어느 왕 때의 일인가?"
+        }
+      },
+      {
+        "card_id": "3bdcb77a64a7",
+        "name": "[사진]",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "c2d0d529a5b9",
+        "name": "[사진]",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "162c0cfe011b",
+        "name": "[사진]",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "1a6ed3ad6e5a",
+        "name": "[사진]",
+        "status": "already_applied",
+        "changes": {}
+      },
+      {
+        "card_id": "37391322c01d",
+        "name": "학도·유학생 시험을 통한 관리 임용",
+        "status": "keep",
+        "changes": {}
+      }
+    ],
+    "unresolved": [
+      {
+        "card_id": "adcd0c8fc750",
+        "name": "해동삼국",
+        "reason": "추가 자료 대조·분리 또는 요청 대상별 처리 필요"
+      },
+      {
+        "card_id": "ecdd011dac67",
+        "name": "유교 3대문제",
+        "reason": "추가 자료 대조·분리 또는 요청 대상별 처리 필요"
+      },
+      {
+        "card_id": "18609fb87603",
+        "name": "13도 창의군",
+        "reason": "추가 자료 대조·분리 또는 요청 대상별 처리 필요"
+      },
+      {
+        "card_id": "3165a45f810c",
+        "name": "고려 명종 폐위",
+        "reason": "원문은 1197년 명종 폐위, 최충헌 집권은 1196년의 별도 사건입니다. 같은 사건으로 덮어쓰면 출처 의미가 달라집니다."
+      },
+      {
+        "card_id": "1d0687d27204",
+        "name": "조광조 신원 복구",
+        "reason": "현재 연결 원문은 인종의 조광조 신원 복구 유언입니다. 선조의 후대 복구와 구분해야 하므로 정답을 일괄 치환하지 않았습니다."
+      },
+      {
+        "card_id": "17c1a7af815b",
+        "name": "해동삼국",
+        "reason": "추가 자료 대조·분리 또는 요청 대상별 처리 필요"
+      },
+      {
+        "card_id": "ffd5853e0d37",
+        "name": "남북국",
+        "reason": "추가 자료 대조·분리 또는 요청 대상별 처리 필요"
+      }
+    ],
+    "check": {
+      "cards": 2639,
+      "sources": 6459,
+      "reviews": 2639,
+      "revision": "195"
+    }
+  },
+  "linkage": {
+    "at": "2026-10-13T21:35:29",
+    "operations": [
+      {
+        "kind": "new",
+        "card_id": "9fd8f51bbfdb",
+        "origin": "ecdd011dac67"
+      },
+      {
+        "kind": "update",
+        "card_id": "03e1e7c9a93b",
+        "target_card_id": null
+      },
+      {
+        "kind": "update",
+        "card_id": "ffd5853e0d37",
+        "target_card_id": null
+      },
+      {
+        "kind": "merge",
+        "card_id": "adcd0c8fc750",
+        "target_card_id": "51053807cd78"
+      },
+      {
+        "kind": "update",
+        "card_id": "ecdd011dac67",
+        "target_card_id": null
+      },
+      {
+        "kind": "merge",
+        "card_id": "17c1a7af815b",
+        "target_card_id": "17297500dad7"
+      },
+      {
+        "kind": "update",
+        "card_id": "51053807cd78",
+        "target_card_id": null
+      },
+      {
+        "kind": "update",
+        "card_id": "17297500dad7",
+        "target_card_id": null
+      }
+    ],
+    "check": {
+      "cards": 2640,
+      "sources": 6460,
+      "reviews": 2640,
+      "revision": "196"
+    }
+  },
+  "13do": {
+    "formation_card": "18609fb87603",
+    "advance_card": "62d5f703b6ac",
+    "moved_map_ids": [
+      "6938501",
+      "7432401"
+    ],
+    "formation_held": true,
+    "check": {
+      "cards": 2640,
+      "sources": 6460,
+      "reviews": 2640,
+      "revision": "197"
+    }
+  }
+}

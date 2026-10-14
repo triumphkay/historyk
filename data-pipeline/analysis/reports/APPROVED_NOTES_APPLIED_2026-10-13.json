@@ -1,0 +1,848 @@
+{
+  "at": "2026-10-13T16:50:46",
+  "planned": 35,
+  "applied": [
+    {
+      "card_id": "2e7c9d1b7a7f",
+      "keyword": "금산사 유폐",
+      "category": "의견 반영 · 명시적 수정",
+      "before": {
+        "card_id": "2e7c9d1b7a7f",
+        "keyword": "금산사 유폐",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "후백제 견훤"
+      },
+      "after": {
+        "keyword": "금산사 유폐 고려 귀부",
+        "act": null,
+        "req": "주도/관련 인물",
+        "sub": "인물",
+        "answer": "후백제 견훤",
+        "question": "금산사에 유폐되었다가 고려에 귀부한 인물은?",
+        "question_image": "금산사에 유폐되었다가 고려에 귀부한 인물은?"
+      }
+    },
+    {
+      "card_id": "ae529ac0d58a",
+      "keyword": "고부 민란",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "ae529ac0d58a",
+        "keyword": "고부 민란",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 고종"
+      },
+      "after": {
+        "keyword": "고부 민란",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "6047a74635b9",
+      "keyword": "고구려의 신라 구원",
+      "category": "의견 반영 · 명시적 수정",
+      "before": {
+        "card_id": "6047a74635b9",
+        "keyword": "고구려의 신라 구원",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고구려 광개토대왕·신라 내물 마립간"
+      },
+      "after": {
+        "keyword": "고구려의 신라 구원",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "관련 국가별 왕",
+        "answer": "고구려 광개토대왕·신라 내물 마립간",
+        "question": "고구려의 신라 구원 당시 두 나라의 왕을 모두 고르시오.",
+        "question_image": "고구려의 신라 구원 당시 두 나라의 왕을 모두 고르시오."
+      }
+    },
+    {
+      "card_id": "aa8ba6ad5990",
+      "keyword": "공산 전투",
+      "category": "의견 반영 · 명시적 수정",
+      "before": {
+        "card_id": "aa8ba6ad5990",
+        "keyword": "공산 전투",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고려 태조·신라 경애왕"
+      },
+      "after": {
+        "keyword": "공산 전투",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "고려 국왕",
+        "answer": "고려 태조",
+        "question": "공산 전투 당시 고려의 국왕은?",
+        "question_image": "공산 전투 당시 고려의 국왕은?"
+      }
+    },
+    {
+      "card_id": "ddcc28f09810",
+      "keyword": "연개소문 정변",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "ddcc28f09810",
+        "keyword": "연개소문 정변",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고구려 영류왕"
+      },
+      "after": {
+        "keyword": "연개소문 정변",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고구려 영류왕",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "1a545a054d19",
+      "keyword": "박연",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "1a545a054d19",
+        "keyword": "박연",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 세종"
+      },
+      "after": {
+        "keyword": "박연",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 세종",
+        "question": "박연이 활동한 것은 어느 왕 때인가?",
+        "question_image": "박연이 활동한 것은 어느 왕 때인가?"
+      }
+    },
+    {
+      "card_id": "3c7480f73237",
+      "keyword": "황토현 전투",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "3c7480f73237",
+        "keyword": "황토현 전투",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 고종"
+      },
+      "after": {
+        "keyword": "황토현 전투",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "7c5b9c208f51",
+      "keyword": "안승 추대",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "7c5b9c208f51",
+        "keyword": "안승 추대",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "신라 문무왕"
+      },
+      "after": {
+        "keyword": "안승 추대",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "신라 문무왕",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "7d281ec110c9",
+      "keyword": "경성·경원 무역소 설치",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "7d281ec110c9",
+        "keyword": "경성·경원 무역소 설치",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "여진"
+      },
+      "after": {
+        "keyword": "경성·경원 무역소 설치",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "여진",
+        "question": "무역소를 설치하여 회유한 세력은?",
+        "question_image": "사진 속 문화유산 — 맞서 싸운 나라·세력은?"
+      }
+    },
+    {
+      "card_id": "2830e3181103",
+      "keyword": "유엔 한국 임시 위원단",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "2830e3181103",
+        "keyword": "유엔 한국 임시 위원단",
+        "act": null,
+        "req": "촉발/관련 사건",
+        "sub": "원인",
+        "answer": "5.10 총선거"
+      },
+      "after": {
+        "keyword": "유엔 한국 임시 위원단",
+        "act": null,
+        "req": "촉발/관련 사건",
+        "sub": "원인",
+        "answer": "5.10 총선거",
+        "question": "이 일의 원인·계기가 된 것은?",
+        "question_image": "사진 속 문화유산 — 이 일의 원인·계기가 된 것은?"
+      }
+    },
+    {
+      "card_id": "1e88a937ece5",
+      "keyword": "아관파천",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "1e88a937ece5",
+        "keyword": "아관파천",
+        "act": null,
+        "req": "촉발/관련 사건",
+        "sub": "전개",
+        "answer": "을미사변"
+      },
+      "after": {
+        "keyword": "아관파천",
+        "act": null,
+        "req": "촉발/관련 사건",
+        "sub": "전개",
+        "answer": "을미사변",
+        "question": "어떤 사건 중에 있었던 일인가?",
+        "question_image": "사진 속 문화유산 — 어떤 사건 중에 있었던 일인가?"
+      }
+    },
+    {
+      "card_id": "be078e63511c",
+      "keyword": "안동도호부",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "be078e63511c",
+        "keyword": "안동도호부",
+        "act": "설치",
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "신라 문무왕"
+      },
+      "after": {
+        "keyword": "안동도호부",
+        "act": "설치",
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "신라 문무왕",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "327948939edf",
+      "keyword": "정방",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "327948939edf",
+        "keyword": "정방",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고려 고종"
+      },
+      "after": {
+        "keyword": "정방",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고려 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "ffb6ee38b7bf",
+      "keyword": "흑치상지 봉기",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "ffb6ee38b7bf",
+        "keyword": "흑치상지 봉기",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "신라 무열왕"
+      },
+      "after": {
+        "keyword": "흑치상지 봉기",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "신라 무열왕",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "e231edd70f2e",
+      "keyword": "기기창 설치",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "e231edd70f2e",
+        "keyword": "기기창 설치",
+        "act": null,
+        "req": "해당 제도/기구",
+        "sub": "개혁",
+        "answer": "통리기무아문 개화 정책"
+      },
+      "after": {
+        "keyword": "기기창 설치",
+        "act": null,
+        "req": "해당 제도/기구",
+        "sub": "개혁",
+        "answer": "통리기무아문 개화 정책",
+        "question": "어느 개혁의 내용인가?",
+        "question_image": "사진 속 문화유산 — 어느 개혁의 내용인가?"
+      }
+    },
+    {
+      "card_id": "ca035439e6a1",
+      "keyword": "양길 격파",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "ca035439e6a1",
+        "keyword": "양길 격파",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "후고구려 궁예"
+      },
+      "after": {
+        "keyword": "양길 격파",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "후고구려 궁예",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때 만들어졌나?"
+      }
+    },
+    {
+      "card_id": "4463c212677f",
+      "keyword": "김흠돌의 난",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "4463c212677f",
+        "keyword": "김흠돌의 난",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "신라 신문왕"
+      },
+      "after": {
+        "keyword": "김흠돌의 난",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "신라 신문왕",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "8736c12cbf9e",
+      "keyword": "사병 혁파",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "8736c12cbf9e",
+        "keyword": "사병 혁파",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 태종"
+      },
+      "after": {
+        "keyword": "사병 혁파",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 태종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때 만들어졌나?"
+      }
+    },
+    {
+      "card_id": "6b01da77b79c",
+      "keyword": "견훤 경주 침입",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "6b01da77b79c",
+        "keyword": "견훤 경주 침입",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고려 태조"
+      },
+      "after": {
+        "keyword": "견훤 경주 침입",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고려 태조",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "7947429cd597",
+      "keyword": "삼포 개항",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "7947429cd597",
+        "keyword": "삼포 개항",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본"
+      },
+      "after": {
+        "keyword": "삼포 개항",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본",
+        "question": "삼포를 개방한 교역 상대 나라는?",
+        "question_image": "사진 속 문화유산 — 맞서 싸운 나라·세력은?"
+      }
+    },
+    {
+      "card_id": "89d860b95a44",
+      "keyword": "만상",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "89d860b95a44",
+        "keyword": "만상",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "청나라"
+      },
+      "after": {
+        "keyword": "만상",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "청나라",
+        "question": "원문에서 만상이 교역한 나라는?",
+        "question_image": "사진 속 문화유산 — 맞서 싸운 나라·세력은?"
+      }
+    },
+    {
+      "card_id": "93a11c363e2b",
+      "keyword": "계해약조",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "93a11c363e2b",
+        "keyword": "계해약조",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본"
+      },
+      "after": {
+        "keyword": "계해약조",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본",
+        "question": "이 약조를 맺은 상대 나라는?",
+        "question_image": "사진 속 문화유산 — 맞서 싸운 나라·세력은?"
+      }
+    },
+    {
+      "card_id": "267386e246c0",
+      "keyword": "전주 화약",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "267386e246c0",
+        "keyword": "전주 화약",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 고종"
+      },
+      "after": {
+        "keyword": "전주 화약",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "2b2678f2af21",
+      "keyword": "보은 집회",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "2b2678f2af21",
+        "keyword": "보은 집회",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 고종"
+      },
+      "after": {
+        "keyword": "보은 집회",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "e273d63bb360",
+      "keyword": "가례집람",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "e273d63bb360",
+        "keyword": "가례집람",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 선조"
+      },
+      "after": {
+        "keyword": "가례집람",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 선조",
+        "question": "가례집람이 집필된 것은 어느 왕 때인가?",
+        "question_image": "가례집람이 집필된 것은 어느 왕 때인가?"
+      }
+    },
+    {
+      "card_id": "041793b47688",
+      "keyword": "동몽선습",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "041793b47688",
+        "keyword": "동몽선습",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 중종"
+      },
+      "after": {
+        "keyword": "동몽선습",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 중종",
+        "question": "동몽선습이 간행된 것은 어느 왕 때인가?",
+        "question_image": "동몽선습이 간행된 것은 어느 왕 때인가?"
+      }
+    },
+    {
+      "card_id": "46b2c1e989ca",
+      "keyword": "9재 학당",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "46b2c1e989ca",
+        "keyword": "9재 학당",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고려 문종"
+      },
+      "after": {
+        "keyword": "9재 학당",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고려 문종",
+        "question": "9재 학당이 설립된 것은 어느 왕 때인가?",
+        "question_image": "9재 학당이 설립된 것은 어느 왕 때인가?"
+      }
+    },
+    {
+      "card_id": "ef846c4f1571",
+      "keyword": "회답 겸 쇄환사",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "ef846c4f1571",
+        "keyword": "회답 겸 쇄환사",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본"
+      },
+      "after": {
+        "keyword": "회답 겸 쇄환사",
+        "act": null,
+        "req": "대립 상대",
+        "sub": "-",
+        "answer": "일본",
+        "question": "포로 송환을 위해 사절을 보낸 나라는?",
+        "question_image": "사진 속 문화유산 — 맞서 싸운 나라·세력은?"
+      }
+    },
+    {
+      "card_id": "56bb2acbe1b9",
+      "keyword": "중앙정보부",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "56bb2acbe1b9",
+        "keyword": "중앙정보부",
+        "act": "창설",
+        "req": "해당 시대",
+        "sub": "정부",
+        "answer": "대한민국 박정희 정부"
+      },
+      "after": {
+        "keyword": "중앙정보부",
+        "act": "창설",
+        "req": "해당 시대",
+        "sub": "정부",
+        "answer": "대한민국 박정희 정부",
+        "question": "어느 정부 때의 일인가?",
+        "question_image": "어느 시대의 문화유산인가?"
+      }
+    },
+    {
+      "card_id": "82bc1f174647",
+      "keyword": "인현황후 복위",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "82bc1f174647",
+        "keyword": "인현황후 복위",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "조선 숙종"
+      },
+      "after": {
+        "keyword": "인현황후 복위",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "조선 숙종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "0b9c70a1656d",
+      "keyword": "최의 살해",
+      "category": "의견 반영 · 시대 요구조건",
+      "before": {
+        "card_id": "0b9c70a1656d",
+        "keyword": "최의 살해",
+        "act": null,
+        "req": "실시한 국왕",
+        "sub": "-",
+        "answer": "고려 고종"
+      },
+      "after": {
+        "keyword": "최의 살해",
+        "act": null,
+        "req": "해당 시대",
+        "sub": "왕",
+        "answer": "고려 고종",
+        "question": "어느 왕 때의 일인가?",
+        "question_image": "어느 왕 때의 일인가?"
+      }
+    },
+    {
+      "card_id": "3bdcb77a64a7",
+      "keyword": "[사진]",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "3bdcb77a64a7",
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "환구단"
+      },
+      "after": {
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "환구단",
+        "question": "이 문화유산의 이름은?",
+        "question_image": "이 문화유산의 이름은?"
+      }
+    },
+    {
+      "card_id": "c2d0d529a5b9",
+      "keyword": "[사진]",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "c2d0d529a5b9",
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "감은사지 동 삼층 석탑"
+      },
+      "after": {
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "감은사지 동 삼층 석탑",
+        "question": "이 문화유산의 이름은?",
+        "question_image": "이 문화유산의 이름은?"
+      }
+    },
+    {
+      "card_id": "162c0cfe011b",
+      "keyword": "[사진]",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "162c0cfe011b",
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "석조미륵여래삼존상"
+      },
+      "after": {
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "석조미륵여래삼존상",
+        "question": "이 문화유산의 이름은?",
+        "question_image": "이 문화유산의 이름은?"
+      }
+    },
+    {
+      "card_id": "1a6ed3ad6e5a",
+      "keyword": "[사진]",
+      "category": "의견 승인 · 현행 유지",
+      "before": {
+        "card_id": "1a6ed3ad6e5a",
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "연유인화문 항아리"
+      },
+      "after": {
+        "keyword": "[사진]",
+        "act": null,
+        "req": "문화유산 명칭",
+        "sub": "-",
+        "answer": "연유인화문 항아리",
+        "question": "이 문화유산의 이름은?",
+        "question_image": "이 문화유산의 이름은?"
+      }
+    }
+  ],
+  "held_in_225": [
+    "c9cc9608e3a6",
+    "558eada8fc5d",
+    "a4e8514daf09",
+    "514a79d0aee1",
+    "544b926ffdaf",
+    "3cd5fb786018",
+    "42304d940d67",
+    "77afc981fbf5",
+    "d2b6b51311a9",
+    "5e1f5a7701c2",
+    "4ec5300de358",
+    "abed9b9c7ba0",
+    "1084eac85c3c",
+    "906da3edf69a",
+    "ecbf97e33ef2",
+    "7148c8f3a05f",
+    "e0cc1880d2ab",
+    "da19bb4e0045",
+    "00fbde10dc08",
+    "76b5ca495c92",
+    "0e65cf1e6787",
+    "d09fb7ca6592",
+    "8b8b09e0a19b",
+    "87e6aee17ea2",
+    "4eaa66cdeca6",
+    "0d43b58bd475",
+    "d0a3fb3e0b4c",
+    "7a4be090f60a",
+    "1914482e7652",
+    "550d7310f380",
+    "afb1fa57b237",
+    "bd0e1309eb54",
+    "3333b7ff5d94",
+    "1aed66df83e7",
+    "590124a8172b",
+    "16be98c9e6e2",
+    "4d5fac01aa82",
+    "a3017dd3800f",
+    "b57e51c60b53",
+    "5b24864aa350",
+    "42484f79e26d",
+    "72c6b0bf5569",
+    "6eca92fdff0b",
+    "4531e7ea6074",
+    "40444cc5bac9",
+    "76987209cd5d",
+    "63f74a249209",
+    "190b4372791f",
+    "f1fa22b723a5",
+    "910050f25c15",
+    "8fc26b471b1a",
+    "79dbcb6cfe04",
+    "1af93e1da8f6",
+    "a8572c54b1d3",
+    "f4239094b076",
+    "5979444d4561",
+    "163f23c17c64",
+    "dc27061633b0",
+    "8efb06d03ca8",
+    "9f27d862e9e5",
+    "731e492581d4",
+    "c411cae891d8",
+    "1a85ab7f05bf",
+    "c9ae63b50275",
+    "28f7745028e7",
+    "a26111e670d4",
+    "2ef57210780b"
+  ],
+  "year_sources": {},
+  "held_active_total": 715,
+  "verified_applied": 35
+}

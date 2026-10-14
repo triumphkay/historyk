@@ -1,3 +1,13 @@
+# 카드 검토 웹 — 현재 저장 방식
+
+`python3 data-pipeline/review-web/server.py` 실행 후 <http://127.0.0.1:8765>에서 수정합니다.
+
+2026-10-07부터 `canonical/cards.sqlite3`가 최종본입니다. 저장 시 고정 카드 ID, 출처와 이력을 유지하고 CSV·배포 DB를 내보냅니다. 질문·이미지·학습 설정도 상세 화면에서 편집할 수 있습니다. 옛 서버가 실행 중이면 종료하고 다시 실행해야 합니다.
+
+검증: `python3 data-pipeline/canonical/test_store.py`. 아래는 전환 전 방식의 사용 기록입니다. `analysis/review_edits.json`을 현재 수정 기준으로 사용하지 마세요.
+
+---
+
 # 키워드 검토 웹
 
 프로젝트 폴더에서 실행:

@@ -1,3 +1,5 @@
+> **과거 스냅샷입니다.** 현재 최종본은 `canonical/cards.sqlite3`이며, 최신 수치·검토 범위는 [2026-10-08 대장](../../analysis/reports/CURRENT_REVIEW_COVERAGE_2026-10-08.md)을 확인하세요. 아래 저장 위치·등급 수치는 당시 기록입니다.
+
 # 현재 검토 진행 요약 — 2026-10-07
 
 [카드 검색 화면](REVIEW_STATUS_2026-10-07.html)

@@ -44,3 +44,13 @@ data-pipeline/database/
 
 # 지울 것 모아 둔 곳 (2026-10-07). K 가 확인한 뒤 Finder 에서 휴지통으로 보낸다
 _to_delete/
+
+# Verified pre-migration backups (includes original PDFs)
+/backups/
+data-pipeline/canonical/.write.lock
+data-pipeline/canonical/exported_revision.txt
+data-pipeline/canonical/*.sqlite3-journal
+# Local recovery copies; authoritative cards.sqlite3 remains tracked.
+data-pipeline/canonical/proposal-backups/
+data-pipeline/canonical/*.sqlite3-wal
+data-pipeline/canonical/*.sqlite3-shm
