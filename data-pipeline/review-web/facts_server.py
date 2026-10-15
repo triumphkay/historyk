@@ -10,6 +10,10 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import unquote, urlparse, parse_qs
 from proposals import pilot
 from proposal_store import toggle
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'canonical'))
+import store as master
+import review_store
 
 ROOT = Path(__file__).resolve().parents[1]
 WEB = Path(__file__).resolve().parent
@@ -54,6 +58,56 @@ def catalog(root=ROOT):
                                    '변경 후 재확인' for c in cards)),
             'mismatches': sum(not c['snapshot_matches'] for c in cards),
             'logic_summary':{k:logic_report.get(k) for k in ('complete','counts','scopes','total','reviewed')}}
+
+
+UNSURE = ('조건 부족으로 확정 불가', '근거 충돌로 유보')
+
+def review_cards(root=ROOT):
+    """한 장씩 보는 검토 화면의 데이터. 오답 선택지와 딱지, AI 판정, 기존 상태·메모를 함께 준다."""
+    root = Path(root)
+    report = json.loads((root / REPORT).read_text())
+    ai = {r['card_id']: r for r in report['records']}
+    with closing(sqlite3.connect(f'file:{root / "canonical/cards.sqlite3"}?mode=ro', uri=True)) as db:
+        db.row_factory = sqlite3.Row
+        reviews = {r['card_id']: json.loads(r['payload']) for r in db.execute('select * from reviews')}
+        rows = [dict(r) for r in db.execute("""select c.*, i.file as image_file from cards c
+            left join images i on c.image_id=i.image_id where c.excluded is null
+            order by c.study_order is null, c.study_order, c.keyword, c.card_id""")]
+        opts = {}
+        for r in db.execute('select card_id,option,source,min(rank) rk from distractors group by card_id,option order by rk'):
+            opts.setdefault(r['card_id'], []).append({'option': r['option'], 'source': r['source']})
+        srcs = {}
+        for r in db.execute('select card_id,session,qnum,slot,side from card_sources order by session,qnum,slot'):
+            srcs.setdefault(r['card_id'], []).append(
+                {'session': r['session'], 'qnum': r['qnum'], 'slot': r['slot'], 'side': r['side']})
+        revision = db.execute("select value from master_meta where key='revision'").fetchone()[0]
+    cards = []
+    for c in rows:
+        a = ai.get(c['card_id'])
+        fresh = bool(a and all(c.get(k) == a['snapshot'].get(k) for k in FIELDS[1:]))
+        prev = reviews.get(c['card_id'], {})
+        cards.append({
+            'card_id': c['card_id'], 'keyword': c['keyword'], 'act': c['act'],
+            'req': c['req'], 'sub': c['sub'], 'answer': c['answer'], 'date': c['date'],
+            'type': '>'.join(filter(None, [c['type'], c['type_sub']])),
+            'question': c['question'], 'tier': c['tier'], 'image': c['image_file'],
+            'options': opts.get(c['card_id'], []), 'sources': srcs.get(c['card_id'], []),
+            'verdict': a['verdict'] if fresh else None,
+            'finding': a.get('finding') if fresh else None,
+            'proposal': a.get('proposed_resolution') if fresh else None,
+            'ai_stale': bool(a and not fresh),
+            'status': prev.get('status', '미검토'), 'note': prev.get('note', ''),
+        })
+    buckets = {
+        'unsure': [c['card_id'] for c in cards if c['verdict'] in UNSURE],
+        'needfix': [c['card_id'] for c in cards if c['verdict'] == '수정 필요'],
+        'hold': [c['card_id'] for c in cards if c['status'] == '보류'],
+        'todo': [c['card_id'] for c in cards if c['status'] == '미검토'],
+        'all': [c['card_id'] for c in cards],
+    }
+    return {'cards': cards, 'buckets': {k: len(v) for k, v in buckets.items()},
+            'order': buckets, 'statuses': master.STATUSES,
+            'revision': revision, 'recorded_at': report['recorded_at']}
 
 
 def source_questions(root, card_id):
@@ -101,11 +155,16 @@ class Handler(BaseHTTPRequestHandler):
         assets['/facts-sources.css'] = ('facts-sources.css', 'text/css; charset=utf-8')
         assets['/proposals'] = ('proposals.html', 'text/html; charset=utf-8')
         assets['/proposals.js'] = ('proposals.js', 'text/javascript; charset=utf-8')
+        assets['/review'] = ('review.html', 'text/html; charset=utf-8')
+        assets['/review.js'] = ('review.js', 'text/javascript; charset=utf-8')
+        assets['/review.css'] = ('review.css', 'text/css; charset=utf-8')
         try:
             if path == '/api/facts':
                 return self.send(catalog(self.server.root))
             if path == '/api/proposals':
                 return self.send({**pilot(self.server.root, source_questions), 'csrf':self.server.csrf})
+            if path == '/api/review-cards':
+                return self.send({**review_cards(self.server.root), 'csrf': self.server.csrf})
             if path == '/api/source-questions':
                 cid = parse_qs(urlparse(self.path).query).get('card_id', [''])[0]
                 return self.send(source_questions(self.server.root, cid))
@@ -128,13 +187,18 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({'error':'로컬 주소만 허용합니다.'},status=403)
         if self.headers.get('Origin')!='http://'+host or not secrets.compare_digest(self.headers.get('X-Historyk-CSRF',''),self.server.csrf):
             return self.send({'error':'이 검토 화면에서 보낸 요청만 허용합니다. 새로고침하세요.'},status=403)
-        if urlparse(self.path).path!='/api/proposals/adopt':
+        route=urlparse(self.path).path
+        if route not in ('/api/proposals/adopt','/api/review/save'):
             return self.send({'error':'허용되지 않은 저장 경로입니다.'},status=405)
         try:
             length=int(self.headers.get('Content-Length','0'))
             if not 0<length<=16384 or self.headers.get_content_type()!='application/json':
                 return self.send({'error':'요청 형식이 올바르지 않습니다.'},status=400)
             data=json.loads(self.rfile.read(length))
+            if route=='/api/review/save':
+                # 카드 내용은 건드리지 않는다. 상태·메모만 최종본에 저장한다.
+                return self.send(review_store.set_review(self.server.root, data.get('card_id'),
+                    data.get('status'), data.get('note',''), data.get('revision')))
             records=pilot(self.server.root,source_questions)['records']
             record=next((r for r in records if r['card_id']==data.get('card_id')),None)
             if not record:raise ValueError('등록된 제안이 아닙니다.')
@@ -154,4 +218,5 @@ if __name__ == '__main__':
     server.root = ROOT
     server.csrf = secrets.token_urlsafe(32)
     print(f'전체 카드 검토 테이블: http://127.0.0.1:{server.server_port}/', flush=True)
+    print(f'한 장씩 검토:        http://127.0.0.1:{server.server_port}/review', flush=True)
     server.serve_forever()

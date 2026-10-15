@@ -1,0 +1,182 @@
+'use strict';
+// 한 장씩 검토. 카드 내용은 바꾸지 않고 검토 상태와 메모만 최종본에 저장한다.
+const $ = id => document.getElementById(id);
+const BUCKETS = [
+  ['unsure', '확정 불가'], ['needfix', '수정 필요'],
+  ['hold', '보류'], ['todo', '미검토'], ['all', '전체'],
+];
+const STATUS_LABEL = { '확인 완료': '확인 완료', '재검토': '수정 필요', '보류': '보류', '미검토': '미검토' };
+let data = null, bucket = 'unsure', ids = [], at = 0, draft = { status: null, note: '' }, srcOpen = false;
+
+const fail = m => { $('err').textContent = m; $('err').hidden = false; };
+const card = () => data.cards.find(c => c.card_id === ids[at]);
+
+function tagClass(source) {
+  const head = (source || '').split(' ·')[0].trim();
+  return ['기출', '인접', '자동 후보', '지정', '풀', '보충', '손'].includes(head)
+    ? 't-' + (head === '자동 후보' ? '자동' : head) : '';
+}
+
+function renderBuckets() {
+  $('buckets').innerHTML = '';
+  for (const [key, label] of BUCKETS) {
+    const n = data.buckets[key] || 0;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = `${label} ${n}`;
+    b.setAttribute('aria-pressed', String(key === bucket));
+    b.disabled = !n;
+    b.onclick = () => { bucket = key; at = 0; srcOpen = false; render(); };
+    $('buckets').append(b);
+  }
+}
+
+function render() {
+  renderBuckets();
+  ids = (data.order[bucket] || []).slice();
+  const has = ids.length > 0;
+  $('main').hidden = !has; $('empty').hidden = has;
+  if (!has) return;
+  at = Math.min(at, ids.length - 1);
+  const c = card();
+  draft = { status: c.status === '미검토' ? null : c.status, note: c.note || '' };
+
+  $('keyword').textContent = c.keyword;
+  $('act').textContent = c.act || ''; $('act').hidden = !c.act;
+  $('req').textContent = `${c.req}${c.sub && c.sub !== '-' ? ' · ' + c.sub : ''}`;
+  $('type').textContent = c.type || '';
+  $('tier').textContent = c.tier || '';
+  $('question').textContent = c.question || '';
+  $('figure').hidden = !c.image;
+  if (c.image) $('image').src = '/images/' + encodeURIComponent(c.image);
+  $('answer').textContent = c.answer;
+  $('date').textContent = c.date ? c.date : '';
+
+  $('options').innerHTML = '';
+  if (!c.options.length) {
+    const li = document.createElement('li'); li.textContent = '등록된 오답 선택지가 없습니다.';
+    $('options').append(li);
+  }
+  for (const o of c.options) {
+    const li = document.createElement('li');
+    const b = document.createElement('b'); b.textContent = o.option;
+    const t = document.createElement('span');
+    t.className = 'tag ' + tagClass(o.source);
+    t.textContent = (o.source || '').split(' ·')[0];
+    li.append(b, t); $('options').append(li);
+  }
+
+  const showAi = Boolean(c.verdict);
+  $('aibox').hidden = !showAi;
+  if (showAi) {
+    $('verdict').textContent = c.verdict;
+    $('finding').textContent = c.finding || '';
+    $('proposal').hidden = !c.proposal;
+    $('proposal').textContent = c.proposal ? '제안: ' + c.proposal : '';
+  }
+
+  $('srcsummary').textContent = c.sources.map(
+    s => `${s.session}-${s.qnum}${s.slot ? '①②③④⑤'[s.slot - 1] : ' 지문'}${s.side === '오답' ? '(오답)' : ''}`
+  ).join(' · ');
+  $('srcbody').hidden = !srcOpen;
+  $('srctoggle').textContent = srcOpen ? '원문 접기 ▴' : '원문 펼치기 ▾';
+  if (srcOpen) loadSources(c.card_id);
+
+  renderStatus();
+  $('note').value = draft.note;
+  $('saved').textContent = c.status === '미검토' ? '' : `저장된 상태: ${STATUS_LABEL[c.status]}`;
+  $('pos').textContent = `${at + 1} / ${ids.length}`;
+  $('prev').disabled = at === 0;
+  $('next').disabled = at >= ids.length - 1;
+}
+
+function renderStatus() {
+  $('statusbtns').innerHTML = '';
+  for (const s of ['확인 완료', '재검토', '보류']) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = STATUS_LABEL[s];
+    b.setAttribute('aria-pressed', String(draft.status === s));
+    b.onclick = () => { draft.status = s; renderStatus(); };
+    $('statusbtns').append(b);
+  }
+}
+
+async function loadSources(id) {
+  $('srcbody').textContent = '불러오는 중…';
+  try {
+    const res = await fetch('/api/source-questions?card_id=' + encodeURIComponent(id));
+    if (!res.ok) throw new Error('원문 요청 실패');
+    const body = await res.json();
+    $('srcbody').innerHTML = '';
+    for (const q of body.questions) {
+      const wrap = document.createElement('div'); wrap.className = 'qn';
+      const h = document.createElement('h3');
+      h.textContent = `${q.session}회 ${q.qnum}번  (정답 ${q.answer})`;
+      const qt = document.createElement('p'); qt.textContent = q.question || '';
+      wrap.append(h, qt);
+      if (q.passage && q.passage.length) {
+        const p = document.createElement('div'); p.className = 'passage';
+        p.textContent = (Array.isArray(q.passage) ? q.passage : [q.passage]).join('\n');
+        wrap.append(p);
+      }
+      if (q.options && q.options.length) {
+        const ol = document.createElement('ol');
+        const hits = new Set(q.matches.map(m => m.slot));
+        q.options.forEach((o, i) => {
+          const li = document.createElement('li');
+          li.textContent = typeof o === 'string' ? o : JSON.stringify(o);
+          if (hits.has(i + 1)) li.className = 'hit';
+          ol.append(li);
+        });
+        wrap.append(ol);
+      }
+      $('srcbody').append(wrap);
+    }
+    if (!body.questions.length) $('srcbody').textContent = '연결된 원문이 없습니다.';
+  } catch (e) { $('srcbody').textContent = '원문을 불러오지 못했습니다: ' + e.message; }
+}
+
+async function save() {
+  const c = card();
+  if (!draft.status) { $('saved').textContent = '상태를 먼저 고르세요.'; return; }
+  $('save').disabled = true;
+  try {
+    const res = await fetch('/api/review/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Historyk-CSRF': data.csrf },
+      body: JSON.stringify({ card_id: c.card_id, status: draft.status, note: $('note').value, revision: data.revision }),
+    });
+    const body = await res.json();
+    if (!res.ok) throw new Error(body.error || '저장 실패');
+    data.revision = body.revision;
+    c.status = draft.status; c.note = $('note').value;
+    for (const [k, list] of Object.entries(data.order)) {
+      if (k === 'todo') data.order[k] = list.filter(id => id !== c.card_id || c.status === '미검토');
+      if (k === 'hold') {
+        const inside = list.includes(c.card_id);
+        if (c.status === '보류' && !inside) list.push(c.card_id);
+        if (c.status !== '보류' && inside) data.order[k] = list.filter(id => id !== c.card_id);
+      }
+    }
+    for (const k of Object.keys(data.order)) data.buckets[k] = data.order[k].length;
+    $('saved').textContent = '저장했습니다.';
+    if (at < ids.length - 1) { at += 1; srcOpen = false; }
+    render();
+  } catch (e) { $('saved').textContent = ''; fail(e.message); }
+  finally { $('save').disabled = false; }
+}
+
+(async function start() {
+  try {
+    const res = await fetch('/api/review-cards');
+    if (!res.ok) throw new Error('데이터 요청 실패');
+    data = await res.json();
+    $('asof').textContent = `AI 판정 ${String(data.recorded_at).slice(0, 10)} · 최종본 revision ${data.revision}`;
+    $('srctoggle').onclick = () => { srcOpen = !srcOpen; render(); };
+    $('prev').onclick = () => { if (at > 0) { at -= 1; srcOpen = false; render(); } };
+    $('next').onclick = () => { if (at < ids.length - 1) { at += 1; srcOpen = false; render(); } };
+    $('save').onclick = save;
+    $('note').oninput = () => { draft.note = $('note').value; };
+    render();
+  } catch (e) { fail('불러오지 못했습니다: ' + e.message); }
+})();

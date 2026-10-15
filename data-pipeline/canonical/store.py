@@ -11,6 +11,7 @@ NAME = 'canonical/cards.sqlite3'
 FIELDS = ['키워드','행위','타입','요구조건','세부','정답','연월일']
 COLS = {'키워드':'keyword','행위':'act','요구조건':'req','세부':'sub','정답':'answer','연월일':'date'}
 
+STATUSES = ['미검토','확인 완료','재검토','보류']   # 재검토 = 수정 필요 · 보류 = 판단 미룸
 def dumps(v): return json.dumps(v,ensure_ascii=False)
 def path(root): return Path(root)/NAME
 def enabled(root): return path(root).exists()
@@ -146,7 +147,8 @@ def save(root,data,requirements,types,acts):
         if any(not v[k] for k in FIELDS if k not in ['행위','연월일']):raise ValueError('필수 항목을 입력해 주세요.')
         if v['요구조건'] not in requirements or v['타입'] not in types or v['행위'] not in acts:raise ValueError('목록에 있는 분류를 선택해 주세요.')
         status=data.get('status','미검토');note=data.get('note','')
-        if status not in ['미검토','확인 완료','재검토'] or not isinstance(note,str) or len(note)>5000:raise ValueError('검토 상태 또는 메모가 올바르지 않습니다.')
+        # 2026-10-15 '보류' 추가: 판단을 미룬 것과 고쳐야 하는 것을 구분한다 (K 결정)
+        if status not in STATUSES or not isinstance(note,str) or len(note)>5000:raise ValueError('검토 상태 또는 메모가 올바르지 않습니다.')
         adv=data.get('settings',{})
         allowed={'question','question_image','form','image_id','tier','excluded'}
         if not isinstance(adv,dict) or set(adv)-allowed or any(not isinstance(x,str) or len(x)>5000 for x in adv.values()):raise ValueError('카드 설정이 올바르지 않습니다.')
