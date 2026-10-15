@@ -7,6 +7,14 @@ import proposal_store as ps
 ROOT=Path(__file__).resolve().parents[1]
 def norm(s):return re.sub(r'[\s·.,()\-]','',s or '')
 def parts(s):return [x.strip() for x in s.split('·') if x.strip()]
+def toks(s):return [t for t in re.split(r'[\s·]+',s or '') if t]
+def chain(a,b):
+ """한쪽이 다른 쪽의 앞토막이면 같은 줄기의 굵기 차이다 (고려 / 고려 태조).
+    낱말 경계로 보므로 고려 와 고구려, 신라 와 신라 법흥왕 은 걸리지 않는다."""
+ x,y=toks(a),toks(b)
+ if not x or not y or len(x)==len(y):return False
+ short,long=(x,y) if len(x)<len(y) else (y,x)
+ return long[:len(short)]==short
 def run():
  at=time.strftime('%Y-%m-%dT%H:%M:%S');report=[]
  banned={norm(x['이름']) for x in json.loads((ROOT/'analysis/ban_options.json').read_text())}
@@ -33,8 +41,12 @@ def run():
     answers=parts(c['answer']);deny=related[key]|{norm(c['answer'])}|banned
     candidates=[];seen=set();removed=[]
     def accept(option):
+     # 2026-10-15 고침: 전에는 문자열이 겹치기만 하면 잘랐다. 그래서 '고구려' 때문에 '고려' 가,
+     # 같은 단서의 '신라'(해당 국가) 때문에 '신라 법흥왕' 같은 기출 오답이 통째로 사라졌다
+     # (기출 185 · 인접 56건). 이제 답 전체가 같을 때, 그리고 자기 정답과 굵기만 다를 때만 자른다.
      n=norm(option)
-     if not n or n in seen or n in deny or any(n in a or a in n for a in deny if a):return False
+     if not n or n in seen or n in deny:return False
+     if any(chain(option,a) for a in answers+[c['answer']]):return False
      seen.add(n);candidates.append(option);return True
     valid_shown={norm(x) for x in answers}|{norm(c['answer'])}
     for o in old:
