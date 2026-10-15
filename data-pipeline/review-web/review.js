@@ -10,19 +10,34 @@ const UNSURE = ['조건 부족으로 확정 불가', '근거 충돌로 유보'];
 let data = null, bucket = 'unsure', ids = [], at = 0, draft = { status: null, note: '' }, srcOpen = false;
 // 참고 카드는 문제로 나가지 않으므로 기본은 필수만 본다 (K 결정 2026-10-15)
 let mustOnly = true;
+// 한 번 상태를 정한 카드는 묶음에서 숨긴다. 어디까지 봤는지 화면이 알려 주지 않으면
+// 같은 카드를 또 보게 된다 (2026-10-15 실제로 5장을 세 번 저장했다).
+let hideSeen = true;
 
-function pool() { return data.cards.filter(c => !mustOnly || c.tier === '필수'); }
+function pool() {
+  return data.cards.filter(c => (!mustOnly || c.tier === '필수') && (!hideSeen || c.status === '미검토'));
+}
 
 function buckets() {
   const cs = pool();
+  const all = data.cards.filter(c => !mustOnly || c.tier === '필수');
+  seenTotals = {
+    unsure: all.filter(c => UNSURE.includes(c.verdict)).length,
+    needfix: all.filter(c => c.verdict === '수정 필요').length,
+    hold: all.filter(c => c.status === '보류').length,
+    todo: all.filter(c => c.status === '미검토').length,
+    all: all.length,
+  };
   return {
     unsure: cs.filter(c => UNSURE.includes(c.verdict)).map(c => c.card_id),
     needfix: cs.filter(c => c.verdict === '수정 필요').map(c => c.card_id),
-    hold: cs.filter(c => c.status === '보류').map(c => c.card_id),
+    // 보류는 '본 것' 이지만 다시 봐야 하는 묶음이라 숨기지 않는다
+    hold: data.cards.filter(c => (!mustOnly || c.tier === '필수') && c.status === '보류').map(c => c.card_id),
     todo: cs.filter(c => c.status === '미검토').map(c => c.card_id),
     all: cs.map(c => c.card_id),
   };
 }
+let seenTotals = {};
 
 const fail = m => { $('err').textContent = m; $('err').hidden = false; };
 const card = () => data.cards.find(c => c.card_id === ids[at]);
@@ -38,11 +53,14 @@ function renderBuckets() {
   $('buckets').innerHTML = '';
   $('tier').setAttribute('aria-pressed', String(mustOnly));
   $('tier').textContent = mustOnly ? '필수만' : '필수+참고';
+  $('seen').setAttribute('aria-pressed', String(hideSeen));
+  $('seen').textContent = hideSeen ? '본 것 숨김' : '본 것 포함';
   for (const [key, label] of BUCKETS) {
     const n = (counts[key] || []).length;
+    const total = seenTotals[key] || 0;
     const b = document.createElement('button');
     b.type = 'button';
-    b.textContent = `${label} ${n}`;
+    b.textContent = hideSeen && total !== n ? `${label} ${n} / ${total}` : `${label} ${n}`;
     b.setAttribute('aria-pressed', String(key === bucket));
     b.disabled = !n;
     b.onclick = () => { bucket = key; at = 0; srcOpen = false; render(); };
@@ -58,7 +76,11 @@ function render() {
   if (!has) return;
   at = Math.min(at, ids.length - 1);
   const c = card();
-  draft = { status: c.status === '미검토' ? null : c.status, note: c.note || '' };
+  // 기존 메모는 위에 읽기 전용으로 보여주고 입력칸은 비워 둔다.
+  // 미리 채우면 옛 메모가 네 메모로 다시 저장된다 (2026-10-15 실제로 그랬다).
+  draft = { status: c.status === '미검토' ? null : c.status, note: '' };
+  $('prevnote').hidden = !c.note;
+  $('prevnotetext').textContent = c.note || '';
 
   $('keyword').textContent = c.keyword;
   $('act').textContent = c.act || ''; $('act').hidden = !c.act;
@@ -102,7 +124,7 @@ function render() {
   if (srcOpen) loadSources(c.card_id);
 
   renderStatus();
-  $('note').value = draft.note;
+  $('note').value = '';
   $('saved').textContent = c.status === '미검토' ? '' : `저장된 상태: ${STATUS_LABEL[c.status]}`;
   $('pos').textContent = `${at + 1} / ${ids.length}`;
   $('prev').disabled = at === 0;
@@ -163,14 +185,19 @@ async function save() {
     const res = await fetch('/api/review/save', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-Historyk-CSRF': data.csrf },
-      body: JSON.stringify({ card_id: c.card_id, status: draft.status, note: $('note').value, revision: data.revision }),
+      // 입력칸이 비어 있으면 기존 메모를 지우지 않고 그대로 둔다
+      body: JSON.stringify({ card_id: c.card_id, status: draft.status,
+        note: $('note').value.trim() ? $('note').value : (c.note || ''), revision: data.revision }),
     });
     const body = await res.json();
     if (!res.ok) throw new Error(body.error || '저장 실패');
     data.revision = body.revision;
-    c.status = draft.status; c.note = $('note').value;
+    c.status = draft.status;
+    if ($('note').value.trim()) c.note = $('note').value;
     $('saved').textContent = '저장했습니다.';
-    if (at < ids.length - 1) { at += 1; srcOpen = false; }
+    // 본 것을 숨기면 지금 카드가 목록에서 빠지므로 자리를 그대로 두면 다음 카드가 온다
+    if (!hideSeen && at < ids.length - 1) { at += 1; }
+    srcOpen = false;
     render();
   } catch (e) { $('saved').textContent = ''; fail(e.message); }
   finally { $('save').disabled = false; }
@@ -187,6 +214,7 @@ async function save() {
     $('next').onclick = () => { if (at < ids.length - 1) { at += 1; srcOpen = false; render(); } };
     $('save').onclick = save;
     $('tier').onclick = () => { mustOnly = !mustOnly; at = 0; srcOpen = false; render(); };
+    $('seen').onclick = () => { hideSeen = !hideSeen; at = 0; srcOpen = false; render(); };
     $('note').oninput = () => { draft.note = $('note').value; };
     render();
   } catch (e) { fail('불러오지 못했습니다: ' + e.message); }

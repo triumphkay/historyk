@@ -55,6 +55,10 @@ figure img{max-width:100%;max-height:320px;border-radius:8px;border:1px solid va
 .status{display:flex;gap:8px;flex-wrap:wrap}
 .status button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:8px 16px;cursor:pointer;font-size:14px}
 .status button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
+.prevnote{margin-top:12px;background:var(--bg);border-radius:8px;padding:8px 10px}
+.prevnote span{display:block;font-size:12px;color:var(--mute);margin-bottom:2px}
+.prevnote p{margin:0;font-size:14px;white-space:pre-wrap}
+.note small{font-weight:400;color:var(--mute)}
 .note{display:block;margin-top:12px}
 .note span{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
 textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);resize:vertical}

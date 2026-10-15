@@ -8,6 +8,7 @@
   <div class="title"><h1>한 장씩 검토</h1><p id="asof">불러오는 중…</p></div>
   <nav class="buckets" id="buckets" aria-label="검토 묶음"></nav>
   <button id="tier" type="button" class="tierbtn" aria-pressed="true">필수만</button>
+  <button id="seen" type="button" class="tierbtn" aria-pressed="false">본 것 숨김</button>
 </header>
 
 <main id="main" hidden>
@@ -38,7 +39,8 @@
 
   <section class="decide">
     <div class="status" id="statusbtns" role="group" aria-label="검토 상태"></div>
-    <label class="note"><span>메모</span><textarea id="note" rows="3" placeholder="판단 근거나 다음에 할 일을 적어 둔다"></textarea></label>
+    <div class="prevnote" id="prevnote" hidden><span>기존 메모</span><p id="prevnotetext"></p></div>
+    <label class="note"><span>메모 <small>비워 두면 기존 메모를 그대로 둔다</small></span><textarea id="note" rows="3" placeholder="판단 근거나 다음에 할 일을 적어 둔다"></textarea></label>
     <div class="actions">
       <button id="save" type="button" class="primary">저장하고 다음 ▸</button>
       <span id="saved" role="status"></span>
