@@ -6,7 +6,23 @@ const BUCKETS = [
   ['hold', '보류'], ['todo', '미검토'], ['all', '전체'],
 ];
 const STATUS_LABEL = { '확인 완료': '확인 완료', '재검토': '수정 필요', '보류': '보류', '미검토': '미검토' };
+const UNSURE = ['조건 부족으로 확정 불가', '근거 충돌로 유보'];
 let data = null, bucket = 'unsure', ids = [], at = 0, draft = { status: null, note: '' }, srcOpen = false;
+// 참고 카드는 문제로 나가지 않으므로 기본은 필수만 본다 (K 결정 2026-10-15)
+let mustOnly = true;
+
+function pool() { return data.cards.filter(c => !mustOnly || c.tier === '필수'); }
+
+function buckets() {
+  const cs = pool();
+  return {
+    unsure: cs.filter(c => UNSURE.includes(c.verdict)).map(c => c.card_id),
+    needfix: cs.filter(c => c.verdict === '수정 필요').map(c => c.card_id),
+    hold: cs.filter(c => c.status === '보류').map(c => c.card_id),
+    todo: cs.filter(c => c.status === '미검토').map(c => c.card_id),
+    all: cs.map(c => c.card_id),
+  };
+}
 
 const fail = m => { $('err').textContent = m; $('err').hidden = false; };
 const card = () => data.cards.find(c => c.card_id === ids[at]);
@@ -18,9 +34,12 @@ function tagClass(source) {
 }
 
 function renderBuckets() {
+  const counts = buckets();
   $('buckets').innerHTML = '';
+  $('tier').setAttribute('aria-pressed', String(mustOnly));
+  $('tier').textContent = mustOnly ? '필수만' : '필수+참고';
   for (const [key, label] of BUCKETS) {
-    const n = data.buckets[key] || 0;
+    const n = (counts[key] || []).length;
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = `${label} ${n}`;
@@ -33,7 +52,7 @@ function renderBuckets() {
 
 function render() {
   renderBuckets();
-  ids = (data.order[bucket] || []).slice();
+  ids = (buckets()[bucket] || []).slice();
   const has = ids.length > 0;
   $('main').hidden = !has; $('empty').hidden = has;
   if (!has) return;
@@ -150,15 +169,6 @@ async function save() {
     if (!res.ok) throw new Error(body.error || '저장 실패');
     data.revision = body.revision;
     c.status = draft.status; c.note = $('note').value;
-    for (const [k, list] of Object.entries(data.order)) {
-      if (k === 'todo') data.order[k] = list.filter(id => id !== c.card_id || c.status === '미검토');
-      if (k === 'hold') {
-        const inside = list.includes(c.card_id);
-        if (c.status === '보류' && !inside) list.push(c.card_id);
-        if (c.status !== '보류' && inside) data.order[k] = list.filter(id => id !== c.card_id);
-      }
-    }
-    for (const k of Object.keys(data.order)) data.buckets[k] = data.order[k].length;
     $('saved').textContent = '저장했습니다.';
     if (at < ids.length - 1) { at += 1; srcOpen = false; }
     render();
@@ -176,6 +186,7 @@ async function save() {
     $('prev').onclick = () => { if (at > 0) { at -= 1; srcOpen = false; render(); } };
     $('next').onclick = () => { if (at < ids.length - 1) { at += 1; srcOpen = false; render(); } };
     $('save').onclick = save;
+    $('tier').onclick = () => { mustOnly = !mustOnly; at = 0; srcOpen = false; render(); };
     $('note').oninput = () => { draft.note = $('note').value; };
     render();
   } catch (e) { fail('불러오지 못했습니다: ' + e.message); }
