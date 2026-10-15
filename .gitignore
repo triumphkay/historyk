@@ -54,3 +54,6 @@ data-pipeline/canonical/*.sqlite3-journal
 data-pipeline/canonical/proposal-backups/
 data-pipeline/canonical/*.sqlite3-wal
 data-pipeline/canonical/*.sqlite3-shm
+
+# 지울 것 모아 두는 곳. K 가 확인한 뒤 Finder 에서 휴지통으로 보낸다
+_waste/
