@@ -4,6 +4,8 @@ from collections import Counter
 from contextlib import closing
 import json
 from pathlib import Path
+import re
+import time
 import sqlite3
 import secrets
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -132,6 +134,44 @@ def source_questions(root, card_id):
         return {'questions': list(grouped.values())}
 
 
+KING_FILE = 'analysis/king_order.json'
+
+
+def king_order(root=ROOT):
+    """왕대 순서표. 배열 순서가 곧 재위 순서이고, 오답을 앞뒤 왕에서 뽑을 때 이 순서를 쓴다."""
+    return json.loads((Path(root) / KING_FILE).read_text(encoding='utf-8'))
+
+
+def save_king_order(root, payload):
+    """순서·재위·빼기만 받는다. 이름과 대수는 화면에서 못 바꾼다 — 바꿔야 하면 생성기를 고친다."""
+    root = Path(root)
+    current = king_order(root)
+    want = {d['name']: d for d in payload.get('dynasties') or []}
+    if set(want) != {d['name'] for d in current['dynasties']}:
+        raise ValueError('왕조 목록이 맞지 않습니다. 새로고침 후 다시 저장해 주세요.')
+    for d in current['dynasties']:
+        old = {k['full']: k for k in d['kings']}
+        rows = want[d['name']].get('kings') or []
+        if sorted(r.get('full') for r in rows) != sorted(old):
+            raise ValueError(f"{d['name']} 의 왕 목록이 맞지 않습니다. 새로고침 후 다시 저장해 주세요.")
+        fresh = []
+        for r in rows:
+            k = dict(old[r['full']])
+            reign = str(r.get('reign', k['reign']))[:40]
+            if not re.fullmatch(r'[0-9BC년~\-·\s?]*', reign):
+                raise ValueError('재위 칸에는 연도만 적어 주세요: ' + reign)
+            k['reign'] = reign
+            k['dropped'] = bool(r.get('dropped'))
+            fresh.append(k)
+        d['kings'] = fresh
+    current['reviewed'] = time.strftime('%Y-%m-%dT%H:%M:%S')
+    tmp = root / (KING_FILE + '.tmp')
+    tmp.write_text(json.dumps(current, ensure_ascii=False, indent=1), encoding='utf-8')
+    tmp.replace(root / KING_FILE)
+    n = sum(len([k for k in d['kings'] if not k.get('dropped')]) for d in current['dynasties'])
+    return {'message': f'저장했다 — 왕 {n}명.', 'reviewed': current['reviewed']}
+
+
 class Handler(BaseHTTPRequestHandler):
     def send(self, body, mime='application/json; charset=utf-8', status=200):
         if not isinstance(body, bytes):
@@ -158,11 +198,16 @@ class Handler(BaseHTTPRequestHandler):
         assets['/review'] = ('review.html', 'text/html; charset=utf-8')
         assets['/review.js'] = ('review.js', 'text/javascript; charset=utf-8')
         assets['/review.css'] = ('review.css', 'text/css; charset=utf-8')
+        assets['/kings'] = ('kings.html', 'text/html; charset=utf-8')
+        assets['/kings.js'] = ('kings.js', 'text/javascript; charset=utf-8')
+        assets['/kings.css'] = ('kings.css', 'text/css; charset=utf-8')
         try:
             if path == '/api/facts':
                 return self.send(catalog(self.server.root))
             if path == '/api/proposals':
                 return self.send({**pilot(self.server.root, source_questions), 'csrf':self.server.csrf})
+            if path == '/api/kings':
+                return self.send({**king_order(self.server.root), 'csrf': self.server.csrf})
             if path == '/api/review-cards':
                 return self.send({**review_cards(self.server.root), 'csrf': self.server.csrf})
             if path == '/api/source-questions':
@@ -188,13 +233,17 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Origin')!='http://'+host or not secrets.compare_digest(self.headers.get('X-Historyk-CSRF',''),self.server.csrf):
             return self.send({'error':'이 검토 화면에서 보낸 요청만 허용합니다. 새로고침하세요.'},status=403)
         route=urlparse(self.path).path
-        if route not in ('/api/proposals/adopt','/api/review/save'):
+        if route not in ('/api/proposals/adopt','/api/review/save','/api/kings/save'):
             return self.send({'error':'허용되지 않은 저장 경로입니다.'},status=405)
         try:
             length=int(self.headers.get('Content-Length','0'))
-            if not 0<length<=16384 or self.headers.get_content_type()!='application/json':
+            # 왕대 순서표는 표 전체를 한 번에 보낸다 (지금 20KB쯤)
+            cap=262144 if route=='/api/kings/save' else 16384
+            if not 0<length<=cap or self.headers.get_content_type()!='application/json':
                 return self.send({'error':'요청 형식이 올바르지 않습니다.'},status=400)
             data=json.loads(self.rfile.read(length))
+            if route=='/api/kings/save':
+                return self.send(save_king_order(self.server.root, data))
             if route=='/api/review/save':
                 # 카드 내용은 건드리지 않는다. 상태·메모만 최종본에 저장한다.
                 return self.send(review_store.set_review(self.server.root, data.get('card_id'),
