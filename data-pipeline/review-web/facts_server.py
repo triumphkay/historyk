@@ -268,4 +268,5 @@ if __name__ == '__main__':
     server.csrf = secrets.token_urlsafe(32)
     print(f'전체 카드 검토 테이블: http://127.0.0.1:{server.server_port}/', flush=True)
     print(f'한 장씩 검토:        http://127.0.0.1:{server.server_port}/review', flush=True)
+    print(f'왕대 순서표:         http://127.0.0.1:{server.server_port}/kings', flush=True)
     server.serve_forever()

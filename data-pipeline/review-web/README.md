@@ -85,6 +85,15 @@ python3 -m unittest discover -s data-pipeline/review-web -p 'test_*.py'
 
 ## 왕대 순서표 — `/kings`
 
+띄우는 법 — 프로젝트 폴더(`~/Desktop/historyk`)에서:
+
+```sh
+python3 data-pipeline/review-web/facts_server.py
+```
+
+`http://127.0.0.1:8766/kings` 를 연다. 이미 8766 에서 돌고 있으면 **끄고 다시 띄워야** 새 라우트가 붙는다
+(`lsof -ti:8766 | xargs kill`). 포트를 바꾸려면 `--port 8767`.
+
 오답을 **같은 왕조의 앞뒤 왕**으로 뽑기 위한 표다. 지금은 `해당 시대/왕` 계열 카드의 오답이
 왕조를 넘나들어(고려 카드에 조선 왕) 답이 뻔해지는 문제가 있다.
 
