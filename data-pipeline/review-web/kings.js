@@ -63,7 +63,7 @@ function draw() {
         `<span class="pos">${k.dropped ? '—' : i + 1}</span>` +
         `<span class="nm">${esc(k.name)}<small>${k.no}대</small></span>` +
         `<span class="rg"><input data-dyn="${esc(d.name)}" data-i="${i}" value="${esc(k.reign)}"></span>` +
-        `<span class="ct">${k.must}장 필수${k.cards > k.must ? ` / ${k.cards}장` : ''}</span>` +
+        `<span class="ct">${k.cards ? `${k.must}장 필수${k.cards > k.must ? ` / ${k.cards}장` : ''}` : '<i>오답 전용</i>'}</span>` +
         `<span class="btns">` +
         `<button class="mini" data-mv="-1" data-dyn="${esc(d.name)}" data-i="${i}">↑</button>` +
         `<button class="mini" data-mv="1" data-dyn="${esc(d.name)}" data-i="${i}">↓</button>` +

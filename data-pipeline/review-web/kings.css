@@ -26,6 +26,7 @@ ol>li.out{opacity:.45}
 .rg{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
 .rg input{width:100%;font:inherit;font-size:13px;padding:2px 5px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--fg)}
 .ct{color:var(--mut);font-size:12.5px;text-align:right}
+.ct i{font-style:normal;opacity:.65}
 .btns{display:flex;gap:4px}
 .flag{background:var(--warnbg);color:var(--warn);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin:0 0 16px;font-size:13.5px}
 .flag b{color:inherit}

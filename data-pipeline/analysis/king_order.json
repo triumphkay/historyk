@@ -394,9 +394,9 @@
      "full": "발해 고왕",
      "no": 1,
      "reign": "698~719",
-     "cards": 1,
-     "must": 1,
-     "in_data": true
+     "cards": 0,
+     "must": 0,
+     "in_data": false
     },
     {
      "name": "무왕",
@@ -909,8 +909,8 @@
      "full": "후백제 견훤",
      "no": 1,
      "reign": "900~935",
-     "cards": 7,
-     "must": 5,
+     "cards": 6,
+     "must": 4,
      "in_data": true
     }
    ]
