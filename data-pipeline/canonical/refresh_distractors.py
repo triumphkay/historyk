@@ -38,7 +38,9 @@ def run():
    for c in cards:
     cid=c['card_id'];old=[dict(r) for r in db.execute('select * from distractors where card_id=? order by rank',(cid,))]
     key=norm(c['keyword']) if c['keyword']!='[사진]' else 'image:'+str(c['image_id'])
-    answers=parts(c['answer']);deny=related[key]|{norm(c['answer'])}|banned
+    # 2026-10-16 고침: 단서 자신도 막는다. 전에는 '같은 단서에 딸린 정답' 만 막아서
+    # '3.1 운동의 원인은?' 의 보기에 3.1 운동 이, '아관파천의 원인은?' 에 아관파천 이 들어갔다 (5장).
+    answers=parts(c['answer']);deny=related[key]|{norm(c['answer']),norm(c['keyword'])}|banned
     candidates=[];seen=set();removed=[]
     def accept(option):
      # 2026-10-15 고침: 전에는 문자열이 겹치기만 하면 잘랐다. 그래서 '고구려' 때문에 '고려' 가,
