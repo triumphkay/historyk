@@ -5,6 +5,8 @@ import argparse, csv, hashlib, io, json, os, sqlite3, tempfile, time
 from pathlib import Path
 from contextlib import contextmanager
 import fcntl
+import sys as _sys; _sys.path.insert(0, str(Path(__file__).resolve().parent))
+from answer_parts import parts as _answer_parts
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = 'canonical/cards.sqlite3'
@@ -187,7 +189,8 @@ def save(root,data,requirements,types,acts):
             db.execute('update deck_rows set row_json=? where deck=? and position=?',(dumps(item),r['deck'],r['position']))
         if v['정답']!=oldv['정답'] or c['question']!=before['question']:
             db.execute('delete from card_answers where card_id=?',(cid,))
-            xs=v['정답'].split('·');parts=xs if len(xs)>1 and all(len(x)>=2 for x in xs) else [v['정답']]
+            # 2026-10-16: 이름 안의 '·' 를 쪼개지 않도록 공통 규칙을 쓴다 (answer_parts.py)
+            parts=_answer_parts(v['정답'],root)
             for part in parts:db.execute('insert into card_answers values (?,?,?)',(cid,part,c['question']))
         if v['정답']!=oldv['정답']:
             # Prior answer-dependent options are retained in legacy backup, not silently reused.

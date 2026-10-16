@@ -25,7 +25,9 @@ def norm(s): return re.sub(r'[\s·.,()\-]', '', s or '')
 def head(s):
     t = toks(s)
     return t[0] if t else ''
-def parts(s): return [x.strip() for x in (s or '').split('·') if x.strip()]
+from answer_parts import parts as _ap
+# 2026-10-16: 이름 안의 '·' 를 쪼개지 않는다 (조·미 수호 통상 조약 등 8가지)
+def parts(s): return _ap(s)
 def toks(s): return [t for t in re.split(r'[\s·]+', s or '') if t]
 def chain(a, b):
     x, y = toks(a), toks(b)

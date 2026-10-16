@@ -6,7 +6,9 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'review-web'))
 import proposal_store as ps
 ROOT=Path(__file__).resolve().parents[1]
 def norm(s):return re.sub(r'[\s·.,()\-]','',s or '')
-def parts(s):return [x.strip() for x in s.split('·') if x.strip()]
+from answer_parts import parts as _ap
+# 2026-10-16: 이름 안의 '·' 를 쪼개지 않는다 (조·미 수호 통상 조약 등 8가지)
+def parts(s): return _ap(s)
 def toks(s):return [t for t in re.split(r'[\s·]+',s or '') if t]
 def chain(a,b):
  """한쪽이 다른 쪽의 앞토막이면 같은 줄기의 굵기 차이다 (고려 / 고려 태조).
