@@ -1,8 +1,10 @@
 'use strict';
 // 한 장씩 검토. 카드 내용은 바꾸지 않고 검토 상태와 메모만 최종본에 저장한다.
 const $ = id => document.getElementById(id);
+// 2026-10-16: 'needfix' 는 AI 판정, 'recheck' 는 내가 매긴 검토 상태(재검토)다.
+// 이름이 둘 다 '수정 필요' 라 헷갈려서 AI 쪽을 'AI 수정 필요' 로 구분한다.
 const BUCKETS = [
-  ['unsure', '확정 불가'], ['needfix', '수정 필요'],
+  ['unsure', '확정 불가'], ['needfix', 'AI 수정 필요'], ['recheck', '수정 필요'],
   ['hold', '보류'], ['todo', '미검토'], ['all', '전체'],
 ];
 const STATUS_LABEL = { '확인 완료': '확인 완료', '재검토': '수정 필요', '보류': '보류', '미검토': '미검토' };
@@ -24,6 +26,7 @@ function buckets() {
   seenTotals = {
     unsure: all.filter(c => UNSURE.includes(c.verdict)).length,
     needfix: all.filter(c => c.verdict === '수정 필요').length,
+    recheck: all.filter(c => c.status === '재검토').length,
     hold: all.filter(c => c.status === '보류').length,
     todo: all.filter(c => c.status === '미검토').length,
     all: all.length,
@@ -31,7 +34,8 @@ function buckets() {
   return {
     unsure: cs.filter(c => UNSURE.includes(c.verdict)).map(c => c.card_id),
     needfix: cs.filter(c => c.verdict === '수정 필요').map(c => c.card_id),
-    // 보류는 '본 것' 이지만 다시 봐야 하는 묶음이라 숨기지 않는다
+    // 재검토·보류는 '본 것' 이지만 다시 봐야 하는 묶음이라 숨기지 않는다
+    recheck: data.cards.filter(c => (!mustOnly || c.tier === '필수') && c.status === '재검토').map(c => c.card_id),
     hold: data.cards.filter(c => (!mustOnly || c.tier === '필수') && c.status === '보류').map(c => c.card_id),
     todo: cs.filter(c => c.status === '미검토').map(c => c.card_id),
     all: cs.map(c => c.card_id),
