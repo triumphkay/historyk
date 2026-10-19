@@ -70,3 +70,14 @@ def dump(path,data):
 dump(H(f"~/hk/{S}.csv"),rows)
 dump(H(f"~/hk/{S}_오답.csv"),wrong)
 print(f"{S}회 정답 {len(rows)}행 / 오답 {len(wrong)}행 / 미매핑 asks {miss or '없음'}")
+
+# 정답의 축과 요구조건이 맞는지 본다 (K 결정 2026-10-19).
+#   '대한제국' 처럼 나라 이름으로도 읽히는 시대 이름을 '해당 국가' 축에 두는 실수가 2026-10-16 에
+#   9장 생겼다. 눈으로 매번 잡지 말고 회차를 뽑을 때 바로 걸리게 한다.
+import check_axis
+rc = 0
+for p in (H(f"~/hk/{S}.csv"), H(f"~/hk/{S}_오답.csv")):
+    rc |= check_axis.report(check_axis.check_csv(p), os.path.basename(p))
+if rc:
+    print("  ! 위 행들은 정답이 왕·시대·나라 이름인데 요구조건이 그 축이 아니다.")
+    print("    analysis/verified 의 asks·form 을 고치거나, 카드로 넣을 때 요구조건을 손으로 맞춰라.")
