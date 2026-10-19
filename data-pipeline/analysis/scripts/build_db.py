@@ -136,6 +136,14 @@ meta = {"built_at": datetime.datetime.now().isoformat(timespec="seconds"), "git_
 for t in ("cards", "card_answers", "distractors", "exam_questions", "card_sources", "images", "requirements"): meta[f"count_{t}"] = str(cnt(t))
 for kk, v in meta.items(): db.execute("INSERT INTO meta VALUES (?,?)", (kk, v))
 db.commit(); db.close()
+# 2026-10-19: 맨 위 가드를 못 지나오는 경우(이 파일을 모듈로 import 하면 SystemExit 가
+#   삼켜질 수 있다)를 대비해 쓰기 직전에 한 번 더 막는다. 2026-10-19 에 실제로 한 번 밟았다 —
+#   canonical 이 원본인데 CSV 로 다시 만든 historyk.db(카드 2,635장, 질문 옛 문구)가 덮였다.
+#   canonical/cards.sqlite3 이 있으면 output/historyk.db 는 store.export() 만 만든다.
+if (_master_root / 'canonical/cards.sqlite3').exists():
+    os.unlink(TMP)
+    raise SystemExit('카드 최종본(canonical/cards.sqlite3)이 있습니다. '
+                     'output/historyk.db 는 store.export() 로만 만듭니다. 덮지 않았습니다.')
 shutil.move(TMP, OUT)
 a = sum(1 for e in C.values() if "정답" in e["decks"]); w = sum(1 for e in C.values() if "오답" in e["decks"])
 print(f"historyk.db: 카드 {len(C)}장 (정답덱 {a} · 오답풀 {w} · 둘 다 {a + w - len(C)}) / 오답 풀 있는 카드 {nd} / "

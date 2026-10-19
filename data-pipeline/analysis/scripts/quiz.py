@@ -242,6 +242,11 @@ ASK = {
  ("신분/사회", "신분"):      "관련된 신분·계층은?",
  ("신분/사회", "풍속"):      "관련된 풍속은?",
  ("문화유산 명칭", "-"):     "이 문화유산의 이름은?",
+ # 2026-10-19: requirements 표에는 있는데 ASK 에 없어 질문 칸에 분류 이름이 새던 조합
+ ("해당 시대", "왕·연도"):   "어느 왕 때이며 몇 년인가?",
+ ("해당 시대", "정부·날짜"): "어느 정부 때이며 정확한 날짜는?",
+ ("체결 조약/법령", "헌법"): "관련된 헌법·개헌은?",
+ ("상대 국가", "국가"):      "상대 나라·세력은?",
 }
 # ---------------- 사진 ----------------
 IMGDIR = f"{B}/sources/images"
@@ -293,10 +298,20 @@ def front(card):
        앞면은 둘을 붙여 '훈련도감 창설' 로 보이므로 ASK 의 '이 일을 한 왕은?' 과 맞물린다."""
     a = (card.get("행위") or "").strip()
     return f"{card['키워드']} {a}" if a else card["키워드"]
+# 2026-10-19: (요구조건, 세부) → 질문 은 requirements 표(검토 웹에서 등록)가 살아 있는 원본이다.
+#   ASK 에 없는 조합은 여기서 찾는다. DB 가 없어도 돌아가게 best-effort 로 읽는다.
+def _load_req_q():
+    import sqlite3
+    try:
+        db=sqlite3.connect(f"file:{B}/canonical/cards.sqlite3?mode=ro",uri=True)
+        try: return {(r[0],r[1] or "-"):r[2] for r in db.execute("select req,sub,question from requirements")}
+        finally: db.close()
+    except Exception: return {}
+REQ_Q = _load_req_q()
 _question_path = os.path.join(B, "analysis/card_questions.json")
 CARD_QUESTIONS = json.load(open(_question_path, encoding="utf-8")) if os.path.exists(_question_path) else {}
 
-def ask(card, m="text", photo_opts=False, shown_ans=None):
+def _ask_base(card, m="text", photo_opts=False, shown_ans=None):
     if not photo_opts and card_key(card) in CARD_QUESTIONS:
         return CARD_QUESTIONS[card_key(card)]
     key = (card["요구조건"], card.get("세부") or "-")
@@ -381,7 +396,25 @@ def ask(card, m="text", photo_opts=False, shown_ans=None):
         if card.get("행위"):               return "이 일을 한 왕은?"
         if t.startswith("인물"):           return "어느 왕 때의 인물인가?"
         return "어느 왕 때의 것인가?"
-    return ASK.get(key, card["요구조건"])
+    if key in ASK: return ASK[key]
+    # requirements 표(검토 웹에서 등록한다)에 있으면 그것을 쓴다.
+    if key in REQ_Q: return REQ_Q[key]
+    # 둘 다 없으면 분류 이름('설명'·'해당 주체')이 질문으로 새어 나간다 (2026-10-15 에 고친 증상).
+    # 조용히 새지 않게 표시를 달아 검토에서 바로 눈에 띄게 한다.
+    return f'[질문 규칙 없음 — {key[0]}/{key[1]}]'
+
+# 2026-10-19: (요구조건, 세부) 로 뽑은 기본 문구에 qrules 의 세 겹을 덧입힌다.
+#   타입별 '해당 국가' 문구 · 행위 서술형 · 키워드 삽입.
+#   2026-10-16 에는 DB 의 cards.question 에만 써 넣어서 새 회차는 옛 문구를 받게 돼 있었다
+#   (K 지적 2026-10-19). 손으로 쓴 문구(CARD_QUESTIONS·role_questions·relation_questions)는
+#   기본 문구 목록에 없으므로 그대로 통과한다.
+import qrules as _R
+_GENERATED = set(ASK.values()) | set(_R.SENT) | _R.COLON | set(_R.COUNTRY_BY_TYPE.values())
+def ask(card, m="text", photo_opts=False, shown_ans=None):
+    q = _ask_base(card, m, photo_opts, shown_ans)
+    if photo_opts or m != "text" or q not in _GENERATED: return q
+    return _R.apply(card, q, m)
+
 def option_images(opts):
     """보기가 모두 사진이 있는 문화유산이면 사진으로 보여준다 (글자 → 사진 고르기)"""
     fs = [img_of(o) for o in opts]
