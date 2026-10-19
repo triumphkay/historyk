@@ -1,0 +1,232 @@
+{
+  "source": "78·79회 제공 문제지 PDF",
+  "destination": "data-pipeline/sources/images/",
+  "rule": "CARDS.md §13: 이름 없이 사진만 나온 선택지. 기존 이미지 파일 복사 대신 해당 PDF에서 추출.",
+  "items": [
+    {
+      "session": 78,
+      "question": 9,
+      "page": 3,
+      "option": 1,
+      "description": "금동 연가 7년명 여래입상",
+      "filename": "i780901.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 9,
+      "page": 3,
+      "option": 2,
+      "description": "하사창동 철조석가여래좌상",
+      "filename": "i780902.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 9,
+      "page": 3,
+      "option": 3,
+      "description": "이불병좌상",
+      "filename": "i780903.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 9,
+      "page": 3,
+      "option": 4,
+      "description": "부석사 소조여래좌상",
+      "filename": "i780904.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 9,
+      "page": 3,
+      "option": 5,
+      "description": "구황동 금제여래좌상",
+      "filename": "i780905.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 14,
+      "page": 4,
+      "option": 1,
+      "description": "정림사지 오층석탑",
+      "filename": "i781401.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 14,
+      "page": 4,
+      "option": 2,
+      "description": "영광탑",
+      "filename": "i781402.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 14,
+      "page": 4,
+      "option": 3,
+      "description": "경천사지 십층석탑",
+      "filename": "i781403.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 14,
+      "page": 4,
+      "option": 4,
+      "description": "불국사 삼층석탑",
+      "filename": "i781404.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 14,
+      "page": 4,
+      "option": 5,
+      "description": "분황사 모전석탑",
+      "filename": "i781405.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "page": 7,
+      "option": 1,
+      "description": "월하정인",
+      "filename": "i782601.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "page": 7,
+      "option": 2,
+      "description": "매화초옥도",
+      "filename": "i782602.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "page": 7,
+      "option": 3,
+      "description": "산수인물도",
+      "filename": "i782603.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "page": 7,
+      "option": 4,
+      "description": "파적도",
+      "filename": "i782604.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "page": 7,
+      "option": 5,
+      "description": "세한도",
+      "filename": "i782605.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "page": 2,
+      "option": 1,
+      "description": "부여 정림사지 오층 석탑",
+      "filename": "i790601.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "page": 2,
+      "option": 2,
+      "description": "경주 불국사 다보탑",
+      "filename": "i790602.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "page": 2,
+      "option": 3,
+      "description": "영광탑",
+      "filename": "i790603.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "page": 2,
+      "option": 4,
+      "description": "구례 화엄사 사사자 삼층 석탑",
+      "filename": "i790604.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "page": 2,
+      "option": 5,
+      "description": "개성 경천사지 십층 석탑",
+      "filename": "i790605.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "page": 3,
+      "option": 1,
+      "description": "이불병좌상",
+      "filename": "i791101.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "page": 3,
+      "option": 2,
+      "description": "천마총 금관",
+      "filename": "i791102.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "page": 3,
+      "option": 3,
+      "description": "금동 연가 7년명 여래 입상",
+      "filename": "i791103.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "page": 3,
+      "option": 4,
+      "description": "백제 금동 대향로",
+      "filename": "i791104.png",
+      "status": "pending_user_extraction"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "page": 3,
+      "option": 5,
+      "description": "청자 상감 모란문 표주박 모양 주전자",
+      "filename": "i791105.png",
+      "status": "pending_user_extraction"
+    }
+  ]
+}
