@@ -27,7 +27,30 @@ function fillSettings(d){
  const changed=(catalog.source_changes||[]).some(x=>x.cards.includes(d.card.card_id));
  $('#source-change-warning').textContent=changed?'원문이 변경되었습니다. 아래는 카드 검토 당시의 원문입니다. 변경된 원문과 대조가 필요하며 카드 내용은 보존되어 있습니다.':'';
 }
-async function select(id){if(busy||!canLeave())return;const req=++requestId;try{const d=await api('/api/card/'+id);if(req!==requestId)return;detail=d;selected=id;$('#empty').hidden=true;$('#editor').hidden=false;$('#title').textContent=d.card.keyword;$('#tags').innerHTML=[d.card.in_answer_deck?'정답 덱':'',d.card.in_wrong_pool?'오답 풀':'',d.card.req,`${d.card.exam_count}개 출처`].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');$('#hint').textContent=[d.card.keyword,d.card.act].filter(Boolean).join(' ');$('#question').textContent=d.image&&d.card.form==='이미지만'?d.card.question_image:d.card.question;$('#answer').textContent=d.card.answer;$('#photo').hidden=!d.image;if(d.image)$('#photo').src='/images/'+encodeURIComponent(d.image);$('#distractors').innerHTML=(d.card.pool_status==='검토 필요'?'<p>오답 후보 재검토가 필요합니다.</p>':'')+d.distractors.map(x=>`<span class="tag">${esc(x.option)}</span>`).join('')||'후보 없음';fill(d.values);fillSettings(d);$('#edit-status').value=d.edit?.status||'미검토';$('#note').value=d.edit?.note||'';$('#original').disabled=!d.edit;$('#source-count').textContent=`${d.sources.length}개 출처`;$('#sources').innerHTML=d.sources.map(sourceHTML).join('');$('#history').innerHTML=d.edit?.history?.slice().reverse().map(h=>`<p>${esc(h.at)} · ${esc(h.status)}</p><pre>${esc(Object.keys(h.after).filter(k=>h.before[k]!==h.after[k]).map(k=>`${k}: ${h.before[k]} → ${h.after[k]}`).join('\n')||'검토 상태·메모 저장')}${h.note?'\n메모: '+esc(h.note):''}</pre>`).join('')||'<p>아직 수정한 기록이 없습니다.</p>';setDirty(false);renderList();if(!$('#card-modal').open)$('#card-modal').showModal();$('#card-modal').scrollTop=0;}catch(e){toast(e.message,true);}}
+function historyHTML(history){
+ const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
+ const display = value => value == null ? '—' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+ if(!Array.isArray(history)||!history.length)return '<p>아직 수정한 기록이 없습니다.</p>';
+ return history.slice().reverse().map(h=>{
+  if(!isRecord(h))return `<pre>${esc(display(h))}</pre>`;
+  const lines=[];
+  if(isRecord(h.before)&&isRecord(h.after)){
+   for(const key of new Set([...Object.keys(h.before),...Object.keys(h.after)])){
+    if(JSON.stringify(h.before[key])!==JSON.stringify(h.after[key]))lines.push(`${key}: ${display(h.before[key])} → ${display(h.after[key])}`);
+   }
+  }else{
+   if(h.before!=null)lines.push('변경 전: '+display(h.before));
+   if(h.after!=null)lines.push('변경 후: '+display(h.after));
+  }
+  for(const [key,value] of Object.entries(h)){
+   if(!['at','status','before','after','note'].includes(key)&&value!=null)lines.push(`${key}: ${display(value)}`);
+  }
+  if(h.note)lines.push('메모: '+display(h.note));
+  const heading=[h.at,h.status].filter(Boolean).join(' · ')||'검토 이력';
+  return `<p>${esc(heading)}</p><pre>${esc(lines.join('\n')||'검토 상태·메모 저장')}</pre>`;
+ }).join('');
+}
+async function select(id){if(busy||!canLeave())return;const req=++requestId;try{const d=await api('/api/card/'+id);if(req!==requestId)return;detail=d;selected=id;$('#empty').hidden=true;$('#editor').hidden=false;$('#title').textContent=d.card.keyword;$('#tags').innerHTML=[d.card.in_answer_deck?'정답 덱':'',d.card.in_wrong_pool?'오답 풀':'',d.card.req,`${d.card.exam_count}개 출처`].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');$('#hint').textContent=[d.card.keyword,d.card.act].filter(Boolean).join(' ');$('#question').textContent=d.image&&d.card.form==='이미지만'?d.card.question_image:d.card.question;$('#answer').textContent=d.card.answer;$('#photo').hidden=!d.image;if(d.image)$('#photo').src='/images/'+encodeURIComponent(d.image);$('#distractors').innerHTML=(d.card.pool_status==='검토 필요'?'<p>오답 후보 재검토가 필요합니다.</p>':'')+d.distractors.map(x=>`<span class="tag">${esc(x.option)}</span>`).join('')||'후보 없음';fill(d.values);fillSettings(d);$('#edit-status').value=d.edit?.status||'미검토';$('#note').value=d.edit?.note||'';$('#original').disabled=!d.edit;$('#source-count').textContent=`${d.sources.length}개 출처`;$('#sources').innerHTML=d.sources.map(sourceHTML).join('');$('#history').innerHTML=historyHTML(d.edit?.history);setDirty(false);renderList();if(!$('#card-modal').open)$('#card-modal').showModal();$('#card-modal').scrollTop=0;}catch(e){toast(e.message,true);}}
 async function save(next=false){if(busy||!detail||!$('#form').reportValidity())return;const oldIndex=filtered.findIndex(x=>x.card_id===selected);const nextId=filtered[oldIndex+1]?.card_id;const values=Object.fromEntries(new FormData($('#form')));busy=true;$('#save').disabled=$('#save-next').disabled=true;$('#save').textContent='적용 중…';navigation();try{const result=await api('/api/save',{card_id:selected,revision:detail.revision,values,settings:catalog.canonical?Object.fromEntries(settingKeys.map(k=>[k,$('#master-'+k).value])):undefined,status:next?'확인 완료':$('#edit-status').value,note:$('#note').value});setDirty(false);await load();busy=false;await select(next&&nextId?nextId:result.card_id);toast(result.message);}catch(e){toast(e.message,true);}finally{busy=false;$('#save').disabled=$('#save-next').disabled=false;$('#save').textContent='저장 · 적용';navigation();}}
 $('#list').onclick=e=>{const btn=e.target.closest('button[data-action]');const card=e.target.closest('[data-id]');if(!card)return;if(btn?.dataset.action==='confirm'){e.stopPropagation();toggleConfirm(card.dataset.id);}else if(btn?.dataset.action==='detail'){e.stopPropagation();select(card.dataset.id);}};
 for(const s of ['#search','#status','#deck','#req','#type','#sort'])$(s).addEventListener('input',()=>catalog&&renderList());
