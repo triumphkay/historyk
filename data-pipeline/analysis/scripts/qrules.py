@@ -61,6 +61,21 @@ ACT_HAND={("22담로","왕족 파견"):"22담로에 왕족을 파견한 왕은?"
       ("제사","폐지"):"신주를 불사르고 제사를 폐지하여 일어난 사건은?",
       ("남경","승격"):"남경으로 승격한 왕은?",
       ("독립 협회","결성"):"독립 협회 결성의 계기가 된 일은?"}
+# ── 0. '언제인가' 질문 ────────────────────────────────────
+#   연도를 묻는 세부는 왕·연도 / 정부·날짜 / 시대·연도 세 가지다. 정답은 늘 '시대(또는 왕·정부) + 연도'
+#   한 덩어리로 보여 주므로, 질문은 무엇을 묻는지만 밝히면 된다 (K 결정 2026-10-20).
+#     행위가 있으면  "{키워드}의 {행위}은 언제인가?"
+#     행위가 없으면  "{키워드}은 언제인가?"
+WHEN_SUBS = {"왕·연도", "정부·날짜", "시대·연도"}
+
+def when_question(kw, act, req, sub):
+    """연도를 묻는 카드의 질문. 해당 없으면 None."""
+    if req != "해당 시대" or sub not in WHEN_SUBS or not kw:
+        return None
+    if act:
+        return f"{kw}의 {act}{josa(act,'은','는')} 언제인가?"
+    return f"{kw}{josa(kw,'은','는')} 언제인가?"
+
 def act_question(kw,act,req,sub):
     if (kw,act) in ACT_HAND: return ACT_HAND[(kw,act)]
     tail=ACT_ASK.get((req,sub or "-"))
@@ -132,6 +147,10 @@ def apply(card,base,mode="text"):
     req=card.get("요구조건"); sub=card.get("세부") or "-"
     ty=(card.get("타입") or "").strip()
     q=base
+    # 0) '언제인가' — 연도를 묻는 세부는 다른 규칙을 타지 않는다
+    if mode=="text" and kw!="[사진]":
+        w=when_question(kw,act,req,sub)
+        if w: return w
     # 1) 타입별 '해당 국가'
     if req=="해당 국가" and q=="어느 나라의 일인가?":
         q=COUNTRY_BY_TYPE.get(ty,q)
