@@ -133,12 +133,18 @@ class Review:
         with self.lock, connect(self.root) as db:
             store = read_store(self.root)
             cards = [dict(r) for r in db.execute('SELECT * FROM cards ORDER BY importance DESC, keyword')]
+            # 목록 카드에서 오답까지 한 번에 보려고 함께 내려보낸다 (K 요청 2026-10-20)
+            pool = {}
+            for r in db.execute('SELECT card_id, option FROM distractors ORDER BY card_id, shown_answer, rank'):
+                seen = pool.setdefault(r['card_id'], [])
+                if r['option'] not in seen: seen.append(r['option'])
             edits = {identity(v['after']): v for v in store['entries'].values()}
             for c in cards:
                 e = edits.get(identity(snapshot(c)), {})
                 c['status'] = e.get('status', '미검토')
                 c['note'] = e.get('note', '')
                 c['edited'] = bool(e and e['before'] != e['after'])
+                c['options'] = pool.get(c['card_id'], [])
             return {'cards': cards, 'revision': revision(self.root), 'requirements': REQUIREMENTS,
                 'types': TYPES, 'acts': ACTS, 'canonical': master.enabled(self.root),
                 'images': [dict(r) for r in db.execute('SELECT image_id,name,file FROM images ORDER BY name')],
