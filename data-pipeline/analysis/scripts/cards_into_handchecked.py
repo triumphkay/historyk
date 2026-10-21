@@ -36,6 +36,7 @@ def main():
                     out.append(f"{MARK[slot]} (카드 없음)")
             new = {}
             for k, v in q.items():
+                if k == 'cards': continue        # 지난 번에 넣은 것은 버리고 새로 쓴다
                 new[k] = v
                 if k == 'analyze': new['cards'] = out
             if 'cards' not in new: new['cards'] = out
