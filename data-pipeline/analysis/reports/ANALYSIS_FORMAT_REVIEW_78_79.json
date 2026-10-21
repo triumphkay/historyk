@@ -1,0 +1,3224 @@
+{
+  "date": "2026-10-21",
+  "changes": [
+    {
+      "session": 78,
+      "question": 2,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "진개의 침략 - 고조선",
+      "after": "(가) 연의 장수 진개가 고조선을 침략하였어요.[진개의 침략] - 고조선"
+    },
+    {
+      "session": 78,
+      "question": 2,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "진번·임둔 복속 - 위만 조선",
+      "after": "(다) 위만이 진번과 임둔을 복속시키고 세력을 확장하였어요.[진번·임둔 복속] - 위만 조선"
+    },
+    {
+      "session": 78,
+      "question": 3,
+      "field": "analyze",
+      "index": 3,
+      "before": "상가·대로·패자 - 고구려",
+      "after": "(나) - 왕 아래 상가, 대로, 패자 등의 관직이 있었다.[상가·대로·패자] - 고구려"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "관산성 전투에서 전사 - 백제 성왕",
+      "after": "우리 군이 관산성을 공격하여 김무력이 이끄는 신라군과 전투를 벌였다는데, 어찌 되었는지 아는가?[관산성 전투에서 전사] - 백제 성왕"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "analyze",
+      "index": 0,
+      "before": "웅진 천도 - 백제 문주왕",
+      "after": "수도를 웅진으로 옮겼다.[웅진 천도] - 백제 문주왕"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "analyze",
+      "index": 1,
+      "before": "백가의 난 평정 - 백제 무령왕",
+      "after": "백가의 난을 평정하였다.[백가의 난 평정] - 백제 무령왕"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "analyze",
+      "index": 2,
+      "before": "미륵사 창건 - 백제 무왕",
+      "after": "금마저에 미륵사를 창건하였다.[미륵사 창건] - 백제 무왕"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "analyze",
+      "index": 3,
+      "before": "고흥 서기 편찬 - 백제 근초고왕",
+      "after": "고흥에게 서기를 편찬하게 하였다.[고흥 서기 편찬] - 백제 근초고왕"
+    },
+    {
+      "session": 78,
+      "question": 4,
+      "field": "analyze",
+      "index": 4,
+      "before": "달기 도살성 점령 - 백제 성왕",
+      "after": "달기를 보내 고구려의 도살성을 점령하였다.[달기 도살성 점령] - 백제 성왕"
+    },
+    {
+      "session": 78,
+      "question": 5,
+      "field": "analyze",
+      "index": 0,
+      "before": "22담로 왕족 파견 - 백제",
+      "after": "지방의 22담로에 왕족을 파견하였다.[22담로 왕족 파견] - 백제"
+    },
+    {
+      "session": 78,
+      "question": 5,
+      "field": "analyze",
+      "index": 4,
+      "before": "누각·누각박사 - 신라",
+      "after": "물시계인 누각을 만들고 누각박사를 두어 시간을 측정하였다.[누각·누각박사] - 신라"
+    },
+    {
+      "session": 78,
+      "question": 6,
+      "field": "analyze",
+      "index": 1,
+      "before": "서시·남시 - 신라",
+      "after": "수도에 서시와 남시를 설치하였다.[서시·남시] - 신라"
+    },
+    {
+      "session": 78,
+      "question": 6,
+      "field": "analyze",
+      "index": 2,
+      "before": "골품제 - 신라",
+      "after": "골품에 따라 관직 승진을 제한하였다.[골품제] - 신라"
+    },
+    {
+      "session": 78,
+      "question": 7,
+      "field": "analyze",
+      "index": 0,
+      "before": "대가야 병합 - 신라 진흥왕",
+      "after": "진흥왕이 대가야를 병합하였다.[대가야 병합] - 신라 진흥왕"
+    },
+    {
+      "session": 78,
+      "question": 7,
+      "field": "analyze",
+      "index": 1,
+      "before": "우산국 복속 - 신라 지증왕",
+      "after": "이사부가 우산국을 복속시켰다.[우산국 복속] - 신라 지증왕"
+    },
+    {
+      "session": 78,
+      "question": 7,
+      "field": "analyze",
+      "index": 2,
+      "before": "살수 대첩 - 고구려 영양왕",
+      "after": "을지문덕이 살수에서 대승을 거두었다.[살수 대첩] - 고구려 영양왕"
+    },
+    {
+      "session": 78,
+      "question": 7,
+      "field": "analyze",
+      "index": 3,
+      "before": "황산벌 전투 - 신라 무열왕·백제 의자왕",
+      "after": "계백이 이끄는 군대가 황산벌에서 항전하였다.[황산벌 전투] - 신라 무열왕·백제 의자왕"
+    },
+    {
+      "session": 78,
+      "question": 7,
+      "field": "analyze",
+      "index": 4,
+      "before": "신라에 침입한 왜 격퇴 - 고구려 광개토대왕",
+      "after": "광개토 대왕이 신라에 침입한 왜를 격퇴하였다.[신라에 침입한 왜 격퇴] - 고구려 광개토대왕"
+    },
+    {
+      "session": 78,
+      "question": 8,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "혜공왕 피살 이후 왕위 쟁탈전[신라 왕위 계승 분쟁] - 신라 하대",
+      "after": "흥덕왕은 혜공왕 피살 이후 왕위 쟁탈전이 거듭되던 시기에 즉위하여 정국을 안정시키는 데 힘썼습니다.[신라 왕위 계승 분쟁] - 신라 하대"
+    },
+    {
+      "session": 78,
+      "question": 8,
+      "field": "analyze",
+      "index": 0,
+      "before": "비담·염종의 난 진압 - 신라 진덕여왕",
+      "after": "비담과 염종의 난이 진압되었다.[비담·염종의 난 진압] - 신라 진덕여왕"
+    },
+    {
+      "session": 78,
+      "question": 8,
+      "field": "analyze",
+      "index": 1,
+      "before": "김흠돌의 난 - 신라 신문왕",
+      "after": "김흠돌이 반란을 꾀하다 처형되었다.[김흠돌의 난] - 신라 신문왕"
+    },
+    {
+      "session": 78,
+      "question": 8,
+      "field": "analyze",
+      "index": 2,
+      "before": "김헌창의 난 - 신라 헌덕왕",
+      "after": "김헌창이 웅천주에서 반란을 일으켰다.[김헌창의 난] - 신라 헌덕왕"
+    },
+    {
+      "session": 78,
+      "question": 8,
+      "field": "analyze",
+      "index": 4,
+      "before": "이차돈 순교·불교 공인 - 신라 법흥왕",
+      "after": "이차돈의 순교를 계기로 불교가 공인되었다.[이차돈 순교·불교 공인] - 신라 법흥왕"
+    },
+    {
+      "session": 78,
+      "question": 9,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "효의황후·순목황후 묘지 - 발해",
+      "after": "효의황후 묘지 / 순목황후 묘지[효의황후·순목황후 묘지] - 발해"
+    },
+    {
+      "session": 78,
+      "question": 10,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "신숭겸 전사 - 고려 태조",
+      "after": "여기에는 후삼국 통일 과정에서 벌어진 이 전투 당시 위기에 빠진 왕건을 구하기 위해 싸우다가 전사한 장절공 신숭겸이 그려져 있습니다.[신숭겸 전사] - 고려 태조"
+    },
+    {
+      "session": 78,
+      "question": 10,
+      "field": "analyze",
+      "index": 0,
+      "before": "각간 대공의 난 - 신라 혜공왕",
+      "after": "각간 대공이 반란을 일으켰다.[각간 대공의 난] - 신라 혜공왕"
+    },
+    {
+      "session": 78,
+      "question": 10,
+      "field": "analyze",
+      "index": 1,
+      "before": "보덕국왕 책봉 - 신라 문무왕",
+      "after": "안승이 보덕국왕으로 임명되었다.[보덕국왕 책봉] - 신라 문무왕"
+    },
+    {
+      "session": 78,
+      "question": 10,
+      "field": "analyze",
+      "index": 2,
+      "before": "태봉 국호 변경 - 후고구려 궁예",
+      "after": "궁예가 국호를 태봉으로 바꾸었다.[태봉 국호 변경] - 후고구려 궁예"
+    },
+    {
+      "session": 78,
+      "question": 10,
+      "field": "analyze",
+      "index": 4,
+      "before": "천문령 전투 - 발해 대조영",
+      "after": "대조영이 천문령에서 당의 군대를 격파하였다.[천문령 전투] - 발해 대조영"
+    },
+    {
+      "session": 78,
+      "question": 11,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "과거제 도입 - 고려 광종",
+      "after": "…… 과거에는 제술·명경 두 업(業)과 의업·복업·지리업·율업 등의 잡업이 있었다.[과거제 도입] - 고려 광종"
+    },
+    {
+      "session": 78,
+      "question": 11,
+      "field": "analyze",
+      "index": 1,
+      "before": "12목 설치 - 고려 성종",
+      "after": "12목을 설치하고 지방관을 파견하였다.[12목 설치] - 고려 성종"
+    },
+    {
+      "session": 78,
+      "question": 11,
+      "field": "analyze",
+      "index": 2,
+      "before": "양현고 설치 - 고려 예종",
+      "after": "관학 진흥을 위해 양현고를 설치하였다.[양현고 설치] - 고려 예종"
+    },
+    {
+      "session": 78,
+      "question": 11,
+      "field": "analyze",
+      "index": 3,
+      "before": "노비안검법 실시 - 고려 광종",
+      "after": "노비안검법을 실시하여 호족 세력을 견제하였다.[노비안검법 실시] - 고려 광종"
+    },
+    {
+      "session": 78,
+      "question": 11,
+      "field": "analyze",
+      "index": 4,
+      "before": "정계·계백료서 저술 - 고려 태조",
+      "after": "정계와 계백료서를 지어 관리의 규범을 제시하였다.[정계·계백료서 저술] - 고려 태조"
+    },
+    {
+      "session": 78,
+      "question": 12,
+      "field": "analyze",
+      "index": 1,
+      "before": "고추·담배 상품 작물 - 조선 후기",
+      "after": "고추, 담배 등 상품 작물 재배[고추·담배 상품 작물] - 조선 후기"
+    },
+    {
+      "session": 78,
+      "question": 12,
+      "field": "analyze",
+      "index": 2,
+      "before": "벽란도 국제 무역 - 고려",
+      "after": "벽란도를 통한 국제 무역의 양상[벽란도 국제 무역] - 고려"
+    },
+    {
+      "session": 78,
+      "question": 12,
+      "field": "analyze",
+      "index": 3,
+      "before": "덩이쇠 낙랑 교역 - 가야",
+      "after": "덩이쇠 수출을 통해 본 낙랑과의 교역[덩이쇠 낙랑 교역] - 가야"
+    },
+    {
+      "session": 78,
+      "question": 12,
+      "field": "analyze",
+      "index": 4,
+      "before": "청해진 해상 무역 - 통일 신라",
+      "after": "청해진을 거점으로 한 동아시아 해상 무역[청해진 해상 무역] - 통일 신라"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "윤관·임간의 정주 방어 - 여진",
+      "after": "다시 윤관을 보내 임간을 대신하여 치게 하였는데, 또 패배하니 군의 기세가 진작되지 않았다.[윤관·임간의 정주 방어] - 여진"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "analyze",
+      "index": 0,
+      "before": "강화도 천도 - 몽골",
+      "after": "강화도로 도읍을 옮겨 항전하였다.[강화도 천도] - 몽골"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "analyze",
+      "index": 1,
+      "before": "박위의 적 근거지 토벌 - 왜구",
+      "after": "박위가 적의 근거지를 토벌하였다.[박위의 적 근거지 토벌] - 왜구"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "analyze",
+      "index": 2,
+      "before": "양규의 곽주성 탈환 - 거란",
+      "after": "양규가 곽주성을 급습하여 탈환하였다.[양규의 곽주성 탈환] - 거란"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "analyze",
+      "index": 3,
+      "before": "송문주의 죽주성 방어 - 몽골",
+      "after": "송문주가 죽주성에서 적군을 격퇴하였다.[송문주의 죽주성 방어] - 몽골"
+    },
+    {
+      "session": 78,
+      "question": 13,
+      "field": "analyze",
+      "index": 4,
+      "before": "동북 9성 축조 - 여진",
+      "after": "동북 9성을 축조하고 경계를 알리는 비석을 건립하였다.[동북 9성 축조] - 여진"
+    },
+    {
+      "session": 78,
+      "question": 15,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "5도 양계 - 고려",
+      "after": "5도와 양계를 두어 지방을 통치하였어요.[5도 양계] - 고려"
+    },
+    {
+      "session": 78,
+      "question": 16,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "기철·노책·권겸 처단 - 고려 공민왕",
+      "after": "역적 기철이 노책·권겸과 함께 반역을 꾸며 나라의 화근이 되었습니다.[기철·노책·권겸 처단] - 고려 공민왕"
+    },
+    {
+      "session": 78,
+      "question": 16,
+      "field": "analyze",
+      "index": 0,
+      "before": "삼별초 진도 항전 - 고려 원종",
+      "after": "배중손이 진도 용장성에서 항전하였다.[삼별초 진도 항전] - 고려 원종"
+    },
+    {
+      "session": 78,
+      "question": 16,
+      "field": "analyze",
+      "index": 2,
+      "before": "쌍성총관부 수복 - 고려 공민왕",
+      "after": "유인우, 이자춘 등이 쌍성총관부를 수복하였다.[쌍성총관부 수복] - 고려 공민왕"
+    },
+    {
+      "session": 78,
+      "question": 16,
+      "field": "analyze",
+      "index": 3,
+      "before": "김방경 일본 원정 - 고려 충렬왕",
+      "after": "김방경이 이끄는 군대가 일본 원정에 참여하였다.[김방경 일본 원정] - 고려 충렬왕"
+    },
+    {
+      "session": 78,
+      "question": 16,
+      "field": "analyze",
+      "index": 4,
+      "before": "만적의 난 모의 - 고려 신종",
+      "after": "만적이 개경에서 노비를 모아 반란을 모의하였다.[만적의 난 모의] - 고려 신종"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "인종 외척·척준경과 반란 - 이자겸",
+      "after": "(가): 인종과 중첩된 혼인 관계를 맺어 권력을 강화한 외척 / 척준경과 함께 난을 일으키고, 왕의 거처를 남궁으로 옮김.[인종 외척·척준경과 반란] - 이자겸"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "서경 천도·대위국 선포 - 묘청",
+      "after": "(나): 풍수지리설을 내세워 천도를 주장한 승려 / 서경에서 반란을 일으켜 연호를 천개로 하는 대위국을 선포함.[서경 천도·대위국 선포] - 묘청"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "passage-analyze",
+      "index": 2,
+      "before": "보현원 정변 주도·이의방 제거 후 최고 권력자 - 정중부",
+      "after": "정중부: 이의방을 제거하고 최고 권력자에 등극한 무신 / 보현원에서 정변을 주도하고 왕을 폐위시킴.[보현원 정변 주도·이의방 제거 후 최고 권력자] - 정중부"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "analyze",
+      "index": 1,
+      "before": "화통도감 설치 건의 - 최무선",
+      "after": "(가) - 화통도감의 설치를 건의하였다.[화통도감 설치 건의] - 최무선"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "analyze",
+      "index": 2,
+      "before": "목종 폐위 - 강조",
+      "after": "(나) - 정변을 일으켜 목종을 폐위하였다.[목종 폐위] - 강조"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "analyze",
+      "index": 3,
+      "before": "칭제 건원·금국 정벌 - 묘청",
+      "after": "(나) - 칭제 건원과 금국 정벌을 주장하였다.[칭제 건원·금국 정벌] - 묘청"
+    },
+    {
+      "session": 78,
+      "question": 18,
+      "field": "analyze",
+      "index": 4,
+      "before": "교정별감 - 최충헌·최우·최항·최의·김준·임연·임유무 (복수 인물 해당; 지문의 이자겸·묘청은 해당하지 않음)",
+      "after": "교정별감 - 최충헌·최우·최항·최의·김준·임연·임유무"
+    },
+    {
+      "session": 78,
+      "question": 19,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "금성대군이 복위를 추진한 왕 - 조선 단종",
+      "after": "금성대군은 사육신과 함께 (가)의 복위를 추진한 혐의로 순흥에 유배되었고, 이듬해 다시 지역 유생과 (가)의 복위를 모의하다가 발각되어 죽임을 당하였습니다.[금성대군이 복위를 추진한 왕] - 조선 단종"
+    },
+    {
+      "session": 78,
+      "question": 19,
+      "field": "analyze",
+      "index": 0,
+      "before": "이징옥의 난 - 조선 단종",
+      "after": "이징옥이 함길도에서 반란을 일으켰다.[이징옥의 난] - 조선 단종"
+    },
+    {
+      "session": 78,
+      "question": 19,
+      "field": "analyze",
+      "index": 1,
+      "before": "이괄의 난 - 조선 인조",
+      "after": "이괄이 난을 일으켜 한양을 점령하였다.[이괄의 난] - 조선 인조"
+    },
+    {
+      "session": 78,
+      "question": 19,
+      "field": "analyze",
+      "index": 2,
+      "before": "허적·윤휴 축출 - 조선 숙종",
+      "after": "허적과 윤휴 등 남인이 대거 축출되었다.[허적·윤휴 축출] - 조선 숙종"
+    },
+    {
+      "session": 78,
+      "question": 19,
+      "field": "analyze",
+      "index": 3,
+      "before": "조광조 일파 제거 - 조선 중종",
+      "after": "위훈 삭제를 주장한 조광조 일파가 제거되었다.[조광조 일파 제거] - 조선 중종"
+    },
+    {
+      "session": 78,
+      "question": 20,
+      "field": "analyze",
+      "index": 1,
+      "before": "천문·지리·기후 관측 - 관상감",
+      "after": "천문, 지리, 기후 등에 관한 사무를 맡았다.[천문·지리·기후 관측] - 관상감"
+    },
+    {
+      "session": 78,
+      "question": 20,
+      "field": "analyze",
+      "index": 2,
+      "before": "제학·직제학·검서관 - 규장각",
+      "after": "제학, 직제학 등의 관직 외에 검서관이 있었다.[제학·직제학·검서관] - 규장각"
+    },
+    {
+      "session": 78,
+      "question": 20,
+      "field": "analyze",
+      "index": 3,
+      "before": "경연 주관 - 홍문관",
+      "after": "왕에게 경서 등을 강론하는 경연을 주관하였다.[경연 주관] - 홍문관"
+    },
+    {
+      "session": 78,
+      "question": 21,
+      "field": "analyze",
+      "index": 0,
+      "before": "훈민정음 해례본 편찬 참여 - 신숙주 (지문의 해동제국기 저자와 함께 식별; 편찬 참여자는 여러 명)",
+      "after": "훈민정음 해례본 편찬에 참여하였다.[훈민정음 해례본 편찬 참여] - 신숙주"
+    },
+    {
+      "session": 78,
+      "question": 21,
+      "field": "analyze",
+      "index": 1,
+      "before": "백운동 서원 건립 - 주세붕",
+      "after": "최초의 서원인 백운동 서원을 건립하였다.[백운동 서원 건립] - 주세붕"
+    },
+    {
+      "session": 78,
+      "question": 21,
+      "field": "analyze",
+      "index": 3,
+      "before": "해주향약 - 이이",
+      "after": "해주 향약을 시행하여 향촌 교화를 위해 노력하였다.[해주향약] - 이이"
+    },
+    {
+      "session": 78,
+      "question": 22,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "김시민·이광악의 진주 방어[김시민] - 임진왜란",
+      "after": "김시민 - 임진왜란"
+    },
+    {
+      "session": 78,
+      "question": 22,
+      "field": "analyze",
+      "index": 0,
+      "before": "정봉수 용골산성 항쟁 - 정묘호란",
+      "after": "정봉수가 용골산성에서 항쟁하였다.[정봉수 용골산성 항쟁] - 정묘호란"
+    },
+    {
+      "session": 78,
+      "question": 22,
+      "field": "analyze",
+      "index": 2,
+      "before": "김종서 6진 개척 - 조선 세종",
+      "after": "김종서가 두만강 일대에 6진을 개척하였다.[김종서 6진 개척] - 조선 세종"
+    },
+    {
+      "session": 78,
+      "question": 22,
+      "field": "analyze",
+      "index": 3,
+      "before": "행주 대첩 - 임진왜란",
+      "after": "권율이 행주산성에서 적군을 크게 물리쳤다.[행주 대첩] - 임진왜란"
+    },
+    {
+      "session": 78,
+      "question": 22,
+      "field": "analyze",
+      "index": 4,
+      "before": "이종무 대마도 정벌 - 조선 세종",
+      "after": "이종무가 적의 근거지인 대마도를 정벌하였다.[이종무 대마도 정벌] - 조선 세종"
+    },
+    {
+      "session": 78,
+      "question": 23,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "나선 정벌 - 조선 효종",
+      "after": "문서에 이르기를, “조선에서 조총을 잘 쏘는 사람 1백 명을 선발하여, 회령부를 경유해 가서 청의 대장군에게 통솔을 받아 나선(羅禪)을 정벌하되, 3월 10일에 영고탑에 도착하시오.”라고 하였다.[나선 정벌] - 조선 효종"
+    },
+    {
+      "session": 78,
+      "question": 23,
+      "field": "passage-analyze",
+      "index": 4,
+      "before": "장용영 설치 - 조선 정조",
+      "after": "장용영 창설[장용영 설치] - 조선 정조"
+    },
+    {
+      "session": 78,
+      "question": 24,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "현륭원 조성·배다리 건설 - 조선 정조",
+      "after": "당시 배다리는 왕이 아버지 사도세자의 묘소를 수원부로 옮겨 현륭원을 조성할 때, 영여(靈輿)*가 안정적으로 한강을 건널 수 있도록 만들어졌다.[현륭원 조성·배다리 건설] - 조선 정조"
+    },
+    {
+      "session": 78,
+      "question": 24,
+      "field": "analyze",
+      "index": 0,
+      "before": "연잉군 왕세제 책봉 - 조선 경종",
+      "after": "연잉군을 왕세제로 책봉하였다.[연잉군 왕세제 책봉] - 조선 경종"
+    },
+    {
+      "session": 78,
+      "question": 24,
+      "field": "analyze",
+      "index": 2,
+      "before": "훈련도감 창설 - 조선 선조",
+      "after": "삼수병으로 구성된 훈련도감을 창설하였다.[훈련도감 창설] - 조선 선조"
+    },
+    {
+      "session": 78,
+      "question": 24,
+      "field": "analyze",
+      "index": 3,
+      "before": "탕평 교서·탕평비 - 조선 영조",
+      "after": "탕평 교서를 반포하고 탕평비를 건립하였다.[탕평 교서·탕평비] - 조선 영조"
+    },
+    {
+      "session": 78,
+      "question": 24,
+      "field": "analyze",
+      "index": 4,
+      "before": "초계문신제 시행 - 조선 정조",
+      "after": "문신을 재교육하기 위한 초계문신제를 시행하였다.[초계문신제 시행] - 조선 정조"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "field": "analyze",
+      "index": 2,
+      "before": "산수인물도 - 김홍도 (재검토)",
+      "after": "산수인물도 - 김홍도"
+    },
+    {
+      "session": 78,
+      "question": 27,
+      "field": "analyze",
+      "index": 2,
+      "before": "변발·호복 - 고려 원간섭기",
+      "after": "변발과 호복이 지배층을 중심으로 유행하였다.[변발·호복] - 고려 원간섭기"
+    },
+    {
+      "session": 78,
+      "question": 28,
+      "field": "analyze",
+      "index": 2,
+      "before": "최혜국 대우 조항 - 조·미 수호 통상 조약 등 (여러 조약에 해당; 강화도 조약에는 없음)",
+      "after": "최혜국 대우를 규정한 조항을 담고 있다.[최혜국 대우 조항] - 조·미 수호 통상 조약 등"
+    },
+    {
+      "session": 78,
+      "question": 28,
+      "field": "analyze",
+      "index": 3,
+      "before": "일본 공사관 경비병 주둔 - 제물포 조약",
+      "after": "일본 공사관의 경비병 주둔을 명시하였다.[일본 공사관 경비병 주둔] - 제물포 조약"
+    },
+    {
+      "session": 78,
+      "question": 28,
+      "field": "analyze",
+      "index": 4,
+      "before": "외국 상인의 내지 통상권 최초 규정[내지 통상권] - 조·청 상민 수륙 무역 장정",
+      "after": "내지 통상권 - 조·청 상민 수륙 무역 장정"
+    },
+    {
+      "session": 78,
+      "question": 29,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "급진 개화파 주도 - 갑신정변",
+      "after": "◈ 개관: 김옥균을 비롯한 급진 개화파가 주도하여 일으킨 사건의 현장을 걷는 일정입니다.[급진 개화파 주도] - 갑신정변"
+    },
+    {
+      "session": 78,
+      "question": 29,
+      "field": "analyze",
+      "index": 0,
+      "before": "한성 조약 체결 - 갑신정변",
+      "after": "한성 조약이 체결되는 계기가 되었다.[한성 조약 체결] - 갑신정변"
+    },
+    {
+      "session": 78,
+      "question": 29,
+      "field": "analyze",
+      "index": 1,
+      "before": "외규장각 도서 약탈 - 병인양요",
+      "after": "외규장각 도서가 약탈되는 결과를 가져왔다.[외규장각 도서 약탈] - 병인양요"
+    },
+    {
+      "session": 78,
+      "question": 29,
+      "field": "analyze",
+      "index": 3,
+      "before": "흥선 대원군 청 납치 - 임오군란",
+      "after": "전개 과정에서 흥선 대원군이 청에 납치되었다.[흥선 대원군 청 납치] - 임오군란"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 0,
+      "before": "신민회 민족 교육 - 오산 학교·대성 학교 (복수 기관 해당; 선택지의 동문학과 불일치)",
+      "after": "(가) - 신민회가 민족 교육을 실시하다[신민회 민족 교육] - 오산 학교·대성 학교"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 1,
+      "before": "관민 합심 설립 - 원산 학사",
+      "after": "(나) - 관민이 합심하여 세우다[관민 합심 설립] - 원산 학사"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 2,
+      "before": "교육 입국 조서 계기 설립 - 한성 사범 학교 (문항의 다섯 교육 기관 중 대응; 이화 학당과 불일치)",
+      "after": "(다) - 교육 입국 조서 반포를 계기로 설립되다[교육 입국 조서 계기 설립] - 한성 사범 학교"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 3,
+      "before": "최초 근대 여성 교육 기관 - 이화 학당",
+      "after": "(라) - 최초의 여성 교육 기관으로 건립되다[최초 근대 여성 교육 기관] - 이화 학당"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 4,
+      "before": "개항 이후 통역관 양성을 위한 근대 교육 기관 - 동문학",
+      "after": "(마) - 통역관 양성을 위해 설치되다[개항 이후 통역관 양성을 위한 근대 교육 기관] - 동문학"
+    },
+    {
+      "session": 78,
+      "question": 31,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "구 백동화 교환·탁지부 화폐교환소[백동화] - 화폐 정리 사업",
+      "after": "백동화 - 화폐 정리 사업"
+    },
+    {
+      "session": 78,
+      "question": 31,
+      "field": "analyze",
+      "index": 0,
+      "before": "삼국 간섭 원인 - 시모노세키 조약",
+      "after": "삼국 간섭이 발생한 원인을 분석한다.[삼국 간섭 원인] - 시모노세키 조약"
+    },
+    {
+      "session": 78,
+      "question": 31,
+      "field": "analyze",
+      "index": 4,
+      "before": "조·미 수호 통상 조약 - 조선 고종",
+      "after": "조미 수호 통상 조약이 체결되는 과정을 조사한다.[조·미 수호 통상 조약] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "일본군 경복궁 점령 - 조선 고종",
+      "after": "지난달 일본군이 경복궁을 침범하였으며, 임금께서 욕을 당하셨다.[일본군 경복궁 점령] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "analyze",
+      "index": 0,
+      "before": "황토현 전투 - 조선 고종",
+      "after": "농민군이 황토현에서 관군에 승리하였다.[황토현 전투] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "analyze",
+      "index": 1,
+      "before": "교정청 설치 - 조선 고종",
+      "after": "개혁을 추진하기 위해 교정청이 설치되었다.[교정청 설치] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "analyze",
+      "index": 2,
+      "before": "남북접 논산 집결 - 1894년 제2차 동학 농민 봉기 (청일 전쟁 발발 이후; 정확한 월의 음력·양력은 재검토)",
+      "after": "남접과 북접의 농민군이 논산에 집결하였다.[남북접 논산 집결] - 1894년 제2차 동학 농민 봉기"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "analyze",
+      "index": 4,
+      "before": "고부 관아 습격 - 조선 고종",
+      "after": "조병갑의 폭정에 항거하여 군민들이 관아를 습격하였다.[고부 관아 습격] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 33,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "13도 의병의 서울 진공 추진 - 대한제국 순종",
+      "after": "이에 허위를 군사장으로 삼고 …… 서울에 들어가고자 하였다.[13도 의병의 서울 진공 추진] - 대한제국 순종"
+    },
+    {
+      "session": 78,
+      "question": 33,
+      "field": "analyze",
+      "index": 1,
+      "before": "대한제국 군대 해산 - 대한제국 순종",
+      "after": "대한 제국의 군대가 해산되었다.[대한제국 군대 해산] - 대한제국 순종"
+    },
+    {
+      "session": 78,
+      "question": 33,
+      "field": "analyze",
+      "index": 2,
+      "before": "거문도 점령 - 조선 고종",
+      "after": "영국이 거문도를 불법으로 점령하였다.[거문도 점령] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 33,
+      "field": "analyze",
+      "index": 3,
+      "before": "데라우치 초대 총독 부임 - 일제강점기 무단통치기",
+      "after": "데라우치가 초대 총독으로 부임하였다.[데라우치 초대 총독 부임] - 일제강점기 무단통치기"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "베델·양기탁 창간 - 대한매일신보",
+      "after": "베델과 양기탁이 함께 창간한 신문에 대해 말해 보자.[베델·양기탁 창간] - 대한매일신보"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "analyze",
+      "index": 1,
+      "before": "천도교 기관지 - 만세보",
+      "after": "천도교의 기관지로 발행되었다.[천도교 기관지] - 만세보"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "analyze",
+      "index": 2,
+      "before": "최초 상업 광고 - 한성주보",
+      "after": "상업 광고를 처음으로 게재하였다.[최초 상업 광고] - 한성주보"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "analyze",
+      "index": 3,
+      "before": "국채 보상 운동 지원 - 대한매일신보 (지문의 베델·양기탁 창간 단서와 연결; 지원 신문은 여러 곳)",
+      "after": "국채 보상 운동의 확산에 기여하였다.[국채 보상 운동 지원] - 대한매일신보"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "analyze",
+      "index": 4,
+      "before": "최초 순한글 신문 - 독립신문",
+      "after": "순한글판으로 발행된 최초의 신문이었다.[최초 순한글 신문] - 독립신문"
+    },
+    {
+      "session": 78,
+      "question": 35,
+      "field": "analyze",
+      "index": 0,
+      "before": "대한광복회 조직 - 박상진",
+      "after": "대한 광복회를 조직하여 친일파를 처단하였다.[대한광복회 조직] - 박상진"
+    },
+    {
+      "session": 78,
+      "question": 35,
+      "field": "analyze",
+      "index": 2,
+      "before": "임시 정부 내무총장 - 안창호",
+      "after": "대한민국 임시 정부에서 내무총장으로 활동하였다.[임시 정부 내무총장] - 안창호"
+    },
+    {
+      "session": 78,
+      "question": 35,
+      "field": "analyze",
+      "index": 4,
+      "before": "헤이그 특사 - 이상설·이준·이위종",
+      "after": "헤이그에서 열린 만국 평화 회의에 특사로 파견되었다.[헤이그 특사] - 이상설·이준·이위종"
+    },
+    {
+      "session": 78,
+      "question": 36,
+      "field": "analyze",
+      "index": 1,
+      "before": "치안 유지법 제정 - 일제강점기 문화통치기",
+      "after": "치안 유지법이 제정되었다.[치안 유지법 제정] - 일제강점기 문화통치기"
+    },
+    {
+      "session": 78,
+      "question": 36,
+      "field": "analyze",
+      "index": 2,
+      "before": "친위대·진위대 설치 - 조선 고종",
+      "after": "친위대와 진위대가 설치되었다.[친위대·진위대 설치] - 조선 고종"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "암태소작인회·소작료 불납 동맹 - 일제강점기 문화통치기 (재검토)",
+      "after": "이에 피고 서창석과 공모하여 불평 소작인들을 규합해 2년 전 암태소작인회라는 것을 조직하고 …… 소작료를 논 4할, 밭 3할로 저감하게 할 것, 그 요구를 수용하지 않을 때는 소작료 불납 동맹 및 폐작 동맹을 감행하고 문태현을 위해 건립된 송덕비를 넘어뜨릴 것을 논의하였다.[암태소작인회·소작료 불납 동맹] - 일제강점기 문화통치기"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "analyze",
+      "index": 0,
+      "before": "지계아문 설치 - 대한제국 고종",
+      "after": "지계아문이 설치되어 지계가 발급되었다.[지계아문 설치] - 대한제국 고종"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "analyze",
+      "index": 1,
+      "before": "회사령 공포 - 일제강점기 무단통치기",
+      "after": "회사 설립을 허가제로 하는 회사령이 제정되었다.[회사령 공포] - 일제강점기 무단통치기"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "analyze",
+      "index": 2,
+      "before": "조선 농민 총동맹 결성 - 일제강점기 문화통치기",
+      "after": "전국 단위 조직인 조선 농민 총동맹이 결성되었다.[조선 농민 총동맹 결성] - 일제강점기 문화통치기"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "analyze",
+      "index": 3,
+      "before": "농광 회사 설립 - 대한제국 고종",
+      "after": "일본의 토지 침탈에 맞서 농광 회사가 설립되었다.[농광 회사 설립] - 대한제국 고종"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "analyze",
+      "index": 4,
+      "before": "조선 물산 공진회 개최 - 일제강점기 무단통치기",
+      "after": "경복궁에서 최초로 조선 물산 공진회가 개최되었다.[조선 물산 공진회 개최] - 일제강점기 무단통치기"
+    },
+    {
+      "session": 78,
+      "question": 38,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "이선호·국장일 만세 시위[순종 인산일] - 6.10 만세 운동",
+      "after": "그러던 중 이선호는 경성 제국 대학의 이천진, 연희 전문 학교의 홍명식·권오상과 함께 이왕(李王) 전하의 국장일에 만세를 외치며 운동을 시작한 것이다.[순종 인산일] - 6.10 만세 운동"
+    },
+    {
+      "session": 78,
+      "question": 38,
+      "field": "analyze",
+      "index": 1,
+      "before": "보국안민·제폭구민 - 동학 농민 운동",
+      "after": "보국안민, 제폭구민을 기치로 내걸었다.[보국안민·제폭구민] - 동학 농민 운동"
+    },
+    {
+      "session": 78,
+      "question": 38,
+      "field": "analyze",
+      "index": 2,
+      "before": "제암리 학살 사건 - 3.1 운동",
+      "after": "전개 과정에서 일제가 제암리 학살 등을 자행하였다.[제암리 학살 사건] - 3.1 운동"
+    },
+    {
+      "session": 78,
+      "question": 38,
+      "field": "analyze",
+      "index": 4,
+      "before": "한·일 학생 충돌 - 광주 학생 항일 운동",
+      "after": "한국인 학생과 일본인 학생 간의 충돌에서 비롯되었다.[한·일 학생 충돌] - 광주 학생 항일 운동"
+    },
+    {
+      "session": 78,
+      "question": 39,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "백정 차별 철폐 - 조선 형평사",
+      "after": "한과 원망이 가슴에 차고 설움과 눈물이 거듭하여 어리석은 고식적 보수에 잠자오던 백정 계급은 원래의 무지와 전통을 버리고 모름지기 저 화염 속으로 그들의 이상을 관철하여야 할 것이며, 이러한 역사적 사명을 갖고 있는 것이 아닌가.[백정 차별 철폐] - 조선 형평사"
+    },
+    {
+      "session": 78,
+      "question": 39,
+      "field": "analyze",
+      "index": 0,
+      "before": "보안회 활동 - 일본의 황무지 개간권 요구 반대",
+      "after": "보안회의 활동 내용을 분석한다.[보안회 활동] - 일본의 황무지 개간권 요구 반대"
+    },
+    {
+      "session": 78,
+      "question": 39,
+      "field": "analyze",
+      "index": 1,
+      "before": "백정 차별 철폐 - 조선 형평사",
+      "after": "조선 형평사의 창립 목적을 파악한다.[백정 차별 철폐] - 조선 형평사"
+    },
+    {
+      "session": 78,
+      "question": 39,
+      "field": "analyze",
+      "index": 2,
+      "before": "군국기무처 설치 - 1차 갑오개혁",
+      "after": "군국기무처가 설치된 계기를 찾아본다.[군국기무처 설치] - 1차 갑오개혁"
+    },
+    {
+      "session": 78,
+      "question": 39,
+      "field": "analyze",
+      "index": 4,
+      "before": "대한 자강회 해산 - 고종 강제 퇴위 반대 운동",
+      "after": "대한 자강회가 해산된 배경을 조사한다.[대한 자강회 해산] - 고종 강제 퇴위 반대 운동"
+    },
+    {
+      "session": 78,
+      "question": 40,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "국민 표준복·국민 정신 총동원 조선 연맹 - 일제강점기 민족말살기",
+      "after": "가장 경제적이요, 활동적인 국민 표준복과 청년단복의 구매는 조선 총독부 교화 단체 연합회 및 국민 정신 총동원 조선 연맹이 지정한 화신(和信)으로![국민 표준복·국민 정신 총동원 조선 연맹] - 일제강점기 민족말살기"
+    },
+    {
+      "session": 78,
+      "question": 40,
+      "field": "analyze",
+      "index": 4,
+      "before": "태화관 독립 선언식 - 일제강점기 무단통치기",
+      "after": "태화관에서 독립 선언식을 거행하는 민족 대표[태화관 독립 선언식] - 일제강점기 무단통치기"
+    },
+    {
+      "session": 78,
+      "question": 41,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "조선어 학회 전신 - 조선어 연구회",
+      "after": "이극로는 이듬해 고국으로 돌아와 조선어 학회의 전신인 (가)에 가입하고 한글 수호 운동을 이어 나갔습니다.[조선어 학회 전신] - 조선어 연구회"
+    },
+    {
+      "session": 78,
+      "question": 41,
+      "field": "analyze",
+      "index": 1,
+      "before": "가갸날 제정 - 조선어 연구회",
+      "after": "가갸날을 제정하고 기념식을 진행하였다.[가갸날 제정] - 조선어 연구회"
+    },
+    {
+      "session": 78,
+      "question": 41,
+      "field": "analyze",
+      "index": 3,
+      "before": "주시경·지석영 중심 활동 - 국문 연구소",
+      "after": "주시경, 지석영 등이 중심이 되어 활동하였다.[주시경·지석영 중심 활동] - 국문 연구소"
+    },
+    {
+      "session": 78,
+      "question": 41,
+      "field": "analyze",
+      "index": 4,
+      "before": "독립문 건립 - 독립 협회",
+      "after": "영은문이 있던 자리 부근에 독립문을 건립하였다.[독립문 건립] - 독립 협회"
+    },
+    {
+      "session": 78,
+      "question": 42,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "김원봉·우한 결성 - 조선 의용대",
+      "after": "(가)은/는 김원봉의 주도로 중국 우한(武漢)에서 결성된 한인 부대로, 다양한 선전 활동을 전개하였으며 연극은 그 핵심 수단 중 하나였다.[김원봉·우한 결성] - 조선 의용대"
+    },
+    {
+      "session": 78,
+      "question": 42,
+      "field": "analyze",
+      "index": 0,
+      "before": "한국광복군 합류 - 조선 의용대",
+      "after": "대원 일부가 한국광복군에 합류하였다.[한국광복군 합류] - 조선 의용대"
+    },
+    {
+      "session": 78,
+      "question": 42,
+      "field": "analyze",
+      "index": 1,
+      "before": "청산리 전투 - 북로군정서·대한독립군",
+      "after": "청산리에서 일본군에 맞서 승리를 거두었다.[청산리 전투] - 북로군정서·대한독립군"
+    },
+    {
+      "session": 78,
+      "question": 42,
+      "field": "analyze",
+      "index": 2,
+      "before": "동북항일연군 개편 - 동북 인민 혁명군",
+      "after": "동북 항일 연군으로 개편되어 유격전을 펼쳤다.[동북항일연군 개편] - 동북 인민 혁명군"
+    },
+    {
+      "session": 78,
+      "question": 42,
+      "field": "analyze",
+      "index": 4,
+      "before": "조선 혁명당 남만주 무장 부대 - 조선 혁명군",
+      "after": "조선 혁명당의 군사 조직으로 남만주 지역에서 활약하였다.[조선 혁명당 남만주 무장 부대] - 조선 혁명군"
+    },
+    {
+      "session": 78,
+      "question": 43,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "미쓰코시 백화점·근대적 소비 문화 - 일제강점기",
+      "after": "당시 개점한 미쓰코시 백화점은 지하 1층부터 지상 4층까지 각종 매장을 두고, 그 위로는 옥상 정원과 갤러리, 전망대를 갖춘 문화 공간이었습니다.[미쓰코시 백화점·근대적 소비 문화] - 일제강점기"
+    },
+    {
+      "session": 78,
+      "question": 43,
+      "field": "analyze",
+      "index": 0,
+      "before": "텔레비전 방송 시작 - 대한민국 이승만 정부",
+      "after": "텔레비전 방송이 시작되었어요.[텔레비전 방송 시작] - 대한민국 이승만 정부"
+    },
+    {
+      "session": 78,
+      "question": 43,
+      "field": "analyze",
+      "index": 1,
+      "before": "화학조미료 요리법 - 일제강점기",
+      "after": "화학조미료를 활용한 요리법이 확산되었어요.[화학조미료 요리법] - 일제강점기"
+    },
+    {
+      "session": 78,
+      "question": 43,
+      "field": "analyze",
+      "index": 3,
+      "before": "임자 없는 나룻배 상영 - 일제강점기",
+      "after": "단성사에서 영화 임자 없는 나룻배가 상영되었어요.[임자 없는 나룻배 상영] - 일제강점기"
+    },
+    {
+      "session": 78,
+      "question": 43,
+      "field": "analyze",
+      "index": 4,
+      "before": "모던 걸·모던 보이 - 일제강점기",
+      "after": "근대적 생활 양식을 받아들인 모던 걸, 모던 보이가 늘어났어요.[모던 걸·모던 보이] - 일제강점기"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 0,
+      "before": "6·3 시위 이후 선거 - 1964년 이후의 여러 선거 (특정 선거를 식별할 수 없음; 1948년 5·10 총선거와 불일치)",
+      "after": "6·3 시위 이후에 실시되었다.[6·3 시위 이후 선거] - 1964년 이후의 여러 선거"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 1,
+      "before": "발췌 개헌 대통령 선거 - 제2대 대통령 선거",
+      "after": "발췌 개헌에 따라 이루어졌다.[발췌 개헌 대통령 선거] - 제2대 대통령 선거"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 2,
+      "before": "신한 민주당 제1야당 - 제12대 국회의원 선거",
+      "after": "신한 민주당이 제1 야당이 되는 결과를 가져왔다.[신한 민주당 제1야당] - 제12대 국회의원 선거"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 3,
+      "before": "통일 주체 국민 회의 대의원 투표 - 유신 헌법에 따른 대통령 간접 선거 (복수 회차 해당; 5·10 총선거와 불일치)",
+      "after": "통일 주체 국민 회의 대의원이 투표에 참여하였다.[통일 주체 국민 회의 대의원 투표] - 유신 헌법에 따른 대통령 간접 선거"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 4,
+      "before": "김구·김규식 불참 - 5.10 총선거",
+      "after": "김구, 김규식 등이 단독 정부 수립에 반대하며 불참하였다.[김구·김규식 불참] - 5.10 총선거"
+    },
+    {
+      "session": 78,
+      "question": 45,
+      "field": "analyze",
+      "index": 1,
+      "before": "한미상호방위조약 체결 - 대한민국 이승만 정부",
+      "after": "한미 상호 방위 조약이 체결되었다.[한미상호방위조약 체결] - 대한민국 이승만 정부"
+    },
+    {
+      "session": 78,
+      "question": 45,
+      "field": "analyze",
+      "index": 2,
+      "before": "여수·순천 사건 - 대한민국 이승만 정부",
+      "after": "여수·순천 10·19 사건이 발생하였다.[여수·순천 사건] - 대한민국 이승만 정부"
+    },
+    {
+      "session": 78,
+      "question": 45,
+      "field": "analyze",
+      "index": 3,
+      "before": "모스크바 3국 외상회의 - 미군정기",
+      "after": "모스크바 3국 외상 회의가 개최되었다.[모스크바 3국 외상회의] - 미군정기"
+    },
+    {
+      "session": 78,
+      "question": 45,
+      "field": "analyze",
+      "index": 4,
+      "before": "흥남 철수 - 대한민국 이승만 정부",
+      "after": "흥남에서 대규모 철수 작전이 전개되었다.[흥남 철수] - 대한민국 이승만 정부"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "3.15 부정선거 규탄 - 4.19 혁명",
+      "after": "독재와 3·15 부정 선거에 맞서 민주주의를 지켜낸 민주 영령께 추모의 글을 남기는 공간입니다.[3.15 부정선거 규탄] - 4.19 혁명"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "analyze",
+      "index": 0,
+      "before": "긴급 조치 철폐 요구 - 유신 반대 운동",
+      "after": "긴급 조치 철폐를 요구하였다.[긴급 조치 철폐 요구] - 유신 반대 운동"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "analyze",
+      "index": 1,
+      "before": "장면 내각 출범 - 4.19 혁명",
+      "after": "장면 내각이 출범하는 계기가 되었다.[장면 내각 출범] - 4.19 혁명"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "analyze",
+      "index": 2,
+      "before": "신군부 계엄 확대 반발 - 5.18 민주화 운동",
+      "after": "신군부의 계엄 확대에 반발하여 일어났다.[신군부 계엄 확대 반발] - 5.18 민주화 운동"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "analyze",
+      "index": 3,
+      "before": "야당 총재 국회의원직 제명 반대 - 부마 민주 항쟁",
+      "after": "야당 총재의 국회의원직 제명에 반대하였다.[야당 총재 국회의원직 제명 반대] - 부마 민주 항쟁"
+    },
+    {
+      "session": 78,
+      "question": 46,
+      "field": "analyze",
+      "index": 4,
+      "before": "대통령 5년 단임 직선제 개헌 - 6월 민주 항쟁",
+      "after": "5년 단임의 대통령 직선제 개헌을 이끌어 냈다.[대통령 5년 단임 직선제 개헌] - 6월 민주 항쟁"
+    },
+    {
+      "session": 78,
+      "question": 47,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "경부 고속 도로 전 구간 개통[경부 고속 도로] - 대한민국 박정희 정부",
+      "after": "경부 고속 도로 - 대한민국 박정희 정부"
+    },
+    {
+      "session": 78,
+      "question": 47,
+      "field": "analyze",
+      "index": 0,
+      "before": "포항 제철소 1기 착공 - 대한민국 박정희 정부",
+      "after": "포항 제철소 1기 설비가 착공되었다.[포항 제철소 1기 착공] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 78,
+      "question": 47,
+      "field": "analyze",
+      "index": 1,
+      "before": "국민 기초 생활 보장법 제정 - 대한민국 김대중 정부",
+      "after": "국민 기초 생활 보장법이 제정되었다.[국민 기초 생활 보장법 제정] - 대한민국 김대중 정부"
+    },
+    {
+      "session": 78,
+      "question": 47,
+      "field": "analyze",
+      "index": 2,
+      "before": "마산 수출 자유 지역 - 대한민국 박정희 정부",
+      "after": "마산이 수출 자유 지역으로 지정되었다.[마산 수출 자유 지역] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 78,
+      "question": 47,
+      "field": "analyze",
+      "index": 3,
+      "before": "베트남 파병 특수 - 대한민국 박정희 정부",
+      "after": "베트남 전쟁 파병에 따른 특수를 누렸다.[베트남 파병 특수] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "현행 헌법에 따른 정부 이양·호헌 - 제8차 개헌 헌법",
+      "after": "대통령이 개헌은 불가능하다며 현행 헌법에 따라 정부를 이양하겠다고 발표하였군.[현행 헌법에 따른 정부 이양·호헌] - 제8차 개헌 헌법"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "analyze",
+      "index": 0,
+      "before": "사사오입 논리 - 제2차 개헌 헌법",
+      "after": "사사오입의 논리로 통과되었다.[사사오입 논리] - 제2차 개헌 헌법"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "analyze",
+      "index": 1,
+      "before": "대통령 3선 연임 - 제6차 개헌 헌법",
+      "after": "대통령의 3선 연임을 허용하였다.[대통령 3선 연임] - 제6차 개헌 헌법"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "analyze",
+      "index": 2,
+      "before": "3.1 민주 구국 선언에 영향 - 유신 헌법",
+      "after": "3·1 민주 구국 선언에 영향을 주었다.[3.1 민주 구국 선언에 영향] - 유신 헌법"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "analyze",
+      "index": 3,
+      "before": "민의원·참의원 양원제 - 제3차 개헌 헌법",
+      "after": "민의원과 참의원의 양원제 국회를 명시하였다.[민의원·참의원 양원제] - 제3차 개헌 헌법"
+    },
+    {
+      "session": 78,
+      "question": 48,
+      "field": "analyze",
+      "index": 4,
+      "before": "대통령 선거인단 간선제 - 제8차 개헌 헌법",
+      "after": "대통령 선거인단에 의한 간선제를 규정하였다.[대통령 선거인단 간선제] - 제8차 개헌 헌법"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "햇볕 정책·월드컵 개최 - 대한민국 김대중 정부",
+      "after": "…… 그리고 정부는 그러한 노력을 햇볕 정책의 이름으로 실천해 온 것입니다.[햇볕 정책·월드컵 개최] - 대한민국 김대중 정부"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 0,
+      "before": "7.4 남북 공동 성명 - 대한민국 박정희 정부",
+      "after": "7·4 남북 공동 성명을 발표하였다.[7.4 남북 공동 성명] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 1,
+      "before": "평양 남북 정상 회담 - 김대중·노무현·문재인 정부 (지문의 햇볕 정책·2002 월드컵 단서에서는 김대중 정부)",
+      "after": "평양에서 남북 정상 회담을 개최하였다.[평양 남북 정상 회담] - 김대중·노무현·문재인 정부"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 2,
+      "before": "남북한 UN 동시 가입 - 대한민국 노태우 정부",
+      "after": "남북한이 국제 연합(UN)에 동시 가입하였다.[남북한 UN 동시 가입] - 대한민국 노태우 정부"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 3,
+      "before": "최초 이산가족 고향 방문 - 대한민국 전두환 정부",
+      "after": "남북 이산가족의 고향 방문을 최초로 성사시켰다.[최초 이산가족 고향 방문] - 대한민국 전두환 정부"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 4,
+      "before": "평창 올림픽 남북 단일팀 - 대한민국 문재인 정부",
+      "after": "평창 동계 올림픽 대회에서 남북 단일팀을 구성하였다.[평창 올림픽 남북 단일팀] - 대한민국 문재인 정부"
+    },
+    {
+      "session": 78,
+      "question": 50,
+      "field": "analyze",
+      "index": 0,
+      "before": "신립 배수진 - 충주",
+      "after": "신립이 배수의 진을 치고 왜군과 싸웠다.[신립 배수진] - 충주"
+    },
+    {
+      "session": 78,
+      "question": 50,
+      "field": "analyze",
+      "index": 1,
+      "before": "2.28 민주 운동 - 대구",
+      "after": "학생들이 2·28 민주 운동을 주도하였다.[2.28 민주 운동] - 대구"
+    },
+    {
+      "session": 78,
+      "question": 50,
+      "field": "analyze",
+      "index": 2,
+      "before": "김사미의 난 - 청도",
+      "after": "김사미가 가혹한 수탈에 맞서 봉기하였다.[김사미의 난] - 청도"
+    },
+    {
+      "session": 78,
+      "question": 50,
+      "field": "analyze",
+      "index": 3,
+      "before": "YH 무역 노동자 농성 - 서울",
+      "after": "YH 무역 노동자들이 폐업에 항의하며 농성을 벌였다.[YH 무역 노동자 농성] - 서울"
+    },
+    {
+      "session": 78,
+      "question": 50,
+      "field": "analyze",
+      "index": 4,
+      "before": "박재혁 의거 - 부산",
+      "after": "박재혁이 경찰서에서 폭탄을 터뜨리는 의거를 일으켰다.[박재혁 의거] - 부산"
+    },
+    {
+      "session": 79,
+      "question": 1,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "웅기 굴포리·공주 석장리 뗀석기[주먹도끼] - 구석기",
+      "after": "주먹도끼 - 구석기"
+    },
+    {
+      "session": 79,
+      "question": 1,
+      "field": "analyze",
+      "index": 1,
+      "before": "동굴·막집 - 구석기",
+      "after": "주로 동굴이나 강가의 막집에 살았다.[동굴·막집] - 구석기"
+    },
+    {
+      "session": 79,
+      "question": 2,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "영고·흰옷·형사취수[영고] - 부여",
+      "after": "영고 - 부여"
+    },
+    {
+      "session": 79,
+      "question": 2,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "책화·족외혼·호랑이 제사[책화] - 동예",
+      "after": "책화 - 동예"
+    },
+    {
+      "session": 79,
+      "question": 2,
+      "field": "analyze",
+      "index": 3,
+      "before": "단궁·과하마·반어피 - 동예",
+      "after": "(나) - 특산물로 단궁, 과하마, 반어피가 유명하였다.[단궁·과하마·반어피] - 동예"
+    },
+    {
+      "session": 79,
+      "question": 2,
+      "field": "analyze",
+      "index": 4,
+      "before": "도둑질 12배 배상 - 부여·고구려",
+      "after": "(가), (나) - 도둑질한 자에게 12배로 배상하게 하였다.[도둑질 12배 배상] - 부여·고구려"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "13세 즉위·2년 만에 사망 - 백제 삼근왕",
+      "after": "삼국사기에 따르면 그는 고구려의 공격으로 사망한 개로왕의 손자로, 13세의 어린 나이에 즉위하였지만 2년 만에 세상을 떠났습니다.[13세 즉위·2년 만에 사망] - 백제 삼근왕"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 0,
+      "before": "고흥 서기 편찬 - 백제 근초고왕",
+      "after": "고흥이 서기를 편찬하였어요.[고흥 서기 편찬] - 백제 근초고왕"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 1,
+      "before": "22담로 왕족 파견 - 백제 무령왕 (삼근왕 사후; 구체적 시행 연도는 미확정)",
+      "after": "지방의 22담로에 왕족을 파견하였어요.[22담로 왕족 파견] - 백제 무령왕"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 2,
+      "before": "평양성 공격·고국원왕 전사 - 백제 근초고왕",
+      "after": "평양성을 공격하여 고국원왕을 전사시켰어요.[평양성 공격·고국원왕 전사] - 백제 근초고왕"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 3,
+      "before": "마라난타 불교 전래 - 백제 침류왕",
+      "after": "동진에서 온 마라난타를 통해 불교를 수용하였어요.[마라난타 불교 전래] - 백제 침류왕"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 4,
+      "before": "58성 700촌 상실 - 백제 아신왕",
+      "after": "광개토 대왕의 침입을 받아 58성 700촌을 상실하였어요.[58성 700촌 상실] - 백제 아신왕"
+    },
+    {
+      "session": 79,
+      "question": 4,
+      "field": "analyze",
+      "index": 0,
+      "before": "낙랑·왜에 철 수출 - 가야",
+      "after": "낙랑과 왜에 철을 수출하였다.[낙랑·왜에 철 수출] - 가야"
+    },
+    {
+      "session": 79,
+      "question": 5,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "나마 석체의 아들·당 국서 해석 - 강수",
+      "after": "태종 무열왕 때 당의 사신이 가져온 국서에 난해한 내용이 있어 그에게 묻자 막힘없이 해석하였다.[나마 석체의 아들·당 국서 해석] - 강수"
+    },
+    {
+      "session": 79,
+      "question": 5,
+      "field": "analyze",
+      "index": 4,
+      "before": "이두 정리 - 설총",
+      "after": "한자의 음훈을 빌려 우리말을 표기한 이두를 정리하였다.[이두 정리] - 설총"
+    },
+    {
+      "session": 79,
+      "question": 6,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "소정방 평제탑 명문 - 정림사지 오층석탑",
+      "after": "신라와 연합하여 백제를 멸망시킨 당의 장수 소정방이 이 탑의 1층 탑신에 백제를 정벌한 기념탑이라는 뜻의 글귀를 새겨놓아, 한때는 ‘평제탑(平濟塔)’으로 불리는 수모를 겪기도 하였다.[소정방 평제탑 명문] - 정림사지 오층석탑"
+    },
+    {
+      "session": 79,
+      "question": 7,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "상경 용천부·중경 현덕부 - 발해",
+      "after": "(가)은/는 숙신의 옛 땅으로 상경을 삼으니 용천부이며, 용·호·발의 3주를 관할한다.[상경 용천부·중경 현덕부] - 발해"
+    },
+    {
+      "session": 79,
+      "question": 7,
+      "field": "analyze",
+      "index": 0,
+      "before": "골품제 - 신라",
+      "after": "골품에 따라 관직 승진을 제한하였다.[골품제] - 신라"
+    },
+    {
+      "session": 79,
+      "question": 7,
+      "field": "analyze",
+      "index": 1,
+      "before": "정사암 회의 - 백제",
+      "after": "정사암에서 나라의 중대사를 결정하였다.[정사암 회의] - 백제"
+    },
+    {
+      "session": 79,
+      "question": 7,
+      "field": "analyze",
+      "index": 2,
+      "before": "인안·대흥 - 발해",
+      "after": "인안, 대흥 등 독자적인 연호를 사용하였다.[인안·대흥] - 발해"
+    },
+    {
+      "session": 79,
+      "question": 8,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "신문왕 2년 설치·예부 소속 - 국학",
+      "after": "(가)은/는 예부에 속하였는데, 신문왕 2년에 설치하였다.[신문왕 2년 설치·예부 소속] - 국학"
+    },
+    {
+      "session": 79,
+      "question": 8,
+      "field": "analyze",
+      "index": 0,
+      "before": "전국 부·목·군·현 설치 - 향교",
+      "after": "전국의 부·목·군·현에 설치되었다.[전국 부·목·군·현 설치] - 향교"
+    },
+    {
+      "session": 79,
+      "question": 8,
+      "field": "analyze",
+      "index": 1,
+      "before": "박사·조교 유학 교육 - 국학 (지문의 신문왕 2년 설치·예부 소속 단서와 함께 식별)",
+      "after": "박사와 조교를 두어 유학을 교육하였다.[박사·조교 유학 교육] - 국학"
+    },
+    {
+      "session": 79,
+      "question": 8,
+      "field": "analyze",
+      "index": 4,
+      "before": "생원·진사 입학 - 성균관",
+      "after": "생원시나 진사시의 합격자에게 입학 자격이 부여되었다.[생원·진사 입학] - 성균관"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "양길 부하·철원 도읍·태봉 - 궁예",
+      "after": "(가)은/는 고구려의 땅에 의지해 철원에 도읍하고 나라 이름을 태봉이라 하였다.[양길 부하·철원 도읍·태봉] - 궁예"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "analyze",
+      "index": 0,
+      "before": "공산 전투 전사 - 신숭겸·김락",
+      "after": "공산 전투에서 전사하였다.[공산 전투 전사] - 신숭겸·김락"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "analyze",
+      "index": 1,
+      "before": "경주 사심관 - 김부",
+      "after": "경주의 사심관으로 임명되었다.[경주 사심관] - 김부"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "analyze",
+      "index": 2,
+      "before": "후당·오월 사신 - 견훤",
+      "after": "후당과 오월에 사신을 파견하였다.[후당·오월 사신] - 견훤"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "analyze",
+      "index": 3,
+      "before": "일리천 전투 승리 - 왕건",
+      "after": "일리천에서 신검의 군대를 물리쳤다.[일리천 전투 승리] - 왕건"
+    },
+    {
+      "session": 79,
+      "question": 9,
+      "field": "analyze",
+      "index": 4,
+      "before": "광평성 설치 - 궁예",
+      "after": "광평성 등의 정치 기구를 설치하였다.[광평성 설치] - 궁예"
+    },
+    {
+      "session": 79,
+      "question": 10,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "김지정의 난·혜공왕 피살 - 신라 혜공왕",
+      "after": "김양상 등이 왕의 시호를 혜공왕이라 하였다.[김지정의 난·혜공왕 피살] - 신라 혜공왕"
+    },
+    {
+      "session": 79,
+      "question": 10,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "청해진 대사 궁복의 반란 - 신라 문성왕",
+      "after": "(나) 왕이 청해진 대사 궁복의 딸을 왕비로 삼고자 하였다.[청해진 대사 궁복의 반란] - 신라 문성왕"
+    },
+    {
+      "session": 79,
+      "question": 10,
+      "field": "analyze",
+      "index": 0,
+      "before": "후백제 건국 - 후백제 견훤",
+      "after": "견훤이 후백제를 건국하였다.[후백제 건국] - 후백제 견훤"
+    },
+    {
+      "session": 79,
+      "question": 10,
+      "field": "analyze",
+      "index": 2,
+      "before": "김헌창의 난 - 신라 헌덕왕",
+      "after": "김헌창이 웅천주에서 반란을 일으켰다.[김헌창의 난] - 신라 헌덕왕"
+    },
+    {
+      "session": 79,
+      "question": 10,
+      "field": "analyze",
+      "index": 4,
+      "before": "최초 진골 왕 즉위 - 신라 무열왕",
+      "after": "김춘추가 진골 출신 최초로 왕위에 올랐다.[최초 진골 왕 즉위] - 신라 무열왕"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "청석탑·흥덕사 직지심체요절 - 고려",
+      "after": "특히 이번에 발굴된 유적이 (가) 시대 직지심체요절이 간행된 흥덕사의 터와 인접해 있어 학계에서 두 유적 간의 연관성에 주목하고 있습니다.[청석탑·흥덕사 직지심체요절] - 고려"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "field": "analyze",
+      "index": 2,
+      "before": "금동 연가 7년명 여래입상 - 고구려",
+      "after": "금동 연가 7년명 여래 입상[금동 연가 7년명 여래입상] - 고구려"
+    },
+    {
+      "session": 79,
+      "question": 11,
+      "field": "analyze",
+      "index": 4,
+      "before": "청자 상감 모란문 표주박모양 주전자 - 고려",
+      "after": "청자 상감 모란문 표주박 모양 주전자[청자 상감 모란문 표주박모양 주전자] - 고려"
+    },
+    {
+      "session": 79,
+      "question": 12,
+      "field": "analyze",
+      "index": 0,
+      "before": "솔빈부 말 - 발해",
+      "after": "솔빈부의 말이 특산물로 유명하였다.[솔빈부 말] - 발해"
+    },
+    {
+      "session": 79,
+      "question": 12,
+      "field": "analyze",
+      "index": 1,
+      "before": "담배·면화 상품 작물 - 조선 후기",
+      "after": "담배와 면화 등의 상품 작물이 재배되었다.[담배·면화 상품 작물] - 조선 후기"
+    },
+    {
+      "session": 79,
+      "question": 12,
+      "field": "analyze",
+      "index": 3,
+      "before": "중강 개시·중강 후시 - 조선 후기",
+      "after": "중강 개시와 중강 후시를 통한 교역이 이루어졌다.[중강 개시·중강 후시] - 조선 후기"
+    },
+    {
+      "session": 79,
+      "question": 12,
+      "field": "analyze",
+      "index": 4,
+      "before": "소 수공업 생산 - 고려",
+      "after": "특수 행정 구역인 소에서 여러 물품이 생산되었다.[소 수공업 생산] - 고려"
+    },
+    {
+      "session": 79,
+      "question": 13,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "강조의 정변으로 즉위[강조의 정변] - 고려 현종",
+      "after": "강조의 정변 - 고려 현종"
+    },
+    {
+      "session": 79,
+      "question": 13,
+      "field": "analyze",
+      "index": 2,
+      "before": "별무반 조직 - 고려 숙종",
+      "after": "윤관의 건의로 별무반이 조직되었다.[별무반 조직] - 고려 숙종"
+    },
+    {
+      "session": 79,
+      "question": 13,
+      "field": "analyze",
+      "index": 4,
+      "before": "광덕·준풍 - 고려 광종",
+      "after": "광덕, 준풍 등의 독자적인 연호가 사용되었다.[광덕·준풍] - 고려 광종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "이자겸·척준경 궁궐 침범 - 고려 인종",
+      "after": "이자겸과 척준경이 군사를 동원하여 궁궐을 침범하였다.[이자겸·척준경 궁궐 침범] - 고려 인종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "보현원 무신정변 - 고려 의종",
+      "after": "(나) 어가(御駕)가 보현원 근처에 이르렀을 때 이고와 이의방이 앞질러 가서 왕의 명령을 위조하여 순검군을 모았다.[보현원 무신정변] - 고려 의종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 0,
+      "before": "최우 정방 설치 - 고려 고종",
+      "after": "최우가 정방을 설치하였다.[최우 정방 설치] - 고려 고종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 1,
+      "before": "쌍기의 과거제 건의 - 고려 광종",
+      "after": "쌍기가 과거제 도입을 건의하였다.[쌍기의 과거제 건의] - 고려 광종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 2,
+      "before": "묘청의 난 진압 - 고려 인종, 1136년 (1135년 봉기와 진압 시점을 구분)",
+      "after": "김부식이 묘청의 난을 진압하였다.[묘청의 난 진압] - 고려 인종, 1136년"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 3,
+      "before": "만적의 난 모의 - 고려 신종",
+      "after": "만적이 개경에서 반란을 모의하였다.[만적의 난 모의] - 고려 신종"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 4,
+      "before": "서희 외교담판 - 고려 성종",
+      "after": "서희가 소손녕과 외교 담판을 벌였다.[서희 외교담판] - 고려 성종"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "일연·왕력편·기이편·흥법편 - 삼국유사",
+      "after": "왕력편, 기이편, 흥법편 등 9편으로 구성되어 있다.[일연·왕력편·기이편·흥법편] - 삼국유사"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 0,
+      "before": "기전체 역사서 - 삼국사기 등 (여러 역사서에 해당; 지문의 삼국유사는 기전체가 아님)",
+      "after": "기전체 형식으로 서술되었다.[기전체 역사서] - 삼국사기 등"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 1,
+      "before": "남북국 용어 사용 - 발해고",
+      "after": "남북국이라는 용어를 처음 사용하였다.[남북국 용어 사용] - 발해고"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 2,
+      "before": "고조선 건국 이야기 - 삼국유사·제왕운기 등 (지문의 일연 편찬 단서에서는 삼국유사)",
+      "after": "고조선의 건국 이야기가 기록되어 있다.[고조선 건국 이야기] - 삼국유사·제왕운기 등"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 3,
+      "before": "고구려 시조 서사시 - 동명왕편",
+      "after": "고구려 시조의 일대기를 서사시로 표현하였다.[고구려 시조 서사시] - 동명왕편"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 4,
+      "before": "상대·중대·하대 구분 - 삼국사기",
+      "after": "신라의 역사를 상대, 중대, 하대로 구분하였다.[상대·중대·하대 구분] - 삼국사기"
+    },
+    {
+      "session": 79,
+      "question": 16,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "원의 사신·응방 폐해 - 고려 원간섭기",
+      "after": "대장군 인후와 장군 고천백이 원의 사신 탑납(塔納)과 함께 원에서 돌아왔다.[원의 사신·응방 폐해] - 고려 원간섭기"
+    },
+    {
+      "session": 79,
+      "question": 16,
+      "field": "analyze",
+      "index": 1,
+      "before": "정감록 유포 - 조선 후기",
+      "after": "왕조 교체를 예언하는 정감록이 유포되었다.[정감록 유포] - 조선 후기"
+    },
+    {
+      "session": 79,
+      "question": 16,
+      "field": "analyze",
+      "index": 2,
+      "before": "변발·호복 - 고려 원간섭기",
+      "after": "지배층을 중심으로 변발과 호복이 유행하였다.[변발·호복] - 고려 원간섭기"
+    },
+    {
+      "session": 79,
+      "question": 16,
+      "field": "analyze",
+      "index": 3,
+      "before": "망이·망소이의 난 - 고려 무신정권기",
+      "after": "공주 명학소에서 망이·망소이 등이 봉기하였다.[망이·망소이의 난] - 고려 무신정권기"
+    },
+    {
+      "session": 79,
+      "question": 16,
+      "field": "analyze",
+      "index": 4,
+      "before": "흑창 설치 - 고려 태조",
+      "after": "민생을 안정시키기 위해 흑창을 처음 설치하였다.[흑창 설치] - 고려 태조"
+    },
+    {
+      "session": 79,
+      "question": 17,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "요동 정벌 반대·회군[위화도 회군] - 고려 우왕",
+      "after": "그러나 지난날의 요동 정벌은 나라를 위태롭게 하고 백성을 괴롭히는 일이었기에 회군할 수밖에 없었습니다.[위화도 회군] - 고려 우왕"
+    },
+    {
+      "session": 79,
+      "question": 18,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "이곡의 아들·문하시중·목은집[목은] - 이색",
+      "after": "목은 - 이색"
+    },
+    {
+      "session": 79,
+      "question": 18,
+      "field": "analyze",
+      "index": 0,
+      "before": "화랑세기·고승전 - 김대문",
+      "after": "화랑세기, 고승전 등을 저술하였다.[화랑세기·고승전] - 김대문"
+    },
+    {
+      "session": 79,
+      "question": 18,
+      "field": "analyze",
+      "index": 1,
+      "before": "삼국사기 편찬 - 김부식",
+      "after": "왕명에 의해 삼국사기를 편찬하였다.[삼국사기 편찬] - 김부식"
+    },
+    {
+      "session": 79,
+      "question": 18,
+      "field": "analyze",
+      "index": 4,
+      "before": "정몽주 천거 - 이색",
+      "after": "성균관 대사성이 되어 정몽주 등을 학관으로 천거하였다.[정몽주 천거] - 이색"
+    },
+    {
+      "session": 79,
+      "question": 19,
+      "field": "analyze",
+      "index": 0,
+      "before": "주자소·계미자 - 조선 태종",
+      "after": "주자소를 설치하여 계미자를 주조하였다.[주자소·계미자] - 조선 태종"
+    },
+    {
+      "session": 79,
+      "question": 19,
+      "field": "analyze",
+      "index": 2,
+      "before": "대전통편 반포 - 조선 정조",
+      "after": "통치 체제 정비를 위해 대전통편을 반포하였다.[대전통편 반포] - 조선 정조"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "직전 수조권 남용 - 관수 관급제",
+      "after": "대비가 말하기를, “직전(職田)은 사람들이 모두 폐단이 있다고 말한다.[직전 수조권 남용] - 관수 관급제"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "analyze",
+      "index": 0,
+      "before": "공신 토지 지급 - 역분전",
+      "after": "공신에게 역분전을 지급하였다.[공신 토지 지급] - 역분전"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "analyze",
+      "index": 1,
+      "before": "5품 이상 관리 토지 - 공음전",
+      "after": "5품 이상 관리에게 공음전을 지급하였다.[5품 이상 관리 토지] - 공음전"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "analyze",
+      "index": 2,
+      "before": "경기 8현 한정 토지 - 녹과전",
+      "after": "경기 8현에 한정하여 녹과전을 지급하였다.[경기 8현 한정 토지] - 녹과전"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "analyze",
+      "index": 3,
+      "before": "관청 수취·관리 지급 - 관수 관급제",
+      "after": "관청에서 세금을 거두어 관리들에게 지급하였다.[관청 수취·관리 지급] - 관수 관급제"
+    },
+    {
+      "session": 79,
+      "question": 20,
+      "field": "analyze",
+      "index": 4,
+      "before": "등급에 따라 전지·시지 지급 - 전시과",
+      "after": "관리에게 등급에 따라 전지와 시지를 지급하였다.[등급에 따라 전지·시지 지급] - 전시과"
+    },
+    {
+      "session": 79,
+      "question": 21,
+      "field": "analyze",
+      "index": 2,
+      "before": "팔관회 외국 사신 - 고려",
+      "after": "팔관회에 참석하는 외국 사신[팔관회 외국 사신] - 고려"
+    },
+    {
+      "session": 79,
+      "question": 21,
+      "field": "analyze",
+      "index": 4,
+      "before": "빈공과 6두품 유학생 - 통일 신라",
+      "after": "빈공과를 준비하는 6두품 출신 유학생[빈공과 6두품 유학생] - 통일 신라"
+    },
+    {
+      "session": 79,
+      "question": 22,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "왜적 7년 전쟁 후 철수 - 조선 선조",
+      "after": "(가) 이산해 등이 말하기를, “우리나라가 왜적과 7년 동안 대치하고 있었지만 …… 왜적이 일시에 도망쳤으니 임진년 이후 오늘 같은 날이 있는 것은 어찌 하늘이 도와서 그런 것이 아니겠습니까.”라고 하였다.[왜적 7년 전쟁 후 철수] - 조선 선조"
+    },
+    {
+      "session": 79,
+      "question": 22,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "후금과 화친·강화도 피란 - 조선 인조",
+      "after": "(나) 며칠 전 후금의 장수가 봉산으로 출발할 때 신에게 말하기를, “이미 화친한 이후이니 영원히 의심할 일이 없을 터인데 조선의 국왕이 강화도에 계속 있을 필요가 있겠는가.[후금과 화친·강화도 피란] - 조선 인조"
+    },
+    {
+      "session": 79,
+      "question": 22,
+      "field": "analyze",
+      "index": 1,
+      "before": "남이 건주위 여진 정벌 - 조선 세조",
+      "after": "남이 등이 건주위 여진족을 정벌하였다.[남이 건주위 여진 정벌] - 조선 세조"
+    },
+    {
+      "session": 79,
+      "question": 22,
+      "field": "analyze",
+      "index": 2,
+      "before": "행주 대첩 - 조선 선조",
+      "after": "권율이 행주산성에서 적군을 격퇴하였다.[행주 대첩] - 조선 선조"
+    },
+    {
+      "session": 79,
+      "question": 22,
+      "field": "analyze",
+      "index": 4,
+      "before": "광교산 전투 - 조선 인조",
+      "after": "김준룡이 근왕병을 이끌고 광교산에서 항전하였다.[광교산 전투] - 조선 인조"
+    },
+    {
+      "session": 79,
+      "question": 23,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "청계천 준천 사업 - 조선 영조",
+      "after": "홍수 예방 등을 위해 준천 사업을 시행한 이 왕은 균역법을 실시하여 백성의 군역 부담을 줄여주는 등 민생 안정을 위해 노력하였습니다.[청계천 준천 사업] - 조선 영조"
+    },
+    {
+      "session": 79,
+      "question": 23,
+      "field": "analyze",
+      "index": 0,
+      "before": "장용영 설치 - 조선 정조",
+      "after": "국왕의 친위 부대인 장용영이 설치되었다.[장용영 설치] - 조선 정조"
+    },
+    {
+      "session": 79,
+      "question": 23,
+      "field": "analyze",
+      "index": 1,
+      "before": "예송논쟁 - 조선 현종",
+      "after": "자의 대비의 복상 문제로 예송이 일어났다.[예송논쟁] - 조선 현종"
+    },
+    {
+      "session": 79,
+      "question": 23,
+      "field": "analyze",
+      "index": 3,
+      "before": "이인좌의 난 - 조선 영조",
+      "after": "이인좌를 중심으로 소론 세력 등이 난을 일으켰다.[이인좌의 난] - 조선 영조"
+    },
+    {
+      "session": 79,
+      "question": 23,
+      "field": "analyze",
+      "index": 4,
+      "before": "신류 흑룡강 전투 - 조선 효종",
+      "after": "신류가 조총 부대를 이끌고 흑룡강 일대에서 전투를 벌였다.[신류 흑룡강 전투] - 조선 효종"
+    },
+    {
+      "session": 79,
+      "question": 24,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "유지·승지의 왕명 전달 - 승정원",
+      "after": "국왕의 명령을 관원에게 전달할 때 (가)에서 발급한 문서이다.[유지·승지의 왕명 전달] - 승정원"
+    },
+    {
+      "session": 79,
+      "question": 24,
+      "field": "analyze",
+      "index": 1,
+      "before": "을묘왜변에 상설기구화 - 비변사",
+      "after": "을묘왜변을 계기로 상설 기구화되었다.[을묘왜변에 상설기구화] - 비변사"
+    },
+    {
+      "session": 79,
+      "question": 24,
+      "field": "analyze",
+      "index": 2,
+      "before": "은대·후원[은대] - 승정원",
+      "after": "은대 - 승정원"
+    },
+    {
+      "session": 79,
+      "question": 24,
+      "field": "analyze",
+      "index": 3,
+      "before": "대제학·경연 주관 - 홍문관",
+      "after": "대제학을 수장으로 하였으며 경연을 주관하였다.[대제학·경연 주관] - 홍문관"
+    },
+    {
+      "session": 79,
+      "question": 24,
+      "field": "analyze",
+      "index": 4,
+      "before": "5품 이하 관리 서경권 - 사헌부·사간원",
+      "after": "5품 이하의 관리 임명에 대한 서경권을 행사하였다.[5품 이하 관리 서경권] - 사헌부·사간원"
+    },
+    {
+      "session": 79,
+      "question": 26,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "외교 통역·사행단 - 역관",
+      "after": "청나라에 파견되는 사행단 중 이들의 인원이 너무 많습니다.[외교 통역·사행단] - 역관"
+    },
+    {
+      "session": 79,
+      "question": 26,
+      "field": "analyze",
+      "index": 1,
+      "before": "감사·방백 - 관찰사",
+      "after": "감사 또는 방백이라 불렸다.[감사·방백] - 관찰사"
+    },
+    {
+      "session": 79,
+      "question": 26,
+      "field": "analyze",
+      "index": 2,
+      "before": "노걸대 학습 - 역관",
+      "after": "노걸대 등을 교재로 공부하였다.[노걸대 학습] - 역관"
+    },
+    {
+      "session": 79,
+      "question": 26,
+      "field": "analyze",
+      "index": 3,
+      "before": "매매·증여·상속 대상 - 노비",
+      "after": "매매, 증여, 상속의 대상이 되었다.[매매·증여·상속 대상] - 노비"
+    },
+    {
+      "session": 79,
+      "question": 26,
+      "field": "analyze",
+      "index": 4,
+      "before": "춘추관 사초 작성 - 사관",
+      "after": "춘추관에 소속되어 사초를 작성하였다.[춘추관 사초 작성] - 사관"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "서북민 차별·정주성 진압[정주성] - 홍경래의 난",
+      "after": "정주성 - 홍경래의 난"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 0,
+      "before": "홍경래·우군칙 주도 - 홍경래의 난",
+      "after": "홍경래, 우군칙 등이 주도하였다.[홍경래·우군칙 주도] - 홍경래의 난"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 1,
+      "before": "청군 파병 - 임오군란·동학 농민 운동 등 (복수 사건 해당; 홍경래의 난과 불일치)",
+      "after": "청군이 파병되는 결과를 가져왔다.[청군 파병] - 임오군란·동학 농민 운동 등"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 2,
+      "before": "집강소 설치 - 동학 농민 운동",
+      "after": "전개 과정에서 집강소가 설치되었다.[집강소 설치] - 동학 농민 운동"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 3,
+      "before": "왕의 공주 피란 - 이괄의 난",
+      "after": "왕이 도성을 떠나 공주로 피란하는 계기가 되었다.[왕의 공주 피란] - 이괄의 난"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 4,
+      "before": "박규수 안핵사 파견 - 임술 농민 봉기",
+      "after": "사건의 수습을 위해 박규수가 안핵사로 파견되었다.[박규수 안핵사 파견] - 임술 농민 봉기"
+    },
+    {
+      "session": 79,
+      "question": 28,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "병인박해 20년 후 수교·천주교 선교사 - 프랑스",
+      "after": "병인박해 이후 20년 만에 맺어진 이 조약으로, 조선에서 (가)의 천주교 선교사는 이전보다 자유롭게 활동할 수 있게 되었습니다.[병인박해 20년 후 수교·천주교 선교사] - 프랑스"
+    },
+    {
+      "session": 79,
+      "question": 28,
+      "field": "analyze",
+      "index": 0,
+      "before": "거문도 불법 점령 - 영국",
+      "after": "거문도를 불법 점령하였다.[거문도 불법 점령] - 영국"
+    },
+    {
+      "session": 79,
+      "question": 28,
+      "field": "analyze",
+      "index": 1,
+      "before": "용암포 조차 요구 - 러시아",
+      "after": "용암포 조차를 요구하였다.[용암포 조차 요구] - 러시아"
+    },
+    {
+      "session": 79,
+      "question": 28,
+      "field": "analyze",
+      "index": 3,
+      "before": "제너럴 셔먼호 구실 침입 - 미국",
+      "after": "제너럴 셔먼호 사건을 구실로 침입하였다.[제너럴 셔먼호 구실 침입] - 미국"
+    },
+    {
+      "session": 79,
+      "question": 28,
+      "field": "analyze",
+      "index": 4,
+      "before": "외규장각 도서 약탈 - 프랑스",
+      "after": "의궤를 비롯한 외규장각 도서를 약탈하였다.[외규장각 도서 약탈] - 프랑스"
+    },
+    {
+      "session": 79,
+      "question": 29,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "일본 공사관 습격 - 임오군란",
+      "after": "구식 군인들이 일으킨 소요에 한성의 많은 백성들도 합세하고, 일본 공사관도 습격당했다고 들었다.[일본 공사관 습격] - 임오군란"
+    },
+    {
+      "session": 79,
+      "question": 29,
+      "field": "analyze",
+      "index": 2,
+      "before": "입헌 군주제 수립 목표 - 독립 협회 운동 (재검토)",
+      "after": "입헌 군주제 수립을 목표로 전개되었다.[입헌 군주제 수립 목표] - 독립 협회 운동"
+    },
+    {
+      "session": 79,
+      "question": 29,
+      "field": "analyze",
+      "index": 4,
+      "before": "황사영 외국 군대 출병 요청 - 신유박해",
+      "after": "황사영이 외국 군대의 출병을 요청하는 원인이 되었다.[황사영 외국 군대 출병 요청] - 신유박해"
+    },
+    {
+      "session": 79,
+      "question": 30,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "삼군부 총무당 청사·영선사 파견 - 통리기무아문",
+      "after": "이 건물은 삼군부 총무당으로 건립되었으며, 개화 정책을 총괄한 (가)의 청사로 사용되기도 하였습니다.[삼군부 총무당 청사·영선사 파견] - 통리기무아문"
+    },
+    {
+      "session": 79,
+      "question": 30,
+      "field": "analyze",
+      "index": 0,
+      "before": "이범윤 간도 관리사 - 대한제국 고종",
+      "after": "이범윤을 간도 관리사로 파견하였다.[이범윤 간도 관리사] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 30,
+      "field": "analyze",
+      "index": 1,
+      "before": "무위영·장어영 2영 개편 - 통리기무아문",
+      "after": "중앙군을 무위영, 장어영의 2영으로 개편하였다.[무위영·장어영 2영 개편] - 통리기무아문"
+    },
+    {
+      "session": 79,
+      "question": 30,
+      "field": "analyze",
+      "index": 2,
+      "before": "동국문헌비고 편찬 - 조선 영조",
+      "after": "역대 문물을 정리한 동국문헌비고를 편찬하였다.[동국문헌비고 편찬] - 조선 영조"
+    },
+    {
+      "session": 79,
+      "question": 30,
+      "field": "analyze",
+      "index": 3,
+      "before": "23부 개편 - 2차 갑오개혁",
+      "after": "지방 행정 제도를 8도에서 23부 체제로 바꾸었다.[23부 개편] - 2차 갑오개혁"
+    },
+    {
+      "session": 79,
+      "question": 31,
+      "field": "analyze",
+      "index": 2,
+      "before": "독립신문 발행 - 조선 고종",
+      "after": "서재필 등이 독립신문을 발행하였다.[독립신문 발행] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 31,
+      "field": "analyze",
+      "index": 3,
+      "before": "경부선 철도 개통 - 대한제국 고종",
+      "after": "서울과 부산을 연결하는 경부선이 개통되었다.[경부선 철도 개통] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 31,
+      "field": "analyze",
+      "index": 4,
+      "before": "원산 학사 설립 - 조선 고종",
+      "after": "함경도 덕원 지방의 관민들이 원산 학사를 설립하였다.[원산 학사 설립] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 32,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "군사 전략상 필요한 지점 이용 - 한일의정서",
+      "after": "…… 전항의 목적을 성취하기 위하여 군사 전략상 필요한 지점을 정황에 따라 차지하여 이용할 수 있다.[군사 전략상 필요한 지점 이용] - 한일의정서"
+    },
+    {
+      "session": 79,
+      "question": 32,
+      "field": "analyze",
+      "index": 1,
+      "before": "고종 강제 퇴위 - 대한제국 고종",
+      "after": "고종이 강제로 퇴위당하였다.[고종 강제 퇴위] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 32,
+      "field": "analyze",
+      "index": 2,
+      "before": "대한제국 군대 해산 - 대한제국 순종",
+      "after": "대한 제국 군대가 해산되었다.[대한제국 군대 해산] - 대한제국 순종"
+    },
+    {
+      "session": 79,
+      "question": 32,
+      "field": "analyze",
+      "index": 4,
+      "before": "일진회 합방 청원 - 대한제국 순종",
+      "after": "일진회가 합방 청원서를 제출하였다.[일진회 합방 청원] - 대한제국 순종"
+    },
+    {
+      "session": 79,
+      "question": 33,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "단발 자유 허용·의병 해산 권고 - 조선 고종",
+      "after": "내부대신이 말하기를, “단발하는 문제는 편한 대로 하게 허락한 만큼 의병을 일으킬 명분이 없는 것이다.[단발 자유 허용·의병 해산 권고] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 34,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "원수부 관제 반포 - 대한제국 고종",
+      "after": "이제부터 폐하께서 대원수가 되어 육해군을 통령한다는 원수부 관제가 반포되었다네.[원수부 관제 반포] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 34,
+      "field": "analyze",
+      "index": 0,
+      "before": "박문국 한성순보 인쇄 - 조선 고종",
+      "after": "한성순보를 인쇄하는 박문국 직공[박문국 한성순보 인쇄] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 34,
+      "field": "analyze",
+      "index": 1,
+      "before": "지계아문 지계 발급 - 대한제국 고종",
+      "after": "지계아문에서 지계를 발급받는 지주[지계아문 지계 발급] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 34,
+      "field": "analyze",
+      "index": 2,
+      "before": "육영공원 영어 교육 - 조선 고종",
+      "after": "육영 공원에서 영어를 공부하는 학생[육영공원 영어 교육] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 34,
+      "field": "analyze",
+      "index": 3,
+      "before": "보빙사 파견 - 조선 고종",
+      "after": "보빙사의 일원으로 미국에 파견되는 관리[보빙사 파견] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "차관 1300만 원·단연 의연금 - 국채 보상 운동",
+      "after": "이 자료는 나라의 빚이 1,300만 원에 이르는 위태로운 상황에서 국민 모두가 국채를 갚기 위해 노력하자는 내용을 담은 취지서이다.[차관 1300만 원·단연 의연금] - 국채 보상 운동"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "analyze",
+      "index": 0,
+      "before": "대한 천일 은행 설립 - 광무개혁",
+      "after": "대한 천일 은행이 설립되는 계기가 되었다.[대한 천일 은행 설립] - 광무개혁"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "analyze",
+      "index": 1,
+      "before": "대한매일신보 지원 - 국채 보상 운동",
+      "after": "대한매일신보 등의 지원을 받아 확산되었다.[대한매일신보 지원] - 국채 보상 운동"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "analyze",
+      "index": 2,
+      "before": "민립대학기성회 - 민립 대학 설립 운동",
+      "after": "조선 민립 대학 기성회가 모금 활동을 주도하였다.[민립대학기성회] - 민립 대학 설립 운동"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "analyze",
+      "index": 3,
+      "before": "백정 차별 철폐 - 형평 운동",
+      "after": "백정에 대한 사회적 차별 철폐를 목적으로 하였다.[백정 차별 철폐] - 형평 운동"
+    },
+    {
+      "session": 79,
+      "question": 35,
+      "field": "analyze",
+      "index": 4,
+      "before": "자작회·토산 애용 부인회 - 물산 장려 운동",
+      "after": "자작회, 토산 애용 부인회 등의 단체가 참여하였다.[자작회·토산 애용 부인회] - 물산 장려 운동"
+    },
+    {
+      "session": 79,
+      "question": 36,
+      "field": "analyze",
+      "index": 0,
+      "before": "공화정체 국가 수립[공화정 수립 목표] - 대한 광복회 (지문의 박상진·1915년 대구 조직 단서와 함께 식별; 공화정 지향만으로는 단체 특정 불가)",
+      "after": "공화정체의 국가 수립을 지향하였다.[공화정 수립 목표] - 대한 광복회"
+    },
+    {
+      "session": 79,
+      "question": 37,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "영화 아리랑 개봉 - 일제강점기 문화통치기",
+      "after": "영화 아리랑은 식민 지배를 받던 한국인의 고통스런 삶을 표현한 작품으로, 단성사에서 처음 개봉되었습니다.[영화 아리랑 개봉] - 일제강점기 문화통치기"
+    },
+    {
+      "session": 79,
+      "question": 37,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "경성 제국 대학 재학 - 일제강점기",
+      "after": "경성 제국 대학에서 공부하는 학생을 볼 수 있어요.[경성 제국 대학 재학] - 일제강점기"
+    },
+    {
+      "session": 79,
+      "question": 37,
+      "field": "analyze",
+      "index": 0,
+      "before": "원각사 은세계 공연 - 대한제국 순종",
+      "after": "원각사에서 은세계 공연을 보는 관객[원각사 은세계 공연] - 대한제국 순종"
+    },
+    {
+      "session": 79,
+      "question": 37,
+      "field": "analyze",
+      "index": 2,
+      "before": "카프 신경향파 작가 - 일제강점기",
+      "after": "카프(KAPF)에서 활동하는 신경향파 작가[카프 신경향파 작가] - 일제강점기"
+    },
+    {
+      "session": 79,
+      "question": 38,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "조선 농민 총동맹·노동 총동맹 분리 이전 단체 - 조선 노농 총동맹",
+      "after": "(가)은/는 노동 쟁의와 소작 쟁의를 지원하고, 기관지를 발행하는 등 광범위한 활동을 전개하였으며 이후 조선 농민 총동맹과 조선 노동 총동맹으로 분리되었다.[조선 농민 총동맹·노동 총동맹 분리 이전 단체] - 조선 노농 총동맹"
+    },
+    {
+      "session": 79,
+      "question": 38,
+      "field": "analyze",
+      "index": 0,
+      "before": "함경도·황해도 방곡령 - 조선 고종",
+      "after": "함경도와 황해도에서 방곡령이 선포되었다.[함경도·황해도 방곡령] - 조선 고종"
+    },
+    {
+      "session": 79,
+      "question": 38,
+      "field": "analyze",
+      "index": 1,
+      "before": "농광 회사 설립 - 대한제국 고종",
+      "after": "일본의 토지 침탈에 맞서 농광 회사가 설립되었다.[농광 회사 설립] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 38,
+      "field": "analyze",
+      "index": 3,
+      "before": "회사령 공포 - 일제강점기 무단통치기",
+      "after": "회사 설립 시 총독의 허가를 받도록 하는 회사령이 공포되었다.[회사령 공포] - 일제강점기 무단통치기"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "한·일 학생 충돌 - 광주 학생 항일 운동",
+      "after": "조선인 본위의 교육 제도 실시하라.’라는 선전 삐라를 작성하고 조선 학생 만세를 외쳤다.[한·일 학생 충돌] - 광주 학생 항일 운동"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 1,
+      "before": "통감부 탄압 - 국채 보상 운동 (문항에서 대응하는 운동; 이 단서만으로는 유일하게 식별할 수 없음)",
+      "after": "통감부의 방해와 탄압으로 중단되었다.[통감부 탄압] - 국채 보상 운동"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 2,
+      "before": "순종 장례일 가두시위[순종 인산일] - 6.10 만세 운동",
+      "after": "순종의 장례일을 맞아 가두시위를 벌였다.[순종 인산일] - 6.10 만세 운동"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 3,
+      "before": "정우회 선언에 영향 - 6.10 만세 운동 (재검토)",
+      "after": "정우회 선언이 발표되는 데 영향을 주었다.[정우회 선언에 영향] - 6.10 만세 운동"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 4,
+      "before": "신간회 진상 조사단 파견 - 광주 학생 항일 운동",
+      "after": "신간회에서 진상 조사단을 파견하여 지원하였다.[신간회 진상 조사단 파견] - 광주 학생 항일 운동"
+    },
+    {
+      "session": 79,
+      "question": 40,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "손기정 일장기 삭제 사건 - 일제강점기 민족말살기",
+      "after": "A: 당시 동아일보, 조선중앙일보 등이 우승 소식을 보도하면서 가슴에 있던 일장기를 지운 사진을 게재했습니다.[손기정 일장기 삭제 사건] - 일제강점기 민족말살기"
+    },
+    {
+      "session": 79,
+      "question": 40,
+      "field": "analyze",
+      "index": 2,
+      "before": "여권통문 황성신문 게재 - 대한제국 고종",
+      "after": "여권통문이 황성신문에 게재되었다.[여권통문 황성신문 게재] - 대한제국 고종"
+    },
+    {
+      "session": 79,
+      "question": 40,
+      "field": "analyze",
+      "index": 3,
+      "before": "국민학교 명칭 변경 - 일제강점기 민족말살기",
+      "after": "소학교라는 명칭이 국민학교로 변경되었다.[국민학교 명칭 변경] - 일제강점기 민족말살기"
+    },
+    {
+      "session": 79,
+      "question": 40,
+      "field": "analyze",
+      "index": 4,
+      "before": "토월회 조직 - 일제강점기 문화통치기",
+      "after": "근대극 형식을 도입한 토월회가 조직되었다.[토월회 조직] - 일제강점기 문화통치기"
+    },
+    {
+      "session": 79,
+      "question": 41,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "어린이 발간·세계 발명 말판[잡지 어린이] - 방정환",
+      "after": "잡지 어린이 - 방정환"
+    },
+    {
+      "session": 79,
+      "question": 41,
+      "field": "analyze",
+      "index": 2,
+      "before": "저항시 광야·절정 - 이육사",
+      "after": "광야, 절정 등 저항시를 발표하였다.[저항시 광야·절정] - 이육사"
+    },
+    {
+      "session": 79,
+      "question": 41,
+      "field": "analyze",
+      "index": 3,
+      "before": "대성 학교 설립 - 안창호",
+      "after": "대성 학교를 설립하여 민족 교육을 실시하였다.[대성 학교 설립] - 안창호"
+    },
+    {
+      "session": 79,
+      "question": 41,
+      "field": "analyze",
+      "index": 4,
+      "before": "과학 조선·과학 데이 - 김용관",
+      "after": "과학 조선을 창간하고 과학 데이 행사를 개최하였다.[과학 조선·과학 데이] - 김용관"
+    },
+    {
+      "session": 79,
+      "question": 42,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "최현배·정인승·조선어 사전 편찬 - 조선어 학회",
+      "after": "변호인은 피고인 최현배, 정인승 등이 속한 이 단체의 활동이 합법적이라고 주장하였으나, 조선어 사전 편찬 등의 활동이 표면적으로는 순수한 문화 활동이어도 내심으로는 조선 독립을 목적으로 하는 것이기 때문에 치안 유지법상의 국체 변혁을 목적으로 하는 결사에 해당한다.[최현배·정인승·조선어 사전 편찬] - 조선어 학회"
+    },
+    {
+      "session": 79,
+      "question": 42,
+      "field": "analyze",
+      "index": 1,
+      "before": "제국신문 간행 - 이종일",
+      "after": "한글 신문인 제국신문을 간행하였다.[제국신문 간행] - 이종일"
+    },
+    {
+      "session": 79,
+      "question": 42,
+      "field": "analyze",
+      "index": 4,
+      "before": "국문 연구소 설치 - 대한제국",
+      "after": "국문 연구소를 두어 한글을 체계적으로 연구하였다.[국문 연구소 설치] - 대한제국"
+    },
+    {
+      "session": 79,
+      "question": 43,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "황국 신민 서사 - 일제강점기 민족말살기",
+      "after": "면리원이 나와 남녀노소를 소집하여 궁성 요배식을 행하도록 하고, 황국 신민의 서사를 낭독하고 만세삼창을 한 뒤에 보국대 결성, 국방헌금 등에 관한 일을 선언했다.[황국 신민 서사] - 일제강점기 민족말살기"
+    },
+    {
+      "session": 79,
+      "question": 44,
+      "field": "analyze",
+      "index": 0,
+      "before": "청산리 전투 - 북로군정서·대한독립군",
+      "after": "청산리에서 일본군을 크게 격파하였다.[청산리 전투] - 북로군정서·대한독립군"
+    },
+    {
+      "session": 79,
+      "question": 44,
+      "field": "analyze",
+      "index": 1,
+      "before": "박용만 하와이 창설 - 대조선 국민군단",
+      "after": "박용만의 주도로 하와이에서 창설되었다.[박용만 하와이 창설] - 대조선 국민군단"
+    },
+    {
+      "session": 79,
+      "question": 44,
+      "field": "analyze",
+      "index": 3,
+      "before": "인도·미얀마 전선 파견 - 한국광복군",
+      "after": "연합군과 함께 인도·미얀마 전선에서 활동하였다.[인도·미얀마 전선 파견] - 한국광복군"
+    },
+    {
+      "session": 79,
+      "question": 44,
+      "field": "analyze",
+      "index": 4,
+      "before": "중국 관내 최초 한인 무장 부대 - 조선 의용대",
+      "after": "중국 관내(關內)에서 결성된 최초의 한인 무장 부대이다.[중국 관내 최초 한인 무장 부대] - 조선 의용대"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "제주 단독 선거 반대·북촌 주민 희생 - 제주 4.3 사건",
+      "after": "이 사건 당시 제주에서는 남한만의 단독 선거에 반대하는 무장대와 이를 진압하는 토벌대 간의 무력 충돌이 있었고, 토벌대의 진압 과정에서 무고한 사람들이 희생되었습니다.[제주 단독 선거 반대·북촌 주민 희생] - 제주 4.3 사건"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "analyze",
+      "index": 0,
+      "before": "제암리 학살 사건 - 3.1 운동",
+      "after": "전개 과정에서 제암리 학살이 있었다.[제암리 학살 사건] - 3.1 운동"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "analyze",
+      "index": 1,
+      "before": "미소 공동 위원회 개최 - 모스크바 3국 외상 회의",
+      "after": "미소 공동 위원회가 개최되는 배경이 되었다.[미소 공동 위원회 개최] - 모스크바 3국 외상 회의"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "analyze",
+      "index": 3,
+      "before": "6.3 시위·비상 계엄 - 한일 회담 반대 운동",
+      "after": "6·3 시위와 비상 계엄이 선포되는 계기가 되었다.[6.3 시위·비상 계엄] - 한일 회담 반대 운동"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "analyze",
+      "index": 4,
+      "before": "희생자 명예 회복 특별법 - 제주 4·3 사건 (지문의 제주·북촌 주민 희생과 함께 식별; 명예 회복 법률은 여러 사건에 존재)",
+      "after": "진상 규명과 희생자 명예 회복을 위한 특별법이 제정되었다.[희생자 명예 회복 특별법] - 제주 4·3 사건"
+    },
+    {
+      "session": 79,
+      "question": 46,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "대한민국 임시 정부 주석 - 김구",
+      "after": "대한민국 임시 정부가 충칭에 있을 때 주석으로 활동했어.[대한민국 임시 정부 주석] - 김구"
+    },
+    {
+      "session": 79,
+      "question": 46,
+      "field": "analyze",
+      "index": 0,
+      "before": "김규식과 남북 협상 - 김구",
+      "after": "김규식과 함께 남북 협상을 추진하였다.[김규식과 남북 협상] - 김구"
+    },
+    {
+      "session": 79,
+      "question": 46,
+      "field": "analyze",
+      "index": 2,
+      "before": "조선 건국 동맹 결성 - 여운형",
+      "after": "광복에 대비하여 조선 건국 동맹을 조직하였다.[조선 건국 동맹 결성] - 여운형"
+    },
+    {
+      "session": 79,
+      "question": 46,
+      "field": "analyze",
+      "index": 3,
+      "before": "정읍 발언 - 이승만",
+      "after": "정읍에서 남한만의 단독 정부 수립을 주장하였다.[정읍 발언] - 이승만"
+    },
+    {
+      "session": 79,
+      "question": 47,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "서독 광부 파견 - 대한민국 박정희 정부",
+      "after": "서독으로 가는 광부 120여 명이 어제 전세기로 김포 공항을 떠났다.[서독 광부 파견] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 79,
+      "question": 47,
+      "field": "analyze",
+      "index": 0,
+      "before": "국민 기초 생활 보장법 실시 - 대한민국 김대중 정부",
+      "after": "국민 기초 생활 보장법이 실시되었다.[국민 기초 생활 보장법 실시] - 대한민국 김대중 정부"
+    },
+    {
+      "session": 79,
+      "question": 47,
+      "field": "analyze",
+      "index": 2,
+      "before": "소련 수교 - 대한민국 노태우 정부",
+      "after": "사회주의 국가인 소련과의 수교가 이루어졌다.[소련 수교] - 대한민국 노태우 정부"
+    },
+    {
+      "session": 79,
+      "question": 47,
+      "field": "analyze",
+      "index": 3,
+      "before": "프로 야구 출범 - 대한민국 전두환 정부",
+      "after": "6개 구단으로 구성된 프로 야구가 출범되었다.[프로 야구 출범] - 대한민국 전두환 정부"
+    },
+    {
+      "session": 79,
+      "question": 47,
+      "field": "analyze",
+      "index": 4,
+      "before": "지방 자치제 전면 시행 - 대한민국 김영삼 정부",
+      "after": "자치 단체장까지 선출하는 지방 자치제가 전면 시행되었다.[지방 자치제 전면 시행] - 대한민국 김영삼 정부"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "이한열 최루탄 피격·호헌 철폐[이한열] - 6월 민주 항쟁",
+      "after": "이한열 - 6월 민주 항쟁"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "analyze",
+      "index": 0,
+      "before": "시민군 조직 - 5.18 민주화 운동",
+      "after": "전개 과정에서 시민군이 조직되었다.[시민군 조직] - 5.18 민주화 운동"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "analyze",
+      "index": 1,
+      "before": "유신 체제 붕괴의 계기가 된 민주화 운동 - 부마 민주 항쟁",
+      "after": "유신 체제가 붕괴되는 계기가 되었다.[유신 체제 붕괴의 계기가 된 민주화 운동] - 부마 민주 항쟁"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "analyze",
+      "index": 2,
+      "before": "3.15 부정선거 규탄 - 4.19 혁명",
+      "after": "3·15 부정 선거에 항의하여 일어났다.[3.15 부정선거 규탄] - 4.19 혁명"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "analyze",
+      "index": 3,
+      "before": "야당 총재 국회의원직 제명 - 부마 민주 항쟁",
+      "after": "야당 총재의 국회의원직 제명으로 촉발되었다.[야당 총재 국회의원직 제명] - 부마 민주 항쟁"
+    },
+    {
+      "session": 79,
+      "question": 48,
+      "field": "analyze",
+      "index": 4,
+      "before": "대통령 5년 단임 직선제 개헌 - 6월 민주 항쟁",
+      "after": "5년 단임의 대통령 직선제 개헌을 이끌어 냈다.[대통령 5년 단임 직선제 개헌] - 6월 민주 항쟁"
+    },
+    {
+      "session": 79,
+      "question": 49,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "한반도 비핵화 공동 선언 - 대한민국 노태우 정부",
+      "after": "나는 북한의 핵무기 개발이 민족의 생존과 이 땅의 평화는 물론 동북아시아와 세계의 안정을 위협하는 위험한 일임을 직시하여 지난달 8일 한반도의 비핵화를 선언했습니다.[한반도 비핵화 공동 선언] - 대한민국 노태우 정부"
+    },
+    {
+      "session": 79,
+      "question": 49,
+      "field": "analyze",
+      "index": 0,
+      "before": "7.4 남북 공동 성명 - 대한민국 박정희 정부",
+      "after": "7·4 남북 공동 성명을 발표하였다.[7.4 남북 공동 성명] - 대한민국 박정희 정부"
+    },
+    {
+      "session": 79,
+      "question": 49,
+      "field": "analyze",
+      "index": 1,
+      "before": "남북한 UN 동시 가입 - 대한민국 노태우 정부",
+      "after": "남북한이 국제 연합(UN)에 동시 가입하였다.[남북한 UN 동시 가입] - 대한민국 노태우 정부"
+    },
+    {
+      "session": 79,
+      "question": 49,
+      "field": "analyze",
+      "index": 3,
+      "before": "최초 이산가족 고향 방문 - 대한민국 전두환 정부",
+      "after": "최초로 남북 이산가족 고향 방문단 교환을 성사시켰다.[최초 이산가족 고향 방문] - 대한민국 전두환 정부"
+    },
+    {
+      "session": 79,
+      "question": 49,
+      "field": "analyze",
+      "index": 4,
+      "before": "평창 올림픽 남북 단일팀 - 대한민국 문재인 정부",
+      "after": "평창 동계 올림픽 대회에서 남북 단일팀을 구성하였다.[평창 올림픽 남북 단일팀] - 대한민국 문재인 정부"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "passage-analyze",
+      "index": 0,
+      "before": "고려 중앙군 - 2군 6위",
+      "after": "고려는 중앙군인 (가)을/를 편성하였고, 지방군은 주진군, 주현군으로 구성하였다.[고려 중앙군] - 2군 6위"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "passage-analyze",
+      "index": 1,
+      "before": "류성룡 건의 군사조직 - 훈련도감",
+      "after": "임진왜란 중 류성룡의 건의로 창설된 (나)은/는 급료를 받는 군인들로 구성된 상비군이라고 할 수 있다.[류성룡 건의 군사조직] - 훈련도감"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "analyze",
+      "index": 0,
+      "before": "병마절도사 지휘 - 조선 지방군",
+      "after": "(가) - 병마절도사의 지휘를 받았다.[병마절도사 지휘] - 조선 지방군"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "analyze",
+      "index": 1,
+      "before": "좌별초·우별초·신의군 - 삼별초",
+      "after": "(가) - 좌별초, 우별초, 신의군으로 조직되었다.[좌별초·우별초·신의군] - 삼별초"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "analyze",
+      "index": 3,
+      "before": "응양군·용호군 - 2군",
+      "after": "(나) - 응양군과 용호군으로 구성된 친위 부대였다.[응양군·용호군] - 2군"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "analyze",
+      "index": 4,
+      "before": "무예도보통지 훈련 교범 - 훈련도감·금위영·어영청·장용영 등 조선 후기 군영 (고려 2군 6위에는 해당하지 않아 두 조직 모두라는 선택지는 틀림)",
+      "after": "(가), (나) - 무예도보통지를 훈련 교범으로 사용하였다.[무예도보통지 훈련 교범] - 훈련도감·금위영·어영청·장용영 등 조선 후기 군영"
+    }
+  ],
+  "review_notes_moved_out_of_answers": [
+    {
+      "session": 78,
+      "question": 18,
+      "field": "analyze",
+      "index": 4,
+      "note": "복수 인물 해당; 지문의 이자겸·묘청은 해당하지 않음"
+    },
+    {
+      "session": 78,
+      "question": 21,
+      "field": "analyze",
+      "index": 0,
+      "note": "지문의 해동제국기 저자와 함께 식별; 편찬 참여자는 여러 명"
+    },
+    {
+      "session": 78,
+      "question": 26,
+      "field": "analyze",
+      "index": 2,
+      "note": "재검토"
+    },
+    {
+      "session": 78,
+      "question": 28,
+      "field": "analyze",
+      "index": 2,
+      "note": "여러 조약에 해당; 강화도 조약에는 없음"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 0,
+      "note": "복수 기관 해당; 선택지의 동문학과 불일치"
+    },
+    {
+      "session": 78,
+      "question": 30,
+      "field": "analyze",
+      "index": 2,
+      "note": "문항의 다섯 교육 기관 중 대응; 이화 학당과 불일치"
+    },
+    {
+      "session": 78,
+      "question": 32,
+      "field": "analyze",
+      "index": 2,
+      "note": "청일 전쟁 발발 이후; 정확한 월의 음력·양력은 재검토"
+    },
+    {
+      "session": 78,
+      "question": 34,
+      "field": "analyze",
+      "index": 3,
+      "note": "지문의 베델·양기탁 창간 단서와 연결; 지원 신문은 여러 곳"
+    },
+    {
+      "session": 78,
+      "question": 37,
+      "field": "passage-analyze",
+      "index": 0,
+      "note": "재검토"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 0,
+      "note": "특정 선거를 식별할 수 없음; 1948년 5·10 총선거와 불일치"
+    },
+    {
+      "session": 78,
+      "question": 44,
+      "field": "analyze",
+      "index": 3,
+      "note": "복수 회차 해당; 5·10 총선거와 불일치"
+    },
+    {
+      "session": 78,
+      "question": 49,
+      "field": "analyze",
+      "index": 1,
+      "note": "지문의 햇볕 정책·2002 월드컵 단서에서는 김대중 정부"
+    },
+    {
+      "session": 79,
+      "question": 3,
+      "field": "analyze",
+      "index": 1,
+      "note": "삼근왕 사후; 구체적 시행 연도는 미확정"
+    },
+    {
+      "session": 79,
+      "question": 8,
+      "field": "analyze",
+      "index": 1,
+      "note": "지문의 신문왕 2년 설치·예부 소속 단서와 함께 식별"
+    },
+    {
+      "session": 79,
+      "question": 14,
+      "field": "analyze",
+      "index": 2,
+      "note": "1135년 봉기와 진압 시점을 구분"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 0,
+      "note": "여러 역사서에 해당; 지문의 삼국유사는 기전체가 아님"
+    },
+    {
+      "session": 79,
+      "question": 15,
+      "field": "analyze",
+      "index": 2,
+      "note": "지문의 일연 편찬 단서에서는 삼국유사"
+    },
+    {
+      "session": 79,
+      "question": 27,
+      "field": "analyze",
+      "index": 1,
+      "note": "복수 사건 해당; 홍경래의 난과 불일치"
+    },
+    {
+      "session": 79,
+      "question": 29,
+      "field": "analyze",
+      "index": 2,
+      "note": "재검토"
+    },
+    {
+      "session": 79,
+      "question": 36,
+      "field": "analyze",
+      "index": 0,
+      "note": "지문의 박상진·1915년 대구 조직 단서와 함께 식별; 공화정 지향만으로는 단체 특정 불가"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 1,
+      "note": "문항에서 대응하는 운동; 이 단서만으로는 유일하게 식별할 수 없음"
+    },
+    {
+      "session": 79,
+      "question": 39,
+      "field": "analyze",
+      "index": 3,
+      "note": "재검토"
+    },
+    {
+      "session": 79,
+      "question": 45,
+      "field": "analyze",
+      "index": 4,
+      "note": "지문의 제주·북촌 주민 희생과 함께 식별; 명예 회복 법률은 여러 사건에 존재"
+    },
+    {
+      "session": 79,
+      "question": 50,
+      "field": "analyze",
+      "index": 4,
+      "note": "고려 2군 6위에는 해당하지 않아 두 조직 모두라는 선택지는 틀림"
+    }
+  ],
+  "note": "실제 문구는 해당 원문에서 발췌. 키워드와 다르면 대괄호로 표시. 사용자 수정 78회 1번 보존. 순서·연표의 위치 설명은 유지."
+}
