@@ -1,8 +1,9 @@
 import json,re,collections,os
-H=os.environ['HOME']; os.chdir(H+'/mnt/historyk/data-pipeline')
-M=json.load(open(H+'/reg/m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']
-D=json.load(open(H+'/reg/u.json')); pre=set(D['pre'])
-KFIX=dict(l.rstrip('\n').split('\t') for l in open(H+'/reg/kfix.tsv',encoding='utf-8') if l.strip())
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+S='analysis/_scratch/'
+M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']
+D=json.load(open(S+'u.json')); pre=set(D['pre'])
+KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
 ERA=r'^(고구려|백제|신라|가야|발해|고려|조선|대한제국|일제강점기|대한민국|미군정기|후백제|후고구려|통일신라|고조선|부여|옥저|동예|삼한|대가야|금관가야|탐라|원삼국)'
 R=[(r'^(구석기|신석기|청동기|철기)$','시대 > 선사'),(ERA+r'.*정부$','시대 > 정권'),(r'^미군정기?$','시대 > 정권'),
  (ERA+r'.*(왕|마립간|여왕|섭정기)$','시대 > 왕'),(ERA+r'$','단체 > 국가'),
@@ -15,9 +16,31 @@ R=[(r'^(구석기|신석기|청동기|철기)$','시대 > 선사'),(ERA+r'.*정�
  (r'(궁|산성|읍성|행궁)$','문화 > 유산 > 건축'),(r'(통보|중보)$','문화 > 유산 > 화폐'),(r'(교|사상)$','문화 > 사상'),
  (r'(군|부대|의군부|의병|별초)$','단체 > 군사조직'),(r'(회|단|당|협회|총회|연맹|동맹|사)$','단체 > 기관'),
  (r'(청|부|서|원|감|국|방|창|고|위|소)$','제도 > 기구')]
+
+# 시대축: timetable.json 이 분류를 정한다. 왕은 분류를 `인물 > 왕` 하나로 두고,
+# 날짜·순서는 timetable 이 이름으로 조회한다 (PROJECT.md 4.4).
+AX={}
+for e in json.load(open('hardcodes/timetable.json',encoding='utf-8')):
+    AX.setdefault(e['epic'],'시대')
+    for g in e.get('group',[]):
+        it=g.get('item')
+        for pd in g.get('period',[]):
+            ag=pd.get('age')
+            if ag:
+                AX.setdefault(ag,'시대'); AX.setdefault(f'{it} {ag}'.strip(),'시대')
+            for kk in pd.get('list',[]):
+                nm=kk.get('name')
+                if not nm: continue
+                cl='시대 > 정권' if nm.endswith('정부') else '인물 > 왕'
+                AX.setdefault(f'{it} {nm}'.strip(),cl)
+                if ag: AX.setdefault(f'{it} {ag} {nm}'.strip(),cl)
+                for al in kk.get('alias',[]):
+                    AX.setdefault(f'{it} {al}'.strip(),cl)
+
 rows=[];agg=collections.Counter()
 for k in U2:
     if k in KFIX: cl,how=KFIX[k],'K 판정'
+    elif k in AX: cl,how=AX[k],'시대축'
     elif k in pre: cl,how='선사시대','선사시대 문항'
     elif inh.get(k): cl,how=inh[k],'승계'
     elif votes.get(k): cl,how=max(votes[k].items(),key=lambda x:x[1])[0],'역추적'

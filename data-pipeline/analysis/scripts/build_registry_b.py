@@ -1,7 +1,8 @@
 import json,re,glob,collections,sqlite3,os
-H=os.environ['HOME']; os.chdir(H+'/mnt/historyk/data-pipeline')
-D=json.load(open(H+'/reg/u.json')); keep=D['keep']; jkw=D['jkw']; ar=D['ar']; ae=D.get('ae',{}); pre=set(D['pre'])
-KFIX=dict(l.rstrip('\n').split('\t') for l in open(H+'/reg/kfix.tsv',encoding='utf-8') if l.strip())
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+S='analysis/_scratch/'
+D=json.load(open(S+'u.json')); keep=D['keep']; jkw=D['jkw']; ar=D['ar']; ae=D.get('ae',{}); pre=set(D['pre'])
+KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
 dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 ACT=['설치','설립','창설','축조','편찬','제정','시행','건립','개척','창립','결성','공포','발표','파견','체결','지급','주조','창간','반포','조직','저술','실시','폐지','혁파','해산','반환','개편','진압','수복','점령','함락','시해','천도','진출','축출','탈환','선포','게재','책봉','신원복구','준설','재실시','도입','주도','승격','추존','탈취','발발','완성·반포','작성']
 HARD=['전투','정변','반정','봉기','대첩','양요','왜란','호란','사화','환국']
@@ -47,5 +48,5 @@ for f in glob.glob('sources/handchecked/*.json'):
                     a=dt.sub('',a.strip()).strip()
                     if a: votes[split.get(a,a)][cl]+=1
 json.dump({'split':split,'U2':U2,'votes':{k:dict(v) for k,v in votes.items()},
-           'inh':{k:inherit(k) for k in U2 if inherit(k)}},open(H+'/reg/m.json','w'),ensure_ascii=False)
+           'inh':{k:inherit(k) for k in U2 if inherit(k)}},open(S+'m.json','w'),ensure_ascii=False)
 print('split',len(split),'U2',len(U2))

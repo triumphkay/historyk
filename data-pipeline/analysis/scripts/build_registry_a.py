@@ -24,5 +24,5 @@ for f in glob.glob('sources/handchecked/*.json'):
                         if a: (ar if has else ae)[a]+=1
 U=set(jkw)|set(ar)|set(ae)
 keep=sorted(U-{a for a in U if a not in jkw and a not in ar})
-json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'pre':sorted(pre)},open(os.environ['HOME']+'/reg/u.json','w'),ensure_ascii=False)
+json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'pre':sorted(pre)},open('analysis/_scratch/u.json','w'),ensure_ascii=False)
 print('keep',len(keep),'pre',len(pre))
