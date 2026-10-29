@@ -1,0 +1,28 @@
+import json,re,glob,collections,sqlite3,os
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
+jkw=collections.Counter(); ar=collections.Counter(); ae=collections.Counter(); pre=set()
+for f in glob.glob('sources/handchecked/*.json'):
+    for q in json.load(open(f,encoding='utf-8')):
+        isp=q.get('type')=='선사시대'
+        for fld in ('passage-analyze','analyze'):
+            for x in (q.get(fld) or []):
+                l=str(x)
+                if not l.strip() or l=='-': continue
+                m=re.search(r'\[([^\]]*)\]',l)
+                has=(m is None) or bool(m.group(1).strip())
+                body=m.group(1) if m else l.split(' - ')[0]
+                for p in body.split(','):
+                    for seg in p.split(' > '):
+                        seg=seg.split(':')[0].strip()
+                        if not seg: continue
+                        jkw[seg]+=1
+                        if isp and not re.match(r'^(구석기|신석기|청동기|철기)$',seg): pre.add(seg)
+                if ' - ' in l:
+                    for a in l.rsplit(' - ',1)[1].split(','):
+                        a=dt.sub('',a.strip()).strip()
+                        if a: (ar if has else ae)[a]+=1
+U=set(jkw)|set(ar)|set(ae)
+keep=sorted(U-{a for a in U if a not in jkw and a not in ar})
+json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'pre':sorted(pre)},open(os.environ['HOME']+'/reg/u.json','w'),ensure_ascii=False)
+print('keep',len(keep),'pre',len(pre))

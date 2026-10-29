@@ -1,0 +1,41 @@
+import json,re,collections,os
+H=os.environ['HOME']; os.chdir(H+'/mnt/historyk/data-pipeline')
+M=json.load(open(H+'/reg/m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']
+D=json.load(open(H+'/reg/u.json')); pre=set(D['pre'])
+KFIX=dict(l.rstrip('\n').split('\t') for l in open(H+'/reg/kfix.tsv',encoding='utf-8') if l.strip())
+ERA=r'^(고구려|백제|신라|가야|발해|고려|조선|대한제국|일제강점기|대한민국|미군정기|후백제|후고구려|통일신라|고조선|부여|옥저|동예|삼한|대가야|금관가야|탐라|원삼국)'
+R=[(r'^(구석기|신석기|청동기|철기)$','시대 > 선사'),(ERA+r'.*정부$','시대 > 정권'),(r'^미군정기?$','시대 > 정권'),
+ (ERA+r'.*(왕|마립간|여왕|섭정기)$','시대 > 왕'),(ERA+r'$','단체 > 국가'),
+ (r'(전투|대첩|양요|왜란|호란|전쟁|침입|침략)$','사건 > 전투'),(r'(봉기|민란|의거|항쟁|난)$','사건 > 봉기'),
+ (r'(정변|반정|사화|환국|예송)$','사건 > 정변'),(r'(운동|선언)$','사건 > 운동'),(r'(회의|회담|공동회)$','사건 > 회담'),
+ (r'(조약|협정|각서|장정|조규|의정서|늑약)$','제도 > 조약'),(r'개정 헌법$','제도 > 헌법'),(r'선거$','사건'),
+ (r'(법|령|규칙)$','제도 > 법령'),(r'(신문|일보|주보|순보|학보)$','문화 > 기록 > 신문'),
+ (r'(사기|실록|유사|강목|사략)$','문화 > 기록 > 역사서'),(r'(탑|석탑|승탑|부도)$','문화 > 유산 > 탑'),
+ (r'(불상|여래상|보살상|입상|좌상|사유상)$','문화 > 유산 > 불상'),(r'(순수비|정계비)$','문화 > 유산 > 비석'),
+ (r'(궁|산성|읍성|행궁)$','문화 > 유산 > 건축'),(r'(통보|중보)$','문화 > 유산 > 화폐'),(r'(교|사상)$','문화 > 사상'),
+ (r'(군|부대|의군부|의병|별초)$','단체 > 군사조직'),(r'(회|단|당|협회|총회|연맹|동맹|사)$','단체 > 기관'),
+ (r'(청|부|서|원|감|국|방|창|고|위|소)$','제도 > 기구')]
+rows=[];agg=collections.Counter()
+for k in U2:
+    if k in KFIX: cl,how=KFIX[k],'K 판정'
+    elif k in pre: cl,how='선사시대','선사시대 문항'
+    elif inh.get(k): cl,how=inh[k],'승계'
+    elif votes.get(k): cl,how=max(votes[k].items(),key=lambda x:x[1])[0],'역추적'
+    else:
+        cl=''
+        for rx,x in R:
+            if re.search(rx,k): cl=x; break
+        if cl: how='자동'
+        elif len(k.split())>=3 or re.search(r'(으로|에서|하는|된|한|의)\s',k): cl,how='설명','서술구'
+        else: cl,how='','미정'
+    agg[how]+=1; rows.append((k,cl,how))
+with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
+    f.write('키워드\t분류\t출처\n')
+    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\n')
+with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
+    f.write('원래 키워드\t대표 키워드\t행위\n')
+    for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')
+print(len(rows),dict(agg))
+print('미정:',', '.join(k for k,cl,how in rows if how=='미정'))
+byc=collections.Counter(cl for k,cl,how in rows if cl)
+print(); [print(f'{v:>5} {k}') for k,v in byc.most_common(40)]
