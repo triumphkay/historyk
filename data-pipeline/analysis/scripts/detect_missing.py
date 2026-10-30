@@ -8,7 +8,8 @@ def inside(k,t):
         if b<len(t) and HAN.match(t[b]): continue
         return True
     return False
-os.chdir(os.path.expanduser('~/mnt/historyk/data-pipeline'))
+os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+os.makedirs('analysis/_scratch',exist_ok=True)
 dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 def parse(l):
     if ' - ' not in l: return None
@@ -88,5 +89,5 @@ for x in sorted(A)[:12]: print(f'{x[0]}-{x[1]}  정답 {x[3]}  빠진 {x[4]}  vs
 print('\n--- B 예시 12')
 for x in sorted(B)[:12]: print(f'{x[0]}-{x[1]}  정답 {x[3]}  빠진 {x[4]}  vs 적힌 {x[5]}')
 for n,d in (('A',A),('B',B),('C',C)):
-    open(os.path.expanduser(f'~/vt/miss_{n}.tsv'),'w',encoding='utf-8').write(
+    open(f'analysis/_scratch/miss_{n}.tsv','w',encoding='utf-8').write(
       '\n'.join('\t'.join(str(y) for y in x) for x in sorted(d)))

@@ -79,7 +79,7 @@
 > **2026-10-29 개정.** 어휘를 **분류 트리 하나와 요구조건 7종** 둘로 줄였다.
 > 요구조건 15종과 `세부`(48조합), 그리고 카드의 `타입`·`타입 하위` 칸은 폐기한다.
 > 분류는 카드가 아니라 **키워드 레지스트리**에 둔다. 전환 전의 옛 어휘는 이 문서 끝 "옛 어휘" 절에 남겼다.
-> 설계 경위는 [analysis/type-tree-draft.md](analysis/type-tree-draft.md), 매핑표는 [analysis/relation-map.md](analysis/relation-map.md).
+> 매핑표는 [analysis/relation-map.md](analysis/relation-map.md).
 
 **요구조건 7종** — 정답이 제시 키워드와 어떤 관계인가
 

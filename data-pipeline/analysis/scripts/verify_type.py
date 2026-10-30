@@ -1,5 +1,6 @@
 import json,glob,re,collections,os
 B=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+os.makedirs(B+'/analysis/_scratch',exist_ok=True)
 reg={}
 for l in open(B+'/analysis/keyword-registry-draft.tsv',encoding='utf-8').read().splitlines()[1:]:
     p=l.split('\t')
@@ -82,4 +83,4 @@ print('--- 불일치 type 분포')
 for k,v in collections.Counter(r[1] for r in rows).most_common(): print(v,k)
 print('--- 미확인 키워드 상위')
 for k,v in unk.most_common(20): print(v,k)
-open(B+'/analysis/type-verify-mismatch.tsv','w',encoding='utf-8').write('\n'.join('\t'.join(r) for r in rows))
+open(B+'/analysis/_scratch/type-verify-mismatch.tsv','w',encoding='utf-8').write('\n'.join('\t'.join(r) for r in rows))

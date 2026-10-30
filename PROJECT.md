@@ -712,7 +712,11 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 요구조건
 | `data-pipeline/hardcodes/timetable.json` | **시대 구분표.** 시대 명칭은 이것으로 통일한다 |
 | `data-pipeline/CARDS.md` | **카드 규격.** 요구조건 15종과 키워드 타입 트리의 정본이다 |
 | `data-pipeline/analysis/split-pending.md` | **분해 보류 목록.** 단독이라 가르지 않은 키워드. 회차를 넣을 때 재검증한다 |
-| `data-pipeline/analysis/type-tree-draft.md` | **타입 트리 초안.** 현황 집계·설계 제안·매핑 초안. 확정되면 `keyword-types.json` 으로 옮긴다 |
+| `data-pipeline/analysis/keyword-registry-draft.tsv` | **키워드 목록표.** 키워드마다 분류를 하나씩 적는다. `build_registry_{a,b,c}.py` 가 json 에서 생성한다 |
+| `data-pipeline/analysis/scripts/kfix.tsv` | **분류 판정.** 자동 규칙으로 안 되는 키워드의 분류를 사람이 적는다 |
+| `data-pipeline/analysis/scripts/missing_ok.tsv` | **제시 키워드 누락 판정.** 그대로 두기로 한 것과 사유 |
+| `data-pipeline/analysis/scripts/action_ok.tsv` | **행위 미부착 판정.** 행위가 주체를 바꾸어 붙이지 않는 것과 사유 |
+| `data-pipeline/hardcodes/aliases.tsv` | **별칭.** 활구=은병 처럼 사료의 다른 이름을 정식 키워드에 잇는다 |
 | `data-pipeline/analysis/order-groups-candidates.md` | **순서 묶음 후보.** 기출 대조로 확정된 것만 `keyword-groups.json` 으로 올린다 |
 | `data-pipeline/hardcodes/keyword-types.json` | **키워드 타입 초안.** `type-set` 은 **앞쪽일수록 세부적**인 순서다 |
 
