@@ -38,6 +38,8 @@ for e in json.load(open('hardcodes/timetable.json',encoding='utf-8')):
                 for al in kk.get('alias',[]):
                     AX.setdefault(f'{it} {al}'.strip(),cl)
 
+ACTW=['설치','설립','창설','축조','편찬','제정','시행','건립','개척','창립','결성','공포','발표','파견','체결','지급','주조','창간','반포','조직','저술','실시','폐지','혁파','해산','반환','개편','진압','수복','점령','함락','시해','천도','진출','축출','탈환','선포','게재','책봉','준설','도입','주도','발발','획득','확보','건의','기용','운영','추진','간행','유통','복속','병합','멸망','침입','개설','발급','개정','창건','제작','보급','중건','철폐','구성','교환','조판','정비','수립','조성','증설']
+
 rows=[];agg=collections.Counter()
 for k in U2:
     if k in KFIX: cl,how=KFIX[k],'K 판정'
@@ -49,6 +51,13 @@ for k in U2:
         cl=''
         for rx,x in R:
             if re.search(rx,k): cl=x; break
+        if not cl:
+            # `명사 + 행위` 인데 명사가 홀로 쓰인 적이 없어 분해되지 않은 구.
+            # 명사 쪽에 규칙을 걸어 분류를 따른다 (PROJECT.md 2.2 — 분해 가능한 구는 명사의 분류를 따른다)
+            m2=re.search(r'^(.*?)\s('+'|'.join(sorted(ACTW,key=len,reverse=True))+r')$',k)
+            if m2:
+                for rx,x in R:
+                    if re.search(rx,m2.group(1)): cl=x; break
         if cl: how='자동'
         elif len(k.split())>=3 or re.search(r'(으로|에서|하는|된|한|의)\s',k): cl,how='설명','서술구'
         else: cl,how='','미정'
