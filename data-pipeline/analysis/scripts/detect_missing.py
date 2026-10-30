@@ -23,6 +23,11 @@ def parse(l):
             if s: ks.append(s)
     ans=[dt.sub('',a.strip()).strip() for a in tail.split(',') if a.strip()]
     return raw,ks,req,ans
+# 판정이 끝난 쌍은 다시 보고하지 않는다 (그대로 두기로 한 것)
+OK=set()
+for l in open('analysis/scripts/missing_ok.tsv',encoding='utf-8').read().splitlines()[1:]:
+    p=l.split('\t')
+    if len(p)>=2: OK.add((p[0],p[1]))
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
@@ -52,9 +57,11 @@ for qid,q in Q.items():
             if not p: continue
             raw,ks,req,ans=p; r=req or r0
             line=(src[i] if i<len(src) else '')+' '+raw
+            if not ks: continue   # `[]` 빈 대괄호 = 제시 키워드를 만들지 않기로 한 자리 (6.1 연표 규칙)
             for a in ans:
                 for k,where in pool[(a,r)].items():
                     if k in ks or not inside(k,line): continue
+                    if any((k,x) in OK for x in ks): continue
                     if any(k in x or x in k for x in ks): A.append((qid,i+1,r,a,k,ks))
                     else: B.append((qid,i+1,r,a,k,ks))
     # 지문 자리: 분석된 실제 문구 밖에 있으면 진짜 누락
