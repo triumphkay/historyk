@@ -1,6 +1,7 @@
 import json,re,collections,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 S='analysis/_scratch/'
+os.makedirs(S,exist_ok=True)
 M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']
 D=json.load(open(S+'u.json')); pre=set(D['pre'])
 KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
