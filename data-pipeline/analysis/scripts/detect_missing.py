@@ -27,7 +27,7 @@ def parse(l):
 OK=set()
 for l in open('analysis/scripts/missing_ok.tsv',encoding='utf-8').read().splitlines()[1:]:
     p=l.split('\t')
-    if len(p)>=2: OK.add((p[0],p[1]))
+    if len(p)>=2: OK.add((p[0],p[1]))   # (빠진 키워드, 정답)
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
@@ -61,7 +61,7 @@ for qid,q in Q.items():
             for a in ans:
                 for k,where in pool[(a,r)].items():
                     if k in ks or not inside(k,line): continue
-                    if any((k,x) in OK for x in ks): continue
+                    if (k,a) in OK: continue
                     if any(k in x or x in k for x in ks): A.append((qid,i+1,r,a,k,ks))
                     else: B.append((qid,i+1,r,a,k,ks))
     # 지문 자리: 분석된 실제 문구 밖에 있으면 진짜 누락
@@ -75,10 +75,10 @@ for qid,q in Q.items():
         raw,ks,req,ans=p; r=req or r0
         for a in ans:
             for k,where in pool[(a,r)].items():
-                if k in done or not inside(k,ps): continue
+                if k in done or not inside(k,ps) or (k,a) in OK: continue
                 if inside(k,panaraw) or any(k in x or x in k for x in ks): continue
                 C.append((qid,r,a,k,ks,sorted(where)[:2])); done.add(k)
-print(f'A 표기 차이 (같은 줄, 서로 포함 관계): {len(A)}건')
+print(f'A 행위 유무로 두 표기가 쓰인 자리: {len(A)}건  (결함이 아니다 — 원문이 행위를 말하는지는 detect_missing_action.py 가 본다. 분해 작업에서 흡수한다)')
 print(f'B 같은 줄의 다른 요소 (복수 추출 후보): {len(B)}건')
 print(f'C 지문에서 분석 안 된 자리 (진짜 누락 후보): {len(C)}건')
 print('\n--- C 전체')
