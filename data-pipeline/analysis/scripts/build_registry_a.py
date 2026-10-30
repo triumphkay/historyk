@@ -23,6 +23,7 @@ for f in glob.glob('sources/handchecked/*.json'):
                         a=dt.sub('',a.strip()).strip()
                         if a: (ar if has else ae)[a]+=1
 U=set(jkw)|set(ar)|set(ae)
-keep=sorted(U-{a for a in U if a not in jkw and a not in ar})
+# 정답으로만 쓰인 키워드(`[]` 줄의 정답)도 레지스트리에 넣는다 — 오답 풀을 가르려면 분류가 필요하다
+keep=sorted(U)
 json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'pre':sorted(pre)},open('analysis/_scratch/u.json','w'),ensure_ascii=False)
 print('keep',len(keep),'pre',len(pre))
