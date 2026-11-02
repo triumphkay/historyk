@@ -726,7 +726,7 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 요구조건
 | `data-pipeline/analysis/scripts/kfix.tsv` | **분류 판정.** 자동 규칙으로 안 되는 키워드의 분류를 사람이 적는다 |
 | `data-pipeline/analysis/scripts/missing_ok.tsv` | **제시 키워드 누락 판정.** 그대로 두기로 한 것과 사유 |
 | `data-pipeline/analysis/scripts/action_ok.tsv` | **행위 미부착 판정.** 행위가 주체를 바꾸어 붙이지 않는 것과 사유 |
-| `data-pipeline/hardcodes/categories.json` | **분류 트리 정본.** 트리 모양 그대로 중첩해 적는다. `질문` 은 질문에 쓰는 이름. 검사 도구와 목록표 생성이 여기서 읽는다 |
+| `data-pipeline/hardcodes/categories.json` | **분류 트리 정본.** 하위가 없으면 이름만, 있으면 `{이름: [하위]}`. `질문` 표는 질문에 쓰는 이름. 검사 도구와 목록표 생성이 여기서 읽는다 |
 | `data-pipeline/hardcodes/aliases.tsv` | **별칭.** 활구=은병 처럼 사료의 다른 이름을 정식 키워드에 잇는다 |
 | `data-pipeline/analysis/order-groups-candidates.md` | **순서 묶음 후보.** 기출 대조로 확정된 것만 `keyword-groups.json` 으로 올린다 |
 | `data-pipeline/hardcodes/keyword-types.json` | **키워드 타입 초안.** `type-set` 은 **앞쪽일수록 세부적**인 순서다 |

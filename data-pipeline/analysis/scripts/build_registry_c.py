@@ -72,11 +72,11 @@ for k in U2:
     if cl.startswith('설명'): cl='고유키워드'   # 설명 분류는 없앴다 — 옛 카드 DB 승계값이 남아 있으면 고유키워드로
     agg[how]+=1; rows.append((k,cl,how))
 def _walk(t,parent=None):
-    """categories.json 의 중첩 트리를 (경로, 부모 경로) 로 펼친다. `질문` 은 이름이지 하위 분류가 아니다."""
-    for k,v in t.items():
-        if k=='질문': continue
+    """categories.json 의 트리를 펼친다. 하위가 없으면 이름(문자열), 있으면 {이름: [하위]} 다."""
+    items=t.items() if isinstance(t,dict) else [(x,[]) if isinstance(x,str) else next(iter(x.items())) for x in t]
+    for k,v in items:
         p=f'{parent} > {k}' if parent else k
-        yield p,parent
+        yield (p,parent)
         yield from _walk(v,p)
 # `명사 + 행위` 구는 명사의 분류를 따른다 (PROJECT.md 2.2). 명사가 아직 단독으로 쓰이지 않아
 # 쪼개지지 않은 구도 같다. 명사의 분류는 K 판정이나 이 표에서 정해진 값을 쓴다. 구 자체가 K 판정이면 건드리지 않는다.

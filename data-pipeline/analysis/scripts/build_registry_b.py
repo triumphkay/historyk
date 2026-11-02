@@ -36,11 +36,13 @@ def inherit(k):
         best=best or cl
     return '사건 > 운동' if best=='사건 > 활동' else best
 def _walk(t,parent=None):
-    for k,v in t.items():
-        if k=='질문': continue
+    """categories.json 의 트리를 펼친다. 하위가 없으면 이름(문자열), 있으면 {이름: [하위]} 다."""
+    items=t.items() if isinstance(t,dict) else [(x,[]) if isinstance(x,str) else next(iter(x.items())) for x in t]
+    for k,v in items:
         p=f'{parent} > {k}' if parent else k
-        yield p; yield from _walk(v,p)
-TREE=set(_walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리']))-{'고유키워드'}
+        yield (p,parent)
+        yield from _walk(v,p)
+TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}-{'고유키워드'}
 T2C={'왕':'인물 > 왕','인물':'인물','국가':'단체 > 국가','사건':'사건','정부':'시대 > 정권','단체':'단체 > 기관','지역':'지역 > 국내','기구':'제도 > 기구','문화유산':'문화 > 유산','운동':'사건 > 운동','군사조직':'단체 > 군사조직','선사시대':'선사시대','상대국가':'단체 > 국가','제도':'제도 > 정책','개혁':'개혁','종교':'문화 > 사상','조약':'제도 > 조약','역사서':'문화 > 기록 > 역사서','궁궐':'문화 > 유산 > 건축','헌법':'제도 > 헌법','신문':'문화 > 기록 > 신문','신분':'단체 > 신분','의병':'단체 > 의병','세시풍속':'문화 > 풍속','사절단':'단체 > 사절단','시기':'시대'}
 votes=collections.defaultdict(collections.Counter)
 for f in glob.glob('sources/handchecked/*.json'):
