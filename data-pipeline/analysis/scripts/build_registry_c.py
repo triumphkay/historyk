@@ -88,14 +88,23 @@ for i,(k,cl,how) in enumerate(rows):
     ncl=KFIX.get(m.group(1)) or _cls.get(m.group(1))
     if ncl and ncl!=cl: rows[i]=(k,ncl,'명사 따름')
 agg=collections.Counter(how for k,cl,how in rows)
+# 분류는 오답 풀을 뽑기 위한 것이라 **정답으로 쓰이는 키워드에만** 필요하다.
+# 제시로만 쓰이는 키워드는 같은 목록에 이름은 두되 분류를 비운다 (사람이 판정한 값과 시대축은 남긴다).
+ANS={split.get(a,a) for a in list(D['ar'])+list(D.get('ae',{}))}
+for i,(k,cl,how) in enumerate(rows):
+    if k not in ANS and how not in ('K 판정','시대축'): rows[i]=(k,'','제시만')
+_miss=[k for k,cl,how in rows if k in ANS and not cl]
+if _miss:
+    print('분류가 없는 정답 키워드:',_miss[:20]); raise SystemExit(1)
+agg=collections.Counter(how for k,cl,how in rows)
 TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
 bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
 badR=[x for rx,x in R if x not in TREE]
 if bad or badR:
     print('트리에 없는 분류:',bad[:10],'규칙:',badR); raise SystemExit(1)
 with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
-    f.write('키워드\t분류\t출처\n')
-    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\n')
+    f.write('키워드\t분류\t출처\t정답\n')
+    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\t{"정답" if k in ANS else ""}\n')
 with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
     f.write('원래 키워드\t대표 키워드\t행위\n')
     for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')
