@@ -35,11 +35,18 @@ def inherit(k):
         if cl.startswith(('설명','고유키워드')) and len(v)>1: continue
         best=best or cl
     return '사건 > 운동' if best=='사건 > 활동' else best
+def _walk(t,parent=None):
+    for k,v in t.items():
+        if k=='질문': continue
+        p=f'{parent} > {k}' if parent else k
+        yield p; yield from _walk(v,p)
+TREE=set(_walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리']))-{'고유키워드'}
 T2C={'왕':'인물 > 왕','인물':'인물','국가':'단체 > 국가','사건':'사건','정부':'시대 > 정권','단체':'단체 > 기관','지역':'지역 > 국내','기구':'제도 > 기구','문화유산':'문화 > 유산','운동':'사건 > 운동','군사조직':'단체 > 군사조직','선사시대':'선사시대','상대국가':'단체 > 국가','제도':'제도 > 정책','개혁':'개혁','종교':'문화 > 사상','조약':'제도 > 조약','역사서':'문화 > 기록 > 역사서','궁궐':'문화 > 유산 > 건축','헌법':'제도 > 헌법','신문':'문화 > 기록 > 신문','신분':'단체 > 신분','의병':'단체 > 의병','세시풍속':'문화 > 풍속','사절단':'단체 > 사절단','시기':'시대'}
 votes=collections.defaultdict(collections.Counter)
 for f in glob.glob('sources/handchecked/*.json'):
     for q in json.load(open(f,encoding='utf-8')):
         t=q.get('type')
+        if t=='수집 제외': continue
         for fld in ('passage-analyze','analyze'):
             for x in (q.get(fld) or []):
                 l=str(x)
@@ -49,7 +56,7 @@ for f in glob.glob('sources/handchecked/*.json'):
                     for p in m.group(1).split(','):
                         for seg in p.split(' > '):
                             if ':' in seg: tail=seg.split(':')[1].strip()
-                cl=T2C.get(tail or t)
+                cl=t if t in TREE else T2C.get(tail or t)   # type 은 정답의 분류 이름이다
                 if not cl: continue
                 for a in l.rsplit(' - ',1)[1].split(','):
                     a=dt.sub('',a.strip()).strip()

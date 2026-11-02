@@ -69,6 +69,7 @@ for k in U2:
             if re.search(rx,k):
                 if x.startswith(cl+' > '): cl,how=x,how+'+세분'
                 break
+    if cl.startswith('설명'): cl='고유키워드'   # 설명 분류는 없앴다 — 옛 카드 DB 승계값이 남아 있으면 고유키워드로
     agg[how]+=1; rows.append((k,cl,how))
 def _walk(t,parent=None):
     """categories.json 의 중첩 트리를 (경로, 부모 경로) 로 펼친다. `질문` 은 이름이지 하위 분류가 아니다."""
@@ -90,7 +91,7 @@ for i,(k,cl,how) in enumerate(rows):
 agg=collections.Counter(how for k,cl,how in rows)
 # 분류는 오답 풀을 뽑기 위한 것이라 **정답으로 쓰이는 키워드에만** 필요하다.
 # 제시로만 쓰이는 키워드는 같은 목록에 이름은 두되 분류를 비운다 (사람이 판정한 값과 시대축은 남긴다).
-ANS={split.get(a,a) for a in list(D['ar'])+list(D.get('ae',{}))}
+ANS={split.get(a,a) for a in list(D['ar'])+list(D.get('ae',{}))+list(D.get('mid',{}))}
 for i,(k,cl,how) in enumerate(rows):
     if k not in ANS and how not in ('K 판정','시대축'): rows[i]=(k,'','제시만')
 _miss=[k for k,cl,how in rows if k in ANS and not cl]

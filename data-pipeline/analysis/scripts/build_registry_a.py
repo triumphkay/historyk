@@ -2,9 +2,10 @@ import json,re,glob,collections,sqlite3,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 os.makedirs('analysis/_scratch',exist_ok=True)
 dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
-jkw=collections.Counter(); ar=collections.Counter(); ae=collections.Counter(); pre=set()
+jkw=collections.Counter(); ar=collections.Counter(); ae=collections.Counter(); pre=set(); mid=collections.Counter()
 for f in glob.glob('sources/handchecked/*.json'):
     for q in json.load(open(f,encoding='utf-8')):
+        if q.get('type')=='수집 제외': continue   # 카드로 만들지 않는 문항
         isp=q.get('type')=='선사시대'
         for fld in ('passage-analyze','analyze'):
             for x in (q.get(fld) or []):
@@ -19,6 +20,11 @@ for f in glob.glob('sources/handchecked/*.json'):
                         if not seg: continue
                         jkw[seg]+=1
                         if isp and not re.match(r'^(구석기|신석기|청동기|철기)$',seg): pre.add(seg)
+                # `[A > B]` 의 B 는 A 카드의 정답이다 — 분류가 필요하다
+                for sg in body.split(' > ')[1:]:
+                    for t in sg.split(','):
+                        t=t.split(':')[0].strip()
+                        if t: mid[t]+=1
                 if ' - ' in l:
                     for a in l.rsplit(' - ',1)[1].split(','):
                         a=dt.sub('',a.strip()).strip()
@@ -26,5 +32,5 @@ for f in glob.glob('sources/handchecked/*.json'):
 U=set(jkw)|set(ar)|set(ae)
 # 정답으로만 쓰인 키워드(`[]` 줄의 정답)도 레지스트리에 넣는다 — 오답 풀을 가르려면 분류가 필요하다
 keep=sorted(U)
-json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'pre':sorted(pre)},open('analysis/_scratch/u.json','w'),ensure_ascii=False)
+json.dump({'keep':keep,'jkw':jkw,'ar':ar,'ae':ae,'mid':mid,'pre':sorted(pre)},open('analysis/_scratch/u.json','w'),ensure_ascii=False)
 print('keep',len(keep),'pre',len(pre))

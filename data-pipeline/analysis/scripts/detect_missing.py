@@ -36,6 +36,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
         Q[f"{rd}-{q['number']}"]=q
 pool=collections.defaultdict(lambda: collections.defaultdict(set))
 for qid,q in Q.items():
+    if q.get('type')=='수집 제외': continue
     for fld in ('passage-analyze','analyze'):
         for l in [str(x) for x in (q.get(fld) or [])]:
             p=parse(l)
@@ -45,6 +46,7 @@ for qid,q in Q.items():
                 for k in ks: pool[(a,r)][k].add(qid)
 A=[];B=[];C=[]
 for qid,q in Q.items():
+    if q.get('type')=='수집 제외': continue
     r0=q.get('type')
     ps=' \u0001 '.join(q.get('passage') or [])
     opt=q.get('options') or []; stm=q.get('statements') or []; tl=q.get('timeline') or []
@@ -74,6 +76,7 @@ for qid,q in Q.items():
         p=parse(l)
         if not p: continue
         raw,ks,req,ans=p; r=req or r0
+        if not ks: continue   # `[]` 빈 대괄호 = 제시 키워드를 만들지 않기로 한 자리
         for a in ans:
             for k,where in pool[(a,r)].items():
                 if k in done or not inside(k,ps) or (k,a) in OK: continue
