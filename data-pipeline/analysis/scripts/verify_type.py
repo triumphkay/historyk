@@ -75,6 +75,12 @@ for f in sorted(glob.glob(B+'/sources/handchecked/*.json')):
                 kws+=[norm(x) for x in az[i].split(' - ',1)[1].split(',') if x.strip()]
         kws=[k for k in kws if k]
         if not kws: stats['D 정답 키워드 없음']+=1; continue
+        # 그 줄의 `:타입` 꼬리가 있으면 문항 type 대신 그것을 쓴다 (PROJECT.md 4.2). 2단이면 마지막 단의 꼬리
+        for i in idxs:
+            if 0<=i<len(az) and ' - ' in az[i]:
+                head=az[i].rsplit(' - ',1)[0]; mm=re.search(r'\[([^\]]*)\]',head)
+                tails=[x.split(':')[1].strip() for x in (mm.group(1) if mm else head).split(' > ')[-1:] if ':' in x]
+                if tails and tails[-1] in EXP and EXP[tails[-1]]: exp=EXP[tails[-1]]
         info=[(k,)+cls_of(k) for k in kws]
         if all(s=='none' for _,c,s in info):
             stats['E 분류 미확인']+=1; [unk.update([k]) for k,_,_ in info]; continue
