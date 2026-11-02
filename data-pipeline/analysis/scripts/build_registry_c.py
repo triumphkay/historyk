@@ -77,6 +77,17 @@ def _walk(t,parent=None):
         p=f'{parent} > {k}' if parent else k
         yield p,parent
         yield from _walk(v,p)
+# `명사 + 행위` 구는 명사의 분류를 따른다 (PROJECT.md 2.2). 명사가 아직 단독으로 쓰이지 않아
+# 쪼개지지 않은 구도 같다. 명사의 분류는 K 판정이나 이 표에서 정해진 값을 쓴다. 구 자체가 K 판정이면 건드리지 않는다.
+_cls={k:cl for k,cl,how in rows}
+_pat=re.compile(r'^(.*?)\s('+'|'.join(sorted(ACTW,key=len,reverse=True))+r')$')
+for i,(k,cl,how) in enumerate(rows):
+    if how=='K 판정': continue
+    m=_pat.match(k)
+    if not m: continue
+    ncl=KFIX.get(m.group(1)) or _cls.get(m.group(1))
+    if ncl and ncl!=cl: rows[i]=(k,ncl,'명사 따름')
+agg=collections.Counter(how for k,cl,how in rows)
 TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
 bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
 badR=[x for rx,x in R if x not in TREE]
