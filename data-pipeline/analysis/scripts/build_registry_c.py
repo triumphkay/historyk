@@ -70,7 +70,14 @@ for k in U2:
                 if x.startswith(cl+' > '): cl,how=x,how+'+세분'
                 break
     agg[how]+=1; rows.append((k,cl,how))
-TREE={n['path'] for n in json.load(open('hardcodes/categories.json',encoding='utf-8'))['nodes']}
+def _walk(t,parent=None):
+    """categories.json 의 중첩 트리를 (경로, 부모 경로) 로 펼친다. `질문` 은 이름이지 하위 분류가 아니다."""
+    for k,v in t.items():
+        if k=='질문': continue
+        p=f'{parent} > {k}' if parent else k
+        yield p,parent
+        yield from _walk(v,p)
+TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
 bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
 badR=[x for rx,x in R if x not in TREE]
 if bad or badR:

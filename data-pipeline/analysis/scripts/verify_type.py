@@ -21,11 +21,17 @@ for e in tt:
                 if nm:
                     for a in [nm]+list(k.get('alias',[])):
                         axis.setdefault(f"{it} {a}".strip(),'왕'); axis.setdefault(a,'왕')
+def _walk(t,parent=None):
+    """categories.json 의 중첩 트리를 (경로, 부모 경로) 로 펼친다. `질문` 은 이름이지 하위 분류가 아니다."""
+    for k,v in t.items():
+        if k=='질문': continue
+        p=f'{parent} > {k}' if parent else k
+        yield p,parent
+        yield from _walk(v,p)
 # 분류 트리는 hardcodes/categories.json 하나에서 읽는다
 par={}
-for n in json.load(open(B+'/hardcodes/categories.json',encoding='utf-8'))['nodes']:
-    leaf=n['path'].split(' > ')[-1]
-    if n['parent']: par.setdefault(leaf,n['parent'].split(' > ')[-1])
+for path,parent in _walk(json.load(open(B+'/hardcodes/categories.json',encoding='utf-8'))['트리']):
+    if parent: par.setdefault(path.split(' > ')[-1],parent.split(' > ')[-1])
 def chain(c):
     if not c: return set()
     segs=[x.strip() for x in str(c).split('>') if x.strip()]
