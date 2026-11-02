@@ -42,27 +42,39 @@ def _walk(t,parent=None):
         p=f'{parent} > {k}' if parent else k
         yield (p,parent)
         yield from _walk(v,p)
-TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}-{'고유키워드'}
+def _norm(p):
+    """뿌리 `고유키워드 >` 는 생략한다. 고유키워드 자체는 그대로."""
+    return p[len('고유키워드 > '):] if p.startswith('고유키워드 > ') else p
+TREE={_norm(p) for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}-{'고유키워드'}
 T2C={'왕':'인물 > 왕','인물':'인물','국가':'단체 > 국가','사건':'사건','정부':'시대 > 정권','단체':'단체 > 기관','지역':'지역 > 국내','기구':'제도 > 기구','문화유산':'문화 > 유산','운동':'사건 > 운동','군사조직':'단체 > 군사조직','선사시대':'선사시대','상대국가':'단체 > 국가','제도':'제도 > 정책','개혁':'개혁','종교':'문화 > 사상','조약':'제도 > 조약','역사서':'문화 > 기록 > 역사서','궁궐':'문화 > 유산 > 건축','헌법':'제도 > 헌법','신문':'문화 > 기록 > 신문','신분':'단체 > 신분','의병':'단체 > 의병','세시풍속':'문화 > 풍속','사절단':'단체 > 사절단','시기':'시대'}
 votes=collections.defaultdict(collections.Counter)
+TV=collections.defaultdict(collections.Counter)   # 정답 선택지의 type 표
 for f in glob.glob('sources/handchecked/*.json'):
     for q in json.load(open(f,encoding='utf-8')):
         t=q.get('type')
         if t=='수집 제외': continue
+        # type 은 정답 선택지의 분류다 — 정답 선택지 줄에만 표를 준다. 시대 갈래는 2형용이라 1형 분류에 넣지 않는다
+        az=q.get('analyze') or []; a0=q.get('answer')
+        ai={i-1 for i in (q.get('actual-answer') or [])} if q.get('form')=='보기형식' else ({a0-1} if isinstance(a0,int) and a0>=1 else set())
+        tv=t if (t in TREE and not t.startswith('시대')) else None
         for fld in ('passage-analyze','analyze'):
-            for x in (q.get(fld) or []):
+            for xi,x in enumerate(q.get(fld) or []):
                 l=str(x)
                 if ' - ' not in l: continue
+                if fld=='analyze' and xi in ai and tv:
+                    for a in l.rsplit(' - ',1)[1].split(','):
+                        a=dt.sub('',a.strip()).strip()
+                        if a: TV[split.get(a,a)][tv]+=1
                 m=re.search(r'\[([^\]]*)\]',l); tail=None
                 if m:
                     for p in m.group(1).split(','):
                         for seg in p.split(' > '):
                             if ':' in seg: tail=seg.split(':')[1].strip()
-                cl=t if t in TREE else T2C.get(tail or t)   # type 은 정답의 분류 이름이다
+                cl=tv if tv else (T2C.get(tail) if tail else None)   # 오답 선택지 줄도 문항 type 을 약한 표로 받는다
                 if not cl: continue
                 for a in l.rsplit(' - ',1)[1].split(','):
                     a=dt.sub('',a.strip()).strip()
                     if a: votes[split.get(a,a)][cl]+=1
-json.dump({'split':split,'U2':U2,'votes':{k:dict(v) for k,v in votes.items()},
+json.dump({'split':split,'U2':U2,'votes':{k:dict(v) for k,v in votes.items()},'tv':{k:dict(v) for k,v in TV.items()},
            'inh':{k:inherit(k) for k in U2 if inherit(k)}},open(S+'m.json','w'),ensure_ascii=False)
 print('split',len(split),'U2',len(U2))

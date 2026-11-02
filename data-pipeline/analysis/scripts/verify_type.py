@@ -4,7 +4,7 @@ json 의 `type` 은 정답 선택지의 분류(hardcodes/categories.json 의 이
 정답 선택지의 분석 줄에서 정답 키워드를 뽑아 키워드 목록표의 분류와 같은지 본다.
 
 - type 과 같거나 그 아래 분류면 일치
-- req 가 `시기` 면 시대축(국가·시대·정권·왕)끼리는 서로 바꿔 쓸 수 있다
+- type 이 시대 갈래(시대 > 국가·왕·정권)거나 req 가 `시기` 면 시대축끼리는 서로 바꿔 쓸 수 있다
 - type `고유키워드` 는 어느 분류든 된다 (정답이 하나로 묶이지 않는 문항)
 - type `수집 제외` 는 보지 않는다
 어긋난 것은 analysis/_scratch/type-verify-mismatch.tsv 로 떨어진다.
@@ -18,9 +18,10 @@ for l in open(B+'/analysis/keyword-registry-draft.tsv',encoding='utf-8').read().
     if len(p)>=2: reg[p[0]]=p[1]
 split=dict(l.split('\t')[:2] for l in open(B+'/analysis/split-applied.tsv',encoding='utf-8').read().splitlines()[1:] if '\t' in l)
 dt=re.compile(r'\s*\d{1,4}년(대)?(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
-AX={'시대','시대 > 정권','단체 > 국가','인물 > 왕','선사시대'}
+AX={'시대','시대 > 정권','시대 > 국가','시대 > 왕','단체 > 국가','단체 > 상대국가','인물 > 왕','선사시대'}   # 시기를 묻는 자리에서는 서로 바꿔 쓴다
 def ok(t,c,req):
     if t=='고유키워드': return True
+    if t.startswith('시대') and c in AX: return True   # 시대 갈래는 2형용 — 국가·왕·정권·시대 어느 것이든
     if c==t or c.startswith(t+' > '): return True
     if req=='시기' and t in AX and c in AX: return True
     return False

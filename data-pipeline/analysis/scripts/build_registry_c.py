@@ -2,7 +2,7 @@ import json,re,collections,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 S='analysis/_scratch/'
 os.makedirs(S,exist_ok=True)
-M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']
+M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']; TVOTE=M.get('tv',{})
 D=json.load(open(S+'u.json')); pre=set(D['pre'])
 KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
 ERA=r'^(고구려|백제|신라|가야|발해|고려|조선|대한제국|일제강점기|대한민국|미군정기|후백제|후고구려|통일신라|고조선|부여|옥저|동예|삼한|대가야|금관가야|탐라|원삼국)'
@@ -78,6 +78,26 @@ def _walk(t,parent=None):
         p=f'{parent} > {k}' if parent else k
         yield (p,parent)
         yield from _walk(v,p)
+# json type 과 맞춰 본다. 문항마다 높이가 다른 분류가 붙어도 한 줄기 위에 있으면 가장 깊은 것을 쓴다.
+# 줄기가 갈리면 충돌이다 — 값은 그대로 두고 목록으로 뺀다 (analysis/_scratch/category-conflicts.tsv).
+def _chain(tags):
+    t=sorted(tags,key=lambda x:x.count(' > '))
+    return all(t[j]==t[i] or t[j].startswith(t[i]+' > ') for i in range(len(t)) for j in range(i+1,len(t)))
+CONF=[]
+for i,(k,cl,how) in enumerate(rows):
+    tv=set(TVOTE.get(k,{}))
+    if not tv: continue
+    tags=tv|({cl} if cl and cl!='고유키워드' else set())
+    if _chain(tags):
+        deep=max(tags,key=lambda x:x.count(' > '))
+        if deep!=cl: rows[i]=(k,deep,how+'+type' if cl else 'type')
+    elif how in ('K 판정','시대축') or not _chain(tv):
+        CONF.append((k,cl,how,sorted(tv)))          # 사람이 정한 값과 갈리거나, type 끼리 갈린다
+    else:
+        deep=max(tv,key=lambda x:x.count(' > ')); rows[i]=(k,deep,'type')   # 기계가 정한 값보다 type 을 따른다
+with open(S+'category-conflicts.tsv','w',encoding='utf-8') as f:
+    f.write('키워드\t목록표 분류\t출처\tjson type\n')
+    for k,cl,how,tv in CONF: f.write(f"{k}\t{cl}\t{how}\t{' / '.join(tv)}\n")
 # `명사 + 행위` 구는 명사의 분류를 따른다 (PROJECT.md 2.2). 명사가 아직 단독으로 쓰이지 않아
 # 쪼개지지 않은 구도 같다. 명사의 분류는 K 판정이나 이 표에서 정해진 값을 쓴다. 구 자체가 K 판정이면 건드리지 않는다.
 _cls={k:cl for k,cl,how in rows}
@@ -98,7 +118,10 @@ _miss=[k for k,cl,how in rows if k in ANS and not cl]
 if _miss:
     print('분류가 없는 정답 키워드:',_miss[:20]); raise SystemExit(1)
 agg=collections.Counter(how for k,cl,how in rows)
-TREE={p for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
+def _norm(p):
+    """뿌리 `고유키워드 >` 는 생략한다. 고유키워드 자체는 그대로."""
+    return p[len('고유키워드 > '):] if p.startswith('고유키워드 > ') else p
+TREE={_norm(p) for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
 bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
 badR=[x for rx,x in R if x not in TREE]
 if bad or badR:
@@ -109,7 +132,7 @@ with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
 with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
     f.write('원래 키워드\t대표 키워드\t행위\n')
     for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')
-print(len(rows),dict(agg))
+print(len(rows),dict(agg)); print('json type 과 줄기가 갈리는 키워드:',len(CONF))
 print('미정:',', '.join(k for k,cl,how in rows if how=='미정'))
 byc=collections.Counter(cl for k,cl,how in rows if cl)
 print(); [print(f'{v:>5} {k}') for k,v in byc.most_common(40)]

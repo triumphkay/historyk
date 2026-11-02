@@ -235,6 +235,7 @@
 > **2026-11-02 바뀜.** `type` 은 이제 **정답 선택지의 분류**를 `hardcodes/categories.json` 의 이름 그대로 적는다
 > (`인물 > 왕` · `단체 > 국가` · `문화 > 유산 > 탑` …). 요구조건은 새 필드 **`req`** 에 적는다 — 기본값(분류에서 정해지는 것)이
 > 아닐 때만 `시기` · `배경` · `영향` 을 쓴다. `상대` 는 정답 분류가 `단체 > 상대국가` 면 저절로 정해진다.
+> `req: 시기` 문항의 type 은 시대 갈래(`시대` · `시대 > 국가` · `시대 > 왕` · `시대 > 정권`)다 — 2형에서만 쓰고 1형 분류에는 넣지 않는다.
 > 특수값: `수집 제외`(카드로 만들지 않는 문항) · `고유키워드`(정답이 한 분류로 묶이지 않는 문항 — 어느 분류든 된다).
 > 순서·연표형식처럼 정답이 키워드가 아닌 문항은 `시대` + `req: 시기` 다. 아래는 바뀌기 전의 설명이다.
 
@@ -726,7 +727,7 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 요구조건
 | `data-pipeline/analysis/scripts/kfix.tsv` | **분류 판정.** 자동 규칙으로 안 되는 키워드의 분류를 사람이 적는다 |
 | `data-pipeline/analysis/scripts/missing_ok.tsv` | **제시 키워드 누락 판정.** 그대로 두기로 한 것과 사유 |
 | `data-pipeline/analysis/scripts/action_ok.tsv` | **행위 미부착 판정.** 행위가 주체를 바꾸어 붙이지 않는 것과 사유 |
-| `data-pipeline/hardcodes/categories.json` | **분류 트리 정본.** 하위가 없으면 이름만, 있으면 `{이름: [하위]}`. `질문` 표는 질문에 쓰는 이름. 검사 도구와 목록표 생성이 여기서 읽는다 |
+| `data-pipeline/hardcodes/categories.json` | **분류 트리 정본.** 고유키워드가 뿌리. 하위가 없으면 이름만, 있으면 `{이름: [하위]}`. 시대 갈래는 2형용. 검사 도구와 목록표 생성이 여기서 읽는다 |
 | `data-pipeline/hardcodes/aliases.tsv` | **별칭.** 활구=은병 처럼 사료의 다른 이름을 정식 키워드에 잇는다 |
 | `data-pipeline/analysis/order-groups-candidates.md` | **순서 묶음 후보.** 기출 대조로 확정된 것만 `keyword-groups.json` 으로 올린다 |
 | `data-pipeline/hardcodes/keyword-types.json` | **키워드 타입 초안.** `type-set` 은 **앞쪽일수록 세부적**인 순서다 |
