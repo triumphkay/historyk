@@ -59,7 +59,7 @@ for k in U2:
                 for rx,x in R:
                     if re.search(rx,m2.group(1)): cl=x; break
         if cl: how='자동'
-        elif len(k.split())>=3 or re.search(r'(으로|에서|하는|된|한|의)\s',k): cl,how='설명','서술구'
+        elif len(k.split())>=3 or re.search(r'(으로|에서|하는|된|한|의)\s',k): cl,how='고유키워드','서술구'
         else: cl,how='','미정'
     # 거친 값이 이겼더라도 이름 규칙이 **같은 줄기의 더 깊은 값**을 주면 그쪽을 쓴다.
     # `다보탑` 이 `문화 > 유산` 에 머물지 않고 `문화 > 유산 > 탑` 으로 내려간다.
