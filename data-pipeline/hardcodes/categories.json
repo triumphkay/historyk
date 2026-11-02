@@ -1,0 +1,320 @@
+{
+  "note": "분류 트리 정본. 오답 풀을 같은 분류에서 뽑기 위한 것이다. label 은 질문에 쓰는 이름 (PROJECT.md 5장).",
+  "nodes": [
+    {
+      "path": "인물",
+      "parent": null,
+      "label": "인물"
+    },
+    {
+      "path": "인물 > 왕",
+      "parent": "인물",
+      "label": "왕"
+    },
+    {
+      "path": "인물 > 별칭",
+      "parent": "인물",
+      "label": "별칭"
+    },
+    {
+      "path": "단체",
+      "parent": null,
+      "label": "단체"
+    },
+    {
+      "path": "단체 > 기관",
+      "parent": "단체",
+      "label": "기관"
+    },
+    {
+      "path": "단체 > 교육기관",
+      "parent": "단체",
+      "label": "교육기관"
+    },
+    {
+      "path": "단체 > 군사조직",
+      "parent": "단체",
+      "label": "군사조직"
+    },
+    {
+      "path": "단체 > 의병",
+      "parent": "단체",
+      "label": "의병"
+    },
+    {
+      "path": "단체 > 사절단",
+      "parent": "단체",
+      "label": "사절단"
+    },
+    {
+      "path": "단체 > 신분",
+      "parent": "단체",
+      "label": "신분"
+    },
+    {
+      "path": "단체 > 국가",
+      "parent": "단체",
+      "label": "나라"
+    },
+    {
+      "path": "사건",
+      "parent": null,
+      "label": "사건"
+    },
+    {
+      "path": "사건 > 전투",
+      "parent": "사건",
+      "label": "전투"
+    },
+    {
+      "path": "사건 > 봉기",
+      "parent": "사건",
+      "label": "봉기"
+    },
+    {
+      "path": "사건 > 정변",
+      "parent": "사건",
+      "label": "정변"
+    },
+    {
+      "path": "사건 > 운동",
+      "parent": "사건",
+      "label": "운동"
+    },
+    {
+      "path": "사건 > 회담",
+      "parent": "사건",
+      "label": "회담"
+    },
+    {
+      "path": "사건 > 정치",
+      "parent": "사건",
+      "label": "정치"
+    },
+    {
+      "path": "사건 > 외교",
+      "parent": "사건",
+      "label": "외교"
+    },
+    {
+      "path": "사건 > 침탈",
+      "parent": "사건",
+      "label": "침탈"
+    },
+    {
+      "path": "사건 > 탄압",
+      "parent": "사건",
+      "label": "탄압"
+    },
+    {
+      "path": "사건 > 경제",
+      "parent": "사건",
+      "label": "경제"
+    },
+    {
+      "path": "사건 > 건설",
+      "parent": "사건",
+      "label": "건설"
+    },
+    {
+      "path": "제도",
+      "parent": null,
+      "label": "제도"
+    },
+    {
+      "path": "제도 > 정책",
+      "parent": "제도",
+      "label": "정책"
+    },
+    {
+      "path": "제도 > 법령",
+      "parent": "제도",
+      "label": "법령"
+    },
+    {
+      "path": "제도 > 조약",
+      "parent": "제도",
+      "label": "조약"
+    },
+    {
+      "path": "제도 > 헌법",
+      "parent": "제도",
+      "label": "헌법"
+    },
+    {
+      "path": "제도 > 기구",
+      "parent": "제도",
+      "label": "기구"
+    },
+    {
+      "path": "제도 > 관직",
+      "parent": "제도",
+      "label": "관직"
+    },
+    {
+      "path": "문화",
+      "parent": null,
+      "label": "문화"
+    },
+    {
+      "path": "문화 > 유산",
+      "parent": "문화",
+      "label": "문화유산"
+    },
+    {
+      "path": "문화 > 유산 > 사찰",
+      "parent": "문화 > 유산",
+      "label": "사찰"
+    },
+    {
+      "path": "문화 > 유산 > 탑",
+      "parent": "문화 > 유산",
+      "label": "탑"
+    },
+    {
+      "path": "문화 > 유산 > 불상",
+      "parent": "문화 > 유산",
+      "label": "불상"
+    },
+    {
+      "path": "문화 > 유산 > 비석",
+      "parent": "문화 > 유산",
+      "label": "비석"
+    },
+    {
+      "path": "문화 > 유산 > 건축",
+      "parent": "문화 > 유산",
+      "label": "건축"
+    },
+    {
+      "path": "문화 > 유산 > 공예",
+      "parent": "문화 > 유산",
+      "label": "공예"
+    },
+    {
+      "path": "문화 > 유산 > 그림",
+      "parent": "문화 > 유산",
+      "label": "그림"
+    },
+    {
+      "path": "문화 > 유산 > 화폐",
+      "parent": "문화 > 유산",
+      "label": "화폐"
+    },
+    {
+      "path": "문화 > 기록",
+      "parent": "문화",
+      "label": "기록"
+    },
+    {
+      "path": "문화 > 기록 > 역사서",
+      "parent": "문화 > 기록",
+      "label": "역사서"
+    },
+    {
+      "path": "문화 > 기록 > 신문",
+      "parent": "문화 > 기록",
+      "label": "신문"
+    },
+    {
+      "path": "문화 > 기록 > 법전",
+      "parent": "문화 > 기록",
+      "label": "법전"
+    },
+    {
+      "path": "문화 > 기록 > 문집",
+      "parent": "문화 > 기록",
+      "label": "문집"
+    },
+    {
+      "path": "문화 > 기록 > 지도",
+      "parent": "문화 > 기록",
+      "label": "지도"
+    },
+    {
+      "path": "문화 > 기록 > 불경",
+      "parent": "문화 > 기록",
+      "label": "불경"
+    },
+    {
+      "path": "문화 > 작품",
+      "parent": "문화",
+      "label": "작품"
+    },
+    {
+      "path": "문화 > 사상",
+      "parent": "문화",
+      "label": "사상"
+    },
+    {
+      "path": "문화 > 풍속",
+      "parent": "문화",
+      "label": "풍속"
+    },
+    {
+      "path": "선사시대",
+      "parent": null,
+      "label": "시대"
+    },
+    {
+      "path": "지역",
+      "parent": null,
+      "label": "지역"
+    },
+    {
+      "path": "지역 > 국내",
+      "parent": "지역",
+      "label": "지역"
+    },
+    {
+      "path": "지역 > 국외",
+      "parent": "지역",
+      "label": "지역"
+    },
+    {
+      "path": "지역 > 장소",
+      "parent": "지역",
+      "label": "장소"
+    },
+    {
+      "path": "시대",
+      "parent": null,
+      "label": "시대"
+    },
+    {
+      "path": "시대 > 왕",
+      "parent": "시대",
+      "label": "왕"
+    },
+    {
+      "path": "시대 > 정권",
+      "parent": "시대",
+      "label": "정부"
+    },
+    {
+      "path": "설명",
+      "parent": null,
+      "label": "설명"
+    },
+    {
+      "path": "설명 > 연호",
+      "parent": "설명",
+      "label": "연호"
+    },
+    {
+      "path": "개혁",
+      "parent": null,
+      "label": "개혁"
+    },
+    {
+      "path": "고유키워드",
+      "parent": null,
+      "label": "고유키워드"
+    },
+    {
+      "path": "미분류",
+      "parent": null,
+      "label": "미분류"
+    }
+  ]
+}

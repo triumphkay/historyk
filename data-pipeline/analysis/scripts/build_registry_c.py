@@ -6,7 +6,7 @@ M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; i
 D=json.load(open(S+'u.json')); pre=set(D['pre'])
 KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
 ERA=r'^(고구려|백제|신라|가야|발해|고려|조선|대한제국|일제강점기|대한민국|미군정기|후백제|후고구려|통일신라|고조선|부여|옥저|동예|삼한|대가야|금관가야|탐라|원삼국)'
-R=[(r'^(구석기|신석기|청동기|철기)$','시대 > 선사'),(ERA+r'.*정부$','시대 > 정권'),(r'^미군정기?$','시대 > 정권'),
+R=[(r'^(구석기|신석기|청동기|철기)$','선사시대'),(ERA+r'.*정부$','시대 > 정권'),(r'^미군정기?$','시대 > 정권'),
  (ERA+r'.*(왕|마립간|여왕)$','인물 > 왕'),(ERA+r'.*(섭정기|통치기|전기|후기|개항기|세도정치기|원간섭기|무신집권기)$','시대'),(ERA+r'$','단체 > 국가'),
  (r'(전투|대첩|양요|왜란|호란|전쟁|침입|침략)$','사건 > 전투'),(r'(봉기|민란|의거|항쟁|난)$','사건 > 봉기'),
  (r'(정변|반정|사화|환국|예송)$','사건 > 정변'),(r'운동$','사건 > 운동'),(r'(회의|회담|공동회)$','사건 > 회담'),
@@ -70,6 +70,11 @@ for k in U2:
                 if x.startswith(cl+' > '): cl,how=x,how+'+세분'
                 break
     agg[how]+=1; rows.append((k,cl,how))
+TREE={n['path'] for n in json.load(open('hardcodes/categories.json',encoding='utf-8'))['nodes']}
+bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
+badR=[x for rx,x in R if x not in TREE]
+if bad or badR:
+    print('트리에 없는 분류:',bad[:10],'규칙:',badR); raise SystemExit(1)
 with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
     f.write('키워드\t분류\t출처\n')
     for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\n')
