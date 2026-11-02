@@ -3,19 +3,25 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 S='analysis/_scratch/'
 os.makedirs(S,exist_ok=True)
 D=json.load(open(S+'u.json')); keep=D['keep']; jkw=D['jkw']; ar=D['ar']; ae=D.get('ae',{}); pre=set(D['pre'])
+NOSPLIT={l.split('\t')[0] for l in open('analysis/scripts/nosplit.tsv',encoding='utf-8').read().splitlines()[1:] if l.strip()}
 KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
 dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
-ACT=['간행','개설','개정','개척','개편','건립','게재','결성','공포','교환','구성','기용','도입','멸망','반포','반환','발급','발발','발표','병합','보급','복속','선포','설립','설치','수립','수복','승격','시해','시행','신원복구','실시','완성·반포','운영','유통','작성','재실시','저술','점령','정비','제작','제정','조성','조직','조판','주도','주조','준설','중건','증설','지급','진압','진출','창간','창건','창립','창설','책봉','천도','철폐','체결','추존','추진','축조','축출','침입','탈취','탈환','파견','편찬','폐지','함락','해산','혁파','확보','획득']
+ACT=[w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')]  # 행위어는 hardcodes/actions.txt 하나에서 읽는다
 HARD=['전투','정변','반정','봉기','대첩','양요','왜란','호란','사화','환국']
 pat=re.compile(r'^(.*?)\s*('+'|'.join(sorted(ACT,key=len,reverse=True))+r')$')
 split={}
 for k in keep:
-    if k in KFIX: continue
+    if k in NOSPLIT: continue   # 쪼개지 않기로 판정한 구
     if re.search(r'('+'|'.join(HARD)+r')$',k): continue
     m=pat.match(k)
     if m and m.group(1).strip():
         n=m.group(1).strip()
         if jkw.get(n,0)+ar.get(n,0)+ae.get(n,0)>0: split[k]=n
+# 행위가 두 번 붙은 구(별기군 창설 건의)는 끝까지 따라가 대표 키워드에 닿게 한다
+def _root(k,seen=()):
+    n=split.get(k)
+    return k if not n or n in seen else _root(n,seen+(k,))
+split={k:_root(k) for k in split}
 U2=sorted({split.get(k,k) for k in keep})
 c=sqlite3.connect('file:canonical/cards.sqlite3?mode=ro',uri=True)
 cls=collections.defaultdict(collections.Counter)

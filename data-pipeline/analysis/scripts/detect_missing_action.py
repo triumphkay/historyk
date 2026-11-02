@@ -1,6 +1,6 @@
 import json,glob,re,collections,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-ACT=['설치','설립','창설','축조','편찬','제정','시행','건립','개척','창립','결성','공포','발표','파견','체결','지급','주조','창간','반포','조직','저술','실시','폐지','혁파','해산','반환','개편','진압','수복','점령','함락','시해','천도','진출','축출','탈환','선포','게재','책봉','준설','도입','주도','발발','획득','확보','건의','기용','운영','추진','간행','유통','복속','병합','멸망','침입','개설','발급','개정','창건','제작','보급','중건','철폐','구성','교환','조판','정비','수립','조성','증설']
+ACT=[w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')]  # 행위어는 hardcodes/actions.txt 하나에서 읽는다
 A='|'.join(sorted(set(ACT),key=len,reverse=True))
 # 붙이지 않기로 판정한 것 (행위가 주체를 바꾸는 자리)
 SKIP=set()
