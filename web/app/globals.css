@@ -1,0 +1,24 @@
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --dim:#77756f; --line:#e6e3dc; --on:#efe9da; --acc:#2f5d8a; --ok:#2f7a4a; --bad:#a3473b; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#e7e5df; --dim:#94918a; --line:#2c2c31; --on:#2a2a24; --acc:#7fa8d4; --ok:#6fbf8a; --bad:#d98a7f; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; }
+.wrap { max-width:1400px; margin:0 auto; padding:16px; height:100vh; display:flex; flex-direction:column; }
+header { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; }
+h1 { font-size:20px; margin:0 0 8px; } h2 { font-size:18px; margin:0; }
+.stamp { color:var(--dim); transition:color .3s; } .stamp.fresh { color:var(--ok); }
+.err { background:var(--on); color:var(--bad); padding:8px; white-space:pre-wrap; }
+.bar { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:8px; }
+input, select { font:inherit; padding:6px 8px; border:1px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; }
+input { flex:1; min-width:180px; }
+.body { flex:1; min-height:0; display:grid; grid-template-columns: 1fr 420px; gap:16px; }
+table { border-collapse:collapse; width:100%; display:block; overflow:auto; }
+thead th { position:sticky; top:0; background:var(--bg); text-align:left; border-bottom:1px solid var(--line); padding:6px; }
+td { padding:4px 6px; border-bottom:1px solid var(--line); cursor:pointer; }
+tr:hover td, tr.on td { background:var(--on); }
+.dim { color:var(--dim); } .num { text-align:right; font-variant-numeric:tabular-nums; }
+aside { overflow:auto; border-left:1px solid var(--line); padding-left:16px; }
+aside ul { list-style:none; padding:0; } aside li { padding:4px 0; border-bottom:1px solid var(--line); }
+code { color:var(--acc); margin-right:6px; }
+.tag { font-size:11px; padding:1px 5px; border-radius:4px; margin-right:6px; border:1px solid var(--line); }
+.tag.정답 { color:var(--ok); } .tag.오답 { color:var(--bad); }
+@media (max-width:800px) { .body { grid-template-columns:1fr; } aside { border-left:0; padding:0; } }
