@@ -128,7 +128,9 @@ if bad or badR:
     print('트리에 없는 분류:',bad[:10],'규칙:',badR); raise SystemExit(1)
 with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
     f.write('키워드\t분류\t출처\t정답\n')
-    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\t{"정답" if k in ANS else ""}\n')
+    # 구분: 정답 = 카드로 맞히는 키워드(` - ` 오른쪽, `>` 오른쪽). 오답풀 = `[]` 줄 오른쪽에만 나오는 이름(학습 제외, 분류만 단다). 빈칸 = 제시로만
+    LRN={split.get(a,a) for a in list(D['ar'])+list(D.get('mid',{}))}
+    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\t{"정답" if k in LRN else ("오답풀" if k in ANS else "")}\n')
 with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
     f.write('원래 키워드\t대표 키워드\t행위\n')
     for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')

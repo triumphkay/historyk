@@ -7,7 +7,7 @@ const DP = path.resolve(process.cwd(), "..", "data-pipeline");
 const WATCH = ["sources/handchecked", "hardcodes", "analysis/scripts"];
 
 export type Seen = { q: string; side: "제시" | "정답" | "오답"; line: string };
-export type Kw = { k: string; cat: string; src: string; ans: boolean; acts: string[]; inner: string[]; seen: Seen[] };
+export type Kw = { k: string; cat: string; src: string; ans: boolean; role: "정답" | "오답풀" | "제시"; acts: string[]; inner: string[]; seen: Seen[] };
 export type Data = { version: number; builtAt: string; tree: unknown; rows: Kw[]; error?: string };
 
 function stamp(): number {
@@ -44,7 +44,7 @@ function build(version: number): Data {
   const tsv = fs.readFileSync(path.join(DP, "analysis/keyword-registry-draft.tsv"), "utf8").trim().split("\n");
   const rows: Kw[] = tsv.slice(1).map((r) => {
     const [k, cat = "", src = "", ans = ""] = r.split("\t");
-    return { k, cat, src, ans: ans === "정답", acts: [], inner: [], seen: [] };
+    return { k, cat, src, ans: ans === "정답", role: (ans === "정답" ? "정답" : ans === "오답풀" ? "오답풀" : "제시") as Kw["role"], acts: [], inner: [], seen: [] };
   });
   // 행위: 대표 키워드에 붙어 쓰인 행위
   const byK = new Map(rows.map((r) => [r.k, r]));

@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Seen = { q: string; side: string; line: string };
-type Kw = { k: string; cat: string; src: string; ans: boolean; acts: string[]; inner: string[]; seen: Seen[] };
+type Kw = { k: string; cat: string; src: string; ans: boolean; role: string; acts: string[]; inner: string[]; seen: Seen[] };
 type Data = { version: number; builtAt: string; tree: any; rows: Kw[]; error?: string };
 
 function flat(node: any, pre: string[], out: string[]) {
@@ -36,26 +36,27 @@ export default function Page() {
   const rows = useMemo(() => (d?.rows ?? []).filter((r) =>
     (!q || r.k.includes(q) || r.cat.includes(q)) &&
     (!inc || r.inner.length > 0) &&
-    (side === "" || (side === "정답" ? r.ans : !r.ans)) &&
+    (side === "" || r.role === side) &&
     (!cat || (cat === "(빈칸)" ? !r.cat : cat === "고유키워드" ? r.cat === "고유키워드" : r.cat === cat || r.cat.startsWith(cat + " > ")))), [d, q, side, cat, inc]);
 
   useEffect(() => { if (sel && d) setSel(d.rows.find((r) => r.k === sel.k) ?? null); }, [d]);
 
   if (!d) return <main className="wrap">불러오는 중…</main>;
-  const nAns = d.rows.filter((r) => r.ans).length;
+  const nAns = d.rows.filter((r) => r.role === "정답").length;
+  const nWr = d.rows.filter((r) => r.role === "오답풀").length;
   return (
     <main className="wrap">
       <header>
         <h1>키워드 목록</h1>
         <span className={"stamp" + (fresh ? " fresh" : "")}>
-          전체 {d.rows.length.toLocaleString()} · 정답 {nAns.toLocaleString()} · 제시만 {(d.rows.length - nAns).toLocaleString()} · 갱신 {new Date(d.builtAt).toLocaleTimeString("ko-KR")}
+          전체 {d.rows.length.toLocaleString()} · 정답 {nAns.toLocaleString()} · 오답풀 {nWr.toLocaleString()} · 제시만 {(d.rows.length - nAns - nWr).toLocaleString()} · 갱신 {new Date(d.builtAt).toLocaleTimeString("ko-KR")}
         </span>
       </header>
       {d.error && <pre className="err">목록 생성 오류{"\n"}{d.error}</pre>}
       <div className="bar">
         <input placeholder="키워드·분류 검색" value={q} onChange={(e) => setQ(e.target.value)} autoFocus />
         <select value={side} onChange={(e) => setSide(e.target.value)}>
-          <option value="">정답·제시 전체</option><option value="정답">정답 키워드</option><option value="제시">제시 키워드만</option>
+          <option value="">정답·제시 전체</option><option value="정답">정답 키워드</option><option value="오답풀">오답풀 전용</option><option value="제시">제시 키워드만</option>
         </select>
         <select value={cat} onChange={(e) => setCat(e.target.value)}>
           <option value="">분류 전체</option><option value="(빈칸)">(빈칸)</option>
@@ -73,7 +74,7 @@ export default function Page() {
               return (
               <tr key={r.k} onClick={() => setSel(r)} className={sel?.k === r.k ? "on" : ""}>
                 <td className="num dim">{i + 1}</td><td>{r.k}</td>
-                <td><span className={"tag " + (r.ans ? "정답" : "제시")}>{r.ans ? "정답" : "제시"}</span></td>
+                <td><span className={"tag " + r.role}>{r.role}</span></td>
                 <td>{r.cat}</td><td className="dim">{r.acts.join(", ")}</td>{inc && <td>{r.inner.join(", ")}</td>}
                 <td className="num">{n("정답")}</td><td className="num">{n("제시")}</td><td className="num">{n("오답")}</td>
               </tr>);})}
@@ -82,7 +83,7 @@ export default function Page() {
         <aside>
           {sel ? <>
             <h2>{sel.k}</h2>
-            <p className="dim">{sel.ans ? "정답 키워드" : "제시 키워드"} · {sel.cat || "분류 없음"}{sel.acts.length ? " · 행위: " + sel.acts.join(", ") : ""}</p>
+            <p className="dim">{sel.role === "정답" ? "정답 키워드" : sel.role === "오답풀" ? "오답풀 전용 (학습 제외)" : "제시 키워드"} · {sel.cat || "분류 없음"}{sel.acts.length ? " · 행위: " + sel.acts.join(", ") : ""}</p>
             <ul>{sel.seen.map((s, i) => (
               <li key={i}><span className={"tag " + s.side}>{s.side}</span><code>{s.q}</code> {s.line}</li>))}</ul>
           </> : <p className="dim">키워드를 누르면 등장한 문항과 분석 줄이 나온다.</p>}
