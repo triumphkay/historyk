@@ -7,7 +7,7 @@ const DP = path.resolve(process.cwd(), "..", "data-pipeline");
 const WATCH = ["sources/handchecked", "hardcodes", "analysis/scripts"];
 
 export type Seen = { q: string; side: "제시" | "정답" | "오답"; line: string };
-export type Kw = { k: string; cat: string; src: string; ans: boolean; seen: Seen[] };
+export type Kw = { k: string; cat: string; src: string; ans: boolean; acts: string[]; seen: Seen[] };
 export type Data = { version: number; builtAt: string; tree: unknown; rows: Kw[]; error?: string };
 
 function stamp(): number {
@@ -44,8 +44,14 @@ function build(version: number): Data {
   const tsv = fs.readFileSync(path.join(DP, "analysis/keyword-registry-draft.tsv"), "utf8").trim().split("\n");
   const rows: Kw[] = tsv.slice(1).map((r) => {
     const [k, cat = "", src = "", ans = ""] = r.split("\t");
-    return { k, cat, src, ans: ans === "정답", seen: [] };
+    return { k, cat, src, ans: ans === "정답", acts: [], seen: [] };
   });
+  // 행위: 대표 키워드에 붙어 쓰인 행위
+  const byK = new Map(rows.map((r) => [r.k, r]));
+  for (const l of fs.readFileSync(path.join(DP, "analysis/split-applied.tsv"), "utf8").trim().split("\n").slice(1)) {
+    const [, rep, act] = l.split("\t");
+    const r = byK.get(rep); if (r && act && !r.acts.includes(act)) r.acts.push(act);
+  }
   // 등장 문항: 분석 줄에 키워드가 낱말 단위로 들어 있으면 기록
   const all: { q: string; side: Seen["side"]; line: string }[] = [];
   const hd = path.join(DP, "sources/handchecked");
