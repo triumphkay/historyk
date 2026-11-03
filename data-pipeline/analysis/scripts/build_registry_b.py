@@ -9,7 +9,7 @@ dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 ACT=[w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')]  # 행위어는 hardcodes/actions.txt 하나에서 읽는다
 HARD=['전투','정변','반정','봉기','대첩','양요','왜란','호란','사화','환국']
 pat=re.compile(r'^(.*?)\s*('+'|'.join(sorted(ACT,key=len,reverse=True))+r')$')
-split={}
+split={};cand={}
 for k in keep:
     if k in NOSPLIT: continue   # 쪼개지 않기로 판정한 구
     if re.search(r'('+'|'.join(HARD)+r')$',k): continue
@@ -17,6 +17,11 @@ for k in keep:
     if m and m.group(1).strip():
         n=m.group(1).strip()
         if jkw.get(n,0)+ar.get(n,0)+ae.get(n,0)>0: split[k]=n
+        else: cand.setdefault(n,{})[m.group(2)]=k
+# 2.2 보충: 명사 단독이 없어도 같은 명사에 서로 다른 행위가 2가지 이상 붙으면 나눈다
+for n,acts in cand.items():
+    if len(acts)>=2:
+        for k in acts.values(): split[k]=n
 # 행위가 두 번 붙은 구(별기군 창설 건의)는 끝까지 따라가 대표 키워드에 닿게 한다
 def _root(k,seen=()):
     n=split.get(k)
