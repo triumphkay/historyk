@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Seen = { q: string; side: string; line: string };
-type Kw = { k: string; cat: string; src: string; ans: boolean; acts: string[]; seen: Seen[] };
+type Kw = { k: string; cat: string; src: string; ans: boolean; acts: string[]; inner: string[]; seen: Seen[] };
 type Data = { version: number; builtAt: string; tree: any; rows: Kw[]; error?: string };
 
 function flat(node: any, pre: string[], out: string[]) {
@@ -16,6 +16,7 @@ export default function Page() {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("");
   const [side, setSide] = useState("");
+  const [inc, setInc] = useState(false);
   const [sel, setSel] = useState<Kw | null>(null);
   const [fresh, setFresh] = useState(false);
 
@@ -34,8 +35,9 @@ export default function Page() {
   }, [d]);
   const rows = useMemo(() => (d?.rows ?? []).filter((r) =>
     (!q || r.k.includes(q) || r.cat.includes(q)) &&
+    (!inc || r.inner.length > 0) &&
     (side === "" || (side === "정답" ? r.ans : !r.ans)) &&
-    (!cat || (cat === "(빈칸)" ? !r.cat : cat === "고유키워드" ? r.cat === "고유키워드" : r.cat === cat || r.cat.startsWith(cat + " > ")))), [d, q, side, cat]);
+    (!cat || (cat === "(빈칸)" ? !r.cat : cat === "고유키워드" ? r.cat === "고유키워드" : r.cat === cat || r.cat.startsWith(cat + " > ")))), [d, q, side, cat, inc]);
 
   useEffect(() => { if (sel && d) setSel(d.rows.find((r) => r.k === sel.k) ?? null); }, [d]);
 
@@ -59,11 +61,12 @@ export default function Page() {
           <option value="">분류 전체</option><option value="(빈칸)">(빈칸)</option>
           {cats.map((c) => <option key={c} value={c}>{c}</option>)}
         </select>
+        <label><input type="checkbox" checked={inc} onChange={(e) => setInc(e.target.checked)} style={{minWidth:0,flex:"none"}} /> 다른 키워드 포함</label>
         <b>{rows.length.toLocaleString()}개</b>
       </div>
       <div className="body">
         <table>
-          <thead><tr><th className="num">#</th><th>키워드</th><th>구분</th><th>분류</th><th>행위</th><th className="num">정답</th><th className="num">제시</th><th className="num">오답</th></tr></thead>
+          <thead><tr><th className="num">#</th><th>키워드</th><th>구분</th><th>분류</th><th>행위</th>{inc && <th>포함된 키워드</th>}<th className="num">정답</th><th className="num">제시</th><th className="num">오답</th></tr></thead>
           <tbody>
             {rows.map((r, i) => {
               const n = (s: string) => r.seen.filter((x) => x.side === s).length || "";
@@ -71,7 +74,7 @@ export default function Page() {
               <tr key={r.k} onClick={() => setSel(r)} className={sel?.k === r.k ? "on" : ""}>
                 <td className="num dim">{i + 1}</td><td>{r.k}</td>
                 <td><span className={"tag " + (r.ans ? "정답" : "제시")}>{r.ans ? "정답" : "제시"}</span></td>
-                <td>{r.cat}</td><td className="dim">{r.acts.join(", ")}</td>
+                <td>{r.cat}</td><td className="dim">{r.acts.join(", ")}</td>{inc && <td>{r.inner.join(", ")}</td>}
                 <td className="num">{n("정답")}</td><td className="num">{n("제시")}</td><td className="num">{n("오답")}</td>
               </tr>);})}
           </tbody>
