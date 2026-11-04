@@ -18,7 +18,7 @@ for l in open(B+'/analysis/keyword-registry-draft.tsv',encoding='utf-8').read().
     if len(p)>=2: reg[p[0]]=p[1]
 split=dict(l.split('\t')[:2] for l in open(B+'/analysis/split-applied.tsv',encoding='utf-8').read().splitlines()[1:] if '\t' in l)
 dt=re.compile(r'\s*\d{1,4}년(대)?(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
-AX={'시대','시대 > 정권','시대 > 국가','시대 > 왕','단체 > 국가','단체 > 상대국가','인물 > 왕','선사시대'}   # 시기를 묻는 자리에서는 서로 바꿔 쓴다
+AX={'시대','시대 > 정권','시대 > 국가','시대 > 왕','단체 > 국가','인물 > 왕','선사시대'}   # 시기를 묻는 자리에서는 서로 바꿔 쓴다
 def ok(t,c,req):
     if t=='고유키워드': return True
     if t.startswith('시대') and c in AX: return True   # 시대 갈래는 2형용 — 국가·왕·정권·시대 어느 것이든

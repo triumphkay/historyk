@@ -20,7 +20,9 @@ def parse(l):
     for p in body.split(','):
         for seg in p.split(' > '):
             s=seg.strip()
-            if ':' in s: req=s.split(':')[1].strip(); s=s.split(':')[0].strip()
+            mr=re.search(r':([^:@]+)',s)
+            if mr: req=mr.group(1).strip()
+            s=re.split(r'[:@]',s)[0].strip()
             if s: ks.append(s)
     ans=[dt.sub('',a.strip()).strip() for a in tail.split(',') if a.strip()]
     return raw,ks,req,ans

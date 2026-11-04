@@ -21,7 +21,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
                 if not m: continue          # 대괄호가 없으면 실제 문구 = 키워드다
                 raw,body=m.group(1).strip(),m.group(2)
                 if not body.strip(): continue
-                ks=[s.split(':')[0].strip() for p in body.split(',') for s in p.split(' > ') if s.split(':')[0].strip()]
+                ks=[re.split(r'[:@]',s)[0].strip() for p in body.split(',') for s in p.split(' > ') if re.split(r'[:@]',s)[0].strip()]
                 otxt=(src[i] if i<len(src) else '')
                 for k in ks:
                     if re.search(r'('+A+r')$',k): continue        # 이미 행위가 붙었다

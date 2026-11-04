@@ -15,7 +15,7 @@ def parse(e):
     left,right=e.rsplit(' - ',1)
     m=re.search(r'^(.*?)\[(.*)\]$',left.strip())
     surface,inner=(m.group(1).strip(),m.group(2)) if m else (left.strip(),left.strip())
-    kws=[k.rsplit(':',1)[0].strip() for k in (inner or surface).split(', ') if k.strip()]
+    kws=[re.split(r'[:@]',k)[0].strip() for k in (inner or surface).split(', ') if k.strip()]
     if not kws: kws=[surface] if surface else []
     tgt=right.split(', ')[0].strip()
     mm=YEAR.search(tgt); date=None

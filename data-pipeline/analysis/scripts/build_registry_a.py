@@ -16,14 +16,14 @@ for f in glob.glob('sources/handchecked/*.json'):
                 body=m.group(1) if m else l.split(' - ')[0]
                 for p in body.split(','):
                     for seg in p.split(' > '):
-                        seg=seg.split(':')[0].strip()
+                        seg=re.split(r'[:@]',seg)[0].strip()   # :요구조건 @분류 꼬리를 뗀다
                         if not seg: continue
                         jkw[seg]+=1
                         if isp and not re.match(r'^(구석기|신석기|청동기|철기)$',seg): pre.add(seg)
                 # `[A > B]` 의 B 는 A 카드의 정답이다 — 분류가 필요하다
                 for sg in body.split(' > ')[1:]:
                     for t in sg.split(','):
-                        t=t.split(':')[0].strip()
+                        t=re.split(r'[:@]',t)[0].strip()
                         if t: mid[t]+=1
                 if ' - ' in l:
                     for a in l.rsplit(' - ',1)[1].split(','):

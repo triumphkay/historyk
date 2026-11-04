@@ -4,7 +4,9 @@ S='analysis/_scratch/'
 os.makedirs(S,exist_ok=True)
 M=json.load(open(S+'m.json')); U2=M['U2']; split=M['split']; votes=M['votes']; inh=M['inh']; TVOTE=M.get('tv',{})
 D=json.load(open(S+'u.json')); pre=set(D['pre'])
-KFIX=dict(l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip())
+_KF=[l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encoding='utf-8') if l.strip() and not l.startswith('#')][1:]   # 첫 줄은 머리글
+KFIX={r[0]:r[1] for r in _KF}
+KWHO={r[0]:(r[2] if len(r)>2 and r[2] else 'K') for r in _KF}   # 판정: K / AI
 ERA=r'^(고구려|백제|신라|가야|발해|고려|조선|대한제국|일제강점기|대한민국|미군정기|후백제|후고구려|통일신라|고조선|부여|옥저|동예|삼한|대가야|금관가야|탐라|원삼국)'
 R=[(r'^(구석기|신석기|청동기|철기)$','선사시대'),(ERA+r'.*정부$','시대 > 정권'),(r'^미군정기?$','시대 > 정권'),
  (ERA+r'.*(왕|마립간|여왕)$','인물 > 왕'),(ERA+r'.*(섭정기|통치기|전기|후기|개항기|세도정치기|원간섭기|무신집권기)$','시대'),(ERA+r'$','단체 > 국가'),
@@ -24,6 +26,8 @@ AX={}
 for e in json.load(open('hardcodes/timetable.json',encoding='utf-8')):
     AX.setdefault(e['epic'],'시대')
     for g in e.get('group',[]):
+        for sb in g.get('sub',[]): AX.setdefault(sb['name'],'단체 > 국가')   # 하위 국가(금관가야·대가야): 상위(가야) 답과 일치로 본다 (PROJECT.md 2.4)
+    for g in e.get('group',[]):
         it=g.get('item')
         for pd in g.get('period',[]):
             ag=pd.get('age')
@@ -42,9 +46,9 @@ ACTW=[w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.str
 
 rows=[];agg=collections.Counter()
 for k in U2:
-    if k in KFIX: cl,how=KFIX[k],'K 판정'
+    if k in KFIX: cl,how=KFIX[k],'K 판정'   # AI 판정도 사람 판정 자리로 다룬다 — 표시만 아래에서 가른다
     elif k in AX: cl,how=AX[k],'시대축'
-    elif k in pre: cl,how='선사시대','선사시대 문항'
+    # 선사시대 문항의 제시 키워드(주먹도끼 등)는 분류를 받지 않는다 — 선사 카드는 `어느 시대인가` 하나뿐이다 (PROJECT.md 2.4)
     elif inh.get(k): cl,how=inh[k],'승계'
     elif votes.get(k): cl,how=max(votes[k].items(),key=lambda x:x[1])[0],'역추적'
     else:
@@ -121,7 +125,7 @@ agg=collections.Counter(how for k,cl,how in rows)
 def _norm(p):
     """뿌리 `고유키워드 >` 는 생략한다. 고유키워드 자체는 그대로."""
     return p[len('고유키워드 > '):] if p.startswith('고유키워드 > ') else p
-TREE={_norm(p) for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}
+TREE={_norm(p) for p,_ in _walk(json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'])}|{_norm(p) for p,_ in _walk({k:v for k,v in json.load(open('hardcodes/categories.json',encoding='utf-8'))['시대값'].items() if k!='안내'})}   # 시대값: 분류는 아니지만 시기 카드 정답 표시로 남긴다
 bad=[(k,cl) for k,cl,how in rows if cl and cl not in TREE]
 badR=[x for rx,x in R if x not in TREE]
 if bad or badR:
@@ -130,7 +134,9 @@ with open('analysis/keyword-registry-draft.tsv','w',encoding='utf-8') as f:
     f.write('키워드\t분류\t출처\t정답\n')
     # 구분: 정답 = 카드로 맞히는 키워드(` - ` 오른쪽, `>` 오른쪽). 오답풀 = `[]` 줄 오른쪽에만 나오는 이름(학습 제외, 분류만 단다). 빈칸 = 제시로만
     LRN={split.get(a,a) for a in list(D['ar'])+list(D.get('mid',{}))}
-    for k,cl,how in rows: f.write(f'{k}\t{cl}\t{how}\t{"정답" if k in LRN else ("오답풀" if k in ANS else "")}\n')
+    for k,cl,how in rows:
+        if how=='K 판정' and KWHO.get(k)=='AI': how='AI 판정 (K 확인 필요)'
+        f.write(f'{k}\t{cl}\t{how}\t{"정답" if k in LRN else ("오답풀" if k in ANS else "")}\n')
 with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
     f.write('원래 키워드\t대표 키워드\t행위\n')
     for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')
