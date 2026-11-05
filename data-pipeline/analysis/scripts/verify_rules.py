@@ -1,7 +1,7 @@
 # 가이드라인 규칙 중 다른 검출기가 보지 않는 것들 (PROJECT.md 2.1·2.3·6.2·6.3·4.2). 결과는 analysis/_scratch/rule-*.tsv
 #  A 지문 정답당 제시 4개 이상 (2.1 '가급적 3개')            E 시기 복수 정답인데 연도가 다름 (6.2 오류)
 #  G 같은 (제시 대표, 정답) 쌍인데 조건이 다름 (2.3; 관련·시기 조합은 정상)   H 2단인데 B 이름이 원문에 있음 (6.2)
-#  J 발췌 = 키워드인데 대괄호 (6.2 생략)                        L years 표시와 연도 줄이 어긋남 (6.3)
+#  J 발췌 = 키워드인데 대괄호 (6.2 생략)                        (L years 검사는 11-05 필드 삭제로 뺌)
 #  M 꼬리 조건이 문항 req 와 같음 (4.2 군말)
 import json,glob,re,os,collections,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
@@ -45,16 +45,14 @@ for qid,q in Q.items():
                 if mt.group(1).strip()==q.get('req'): R['M'].append((qid,k[:2].upper()+str(i+1),mt.group(1)))
     for a,n in cnt.items():
         if n>3: R['A'].append((qid,a,n))
-    if hasyear and not q.get('years'): R['L'].append((qid,'연도 줄이 있는데 years 없음',q['form'],q.get('req')))
-    if q.get('years') and not hasyear: R['L'].append((qid,'years 인데 연도 줄 없음',q['form'],q.get('req')))
     for c,rel,how,cat in ac.assign(q):
         k,i,pi,j,kw,a,tail,isA=c
         G[(ac.split.get(kw,(kw,))[0],a)].add((rel,qid,k[:2].upper()+str(i+1),how))
 for p,v in G.items():
     rels={r for r,_,_,_ in v}
     if len(rels)>1 and rels!={'관련','시기'}: R['G'].append((p[0],p[1],'/'.join(sorted(rels)),' '.join(sorted(f"{q}{pl}:{r}({h})" for r,q,pl,h in v))))
-names={'A':'지문 정답당 제시 4개 이상','E':'시기 복수 정답 연도 다름','G':'같은 쌍 다른 조건(관련·시기 제외)','H':'2단인데 B 이름이 원문에 있음','J':'발췌=키워드인데 대괄호','L':'years 어긋남','M':'꼬리=req'}
-for key in 'AEGHJLM':
+names={'A':'지문 정답당 제시 4개 이상','E':'시기 복수 정답 연도 다름','G':'같은 쌍 다른 조건(관련·시기 제외)','H':'2단인데 B 이름이 원문에 있음','J':'발췌=키워드인데 대괄호','M':'꼬리=req'}
+for key in 'AEGHJM':
     rows=R.get(key,[]); print(f"{key} {names[key]}: {len(rows)}")
     with open(f'analysis/_scratch/rule-{key}.tsv','w',encoding='utf-8') as w:
         for r in rows: w.write('\t'.join(map(str,r))+'\n')

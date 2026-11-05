@@ -60,7 +60,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
             if not isinstance(st,list) or len(st)!=4: err(qid,'statements',f'{len(st) if isinstance(st,list) else "없음"}개')
             aa=q.get('actual-answer')
             if not isinstance(aa,list) or not aa or any(not isinstance(x,int) or not 1<=x<=4 for x in aa): err(qid,'actual-answer',repr(aa))
-        if 'years' in q and q['years'] is not True: err(qid,'years',repr(q['years']))
+        if 'years' in q: err(qid,'years','필드 없앰 (11-05) — 날짜는 분석 줄 끝에만')
         ck=q.get('check')
         if not isinstance(ck,dict) or not {'at','scope','result','issues'}<=set(ck) or set(ck)-{'at','scope','result','issues','note'}: err(qid,'check','필드')
         elif ck['result'] not in ('ok','의심','수정 필요','나중'): err(qid,'check',f'result {ck["result"]}')
