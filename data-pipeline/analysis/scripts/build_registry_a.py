@@ -21,9 +21,9 @@ for f in glob.glob('sources/handchecked/*.json'):
                         jkw[seg]+=1
                         if isp and not re.match(r'^(구석기|신석기|청동기|철기)$',seg): pre.add(seg)
                 # `[A > B]` 의 B 는 A 카드의 정답이다 — 분류가 필요하다
-                for sg in body.split(' > ')[1:]:
-                    for t in sg.split(','):
-                        t=re.split(r'[:@]',t)[0].strip()
+                for p in body.split(','):            # `[A > B, C > B]` 는 2단 두 개 — 쉼표 조각마다 따로 본다
+                    for sg in p.split(' > ')[1:]:
+                        t=re.split(r'[:@]',sg)[0].strip()
                         if t: mid[t]+=1
                 if ' - ' in l:
                     for a in l.rsplit(' - ',1)[1].split(','):
