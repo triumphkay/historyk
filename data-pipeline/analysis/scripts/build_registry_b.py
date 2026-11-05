@@ -8,7 +8,7 @@ _KF=[l.rstrip('\n').split('\t') for l in open('analysis/scripts/kfix.tsv',encodi
 KFIX={r[0]:r[1] for r in _KF}
 dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 ACT=[w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')]  # 행위어는 hardcodes/actions.txt 하나에서 읽는다
-HARD=['전투','정변','반정','봉기','대첩','양요','왜란','호란','사화','환국']
+HARD=['전투','정변','반정','봉기','대첩','양요','왜란','호란','사화','환국','천도','점령','수복','함락','획득']   # 이 끝말이 붙은 구는 그 자체가 사건 이름이다 — 떼면 뜻이 달라진다 (PROJECT.md 2.2: 사비 천도)
 pat=re.compile(r'^(.*?)\s*('+'|'.join(sorted(ACT,key=len,reverse=True))+r')$')
 split={};cand={}
 for k in keep:
