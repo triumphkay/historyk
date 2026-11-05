@@ -47,32 +47,6 @@ for c in cards:
     others=sorted({r[0] for r in rev if r[0]!=qid},key=qsort)
     if not others: continue
     marks[qid].append(f"[역방향] {PFX[k]}{ln} `{kw}:{rel} → {a}` — 반대 방향 `{a} → {rp}` 카드가 {', '.join(others)} 에 있다")
-changed=0; nq=0
-for f in sorted(glob.glob('sources/handchecked/*.json')):
-    rd=re.search(r'(\d+)\.json$',f).group(1)
-    txt=open(f,encoding='utf-8').read()
-    qs=json.loads(txt)
-    # check 블록을 문항 순서대로 찾는다 ("check": { ... } 가 문항마다 하나)
-    blocks=list(re.finditer(r'"check": \{\n(.*?)\n    \}',txt,re.S))
-    assert len(blocks)==len(qs),(f,len(blocks),len(qs))
-    out=[];pos=0
-    for q,m in zip(qs,blocks):
-        qid=f"{rd}-{q['number']}"
-        ck=q['check']; old=[s for s in ck.get('issues',[]) if not s.startswith('[역방향]')]
-        new=marks.get(qid,[])
-        cur=ck.get('issues',[])
-        if cur==old+new: continue
-        issues=old+new
-        res=ck['result']
-        if not issues and res=='의심': res='ok'
-        if new and res=='ok': res='의심'
-        if not old and new: res='의심'
-        body=f'      "at": {json.dumps(ck["at"])},\n      "scope": {json.dumps(ck["scope"],ensure_ascii=False)},\n      "result": {json.dumps(res,ensure_ascii=False)},\n'
-        if issues: body+='      "issues": [\n'+',\n'.join('        '+json.dumps(s,ensure_ascii=False) for s in issues)+'\n      ]'
-        else: body+='      "issues": []'
-        out.append(txt[pos:m.start(1)]); out.append(body); pos=m.end(1); changed+=1
-    if out:
-        out.append(txt[pos:]); open(f,'w',encoding='utf-8').write(''.join(out)); nq+=1
-    # 검증: 다시 읽힌다
-    json.load(open(f,encoding='utf-8'))
-print('표시 문항',len(marks),'/ 바뀐 check',changed,'/ 파일',nq)
+from checkmark import write_marks
+changed=write_marks('[역방향]',marks)
+print('표시 문항',len(marks),'/ 바뀐 check',changed)
