@@ -45,12 +45,22 @@ for qid,q in Q.items():
                 if mt.group(1).strip()==q.get('req'): R['M'].append((qid,k[:2].upper()+str(i+1),mt.group(1)))
     for a,n in cnt.items():
         if n>3: R['A'].append((qid,a,n))
+    if q.get('form')=='순서형식': continue   # 순서 줄은 유형 3 묶음용 시기 (4.4)
     for c,rel,how,cat in ac.assign(q):
         k,i,pi,j,kw,a,tail,isA=c
-        G[(ac.split.get(kw,(kw,))[0],a)].add((rel,qid,k[:2].upper()+str(i+1),how))
+        G[(ac.split.get(kw,(kw,))[0],a)].add((rel,qid,k[:2].upper()+str(i+1),how,kw))
+# 주체가 낀 쌍은 행위까지 본다 (2.2 R1: 같은 쌍의 행위 없는 줄은 그 행위가 있는 것으로 본다). 행위가 서로 다르면 다른 카드다
+for p,v in list(G.items()):
+    if '주체' not in {x[0] for x in v}: continue
+    acts={x[4] for x in v if x[4]!=p[0]}
+    for x in list(v):
+        if x[4]==p[0] and len(acts)==1: v.discard(x); v.add(x[:4]+(next(iter(acts)),))
+    if len(acts)>1:
+        del G[p]
+        for x in v: G[(x[4],p[1])].add(x)
 for p,v in G.items():
-    rels={r for r,_,_,_ in v}
-    if len(rels)>1 and rels!={'관련','시기'}: R['G'].append((p[0],p[1],'/'.join(sorted(rels)),' '.join(sorted(f"{q}{pl}:{r}({h})" for r,q,pl,h in v))))
+    rels={x[0] for x in v}
+    if len(rels)>1 and rels!={'관련','시기'}: R['G'].append((p[0],p[1],'/'.join(sorted(rels)),' '.join(sorted(f"{x[1]}{x[2]}:{x[0]}({x[3]})" for x in v))))
 names={'A':'지문 정답당 제시 4개 이상','E':'시기 복수 정답 연도 다름','G':'같은 쌍 다른 조건(관련·시기 제외)','H':'2단인데 B 이름이 원문에 있음','J':'발췌=키워드인데 대괄호','M':'꼬리=req'}
 for key in 'AEGHJM':
     rows=R.get(key,[]); print(f"{key} {names[key]}: {len(rows)}")
