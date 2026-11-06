@@ -7,7 +7,7 @@ import json,glob,re,os,collections,sys
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import assign_cond as ac
 os.chdir(ac.ROOT)
-dt=re.compile(r'\s(\d{3,4})년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
+dt=re.compile(r'\s(-\d{1,4}|\d{3,4})년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 def norm(s): return re.sub(r'[\s·\.\(\)「」『』]','',s)
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):

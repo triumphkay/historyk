@@ -18,7 +18,7 @@ SUBJ={}   # A-19 주체 판정표 (PROJECT.md 4.3): (제시, 정답) → 주체/
 for l in open('analysis/scripts/subject_plan.tsv',encoding='utf-8').read().splitlines():
     if not l or l.startswith('#') or l.startswith('제시\t'): continue
     p=l.split('\t'); SUBJ[(p[0],p[1])]=p[3]
-dt=re.compile(r'\s*\d{3,4}년.*$')
+dt=re.compile(r'\s*(?:-\d{1,4}|\d{3,4})년.*$')
 def top(c): return c.split(' > ')[0] if c else ''
 def rule(kw,cat):
     """기본 조건. 시대값 정답이면 시기, 나머지는 관련 (상대·배경·영향은 사람이 req·꼬리로 적는다)."""

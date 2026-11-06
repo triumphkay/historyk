@@ -4,7 +4,7 @@ import json,glob,re,os,sys,collections
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import assign_cond as ac
 os.chdir(ac.ROOT)
-dt=re.compile(r'\s\d{3,4}년.*$')
+dt=re.compile(r'\s(?:-\d{1,4}|\d{3,4})년.*$')
 AI=[]
 for l in open('analysis/scripts/kfix.tsv',encoding='utf-8').read().splitlines():
     if not l or l.startswith('#') or l.startswith('키워드\t'): continue

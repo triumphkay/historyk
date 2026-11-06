@@ -19,7 +19,7 @@ def up(a):
     out={a}
     while a in PARENT: a=PARENT[a]; out.add(a)
     return out
-dt=re.compile(r'\s*\d{3,4}년.*$')
+dt=re.compile(r'\s*(?:-\d{1,4}|\d{3,4})년.*$')
 def answers(line):
     if ' - ' not in line: return []
     left,_,ans=line.rpartition(' - ')

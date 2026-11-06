@@ -20,7 +20,7 @@ def frags_in(frs,t):
         if j<0: return False
         pos=j
     return True
-dt=re.compile(r'\s\d{3,4}년.*$')
+dt=re.compile(r'\s(?:-\d{1,4}|\d{3,4})년.*$')
 def parse(l):
     if ' - ' not in l: return None
     head,tail=l.rsplit(' - ',1)

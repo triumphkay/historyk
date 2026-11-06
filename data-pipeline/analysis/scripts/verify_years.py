@@ -25,7 +25,7 @@ for e in T:
                     for nm in [kk.get('name')]+list(kk.get('alias',[])):
                         if nm: R[f'{it} {nm}']=(yr(kk['from']),yr(kk['to'])); R[f'{it} {ag} {nm}'.strip()]=(yr(kk['from']),yr(kk['to']))
 bad=[]; n=0; unknown=set()
-pat=re.compile(r'^(.*?)\s+(\d{3,4})년')
+pat=re.compile(r'^(.*?)\s+(-\d{1,4}|\d{3,4})년')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=f[-7:-5]
     for q in json.load(open(f,encoding='utf-8')):

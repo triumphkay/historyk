@@ -1,7 +1,7 @@
 import json,re,glob,collections,sqlite3,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 os.makedirs('analysis/_scratch',exist_ok=True)
-dt=re.compile(r'\s\d{3,4}년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
+dt=re.compile(r'\s(?:-\d{1,4}|\d{3,4})년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 jkw=collections.Counter(); ar=collections.Counter(); ae=collections.Counter(); pre=set(); mid=collections.Counter()
 for f in glob.glob('sources/handchecked/*.json'):
     for q in json.load(open(f,encoding='utf-8')):
