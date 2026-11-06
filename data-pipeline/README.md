@@ -57,7 +57,7 @@ python3 data-pipeline/canonical/test_store.py
 | 카드–출처 연결 | 6,460 |
 | 정답 CSV / 오답 CSV 데이터 행 | 1,544 / 1,738 |
 
-[이관·백업 결과](canonical/MIGRATION_2026-10-07.md). 이전 안내는 [보관본](analysis/legacy-guides/README_before_master_2026-10-07.md)이며 현재 운영 방법으로 사용하지 않는다.
+[이관·백업 결과](canonical/MIGRATION_2026-10-07.md). 이전 안내(`analysis/legacy-guides/`)는 11-06 에 지웠다 — git 이력에 있다.
 
 ## 최근 검토 — 이미지 누락 확인 (2026-10-07)
 

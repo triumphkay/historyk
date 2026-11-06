@@ -79,7 +79,7 @@
 > **2026-10-29 개정.** 어휘를 **분류 트리 하나와 조건 7종** 둘로 줄였다.
 > 조건 15종과 `세부`(48조합), 그리고 카드의 `타입`·`타입 하위` 칸은 폐기한다.
 > 분류는 카드가 아니라 **키워드 레지스트리**에 둔다. 전환 전의 옛 어휘는 이 문서 끝 "옛 어휘" 절에 남겼다.
-> 매핑표는 [analysis/relation-map.md](analysis/relation-map.md).
+> 옛 카드 `req`/`sub` 를 지금 조건 6종으로 번역하는 표는 [analysis/relation-map.md](analysis/relation-map.md) (C-3 보존 이관용).
 
 **조건 6종** — 기본 `관련`, 특별한 경우 다섯 (기계가 읽는 정본은 `hardcodes/categories.json` 의 `조건`)
 
