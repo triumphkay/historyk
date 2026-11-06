@@ -1,6 +1,6 @@
 # 카드 조건 배정 (PROJECT.md 4.3). 앞에서 정해지면 뒤를 보지 않는다:
-#   1 꼬리 `:조건`   2 2단 A 카드 → 관련   3 주체 판정표 subject_plan.tsv   4 문항 req   5 규칙(시대값 → 시기, 나머지 → 관련)
-# 모든 문항에 req 가 있으므로 5 는 req 를 정하거나 검사할 때만 쓴다 (--rule 로 규칙값과 어긋나는 줄을 본다).
+#   1 꼬리 `:조건`   2 같은 쌍 조건표 cond_plan.tsv   3 2단 A 카드 → 관련   4 주체·대상 판정표 subject_plan.tsv   5 문항 req   6 규칙(시대값 → 시기, 나머지 → 관련)
+# 모든 문항에 req 가 있으므로 6 은 req 를 정하거나 검사할 때만 쓴다 (--rule 로 규칙값과 어긋나는 줄을 본다).
 # 정할 수 없는 줄은 analysis/_scratch/cond-problems.tsv 로 뽑는다.
 import json,glob,re,collections,os,sys
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,6 +14,10 @@ split={}
 for l in open('analysis/split-applied.tsv',encoding='utf-8').read().splitlines()[1:]:
     p=l.split('\t')
     if len(p)>=3: split[p[0]]=(p[1],p[2])
+PAIR={}   # A-18 같은 쌍 조건표 (PROJECT.md 2.3): (제시 대표, 정답) → 조건. json 에 꼬리를 달지 않아도 카드에서 맞춘다 (K 11-06)
+for l in open('analysis/scripts/cond_plan.tsv',encoding='utf-8').read().splitlines():
+    if not l or l.startswith('#') or l.startswith('제시(대표)\t'): continue
+    p=l.split('\t'); PAIR[(p[0],p[1])]=p[2]
 SUBJ={}   # A-19 주체 판정표 (PROJECT.md 4.3): (제시, 정답) → 주체/시기/관련
 for l in open('analysis/scripts/subject_plan.tsv',encoding='utf-8').read().splitlines():
     if not l or l.startswith('#') or l.startswith('제시\t'): continue
@@ -47,7 +51,9 @@ def assign(q):
     for c in cards(q):
         k,i,pi,j,kw,a,tail,isA=c
         cat=reg.get(a,'')
+        rep=split.get(kw,(kw,))[0]
         if tail: rel,how=tail,'꼬리'
+        elif (rep,a) in PAIR: rel,how=PAIR[(rep,a)],'쌍표'
         elif isA: rel,how='관련','2단 A'
         elif q.get('form')!='순서형식' and (kw,a) in SUBJ: rel,how=SUBJ[(kw,a)],'주체표'
         elif req: rel,how=('시기' if req=='순서' else req),'req'   # 순서 문항의 줄 카드는 시기 카드다 (PROJECT.md 4.3)
