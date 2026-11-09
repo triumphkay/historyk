@@ -62,7 +62,10 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
 # 2 빼는 자리 — 순서형식의 시기 자리 중 다른 문항에 같은 (제시, 시기) 가 없는 것
 other_sigi={(x['kw'],x['cond']) for x in slots if x['form']!='순서형식'}
 order_only=[x for x in slots if x['form']=='순서형식' and x['cond']=='시기' and not x['isA'] and (x['kw'],'시기') not in other_sigi]
-oo=set(map(id,order_only)); slots=[x for x in slots if id(x) not in oo]
+# 흐름 묶음의 단계는 시기 카드를 만들지 않는다 — 유형 3(순서)으로 배운다 (PROJECT.md 4.4, K 11-09)
+FLOW={st['키워드'] for fl in json.load(open('hardcodes/keyword-groups.json',encoding='utf-8')).get('흐름 묶음',[]) for st in fl['단계']}
+flow_only=[x for x in slots if x['cond']=='시기' and not x['isA'] and x['kw'] in FLOW and id(x) not in set(map(id,order_only))]
+oo=set(map(id,order_only))|set(map(id,flow_only)); slots=[x for x in slots if id(x) not in oo]
 # 3 대표·행위
 for x in slots: x['rep'],x['act']=SPLIT.get(x['kw'],(x['kw'],''))
 # 4 R1
@@ -145,14 +148,15 @@ for k,v in ids.items():
 nslot=sum(o['slot_count'] for o in out)
 os.makedirs('output',exist_ok=True)
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),count=len(out),cards=sorted(out,key=lambda o:(o['keyword'],o['act'],o['cond'])),
-    order_only=[dict(exam=x['rd'],no=x['no'],keyword=x['kw'],answers=[dict(name=n,date=d) for n,d in x['answers']]) for x in order_only]),
+    order_only=[dict(exam=x['rd'],no=x['no'],keyword=x['kw'],answers=[dict(name=n,date=d) for n,d in x['answers']]) for x in order_only],
+    flow_only=[dict(exam=x['rd'],no=x['no'],keyword=x['kw'],answers=[dict(name=n,date=d) for n,d in x['answers']]) for x in flow_only]),
     open('output/cards.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 with open('analysis/_scratch/cards.tsv','w',encoding='utf-8') as w:
     w.write('card_id\t제시\t조건\t형\t정답\t분류\t회차수\t자리수\t실제문구\n')
     for o in sorted(out,key=lambda o:(o['keyword'],o['act'],o['cond'])):
         w.write('\t'.join([o['card_id'],o['front_a'],o['cond'],o['form'],', '.join(a['name']+('('+'/'.join(a['dates'])+')' if a['dates'] else '') for a in o['answers']),o['category'] or '',str(o['exam_count']),str(o['slot_count']),' | '.join(o['front_b'][:3])])+'\n')
 C=collections.Counter(o['cond'] for o in out); F=collections.Counter(o['form'] for o in out)
-lines=[f"자리 {len(slots)+len(order_only)} (순서 묶음 전용 {len(order_only)} 빼고 {len(slots)}) → 카드 {len(out)} (카드에 든 자리 {nslot})",
+lines=[f"자리 {len(slots)+len(order_only)+len(flow_only)} (순서 문항 전용 {len(order_only)} · 흐름 묶음 시기 {len(flow_only)} 빼고 {len(slots)}) → 카드 {len(out)} (카드에 든 자리 {nslot})",
  f"형: {dict(F)} · 조건: {dict(C)}", f"R1 행위 붙임 {dict(r1)} · R2 합침 {r2}",
  f"정답 여럿인 카드 {sum(1 for o in out if len(o['answers'])>1)} · 출제 제외(고유키워드) {sum(1 for o in out if o['no_quiz'])}",
  f"검사 문제 {len(problems)}"]+[f"  {p}" for p in problems[:30]]
