@@ -62,10 +62,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
 # 2 빼는 자리 — 순서형식의 시기 자리 중 다른 문항에 같은 (제시, 시기) 가 없는 것
 other_sigi={(x['kw'],x['cond']) for x in slots if x['form']!='순서형식'}
 order_only=[x for x in slots if x['form']=='순서형식' and x['cond']=='시기' and not x['isA'] and (x['kw'],'시기') not in other_sigi]
-# 흐름 묶음의 단계는 시기 카드를 만들지 않는다 — 유형 3(순서)으로 배운다 (PROJECT.md 4.4, K 11-09)
-FLOW={st['키워드'] for fl in json.load(open('hardcodes/keyword-groups.json',encoding='utf-8')).get('흐름 묶음',[]) for st in fl['단계']}
-flow_only=[x for x in slots if x['cond']=='시기' and not x['isA'] and x['kw'] in FLOW and id(x) not in set(map(id,order_only))]
-oo=set(map(id,order_only))|set(map(id,flow_only)); slots=[x for x in slots if id(x) not in oo]
+oo=set(map(id,order_only)); slots=[x for x in slots if id(x) not in oo]
 # 3 대표·행위
 for x in slots: x['rep'],x['act']=SPLIT.get(x['kw'],(x['kw'],''))
 # 4 R1
@@ -84,6 +81,14 @@ for x in slots:
         st=[a for a in START if a in cand]
         if st: x['act']=st[0]; r1['시작 행위']+=1
         else: report['R1 행위 여럿 — 정하지 못함'].append(f"{x['rd']}-{x['no']} {x['kw']} → {[n for n,_ in x['answers']]} 후보 {sorted(cand)}")
+# 4b 흐름 묶음의 단계는 시기 카드를 만들지 않는다 — 유형 3(순서)으로 배운다 (PROJECT.md 4.4, K 11-09)
+#    단계 키워드와 `같은 표기` 가 R1 뒤에 이루는 카드(대표·행위)와 같은 카드의 시기 자리를 모두 뺀다 (보은 집회 개최·전주 화약 체결 등)
+FLOW=set()
+for fl in json.load(open('hardcodes/keyword-groups.json',encoding='utf-8')).get('흐름 묶음',[]):
+    for st in fl['단계']: FLOW|={st['키워드'],*st.get('같은 표기',[])}
+FKEY={(x['rep'],x['act']) for x in slots if x['kw'] in FLOW}
+flow_only=[x for x in slots if x['cond']=='시기' and not x['isA'] and (x['rep'],x['act']) in FKEY]
+fo=set(map(id,flow_only)); slots=[x for x in slots if id(x) not in fo]
 # 5 묶기 — 신원은 대표|행위|조건|정답 분류 (시기 카드는 분류 없음). 분류가 다르면 다른 질문이다 (PROJECT.md 2.4 "분류로 가른다")
 def catof(x,nm):
     if x['cond']=='시기': return ''
