@@ -5,8 +5,8 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 T=json.load(open('hardcodes/timetable.json',encoding='utf-8'))
 R={}   # 이름 → (from,to)
 def yr(s):
-    try: return int(str(s).split('.')[0])
-    except: return None
+    m=re.match(r'^(-?\d+)',str(s))   # '1919-03-01', '-37-02', '1873' 모두 앞의 연도만 (11-09 고침 — 전에는 날짜형을 못 읽어 대부분 건너뛰었다)
+    return int(m.group(1)) if m else None
 for e in T:
     for g in e.get('group',[]):
         it=g.get('item')
@@ -23,7 +23,10 @@ for e in T:
             for kk in pd.get('list',[]):
                 if kk.get('from') and kk.get('to'):
                     for nm in [kk.get('name')]+list(kk.get('alias',[])):
-                        if nm: R[f'{it} {nm}']=(yr(kk['from']),yr(kk['to'])); R[f'{it} {ag} {nm}'.strip()]=(yr(kk['from']),yr(kk['to']))
+                        if nm:
+                            for key in (f'{it} {nm}',f'{it} {ag} {nm}'.strip()):   # 같은 이름이 여러 번(이승만 정부 1~3대, 고종 섭정기·개항기) 나오면 합친다
+                                a_,b_=yr(kk['from']),yr(kk['to'])
+                                R[key]=(min(R[key][0],a_),max(R[key][1],b_)) if key in R else (a_,b_)
 bad=[]; n=0; unknown=set()
 pat=re.compile(r'^(.*?)\s+(-\d{1,4}|\d{3,4})년')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
