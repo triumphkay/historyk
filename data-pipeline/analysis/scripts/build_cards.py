@@ -72,7 +72,7 @@ for x in slots:
         for nm,_ in x['answers']: acts[(x['rep'],nm)].add(x['act'])
 r1=collections.Counter()
 for x in slots:
-    if x['act'] or x['isA']: continue
+    if x['act']: continue   # 2단 A 자리도 R1 을 탄다 (K 11-12: 군국기무처 → 1차 갑오개혁 이 군국기무처 설치 카드와 한 장)
     cand=set()
     for nm,_ in x['answers']: cand|=acts.get((x['rep'],nm),set())
     if not cand: continue
