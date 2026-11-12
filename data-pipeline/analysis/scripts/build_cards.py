@@ -118,7 +118,7 @@ for rep,cs in byrep.items():
             t['dates']|=e['dates']; t['src']+=e['src']; r2+=1
             if len({d[1] for d in down})>1: report['R2 하위가 여럿 — 첫 카드로 합침'].append(f"{rep}: {nm} → {n2} (후보 {sorted({d[1] for d in down})})")
 for key in [k for k,c in cards.items() if not c['answers']]: del cards[key]
-# 8 분류·제외
+# 8 분류·제외 (C-5: 날짜는 정답과 따로 · 같은 정답의 날짜가 1952 와 1952-07 이면 자세한 쪽 하나만)
 out=[]
 front=collections.defaultdict(set)
 for c in cards.values(): front[(c['keyword'],c['act'])]|=set(c['answers'])
@@ -137,7 +137,7 @@ for c in cards.values():
         if s_['excerpt'] and s_['excerpt'] not in fb: fb.append(s_['excerpt'])
     exams=sorted({s_['exam'] for s_ in srcs})
     out.append(dict(card_id=cid,keyword=c['keyword'],act=c['act'],cond=c['cond'],form=form,category=cat,
-        answers=[dict(name=a['name'],dates=sorted(a['dates']),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
+        answers=[dict(name=a['name'],dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
         front_a=(c['keyword']+' '+c['act']).strip(),front_b=fb,sources=[{k:v for k,v in s_.items() if k!='excerpt'} for s_ in srcs],
         exam_count=len(exams),slot_count=len(srcs),no_quiz=noq,
         exclude_options=sorted(front[(c['keyword'],c['act'])]-set(c['answers'])) ))
