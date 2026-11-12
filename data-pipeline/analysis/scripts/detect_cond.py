@@ -23,6 +23,9 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
             fix=f"이 단계에 `:{want}` 꼬리" if want!=q.get('req') or isA else "꼬리를 뗀다"
             marks[qid].append(f"[조건] {k[:2].upper()}{i+1} `{kw} → {a}` 이 줄은 {rel}({how}) — 이 쌍은 `{want}` 로 정함({who} 판정: {why}) → {fix}")
 print('조건 어긋난 줄',n,'/ 문항',len(marks))
+ac.auto()
+print('배경·영향이 둘 다 달린 쌍 (조건표에 정해야 함)',len(ac.CONFLICT))
+for k,v in ac.CONFLICT.items(): print('  ',k[0],'→',k[1],' '.join(f'{q}:{t}' for t,q in v))
 if '--mark' in sys.argv:
     from checkmark import write_marks
     print('바뀐 check',write_marks('[조건]',marks))

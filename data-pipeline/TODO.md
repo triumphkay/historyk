@@ -1,5 +1,10 @@
 # 남은 일
 
+## 지문 제시 키워드 재검토
+
+57~79회 전체 완료. [검토 기록](analysis/passage-review.md)
+
+
 끝난 것은 지우고 [CHANGELOG.md](CHANGELOG.md) 로 넘긴다. 규격은 [CARDS.md](CARDS.md).
 마지막 정리: 2026-10-28
 
@@ -7,6 +12,45 @@
 
 **1-0 문항 단위 확인은 끝났다 (57~79회 1,150문항 전부 `ok`).** 다음은 `PROJECT.md` 8장 1단계의 카드 쪽 작업이다.
 작업 순서와 검토 대기 목록은 `PROJECT.md` 8장이 정본이고, 여기에는 K 판단이 필요한 것만 둔다.
+
+### K 판단 대기
+
+- [ ] 57회 제시 키워드 11문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 58회 제시 키워드 11문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 59회 제시 키워드 15문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 60회 제시 키워드 7문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 61회 제시 키워드 6문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 62회 제시 키워드 12문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 63회 제시 키워드 10문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+- [ ] 64회 제시 키워드 8문항의 대안을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 66회 문맥·복수 단서 후보 38문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 67회 문맥·복수 단서 후보 37문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 68회 문맥·복수 단서 후보 33문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 69회 문맥·복수 단서 후보 40문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 70회 문맥·복수 단서 후보 40문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 71회 문맥·복수 단서 후보 38문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 72회 문맥·복수 단서 후보 36문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 73회 문맥·복수 단서 후보 42문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 74회 1~50번의 문맥·복수 단서 후보 29문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 76회 1~50번의 문맥·복수 단서 후보 33문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
+
+- [ ] 77회 11~50번의 문맥·단서 보완 후보 19문항을 [검토 기록](analysis/passage-review.md)에서 판정한다.
 
 ### K 판단 대기 (2026-10-28 추가)
 

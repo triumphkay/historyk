@@ -49,4 +49,4 @@ with open('analysis/_scratch/year-mismatch.tsv','w',encoding='utf-8') as w:
     w.write('문항\t줄\t정답\t기간\n')
     for b in bad: w.write('\t'.join(b)+'\n')
 for b in bad: print(' ',*b)
-if '-v' in sys.argv: print('기간 없는 이름:',sorted(unknown))
+if unknown: print('[오류] 시대값이 아닌 정답에 날짜가 붙었다 — 날짜는 시대값(왕·정권·시대) 정답에만 붙인다:',sorted(unknown))

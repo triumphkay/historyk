@@ -60,7 +60,8 @@ for p,v in list(G.items()):
         for x in v: G[(x[4],p[1])].add(x)
 for p,v in G.items():
     rels={x[0] for x in v}
-    if len(rels)>1 and rels!={'관련','시기'}: R['G'].append((p[0],p[1],'/'.join(sorted(rels)),' '.join(sorted(f"{x[1]}{x[2]}:{x[0]}({x[3]})" for x in v))))
+    # 시기는 '언제', 관련·주체·대상은 '누가' 라 함께 있어도 정상 (PROJECT.md 2.3·4.3)
+    if len(rels-{'시기'})>1: R['G'].append((p[0],p[1],'/'.join(sorted(rels)),' '.join(sorted(f"{x[1]}{x[2]}:{x[0]}({x[3]})" for x in v))))
 names={'A':'지문 정답당 제시 4개 이상','E':'시기 복수 정답 연도 다름','G':'같은 쌍 다른 조건(관련·시기 제외)','H':'2단인데 B 이름이 원문에 있음','J':'발췌=키워드인데 대괄호','M':'꼬리=req'}
 for key in 'AEGHJM':
     rows=R.get(key,[]); print(f"{key} {names[key]}: {len(rows)}")
