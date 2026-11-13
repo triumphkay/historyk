@@ -31,8 +31,22 @@ for c in new:
     for s in c['sources']:
         bypos[(s['exam'],s['no'],0 if s['place']=='지문' else int(s['place'][3:]))].append(c)
 db=sqlite3.connect('canonical/cards.sqlite3'); db.row_factory=sqlite3.Row
-src=collections.defaultdict(list)
-for r in db.execute('select card_id,session,qnum,slot from card_sources'): src[r['card_id']].append((r['session'],r['qnum'],r['slot']))
+src=collections.defaultdict(list); hints=collections.defaultdict(set)
+for r in db.execute('select card_id,session,qnum,slot,hint from card_sources'):
+    src[r['card_id']].append((r['session'],r['qnum'],r['slot']))
+    if r['hint']: hints[r['card_id']].add(r['hint'])
+STOP={'조선','고려','신라','백제','고구려','발해','대한민국','대한제국','일제강점기','정부','1차','2차','3차','4차','5차','설치','설립','시행','실시','제정','반포','조직','결성','사건','운동','전투','개혁'}
+def toks(t): return {w for w in re.split(r'[\s,·:\[\]()>/\-]+',t) if len(w)>=2 and w not in STOP}
+def same_text(o,c,strict=False):   # 같은 자리로 짝지을 때: 옛 키워드·힌트가 새 카드의 키워드와 낱말을 나누거나, 한 줄짜리 실제 문구에 들어 있어야 한다 (지문 한 칸에 줄이 여럿, 한 줄에 키워드가 여럿이라)
+    olds=[o['keyword']]+list(hints.get(o['card_id'],()))
+    nk=(c['keyword']+' '+(c['act'] or '')).strip()
+    if not strict and toks(' '.join(olds))&toks(nk): return True
+    N=nk.replace(' ','')
+    for x in olds:
+        X=x.replace(' ','')
+        if len(X)>=2 and (X in N or N in X): return True
+        if len(X)>=2 and any(X in e.replace(' ','') for e in c['front_b'] if ', ' not in e): return True
+    return False
 dist=collections.defaultdict(list)
 for r in db.execute("select card_id,shown_answer,rank,option,source from distractors where source in ('지정','보충','손') order by card_id,shown_answer,rank"):
     dist[r['card_id']].append(dict(answer=r['shown_answer'],option=r['option'],source=r['source']))
@@ -54,7 +68,7 @@ for o in db.execute('select * from cards'):
     how='키워드'
     if not cand:
         pos=set(src.get(o['card_id'],[]))
-        cand=list({c['card_id']:c for p in pos for c in bypos.get(p,[]) if hit(c) and (c['cond'] in ok or not ok)}.values())
+        cand=list({c['card_id']:c for p in pos for c in bypos.get(p,[]) if hit(c) and (c['cond'] in ok or not ok) and same_text(o,c)}.values())
         how='자리'
         if len(cand)>1:
             same=[c for c in cand if c['act']==act or c['keyword'] in kw or kw in c['keyword']]
@@ -63,7 +77,7 @@ for o in db.execute('select * from cards'):
         stat['사진 카드 — 3형(F)에서'] +=1; photo.append(o); continue
     if not cand:   # ③ 같은 자리에 조건이 맞는 새 카드가 하나뿐이면 (K 가 정답·키워드를 고친 경우)
         pos=set(src.get(o['card_id'],[]))
-        c3=list({c['card_id']:c for p in pos for c in bypos.get(p,[]) if (c['cond'] in ok or not ok)}.values())
+        c3=list({c['card_id']:c for p in pos for c in bypos.get(p,[]) if (c['cond'] in ok or not ok) and same_text(o,c,strict=True)}.values())
         if len(c3)==1: cand=c3; how='자리(정답·키워드 바뀜)'
     if not cand:
         stat['못 짝지음']+=1; unmatched.append(o); continue
