@@ -24,6 +24,32 @@ for ep in TT:
             if A: UP[f'{X} {A}']=[X]
             for k in per.get('list',[]): UP[f"{X} {k['name']}"]=([f'{X} {A}'] if A else [])+[X]
 def ancestors(n): return set(UP.get(n,[]))
+# 시대 축 값의 종류 (K 11-13): 왕·정부(RULER) · 시대(AGE) · 국가(COUNTRY)
+RULER=set(); AGE=set(); COUNTRY=set()
+for ep in TT:
+    for g in ep.get('group',[]):
+        X=g['item']; COUNTRY.add(X)
+        for s_ in (g.get('sub') or []): COUNTRY.add(s_['name'] if isinstance(s_,dict) else s_)
+        for per in (g.get('period') or []):
+            A=per.get('age','')
+            if A: AGE.add(f'{X} {A}')
+            for k in per.get('list',[]): RULER.add(f"{X} {k['name']}")
+ERA_X={'일제강점기','미군정기'}|{g['item'] for ep in TT if ep.get('epic')=='선사시대' for g in ep.get('group',[])}   # 국가가 아니라 시대인 맨 윗값
+TIMEVAL=RULER|AGE|ERA_X
+def eff_cond(cond,nm):
+    """왕·정부·시대가 정답이면 시기(2형)로 통일한다 — 그 왕이 직접 한 일이어도 (K 11-13). 질문 문구용으로 원래 조건은 ask 에 남긴다.
+    국가가 정답인 관련·주체는 1형 그대로(소속을 묻는다). 대상(그 일을 당한 쪽)은 시대가 아니라 사람을 묻는 것이라 그대로."""
+    return '시기' if cond in ('관련','주체') and nm in TIMEVAL else cond
+# @분류 꼬리 → 분류 트리의 전체 경로 (`@왕` → `인물 > 왕`)
+CPATH={}
+def _walk(node,path):
+    if isinstance(node,str): CPATH.setdefault(node,[]).append(' > '.join(path+[node])); return
+    if isinstance(node,dict):
+        for k,v in node.items():
+            CPATH.setdefault(k,[]).append(' > '.join(path+[k]))
+            for ch in v: _walk(ch,path+[k])
+for top,v in json.load(open('hardcodes/categories.json',encoding='utf-8'))['트리'].items():   # 뿌리(고유키워드)는 경로에서 뺀다
+    _walk(v,[])
 
 report=collections.defaultdict(list)
 def answers_of(s,isA,nexts):
@@ -92,14 +118,21 @@ fo=set(map(id,flow_only)); slots=[x for x in slots if id(x) not in fo]
 # 5 묶기 — 신원은 대표|행위|조건|정답 분류 (시기 카드는 분류 없음). 분류가 다르면 다른 질문이다 (PROJECT.md 2.4 "분류로 가른다")
 def catof(x,nm):
     if x['cond']=='시기': return ''
-    if x['at']: return '@'+x['at']
+    if x['at']:
+        ps=CPATH.get(x['at'],[])
+        if len(ps)==1:
+            r=REG.get(nm,'')
+            return r if r.startswith(ps[0]+' > ') else ps[0]   # 한 줄기 위면 가장 깊은 것 (categories.json 안내)
+        report['@분류를 트리에서 하나로 못 찾음'].append(f"{x['rd']}-{x['no']} @{x['at']} {ps}"); return '@'+x['at']
     return REG.get(nm,'')
 cards={}
 for x in slots:
     src=dict(exam=x['rd'],no=x['no'],place=x['place'],line=x['i']+1,step=x['j']+1,side=x['side'],score=x['score'],how=x['how'],excerpt=x['ex'] if x['ex']!=x['kw'] else '')
     for nm,d in x['answers']:
-        key=(x['rep'],x['act'],x['cond'],catof(x,nm))
-        c=cards.setdefault(key,dict(keyword=x['rep'],act=x['act'],cond=x['cond'],category=key[3],answers=collections.OrderedDict()))
+        cd=eff_cond(x['cond'],nm) if not x['isA'] else x['cond']
+        key=(x['rep'],x['act'],cd,catof(dict(x,cond=cd),nm))
+        c=cards.setdefault(key,dict(keyword=x['rep'],act=x['act'],cond=cd,category=key[3],answers=collections.OrderedDict(),ask=collections.Counter()))
+        c['ask'][x['cond']]+=1
         e=c['answers'].setdefault(nm,dict(name=nm,dates=set(),src=[]))
         if d: e['dates'].add(d)
         e['src'].append(src)
@@ -116,8 +149,15 @@ for rep,cs in byrep.items():
             c2,n2=same[0]
             e=c['answers'].pop(nm); t=c2['answers'][n2]
             t['dates']|=e['dates']; t['src']+=e['src']; r2+=1
+            t.setdefault('merged',set()).add(nm); t['merged']|=e.get('merged',set())
             if len({d[1] for d in down})>1: report['R2 하위가 여럿 — 첫 카드로 합침'].append(f"{rep}: {nm} → {n2} (후보 {sorted({d[1] for d in down})})")
 for key in [k for k,c in cards.items() if not c['answers']]: del cards[key]
+def show(a):
+    """왕과 그 왕이 속한 시대가 함께 쓰였으면 `조선 후기 숙종` 처럼 합쳐 보인다 (K 11-13). 채점은 accept 의 값 모두 정답"""
+    nm=a['name']; ages=[m for m in a.get('merged',()) if m in AGE]
+    if nm in RULER and ages:
+        X=next(u for u in UP.get(nm,[]) if u in COUNTRY); return f"{ages[0]} {nm[len(X)+1:]}"
+    return nm
 # 8 분류·제외 (C-5: 날짜는 정답과 따로 · 같은 정답의 날짜가 1952 와 1952-07 이면 자세한 쪽 하나만)
 out=[]
 front=collections.defaultdict(set)
@@ -136,8 +176,8 @@ for c in cards.values():
     for s_ in srcs:
         if s_['excerpt'] and s_['excerpt'] not in fb: fb.append(s_['excerpt'])
     exams=sorted({s_['exam'] for s_ in srcs})
-    out.append(dict(card_id=cid,keyword=c['keyword'],act=c['act'],cond=c['cond'],form=form,category=cat,
-        answers=[dict(name=a['name'],dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
+    out.append(dict(card_id=cid,keyword=c['keyword'],act=c['act'],cond=c['cond'],form=form,category=cat,ask=c['ask'].most_common(1)[0][0],
+        answers=[dict(name=a['name'],display=show(a),accept=sorted({a['name']}|a.get('merged',set())),dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
         front_a=(c['keyword']+' '+c['act']).strip(),front_b=fb,sources=[{k:v for k,v in s_.items() if k!='excerpt'} for s_ in srcs],
         exam_count=len(exams),slot_count=len(srcs),no_quiz=noq,
         exclude_options=sorted(front[(c['keyword'],c['act'])]-set(c['answers'])) ))
@@ -159,7 +199,7 @@ json.dump(dict(built=__import__('datetime').date.today().isoformat(),count=len(o
 with open('analysis/_scratch/cards.tsv','w',encoding='utf-8') as w:
     w.write('card_id\t제시\t조건\t형\t정답\t분류\t회차수\t자리수\t실제문구\n')
     for o in sorted(out,key=lambda o:(o['keyword'],o['act'],o['cond'])):
-        w.write('\t'.join([o['card_id'],o['front_a'],o['cond'],o['form'],', '.join(a['name']+('('+'/'.join(a['dates'])+')' if a['dates'] else '') for a in o['answers']),o['category'] or '',str(o['exam_count']),str(o['slot_count']),' | '.join(o['front_b'][:3])])+'\n')
+        w.write('\t'.join([o['card_id'],o['front_a'],o['cond'],o['form'],', '.join(a['display']+('('+'/'.join(a['dates'])+')' if a['dates'] else '') for a in o['answers']),o['category'] or '',str(o['exam_count']),str(o['slot_count']),' | '.join(o['front_b'][:3])])+'\n')
 C=collections.Counter(o['cond'] for o in out); F=collections.Counter(o['form'] for o in out)
 lines=[f"자리 {len(slots)+len(order_only)+len(flow_only)} (순서 문항 전용 {len(order_only)} · 흐름 묶음 시기 {len(flow_only)} 빼고 {len(slots)}) → 카드 {len(out)} (카드에 든 자리 {nslot})",
  f"형: {dict(F)} · 조건: {dict(C)}", f"R1 행위 붙임 {dict(r1)} · R2 합침 {r2}",

@@ -1,7 +1,7 @@
 {
  "built": "2026-11-13",
  "note": "C-3: 새 card_id → 옛 카드 값 (D 단계에서 읽는다)",
- "count": 1796,
+ "count": 1876,
  "cards": {
   "6429460657c7": {
    "old": [
@@ -60,7 +60,7 @@
     }
    ]
   },
-  "3253123bf1df": {
+  "66118634f96c": {
    "old": [
     {
      "old_card": "0b0e8825adef",
@@ -189,6 +189,25 @@
     }
    ]
   },
+  "f922ea214997": {
+   "old": [
+    {
+     "old_card": "616aa53d4d13",
+     "old_keyword": "1차 수신사",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "1차 수신사는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "7febd8a6388f": {
    "old": [
     {
@@ -303,7 +322,7 @@
     }
    ]
   },
-  "ec782b8542ff": {
+  "501be22bdca7": {
    "old": [
     {
      "old_card": "0c46450e347b",
@@ -322,14 +341,14 @@
     }
    ]
   },
-  "8134717022f3": {
+  "2d0bb20df77a": {
    "old": [
     {
      "old_card": "8db24b8b0a1f",
      "old_keyword": "23부 개편",
      "old_cond": "실시한 국왕/-",
      "old_answer": "조선 고종",
-     "match": "자리(정답·키워드 바뀜)",
+     "match": "키워드",
      "question": "23부 개편은 어느 왕 때의 일인가?",
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
@@ -337,21 +356,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "ac807c7092f5",
-     "old_keyword": "23부 개편",
-     "old_cond": "해당 제도/기구/개혁",
-     "old_answer": "2차 갑오개혁",
-     "match": "키워드",
-     "question": "23부 개편은 어느 개혁의 내용인가?",
-     "question_image": "사진 속 문화유산 — 어느 개혁의 내용인가?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "자동",
      "hand_distractors": []
     }
    ]
@@ -664,40 +668,6 @@
     }
    ]
   },
-  "46f8a186999b": {
-   "old": [
-    {
-     "old_card": "e6f9bda0cf1f",
-     "old_keyword": "5경 15부",
-     "old_cond": "해당 국가/-",
-     "old_answer": "발해",
-     "match": "자리",
-     "question": "5경 15부는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "dacc7880bc39",
-     "old_keyword": "5경 15부 62주",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "발해 선왕",
-     "match": "키워드",
-     "question": "5경 15부 62주 확립은 어느 왕 때의 일인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "확인 완료",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "615472159a87": {
    "old": [
     {
@@ -862,25 +832,6 @@
      "match": "키워드",
      "question": "6방과 관련된 신분·계층은?",
      "question_image": "사진 속 문화유산 — 관련된 신분·계층은?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "dea7b565b809": {
-   "old": [
-    {
-     "old_card": "308215db2088",
-     "old_keyword": "6조 직계제",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 태종·조선 세조",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "6조 직계제는 어느 왕 때의 것인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -1092,7 +1043,7 @@
     }
    ]
   },
-  "c826c6b3e94f": {
+  "fdd11bbe2667": {
    "old": [
     {
      "old_card": "24271b37a937",
@@ -1104,21 +1055,6 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "[2026-09-23 전수 검토: 수정 필요 → 적용 완료] 7재 개설\n로 키워드 변경 타입도 사건으로 변경 필요\n\n[2026-10-08 묶음 원문 검토] 6210301은 7재 운영으로 개설과 다르다. 나머지 3개는 개설·설치 단서. 7415001은 앞의 설치와 뒤의 무학재 폐지 주체를 혼동하지 않아야 한다. 운영 출처를 설치로 단정하지 않도록 분리 검토.\n\n[2026-10-08 35장 마무리] 7재 개설은 예종, 운영은 개설 이후 여러 왕에게 걸친다. 운영 출처를 고려 전기 카드로 분리했다. 74회 첫 자료의 설치와 뒤 자료의 인종 때 무학재 폐지는 구분한다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "121a17c03ea6",
-     "old_keyword": "국자감 7재 운영",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "자리",
-     "question": "국자감에 전문 강좌인 7재를 운영한 국가는?",
-     "question_image": "국자감에 전문 강좌인 7재를 운영한 국가는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-08 35장 마무리] 7재 개설은 예종, 운영은 개설 이후 여러 왕에게 걸친다. 운영 출처를 고려 전기 카드로 분리했다. 74회 첫 자료의 설치와 뒤 자료의 인종 때 무학재 폐지는 구분한다.\n[최종 확인] 법령명과 제도명을 구분하고, 7재 운영은 고려 전기만으로 제한하지 않음.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -1179,7 +1115,7 @@
     }
    ]
   },
-  "653674af984f": {
+  "fc7ba52db974": {
    "old": [
     {
      "old_card": "b9fde24669e7",
@@ -1242,7 +1178,7 @@
     }
    ]
   },
-  "b5d755c33a35": {
+  "85d3d4c3482d": {
    "old": [
     {
      "old_card": "b38f28772d61",
@@ -1254,21 +1190,6 @@
      "question_image": "9서당 10정의 군사 조직을 정비한 통일신라의 왕은?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-08 3차 원문 대조] 적금서당·청금서당의 편성 사료와 보덕국 사람의 군 편성은 신문왕의 정비 문맥이다. 제도 운영 전체가 아니라 정비한 왕을 묻는다.",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "c5c3ae445087",
-     "old_keyword": "9서당 10정",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "9서당 10정은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -1295,7 +1216,7 @@
     }
    ]
   },
-  "cc6acaee3380": {
+  "095ec6976b07": {
    "old": [
     {
      "old_card": "9c727b0b5196",
@@ -1307,6 +1228,21 @@
      "question_image": "9주 5소경 체제를 갖추어 지방 행정 구역을 정비한 신라의 왕은?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-08 2차 원문 대조] 5807001은 설치 이후의 교역이고 6305002·6908001은 5소경 소재 촌락 문서이다. 이 세 출처는 신문왕 재위만으로 제한할 수 없다. 설치·정비 7건과 존속·운영 3건의 분리가 필요하다.\n\n[2026-10-08 2차 출처 분리 완료] 정비한 왕은 신문왕으로 유지하고 교역·촌락 문서에 나타난 체제의 존속은 통일신라로 분리했다. 서원경이라는 말만으로 신문왕 재위를 단정하지 않는다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "72d4223b48be",
+     "old_keyword": "9주 5소경 운영",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "통일신라",
+     "match": "자리(정답·키워드 바뀜)",
+     "question": "9주 5소경 체제가 운영되고 서원경 주변 촌락이 조사되던 신라의 시기는?",
+     "question_image": "9주 5소경 체제가 운영되고 서원경 주변 촌락이 조사되던 신라의 시기는?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 2차 출처 분리 완료] 정비한 왕은 신문왕으로 유지하고 교역·촌락 문서에 나타난 체제의 존속은 통일신라로 분리했다. 서원경이라는 말만으로 신문왕 재위를 단정하지 않는다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -1466,7 +1402,7 @@
     }
    ]
   },
-  "8fbb6a582f71": {
+  "b67594cba0d7": {
    "old": [
     {
      "old_card": "fb6f3b5347e6",
@@ -1519,7 +1455,7 @@
     }
    ]
   },
-  "f09ff3da93cd": {
+  "5cd74f6a5a4f": {
    "old": [
     {
      "old_card": "8e0a4f56b500",
@@ -1538,7 +1474,7 @@
     }
    ]
   },
-  "8791300e6341": {
+  "099016e89696": {
    "old": [
     {
      "old_card": "79d2e9535db4",
@@ -1600,6 +1536,25 @@
      "old_answer": "조선 현종",
      "match": "키워드",
      "question": "갑인예송은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "7bc92c53bfb4": {
+   "old": [
+    {
+     "old_card": "d3e9df23f56b",
+     "old_keyword": "갑인자",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "갑인자는 어느 왕 때의 것인가?",
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
@@ -1770,6 +1725,25 @@
     }
    ]
   },
+  "e7426295a29f": {
+   "old": [
+    {
+     "old_card": "474560f7838c",
+     "old_keyword": "개경 환도",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고려 원종",
+     "match": "키워드",
+     "question": "개경 환도는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d538a554f6cb": {
    "old": [
     {
@@ -1827,7 +1801,7 @@
     }
    ]
   },
-  "1f3012b81b9f": {
+  "f066b3612096": {
    "old": [
     {
      "old_card": "b89a6bfb49eb",
@@ -1979,6 +1953,25 @@
     }
    ]
   },
+  "3d68f6e90bfb": {
+   "old": [
+    {
+     "old_card": "3077063c4043",
+     "old_keyword": "거칠부 국사 편찬",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 진흥왕",
+     "match": "키워드",
+     "question": "거칠부 국사 편찬은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "f82f6c72ae20": {
    "old": [
     {
@@ -1998,7 +1991,7 @@
     }
    ]
   },
-  "51cef961e767": {
+  "3a1874d57926": {
    "old": [
     {
      "old_card": "03bd976154d7",
@@ -2017,7 +2010,7 @@
     }
    ]
   },
-  "8d803c4285fc": {
+  "64e50665cc8d": {
    "old": [
     {
      "old_card": "fa1a9701fb0b",
@@ -2093,7 +2086,7 @@
     }
    ]
   },
-  "0b45a2390334": {
+  "5bd02eebe156": {
    "old": [
     {
      "old_card": "76449fbbdf27",
@@ -2383,7 +2376,7 @@
     }
    ]
   },
-  "7edfccb4c26c": {
+  "933240c49aeb": {
    "old": [
     {
      "old_card": "f65033e018c5",
@@ -2399,10 +2392,25 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
+    },
+    {
+     "old_card": "5e945b20e2f2",
+     "old_keyword": "허적 제거",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 숙종",
+     "match": "자리",
+     "question": "허적 제거: 어느 왕 때의 일인가?",
+     "question_image": "허적 제거: 어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
     }
    ]
   },
-  "dde4d83de125": {
+  "27ea068a321d": {
    "old": [
     {
      "old_card": "70c2aed95c0f",
@@ -2518,7 +2526,7 @@
     }
    ]
   },
-  "a52f8036a436": {
+  "0a59b78f9520": {
    "old": [
     {
      "old_card": "8b79f62f0062",
@@ -2663,6 +2671,25 @@
     }
    ]
   },
+  "1143e7801b6b": {
+   "old": [
+    {
+     "old_card": "92dfb38274df",
+     "old_keyword": "계미자",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 태종",
+     "match": "키워드",
+     "question": "계미자를 주조한 왕은?",
+     "question_image": "계미자를 주조한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "1834fa1ffb7a": {
    "old": [
     {
@@ -2731,6 +2758,40 @@
     }
    ]
   },
+  "42b1bc2d22ac": {
+   "old": [
+    {
+     "old_card": "f3f108cfb883",
+     "old_keyword": "계해약조",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 전기",
+     "match": "키워드",
+     "question": "어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "학습제외: 부가 사실\n재검토",
+     "excluded": "부가 사실",
+     "tier": "필수",
+     "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "54eb40958e1a",
+     "old_keyword": "계해약조",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "계해약조를 체결한 왕은?",
+     "question_image": "계해약조를 체결한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d2d39d070830": {
    "old": [
     {
@@ -2788,7 +2849,7 @@
     }
    ]
   },
-  "aa16dd7e8847": {
+  "482000a423ab": {
    "old": [
     {
      "old_card": "2305fac8c95e",
@@ -2807,7 +2868,7 @@
     }
    ]
   },
-  "f13cd5ec295c": {
+  "b2a1495e2bb2": {
    "old": [
     {
      "old_card": "bb5183867bce",
@@ -2826,7 +2887,41 @@
     }
    ]
   },
-  "25e5bcd00347": {
+  "347b3cad505b": {
+   "old": [
+    {
+     "old_card": "5578c257ad80",
+     "old_keyword": "고구려 천리장성 축조",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고구려 영류왕",
+     "match": "키워드",
+     "question": "고구려 천리장성 축조는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "d959e72dd137",
+     "old_keyword": "천리장성",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고구려 영류왕",
+     "match": "자리",
+     "question": "천리장성은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "7d10ff72d106": {
    "old": [
     {
      "old_card": "b94dc7ad89fa",
@@ -2864,7 +2959,7 @@
     }
    ]
   },
-  "a4a69e118235": {
+  "6116da97c75e": {
    "old": [
     {
      "old_card": "fdad3f73744d",
@@ -2988,6 +3083,25 @@
      "match": "키워드",
      "question": "고려 사학과 관련된 제도·정책은?",
      "question_image": "사진 속 문화유산 — 관련된 제도·정책은?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "97602432a255": {
+   "old": [
+    {
+     "old_card": "4b8302c05265",
+     "old_keyword": "고려 천리장성 완공",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고려 10대 정종",
+     "match": "자리",
+     "question": "고려 천리장성 완공은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -3147,6 +3261,25 @@
     }
    ]
   },
+  "cab1e342c152": {
+   "old": [
+    {
+     "old_card": "a40caa9c0a07",
+     "old_keyword": "고흥 서기 편찬",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "백제 근초고왕",
+     "match": "키워드",
+     "question": "고흥 서기 편찬은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 35장 마무리] 7305001은 고흥을 얻어 처음 서기가 있게 되었다는 서술로 편찬의 내용에 부합.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8922b2df0265": {
    "old": [
     {
@@ -3235,6 +3368,21 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
+    },
+    {
+     "old_card": "8dba0db92a23",
+     "old_keyword": "공노비 해방",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 순조 1801년",
+     "match": "키워드",
+     "question": "공노비 해방은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
     }
    ]
   },
@@ -3291,7 +3439,7 @@
     }
    ]
   },
-  "282ad86bda0e": {
+  "652c09b94d0c": {
    "old": [
     {
      "old_card": "582d14514205",
@@ -3348,14 +3496,14 @@
     }
    ]
   },
-  "dd0eb325d358": {
+  "8da3da38236d": {
    "old": [
     {
      "old_card": "f9ea582f3d4f",
      "old_keyword": "공험진 축성",
      "old_cond": "실시한 국왕/-",
      "old_answer": "고려 예종",
-     "match": "자리(정답·키워드 바뀜)",
+     "match": "자리",
      "question": "공험진 축성은 어느 왕 때의 일인가?",
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
@@ -3366,13 +3514,28 @@
      "hand_distractors": []
     },
     {
-     "old_card": "8a616725bc0b",
-     "old_keyword": "공험진",
-     "old_cond": "촉발/관련 사건/관련",
-     "old_answer": "동북 9성 축조",
+     "old_card": "304e6244d728",
+     "old_keyword": "동북 9성",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 예종",
      "match": "키워드",
-     "question": "공험진과 관련된 사건은?",
-     "question_image": "이와 관련된 사건은?",
+     "question": "윤관이 별무반을 이끌고 여진을 정벌하여 동북 9성을 개척한 당시 고려의 왕은?",
+     "question_image": "윤관이 별무반을 이끌고 여진을 정벌하여 동북 9성을 개척한 당시 고려의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 원문 대조] 윤관의 활동·여진 정벌·축조라는 문맥이다. 왕은 예종이며 건설한 장군을 왕으로 오인하게 하지 않는다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "a8099e995314",
+     "old_keyword": "동북 9성 축조",
+     "old_cond": "해당 시대/왕·연도",
+     "old_answer": "고려 예종 1107년",
+     "match": "키워드",
+     "question": "동북 9성 축조는 언제인가?",
+     "question_image": "어느 왕 때이며 몇 년인가?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,
@@ -3401,7 +3564,7 @@
     }
    ]
   },
-  "f88ca9d1d8cb": {
+  "b88c51abb564": {
    "old": [
     {
      "old_card": "49746ab76b21",
@@ -3583,7 +3746,7 @@
     }
    ]
   },
-  "6829fc273167": {
+  "6d13c91f99eb": {
    "old": [
     {
      "old_card": "bedd9bf82df8",
@@ -3832,7 +3995,26 @@
     }
    ]
   },
-  "14e8d5f69298": {
+  "2601969ed107": {
+   "old": [
+    {
+     "old_card": "6ddf77b41859",
+     "old_keyword": "광군",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고려 정종",
+     "match": "키워드",
+     "question": "광군은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "5dccf1f37d4e": {
    "old": [
     {
      "old_card": "01c007e3efa7",
@@ -3848,40 +4030,10 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
-    },
-    {
-     "old_card": "50ab41e5ec72",
-     "old_keyword": "준풍",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "자리",
-     "question": "준풍은 어느 나라의 연호인가?",
-     "question_image": "준풍은 어느 나라의 연호인가?",
-     "review_status": "확인 완료",
-     "review_note": "[과다추출] 77회 14번 — 같은 정답(고려)을 '태조 왕건 청동상 통천관' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n'해당 국가' 축의 질문 틀에 이 타입이 없어서 '어느 나라의 일인가?' 로 떨어져 있었다 (2026-10-16 일괄 작업에서 내가 빠뜨린 타입이다). 타입에 맞게 다시 썼다. 카드 내용은 그대로다. (K 결정 2026-10-19)",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "72806b1afc70",
-     "old_keyword": "광덕·준풍",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "학습제외: 필요 없는 키워드 — K 제외\n[E] 연쇄 보류: 위와 같음\n이건 제외",
-     "excluded": "필요 없는 키워드 — K 제외",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
     }
    ]
   },
-  "90d2c9b2f22e": {
+  "a100fed654fe": {
    "old": [
     {
      "old_card": "18bc63eaa539",
@@ -4006,26 +4158,7 @@
     }
    ]
   },
-  "ce4cd0e3b8a6": {
-   "old": [
-    {
-     "old_card": "0fb049948b1c",
-     "old_keyword": "광평성",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "후고구려 궁예",
-     "match": "키워드",
-     "question": "광평성을 설치한 왕은?",
-     "question_image": "광평성을 설치한 왕은?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "cb4eba7c1b9b": {
+  "7fbc39f10293": {
    "old": [
     {
      "old_card": "0fb049948b1c",
@@ -4435,7 +4568,7 @@
     }
    ]
   },
-  "b66dccad4d73": {
+  "afabab9171c8": {
    "old": [
     {
      "old_card": "d92cfc2bf046",
@@ -4447,6 +4580,25 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b1b555e82897": {
+   "old": [
+    {
+     "old_card": "6d780dc64881",
+     "old_keyword": "국조오례의",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "국가의 의례를 정리한 국조오례의를 완성한 조선의 왕은?",
+     "question_image": "국가의 의례를 정리한 국조오례의를 완성한 조선의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 2차 원문 대조] 세종의 시작·예종의 계승과 성종의 완성을 구별한다. 6개 출처 모두 완성을 설명한다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -4511,7 +4663,7 @@
     }
    ]
   },
-  "2223fc85972f": {
+  "b44811ba1b36": {
    "old": [
     {
      "old_card": "7c403a50719f",
@@ -4530,7 +4682,7 @@
     }
    ]
   },
-  "f0785efc78b3": {
+  "2fff4b28b710": {
    "old": [
     {
      "old_card": "f5ff69eac4e5",
@@ -4723,7 +4875,7 @@
     }
    ]
   },
-  "f35df11e27ba": {
+  "a60101655065": {
    "old": [
     {
      "old_card": "16f6acb7c76c",
@@ -4761,7 +4913,7 @@
     }
    ]
   },
-  "e106495aba87": {
+  "e9136a9f6096": {
    "old": [
     {
      "old_card": "a4e1267f2546",
@@ -4875,7 +5027,7 @@
     }
    ]
   },
-  "e223049ea2ec": {
+  "84685ad90855": {
    "old": [
     {
      "old_card": "d63f2a307e1d",
@@ -4932,56 +5084,6 @@
     }
    ]
   },
-  "3ddb71ab724e": {
-   "old": [
-    {
-     "old_card": "2e7c9d1b7a7f",
-     "old_keyword": "금산사 유폐 고려 귀부",
-     "old_cond": "주도/관련 인물/-",
-     "old_answer": "견훤",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "금산사에 유폐되었다가 고려에 귀부한 인물은?",
-     "question_image": "금산사에 유폐되었다가 고려에 귀부한 인물은?",
-     "review_status": "확인 완료",
-     "review_note": "견훤은 왕호가 아니라 본명이라 인물 축에서는 이름만 쓴다. 같은 기준으로 백제 성왕·고구려 광개토대왕은 시호뿐이어서 왕조를 붙인 채로 둔다. 실시한 국왕 축의 견훤 카드 6장(완산주 도읍·공산 전투 승리 등)은 왕을 묻는 것이라 '후백제 견훤' 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": [
-      {
-       "answer": "견훤",
-       "option": "김부",
-       "source": "지정"
-      },
-      {
-       "answer": "견훤",
-       "option": "신숭겸",
-       "source": "지정"
-      },
-      {
-       "answer": "견훤",
-       "option": "장보고",
-       "source": "지정"
-      },
-      {
-       "answer": "견훤",
-       "option": "최치원",
-       "source": "지정"
-      },
-      {
-       "answer": "견훤",
-       "option": "김유신",
-       "source": "지정"
-      },
-      {
-       "answer": "견훤",
-       "option": "설총",
-       "source": "지정"
-      }
-     ]
-    }
-   ]
-  },
   "82f8b5a83605": {
    "old": [
     {
@@ -5001,7 +5103,7 @@
     }
    ]
   },
-  "75b9831edb5b": {
+  "e1382f382d67": {
    "old": [
     {
      "old_card": "b07bd21eaaa3",
@@ -5115,6 +5217,44 @@
     }
    ]
   },
+  "69eea2816322": {
+   "old": [
+    {
+     "old_card": "bfa0c0a4696d",
+     "old_keyword": "기묘사화",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 중종 1519년",
+     "match": "키워드",
+     "question": "기묘사화는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b995214fe3f9": {
+   "old": [
+    {
+     "old_card": "489e1f24e485",
+     "old_keyword": "기사환국",
+     "old_cond": "해당 시대/왕·연도",
+     "old_answer": "조선 숙종 1689년",
+     "match": "키워드",
+     "question": "기사환국은 언제인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "[정비 2026-10-20] 2단(연도) (K 지시)\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
   "c364136a6e86": {
    "old": [
     {
@@ -5172,6 +5312,40 @@
     }
    ]
   },
+  "596e12ba0c99": {
+   "old": [
+    {
+     "old_card": "8865cea20a4f",
+     "old_keyword": "기축옥사",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 선조 1589년",
+     "match": "키워드",
+     "question": "기축옥사는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "e220f4de1225",
+     "old_keyword": "정여립 모반 사건",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 선조",
+     "match": "자리",
+     "question": "정여립 모반 사건: 어느 왕 때의 일인가?",
+     "question_image": "정여립 모반 사건: 어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "0df98dd1e607": {
    "old": [
     {
@@ -5201,6 +5375,25 @@
      "match": "키워드",
      "question": "긴급 조치는 어느 정부 때의 일인가?",
      "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b6e49369e6c3": {
+   "old": [
+    {
+     "old_card": "6389bd0cf2e5",
+     "old_keyword": "김경신 즉위",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 원성왕",
+     "match": "키워드",
+     "question": "김경신 즉위는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -5320,6 +5513,25 @@
     }
    ]
   },
+  "305379467d52": {
+   "old": [
+    {
+     "old_card": "89a278230d5b",
+     "old_keyword": "김조순 사위",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 순조",
+     "match": "키워드",
+     "question": "김조순 사위는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "2d2d0e0828a5": {
    "old": [
     {
@@ -5392,6 +5604,25 @@
     }
    ]
   },
+  "74d7843fd65a": {
+   "old": [
+    {
+     "old_card": "0df2f950ebe7",
+     "old_keyword": "나선 정벌",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 효종",
+     "match": "키워드",
+     "question": "나선 정벌은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "32cb34a1f282": {
    "old": [
     {
@@ -5411,7 +5642,7 @@
     }
    ]
   },
-  "4b37f993b0c6": {
+  "9e181f0d44fe": {
    "old": [
     {
      "old_card": "3b77c5c41b83",
@@ -5601,6 +5832,25 @@
     }
    ]
   },
+  "08cdd0b7c2df": {
+   "old": [
+    {
+     "old_card": "fe6e18475d98",
+     "old_keyword": "남이의 옥사",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 예종",
+     "match": "키워드",
+     "question": "남이의 옥사는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d743f45554ed": {
    "old": [
     {
@@ -5639,7 +5889,7 @@
     }
    ]
   },
-  "84f95ff04142": {
+  "ec64d6c31e6a": {
    "old": [
     {
      "old_card": "f0ff6099fb88",
@@ -5651,6 +5901,21 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "8f54ab109f33",
+     "old_keyword": "남한산성 항전",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 인조",
+     "match": "자리",
+     "question": "남한산성 항전은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[E] 연쇄 보류: 병자호란 → 인조 카드가 없다\n남한산성 항전 만 키워드로 타입은 사건으로 인조와 연결하는게 맞을 것 같다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -5736,7 +6001,7 @@
     }
    ]
   },
-  "4bba65d71f1c": {
+  "72560d9a9c4c": {
    "old": [
     {
      "old_card": "6f1ac708237e",
@@ -5823,6 +6088,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "56eee66b19d5": {
+   "old": [
+    {
+     "old_card": "2f1071a12d62",
+     "old_keyword": "농사직설",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "농사직설은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -6172,6 +6456,25 @@
     }
    ]
   },
+  "8dd1ab6a415c": {
+   "old": [
+    {
+     "old_card": "8da66839c807",
+     "old_keyword": "대가야 병합",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 진흥왕",
+     "match": "키워드",
+     "question": "대가야 병합은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "60757f5bf871": {
    "old": [
     {
@@ -6191,7 +6494,7 @@
     }
    ]
   },
-  "7a0e8243cc93": {
+  "18a8bc6ffdd2": {
    "old": [
     {
      "old_card": "144e5051c7c2",
@@ -6225,21 +6528,21 @@
     }
    ]
   },
-  "18a8bc6ffdd2": {
+  "ae0c93a881f1": {
    "old": [
     {
-     "old_card": "144e5051c7c2",
-     "old_keyword": "대동단결 선언",
-     "old_cond": "주도/관련 인물/-",
-     "old_answer": "조소앙",
+     "old_card": "ad5dc514f817",
+     "old_keyword": "대문예",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "발해 무왕",
      "match": "키워드",
-     "question": "대동단결 선언과 관련된 인물은?",
-     "question_image": "이 작품을 남긴 인물은?",
-     "review_status": "재검토",
-     "review_note": "[합침] '대한민국 임시 정부 건국 강령 초안' 카드를 이 카드로 모았다 (출처 2개). 키워드 되돌리기 2026-10-22: 대한민국 임시 정부 건국 강령 초안 → 대동단결 선언\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).\n─── 합친 카드 '대한민국 임시 정부 건국 강령 초안' 의 메모 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "question": "대문예: 어느 왕 때 활동하던 인물인가?",
+     "question_image": "대문예: 어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "",
      "excluded": null,
      "tier": "필수",
-     "pool_status": "검토 필요",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -6421,6 +6724,25 @@
     }
    ]
   },
+  "a695747131fa": {
+   "old": [
+    {
+     "old_card": "962649ad4a1a",
+     "old_keyword": "대전통편",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 정조",
+     "match": "키워드",
+     "question": "대전통편을 편찬한 왕은?",
+     "question_image": "대전통편을 편찬한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d922813c4cde": {
    "old": [
     {
@@ -6535,7 +6857,7 @@
     }
    ]
   },
-  "4a974ea90a3d": {
+  "e7ccb74e5a96": {
    "old": [
     {
      "old_card": "14cffe32cfe9",
@@ -6550,6 +6872,21 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "7f36f87f72f8",
+     "old_keyword": "대한국 국제",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "대한제국",
+     "match": "키워드",
+     "question": "대한국 국제는 어느 시기의 제도인가?",
+     "question_image": "대한국 국제는 어느 시기의 제도인가?",
+     "review_status": "확인 완료",
+     "review_note": "'해당 국가' 축에 있었는데 원문(60회 32번)이 묻는 것은 나라가 아니라 시기였다. 대한제국은 나라 이름이기도 하지만 정답으로 쓰일 때는 1897~1910 의 시기를 뜻한다. '해당 시대/시대' 축으로 옮기고 질문을 다시 썼다 (K 결정 2026-10-19).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -6755,7 +7092,7 @@
     }
    ]
   },
-  "b24953ab5993": {
+  "526f1c7e84bd": {
    "old": [
     {
      "old_card": "654be27a69f8",
@@ -6884,6 +7221,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "bb2d5d53655d": {
+   "old": [
+    {
+     "old_card": "47da8f59d02f",
+     "old_keyword": "도살성·금현성 전투",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 진흥왕",
+     "match": "자리",
+     "question": "도살성·금현성 전투는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -7040,7 +7396,7 @@
     }
    ]
   },
-  "0a52a71245a9": {
+  "0987fcb133f3": {
    "old": [
     {
      "old_card": "bf659e8f1e6e",
@@ -7055,40 +7411,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "6beabb32e9f5": {
-   "old": [
-    {
-     "old_card": "bf659e8f1e6e",
-     "old_keyword": "독서삼품과",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "신라 원성왕",
-     "match": "키워드",
-     "question": "독서삼품과를 시행한 왕은?",
-     "question_image": "독서삼품과를 시행한 왕은?",
-     "review_status": "재검토",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "8d2a57fe0d9c",
-     "old_keyword": "독서삼품과",
-     "old_cond": "해당 제도/기구/제도",
-     "old_answer": "인재등용책",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "관련된 제도·정책은?",
-     "question_image": "사진 속 문화유산 — 관련된 제도·정책은?",
-     "review_status": "확인 완료",
-     "review_note": "학습제외: K 제외\n[A] 오답 보기 한 번뿐이고 그 답이 다른 어디에도 안 나온다 — 문장이 사실인지 확인 필요\n이건 제외",
-     "excluded": "K 제외",
-     "tier": "참고",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -7150,6 +7472,44 @@
     }
    ]
   },
+  "8f1ba4cce8e4": {
+   "old": [
+    {
+     "old_card": "f1a4335cfe1d",
+     "old_keyword": "동국여지승람",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "동국여지승람은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "ef21f7033785": {
+   "old": [
+    {
+     "old_card": "e4ad82407832",
+     "old_keyword": "동국정운",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "동국정운은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "e0e0c073c482": {
    "old": [
     {
@@ -7184,6 +7544,40 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "c6a3b9e174ee": {
+   "old": [
+    {
+     "old_card": "c68b706e6f08",
+     "old_keyword": "동문학",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 개항기",
+     "match": "키워드",
+     "question": "동문학은 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "244da0f55e2d",
+     "old_keyword": "동문학",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "동문학을 설립한 왕은?",
+     "question_image": "동문학을 설립한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -7228,23 +7622,8 @@
     }
    ]
   },
-  "34fed4f0f832": {
+  "795e74770a92": {
    "old": [
-    {
-     "old_card": "304e6244d728",
-     "old_keyword": "동북 9성",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고려 예종",
-     "match": "키워드",
-     "question": "윤관이 별무반을 이끌고 여진을 정벌하여 동북 9성을 개척한 당시 고려의 왕은?",
-     "question_image": "윤관이 별무반을 이끌고 여진을 정벌하여 동북 9성을 개척한 당시 고려의 왕은?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-08 3차 원문 대조] 윤관의 활동·여진 정벌·축조라는 문맥이다. 왕은 예종이며 건설한 장군을 왕으로 오인하게 하지 않는다.",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
     {
      "old_card": "4cfd2b486eb8",
      "old_keyword": "동북 9성 반환",
@@ -7274,40 +7653,6 @@
      "question_image": "어느 왕 때의 일인가?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "dc0998cb8ee1": {
-   "old": [
-    {
-     "old_card": "6d9068e8ca1e",
-     "old_keyword": "동시전",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "동시전은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "2cc5b8398c0c",
-     "old_keyword": "동시전",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "신라 지증왕",
-     "match": "키워드",
-     "question": "수도의 시장을 감독하는 관청인 동시전을 설치한 신라의 왕은?",
-     "question_image": "수도의 시장을 감독하는 관청인 동시전을 설치한 신라의 왕은?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-08 4차 — 자동 신호 없는 카드 원문 대조] 11개 출처에 설치 행위가 직접 있다. 정책이 아니라 시장 감독 관청이므로 단체>기관으로 고쳤다. 지증왕 답은 유지한다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -7349,6 +7694,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "041181e9d09b": {
+   "old": [
+    {
+     "old_card": "1d29683c842a",
+     "old_keyword": "동의보감",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 광해군",
+     "match": "키워드",
+     "question": "동의보감은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -7429,6 +7793,25 @@
     }
    ]
   },
+  "717cc922a17d": {
+   "old": [
+    {
+     "old_card": "e9b0849892e0",
+     "old_keyword": "등주 공격",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "발해 무왕",
+     "match": "키워드",
+     "question": "등주 공격은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "0553a24cf7bd": {
    "old": [
     {
@@ -7486,7 +7869,7 @@
     }
    ]
   },
-  "fdff93d14a1f": {
+  "f840c1fd1797": {
    "old": [
     {
      "old_card": "f30c5b5b9092",
@@ -7596,7 +7979,7 @@
     }
    ]
   },
-  "45e8877dd337": {
+  "c30650661370": {
    "old": [
     {
      "old_card": "1f689690d2b6",
@@ -8087,6 +8470,25 @@
     }
    ]
   },
+  "24c67ac68444": {
+   "old": [
+    {
+     "old_card": "43db6ec7a881",
+     "old_keyword": "무예도보통지",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 정조",
+     "match": "키워드",
+     "question": "무예도보통지는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "3005a736593b": {
    "old": [
     {
@@ -8099,6 +8501,25 @@
      "question_image": "어느 나라의 풍속인가?",
      "review_status": "확인 완료",
      "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "3fa1e4376240": {
+   "old": [
+    {
+     "old_card": "5a1a4e01d507",
+     "old_keyword": "문민정부",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 김영삼 정부",
+     "match": "키워드",
+     "question": "문민정부는 어느 정부 때의 일인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -8337,7 +8758,7 @@
     }
    ]
   },
-  "96fb3d7bdbdc": {
+  "c9a9a4a7e5e6": {
    "old": [
     {
      "old_card": "a4a71bbab320",
@@ -8822,25 +9243,6 @@
     }
    ]
   },
-  "25ff2875515f": {
-   "old": [
-    {
-     "old_card": "c7c7f7e409b6",
-     "old_keyword": "방곡령 1개월 전 통지",
-     "old_cond": "체결 조약/법령/조약",
-     "old_answer": "조·일 통상 장정",
-     "match": "자리",
-     "question": "방곡령 1개월 전 통지와 관련된 조약은?",
-     "question_image": "사진 속 문화유산 — 관련된 조약은?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
   "f053c89ee60c": {
    "old": [
     {
@@ -8951,7 +9353,7 @@
     }
    ]
   },
-  "640714e0046b": {
+  "b1f68305e6fd": {
    "old": [
     {
      "old_card": "e68d3a60e6d5",
@@ -8995,7 +9397,7 @@
     }
    ]
   },
-  "07223b708778": {
+  "8760f20533e5": {
    "old": [
     {
      "old_card": "db3e71f30cae",
@@ -9063,6 +9465,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "149c8f716d1e": {
+   "old": [
+    {
+     "old_card": "770f6386b471",
+     "old_keyword": "백제 멸망",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 무열왕",
+     "match": "키워드",
+     "question": "백제 멸망은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -9272,7 +9693,7 @@
     }
    ]
   },
-  "fe52bb3d73b8": {
+  "48f009b24171": {
    "old": [
     {
      "old_card": "f68a9e59aaca",
@@ -9348,7 +9769,7 @@
     }
    ]
   },
-  "58fd4c8980be": {
+  "324687a4617d": {
    "old": [
     {
      "old_card": "a5fef80a6e1a",
@@ -9824,7 +10245,7 @@
     }
    ]
   },
-  "7d5224aa8fb9": {
+  "f5c48bb0cce5": {
    "old": [
     {
      "old_card": "ae0c434465de",
@@ -9991,7 +10412,7 @@
     }
    ]
   },
-  "dc253bf03dfc": {
+  "8b4127392b95": {
    "old": [
     {
      "old_card": "8179dd0f084b",
@@ -10029,6 +10450,25 @@
     }
    ]
   },
+  "b4bd0cce03bc": {
+   "old": [
+    {
+     "old_card": "7c433fc8466a",
+     "old_keyword": "사도 시호 부여",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 영조",
+     "match": "자리",
+     "question": "사도 시호 부여는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-06 적용] 원문 행위대로 표현: 추존 → 시호 부여\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8b3d372682de": {
    "old": [
     {
@@ -10048,7 +10488,26 @@
     }
    ]
   },
-  "98316d9144db": {
+  "63eaa4fc0c03": {
+   "old": [
+    {
+     "old_card": "8736c12cbf9e",
+     "old_keyword": "사병 혁파",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 태종",
+     "match": "키워드",
+     "question": "사병 혁파: 어느 왕 때의 일인가?",
+     "question_image": "사병 혁파: 어느 왕 때의 일인가?",
+     "review_status": "재검토",
+     "review_note": "10-12 검토 지적: 이 왕이 직접 시행한 것이 아니라 그 왕 때 일어난 일이다. 묻는 일은 행위 칸으로 옮기고 요구조건을 해당 시대(왕) 로 바꿔 '언제 일어난 일인가' 를 묻는다 (K 결정 2026-10-15).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "2b090ade9cd8": {
    "old": [
     {
      "old_card": "efb0f1671a8b",
@@ -10291,7 +10750,26 @@
     }
    ]
   },
-  "0427e4245d4e": {
+  "a32d19917c67": {
+   "old": [
+    {
+     "old_card": "a6b77c69eae3",
+     "old_keyword": "삼강행실도",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "삼강행실도는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "4d390cff16b6": {
    "old": [
     {
      "old_card": "188774e12b9c",
@@ -10570,6 +11048,25 @@
     }
    ]
   },
+  "3f8ed74d9ed6": {
+   "old": [
+    {
+     "old_card": "5e85b0cd0986",
+     "old_keyword": "삼정이정청",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 철종",
+     "match": "키워드",
+     "question": "임술 농민 봉기 이후 삼정의 문란을 시정하기 위해 삼정이정청의 설치가 건의·추진된 당시 조선의 왕은?",
+     "question_image": "임술 농민 봉기 이후 삼정의 문란을 시정하기 위해 삼정이정청의 설치가 건의·추진된 당시 조선의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 5차 — 시행·사용 및 법전·기관 구분 원문 대조] 11개 연결 문항 전체를 대조했다. 6030401은 박규수의 설치 건의이고 나머지는 설치 또는 설치 과정이다. 따라서 왕에게 건의를 한 사실까지 포괄하되 왕을 건의자로 표현하지 않는다. 철종 답은 유지한다. 삼정이정청은 관청이므로 단체>기관으로 구체화했다. 설치 건의 출처를 왕의 직접 설치 행위로 바꾸지 않기 위해 행위 필드는 공란을 유지한다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8f748d7870e6": {
    "old": [
     {
@@ -10747,7 +11244,7 @@
     }
    ]
   },
-  "4abe94073e5d": {
+  "bb31d20676f9": {
    "old": [
     {
      "old_card": "154a1de961c5",
@@ -10804,7 +11301,7 @@
     }
    ]
   },
-  "d082d14b7286": {
+  "f7f85f24d005": {
    "old": [
     {
      "old_card": "b799e3c937c9",
@@ -10820,20 +11317,39 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
+    }
+   ]
+  },
+  "10d7ebbb1214": {
+   "old": [
+    {
+     "old_card": "8f317339c1cc",
+     "old_keyword": "상평통보",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 후기",
+     "match": "키워드",
+     "question": "상평통보는 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "[과다추출] 68회 23번 — 같은 정답(조선 후기)을 '담배 재배' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n[2026-10-08 메모 정정] 위 과다추출 메모의 담배 재배 대표 판단은 원문과 맞지 않음: 지문은 담배 구매 장면이다. 담배 재배의 해당 연결은 해제하고, 원문에 직접 나오는 상평통보와 산대놀이 2개 핵심 단서를 유지한다. 이전 메모는 이력으로 보존하며 제외 지시로 사용하지 않는다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
     },
     {
-     "old_card": "4691ddfbc6ea",
-     "old_keyword": "상평창",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
+     "old_card": "4ec543217db5",
+     "old_keyword": "상평통보",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 숙종",
      "match": "키워드",
-     "question": "상평창은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "question": "상평통보는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -11123,40 +11639,6 @@
     }
    ]
   },
-  "f15a87c97b79": {
-   "old": [
-    {
-     "old_card": "4c246c63430c",
-     "old_keyword": "서적포",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "서적포는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "74519753b65e",
-     "old_keyword": "서적포",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고려 숙종",
-     "match": "키워드",
-     "question": "서적포는 어느 왕 때의 것인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
   "f14bcffc3821": {
    "old": [
     {
@@ -11286,6 +11768,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "500268881d06": {
+   "old": [
+    {
+     "old_card": "e7c5746580b7",
+     "old_keyword": "설점수세제",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 후기",
+     "match": "키워드",
+     "question": "설점수세제는 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -11438,6 +11939,25 @@
     }
    ]
   },
+  "40028f5e42c3": {
+   "old": [
+    {
+     "old_card": "8a7ffaec98d5",
+     "old_keyword": "소격서 혁파",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 중종",
+     "match": "키워드",
+     "question": "소격서 혁파는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "c828cab99428": {
    "old": [
     {
@@ -11491,6 +12011,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "762df5558caf": {
+   "old": [
+    {
+     "old_card": "360a285c1b9b",
+     "old_keyword": "속대전",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 영조",
+     "match": "키워드",
+     "question": "통치 규범을 정비하기 위해 속대전을 편찬·간행한 조선의 왕은?",
+     "question_image": "통치 규범을 정비하기 위해 속대전을 편찬·간행한 조선의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 4차 — 자동 신호 없는 카드 원문 대조] 9개 출처는 편찬·간행 및 1746년 연표이다. 속대전은 정책 자체가 아니라 법전이므로 법령 하위 타입으로 수정했다. 영조 답은 유지한다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -11597,6 +12136,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "e51796d50059": {
+   "old": [
+    {
+     "old_card": "03bed3af018b",
+     "old_keyword": "송시열 유배",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 숙종",
+     "match": "키워드",
+     "question": "송시열 유배는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -11734,7 +12292,7 @@
     }
    ]
   },
-  "b7658f19832f": {
+  "c5ba9c41a5cf": {
    "old": [
     {
      "old_card": "4ac1964bcb81",
@@ -11753,7 +12311,7 @@
     }
    ]
   },
-  "10e1edaad958": {
+  "6e26151562a1": {
    "old": [
     {
      "old_card": "849097462212",
@@ -11882,6 +12440,25 @@
     }
    ]
   },
+  "a2442da37799": {
+   "old": [
+    {
+     "old_card": "f5b3c8aadd5e",
+     "old_keyword": "시무 28조",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 성종 982년",
+     "match": "키워드",
+     "question": "시무 28조는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8a3cf64de9f4": {
    "old": [
     {
@@ -11939,7 +12516,7 @@
     }
    ]
   },
-  "653ca20ad971": {
+  "3c3a9659262d": {
    "old": [
     {
      "old_card": "ea166e7529b7",
@@ -11951,6 +12528,21 @@
      "question_image": "시정 전시과를 처음 제정한 고려의 왕은?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-08 3차 원문 대조] 5910001·7247002·6910401은 최초 전시과 제정이다. 그러나 6210501은 전시과를 마련해 토지를 지급했다는 일반 표현이다. 최초 제정(경종)과 뒤 개정·경정의 가능성을 구별하는 출처 분리 검토가 필요하다.\n\n[2026-10-08 3차 출처 분리 완료] 최초 제정이라는 구체적인 사료는 경종으로 유지한다. 최초라는 제한이 없는 전시과 마련·지급 선택지는 고려 전기의 제도로 분리하여 다른 왕의 개정 가능성을 배제하지 않는다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "d37e4dbf007d",
+     "old_keyword": "전시과 제도 마련",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "고려 전기",
+     "match": "자리",
+     "question": "전시과를 마련하여 관리에게 토지를 지급하던 고려의 큰 시기는?",
+     "question_image": "전시과를 마련하여 관리에게 토지를 지급하던 고려의 큰 시기는?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 출처 분리 완료] 최초 제정이라는 구체적인 사료는 경종으로 유지한다. 최초라는 제한이 없는 전시과 마련·지급 선택지는 고려 전기의 제도로 분리하여 다른 왕의 개정 가능성을 배제하지 않는다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -12049,7 +12641,7 @@
     }
    ]
   },
-  "68d85f86dde1": {
+  "ca9a8532855c": {
    "old": [
     {
      "old_card": "73f59a8382e6",
@@ -12106,7 +12698,7 @@
     }
    ]
   },
-  "89422cd568cc": {
+  "dace50c1250d": {
    "old": [
     {
      "old_card": "330502d58c2a",
@@ -12125,7 +12717,7 @@
     }
    ]
   },
-  "d6f8a0381df3": {
+  "1c584a46963b": {
    "old": [
     {
      "old_card": "d52f4a553ba0",
@@ -12239,7 +12831,26 @@
     }
    ]
   },
-  "e29c22ecb2d5": {
+  "d14088c09c25": {
+   "old": [
+    {
+     "old_card": "bdb4e3290e9e",
+     "old_keyword": "신해박해",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 정조 1791년",
+     "match": "키워드",
+     "question": "신해박해는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "e6ff4f9d6bd3": {
    "old": [
     {
      "old_card": "9e90129ea2c0",
@@ -12315,7 +12926,7 @@
     }
    ]
   },
-  "a87f31278b3c": {
+  "f7ee59c8bbfd": {
    "old": [
     {
      "old_card": "4a80dba9d061",
@@ -12372,6 +12983,25 @@
     }
    ]
   },
+  "3118c2e2ac8d": {
+   "old": [
+    {
+     "old_card": "c11f27979ca8",
+     "old_keyword": "아관파천",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종 1896년",
+     "match": "키워드",
+     "question": "아관파천은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "ca8bf6da278a": {
    "old": [
     {
@@ -12387,6 +13017,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "80c8319043f2": {
+   "old": [
+    {
+     "old_card": "06bdde13f3fd",
+     "old_keyword": "악학궤범",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "악학궤범은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -12596,7 +13245,26 @@
     }
    ]
   },
-  "e40d89637b0f": {
+  "78fce3ee2695": {
+   "old": [
+    {
+     "old_card": "ca035439e6a1",
+     "old_keyword": "양길 격파",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "후고구려 궁예",
+     "match": "키워드",
+     "question": "양길 격파: 어느 왕 때의 일인가?",
+     "question_image": "양길 격파: 어느 왕 때의 일인가?",
+     "review_status": "재검토",
+     "review_note": "10-12 검토 지적: 이 왕이 직접 시행한 것이 아니라 그 왕 때 일어난 일이다. 묻는 일은 행위 칸으로 옮기고 요구조건을 해당 시대(왕) 로 바꿔 '언제 일어난 일인가' 를 묻는다 (K 결정 2026-10-15).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "7a25d7d3236c": {
    "old": [
     {
      "old_card": "724d9c2909b6",
@@ -12672,7 +13340,45 @@
     }
    ]
   },
-  "98ccdc15abfb": {
+  "fc6e5eb2aa3a": {
+   "old": [
+    {
+     "old_card": "dbf173448264",
+     "old_keyword": "양원제",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "대한민국 제2공화국",
+     "match": "자리(정답·키워드 바뀜)",
+     "question": "민의원과 참의원의 양원제가 실제 운영된 대한민국의 공화국 시기는?",
+     "question_image": "민의원과 참의원의 양원제가 실제 운영된 대한민국의 공화국 시기는?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 원문 대조] 양원제 헌법 채택과 장면 내각 출범은 동일 날짜가 아니다. 설치한 정부 대신 실제 양원제 운영 시기인 제2공화국으로 범위를 정리했다. 1952년 헌법상 규정과 실제 운영도 구별한다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "75f0694bf571": {
+   "old": [
+    {
+     "old_card": "dc487dbe5b74",
+     "old_keyword": "양재역 벽서 사건",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 명종",
+     "match": "키워드",
+     "question": "양재역 벽서 사건은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "0def6ad7c708": {
    "old": [
     {
      "old_card": "be9e3b0b8838",
@@ -12687,36 +13393,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "07327fa9e3aa",
-     "old_keyword": "양현고",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "양현고는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "c95f0fed959b",
-     "old_keyword": "양현고 운영·재정 관리",
-     "old_cond": "설명/-",
-     "old_answer": "관학 교육의 재정 지원",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "양현고가 담당한 교육상의 역할은?",
-     "question_image": "양현고가 담당한 교육상의 역할은?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-08 35장 마무리] 설치는 고려 예종으로 유지하고 운영·재정 관리 출처는 교육 재정 지원의 기능 카드로 분리했다. 고려뿐 아니라 조선에도 같은 이름의 기구가 있었다.",
-     "excluded": "출처 3자리(61-9 ④·65-10 ④·68-9 ③) 모두 '다른 왕 때 일'을 가리는 오답 보기다. 학습 가치는 양현고 → 고려 예종 이고 그 카드가 이미 있다. 답이 문장이라 외울 대상도 아니다.",
-     "tier": "필수",
-     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -12952,7 +13628,7 @@
     }
    ]
   },
-  "aacba2fbbd38": {
+  "ae0259fd6498": {
    "old": [
     {
      "old_card": "191baa65df95",
@@ -13104,6 +13780,25 @@
     }
    ]
   },
+  "1a873c36ade6": {
+   "old": [
+    {
+     "old_card": "600b90d4fcf0",
+     "old_keyword": "염포 왜관",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 전기",
+     "match": "키워드",
+     "question": "염포 왜관에서 일본과 교역하던 조선의 큰 시기는?",
+     "question_image": "염포 왜관에서 일본과 교역하던 조선의 큰 시기는?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 원문 대조] 두 원문은 개항·설치가 아니라 교역이다. 염포는 세종 때 개항하여 중종 때 삼포왜란까지 존속했으므로 세종 한 왕만 답으로 제한하지 않고 조선 전기로 고쳤다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "4ba84b4864e6": {
    "old": [
     {
@@ -13195,7 +13890,7 @@
     }
    ]
   },
-  "d2a0cebc3e3e": {
+  "b67024fb1d1c": {
    "old": [
     {
      "old_card": "79a2e19cee9e",
@@ -13210,21 +13905,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "2bf60a3971ad",
-     "old_keyword": "영락",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고구려",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[합침] '국내성 도읍' 카드를 이 카드로 모았다 (출처 1개). 키워드 되돌리기 2026-10-22: 국내성 도읍 → 영락\n[합침] '계단식 돌무지무덤' 카드를 이 카드로 모았다 (출처 1개). 키워드 되돌리기 2026-10-22: 계단식 돌무지무덤 → 영락\n[2026-09-23 K 제외] 과다 추출 — 77회 08번의 '천추총' 와 같은 정답이라 학습에서 뺀다\n─── 합친 카드 '계단식 돌무지무덤' 의 메모 ───\n[2026-09-23 K 제외] 과다 추출 — 77회 08번의 '천추총' 와 같은 정답이라 학습에서 뺀다\n─── 합친 카드 '국내성 도읍' 의 메모 ───\n[과다추출] 77회 8번 — 같은 정답(고구려)을 '천추총' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n[2026-09-23 K 요청 반영] 국내성 → 국내성 도읍 (타입 설명)\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": "연쇄 대체(→고구려 광개토대왕)",
-     "tier": "필수",
-     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -13419,7 +14099,7 @@
     }
    ]
   },
-  "f427e0793311": {
+  "8ce081f1453c": {
    "old": [
     {
      "old_card": "41bd12adf531",
@@ -13457,7 +14137,7 @@
     }
    ]
   },
-  "22c21f312016": {
+  "00768d1879c8": {
    "old": [
     {
      "old_card": "25afe3f3b521",
@@ -13617,71 +14297,6 @@
     }
    ]
   },
-  "6e0636fa43d3": {
-   "old": [
-    {
-     "old_card": "5d00549189dc",
-     "old_keyword": "왕자의 난",
-     "old_cond": "주도/관련 인물/-",
-     "old_answer": "이방원",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "왕자의 난과 관련된 인물은?",
-     "question_image": "관련된 인물은?",
-     "review_status": "확인 완료",
-     "review_note": "요구조건이 주도/관련 인물인데 답에만 왕 칭호가 붙어 있었다. 이름만 쓴다. 왕 축의 '민무구·민무질 제거 → 조선 태종' 같은 카드는 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": [
-      {
-       "answer": "이방원",
-       "option": "정도전",
-       "source": "지정"
-      },
-      {
-       "answer": "이방원",
-       "option": "김종서",
-       "source": "지정"
-      },
-      {
-       "answer": "이방원",
-       "option": "신숙주",
-       "source": "지정"
-      },
-      {
-       "answer": "이방원",
-       "option": "권근",
-       "source": "지정"
-      },
-      {
-       "answer": "이방원",
-       "option": "김종직",
-       "source": "지정"
-      },
-      {
-       "answer": "이방원",
-       "option": "정몽주",
-       "source": "지정"
-      }
-     ]
-    },
-    {
-     "old_card": "8d6b6b28e3ed",
-     "old_keyword": "왕자의 난",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 태종",
-     "match": "자리",
-     "question": "이 일을 한 왕은?",
-     "question_image": "이 일을 한 왕은?",
-     "review_status": "미검토",
-     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
-    }
-   ]
-  },
   "dd36359cd7d0": {
    "old": [
     {
@@ -13720,7 +14335,7 @@
     }
    ]
   },
-  "ca5e1cd8f9fe": {
+  "4d11afae88c4": {
    "old": [
     {
      "old_card": "116adaea67f4",
@@ -13732,6 +14347,25 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-08 35장 마무리] 6812401의 감찰을 위해 외사정을 두었다는 표현은 다른 외사정 파견 단서와 기능이 일치.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "cd367b6a7a02": {
+   "old": [
+    {
+     "old_card": "fdd954be078d",
+     "old_keyword": "요동 정벌 추진",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 우왕",
+     "match": "키워드",
+     "question": "요동 정벌 추진은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-09-23 전수 검토: 현행 유지] 이거 비슷한게 있지 않나?\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -13872,6 +14506,25 @@
     }
    ]
   },
+  "28a7f53fa1b8": {
+   "old": [
+    {
+     "old_card": "ef5b04412841",
+     "old_keyword": "우산국 복속",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 지증왕",
+     "match": "키워드",
+     "question": "우산국 복속은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8adde68a3853": {
    "old": [
     {
@@ -13929,7 +14582,7 @@
     }
    ]
   },
-  "53c47fec6ff0": {
+  "99fa635c5146": {
    "old": [
     {
      "old_card": "d0dd6b147062",
@@ -13948,7 +14601,7 @@
     }
    ]
   },
-  "a86ed5b04f3f": {
+  "2f717a394c10": {
    "old": [
     {
      "old_card": "9ed56271cded",
@@ -13967,7 +14620,7 @@
     }
    ]
   },
-  "2a96f8f4f723": {
+  "314d054abe82": {
    "old": [
     {
      "old_card": "8a939ed5f820",
@@ -13986,7 +14639,7 @@
     }
    ]
   },
-  "ff59c411c152": {
+  "8cf76d8567b0": {
    "old": [
     {
      "old_card": "6296fbcec85b",
@@ -14002,6 +14655,62 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
+    },
+    {
+     "old_card": "a561eea9f59f",
+     "old_keyword": "원수부 창설",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "대한제국",
+     "match": "키워드",
+     "question": "원수부 창설은 어느 시기의 일인가?",
+     "question_image": "원수부 창설은 어느 시기의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "국가 축에서 시대 축으로 옮긴 뒤 연표표 다시 채우기가 '후백제·발해·통일신라·대한민국' 을 살려뒀다. 넷 다 연표표의 시대 칸에도 있어 보존 규칙에 걸린 것인데, 대한제국(1897) 시기를 묻는 문제의 보기로는 너무 멀다. 세도정치기부터 이승만 정부까지 앞뒤 시기로 다시 깔았다 (2026-10-19).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": [
+      {
+       "answer": "대한제국",
+       "option": "조선 세도정치기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "조선 흥선대원군 섭정기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "조선 개항기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "일제강점기 무단통치기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "일제강점기 문화통치기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "일제강점기 민족말살기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "미군정기",
+       "source": "지정"
+      },
+      {
+       "answer": "대한제국",
+       "option": "대한민국 이승만 정부",
+       "source": "지정"
+      }
+     ]
     }
    ]
   },
@@ -14075,6 +14784,25 @@
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
+     "tier": "필수",
+     "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "004fe8b74b1c": {
+   "old": [
+    {
+     "old_card": "96154e84bbb7",
+     "old_keyword": "위만 조선 건국",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고조선 위만",
+     "match": "키워드",
+     "question": "위만 조선 건국은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "키워드가 정답의 자기참조('위만 조선 건국' → '고조선 위만')라 학습에서 제외한다. (K 요청 2026-10-16, 2026-10-19 적용)",
+     "excluded": "키워드가 정답의 자기참조('위만 조선 건국' → '고조선 위만')라 학습에서 제외한다. (K 요청 2026-10-16, 2026-10-19 적용)",
      "tier": "필수",
      "pool_status": "자동",
      "hand_distractors": []
@@ -14373,7 +15101,7 @@
     }
    ]
   },
-  "ee3acb49c91c": {
+  "6e4b8170318d": {
    "old": [
     {
      "old_card": "df75108ec706",
@@ -14712,6 +15440,25 @@
      "question_image": "어느 나라의 제도·기구인가?",
      "review_status": "재검토",
      "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "1751f756dde0": {
+   "old": [
+    {
+     "old_card": "2b5eac6e643e",
+     "old_keyword": "이괄의 난",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 인조",
+     "match": "자리",
+     "question": "이괄의 난은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때의 일인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -15076,7 +15823,7 @@
     }
    ]
   },
-  "d3fc85e5d494": {
+  "ae891054e6a9": {
    "old": [
     {
      "old_card": "c05c2bead2e1",
@@ -15186,26 +15933,7 @@
     }
    ]
   },
-  "6c5d049e8bb7": {
-   "old": [
-    {
-     "old_card": "021791c07cc5",
-     "old_keyword": "일리천 전투",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고려 태조",
-     "match": "키워드",
-     "question": "일리천 전투는 어느 왕 때의 일인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "301f582795bd": {
+  "56acb3a392c5": {
    "old": [
     {
      "old_card": "021791c07cc5",
@@ -15236,6 +15964,25 @@
      "question_image": "사진 속 문화유산 — 관련된 제도·정책은?",
      "review_status": "확인 완료",
      "review_note": "[B] 요구조건은 촉발/관련 사건 인데 정답 타입은 제도\n제도로 수정하면 되는거 아냐?\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "701af9a4ea18": {
+   "old": [
+    {
+     "old_card": "d78eb660dfce",
+     "old_keyword": "일본 원정",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 충렬왕",
+     "match": "키워드",
+     "question": "일본 원정은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -15581,7 +16328,7 @@
     }
    ]
   },
-  "bf12e3c0a992": {
+  "2390fed5bd80": {
    "old": [
     {
      "old_card": "46bea1b28f92",
@@ -15614,13 +16361,13 @@
      "hand_distractors": []
     },
     {
-     "old_card": "680819f10d18",
-     "old_keyword": "장용영 훈련 교재",
-     "old_cond": "문화유산/양식/기록",
-     "old_answer": "무예도보통지",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "장용영의 훈련 교재로 사용된 무예서는?",
-     "question_image": "장용영의 훈련 교재로 사용된 무예서는?",
+     "old_card": "587ed2a680d4",
+     "old_keyword": "장용영이 표시된 도성도",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 후기",
+     "match": "자리",
+     "question": "장용영의 존재로 판단할 수 있는 도성도의 시대는?",
+     "question_image": "장용영의 존재로 판단할 수 있는 도성도의 시대는?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-08 35장 마무리] 설치, 둔전 조성, 훈련 교재, 도성도 시기를 분리했다. 장용영은 정조 때 설치되어 순조 초까지 존속하므로 지도만으로 정조를 단정하지 않는다.",
      "excluded": null,
@@ -15782,36 +16529,40 @@
     }
    ]
   },
-  "f03f39b76785": {
+  "7b1d596b7ac4": {
    "old": [
     {
-     "old_card": "d7f31464d35e",
-     "old_keyword": "전시과",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
+     "old_card": "092218185e0d",
+     "old_keyword": "전민변정도감",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 공민왕",
      "match": "키워드",
-     "question": "전시과는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
+     "question": "전민변정도감은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
-    },
+    }
+   ]
+  },
+  "7f3a6b56d08d": {
+   "old": [
     {
-     "old_card": "02774e5649d6",
-     "old_keyword": "전시과",
+     "old_card": "a5ce46daa099",
+     "old_keyword": "전차 개통",
      "old_cond": "실시한 국왕/-",
-     "old_answer": "고려 경종",
+     "old_answer": "대한제국 고종",
      "match": "키워드",
-     "question": "전시과는 어느 왕 때의 것인가?",
+     "question": "전차 개통은 어느 왕 때의 일인가?",
      "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "확인 완료",
+     "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -15873,7 +16624,7 @@
     }
    ]
   },
-  "8cfee2faaba1": {
+  "41cd1f87dae1": {
    "old": [
     {
      "old_card": "383f9a9f627a",
@@ -15926,6 +16677,25 @@
     }
    ]
   },
+  "cd55bc569ad0": {
+   "old": [
+    {
+     "old_card": "8210e2f70975",
+     "old_keyword": "민무구·민무질 제거",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 태종",
+     "match": "자리",
+     "question": "민무구·민무질 제거: 어느 왕 때의 일인가?",
+     "question_image": "민무구·민무질 제거: 어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "28dbfd500d0f": {
    "old": [
     {
@@ -15960,7 +16730,7 @@
     }
    ]
   },
-  "99772f9a5d70": {
+  "3c4086701537": {
    "old": [
     {
      "old_card": "8c6a3d829e88",
@@ -16074,6 +16844,25 @@
     }
    ]
   },
+  "21dabf885a44": {
+   "old": [
+    {
+     "old_card": "3574f25f045c",
+     "old_keyword": "정전 지급",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "신라 성덕왕",
+     "match": "키워드",
+     "question": "정전 지급은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "2a6e720f4438": {
    "old": [
     {
@@ -16103,6 +16892,21 @@
      "match": "자리(정답·키워드 바뀜)",
      "question": "정치도감 설치는 어느 시기의 일인가?",
      "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "7f51bfced1d5",
+     "old_keyword": "정치도감 설치",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 충목왕",
+     "match": "키워드",
+     "question": "정치도감 설치는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -16245,7 +17049,7 @@
     }
    ]
   },
-  "ff7f17f0816d": {
+  "68b78c6a1cc0": {
    "old": [
     {
      "old_card": "84798cc434f7",
@@ -16260,21 +17064,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "3cfbcfa345b1",
-     "old_keyword": "제위보",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "중복 아냐?",
-     "excluded": "중복(→고려 전기 광종)",
-     "tier": "필수",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -16317,14 +17106,33 @@
     }
    ]
   },
-  "f066c130ba56": {
+  "4c269b1ea49f": {
+   "old": [
+    {
+     "old_card": "1d0687d27204",
+     "old_keyword": "현량과 회복",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 인종",
+     "match": "자리",
+     "question": "현량과 회복: 어느 왕 때의 일인가?",
+     "question_image": "현량과 회복: 어느 왕 때의 일인가?",
+     "review_status": "보류",
+     "review_note": "원문 75-22 (가) 는 인종의 유교(遺敎)다 — 1545년 인종 1년에 조광조 복관과 현량과 복과를 명한 대목이다. 그래서 정답은 조선 인종으로 두었다. 조광조에게 영의정을 추증하고 문정 시호를 내린 것이 선조 때(1568)이므로 선조로 보신 것은 그 쪽을 가리킨 것으로 보인다. 이 카드의 출처는 75-22 한 자리뿐이라 인종으로 두었다 — K 확인 대기.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "2784bd5f4265": {
    "old": [
     {
      "old_card": "c31c6a0476ae",
      "old_keyword": "조광조 축출",
      "old_cond": "실시한 국왕/-",
      "old_answer": "조선 중종",
-     "match": "자리",
+     "match": "키워드",
      "question": "조광조 축출은 어느 왕 때의 일인가?",
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
@@ -16951,6 +17759,40 @@
     }
    ]
   },
+  "5e7530f5183a": {
+   "old": [
+    {
+     "old_card": "1d345ebb5321",
+     "old_keyword": "조의제문을 구실로 사림 탄압",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 연산군",
+     "match": "자리",
+     "question": "조의제문을 구실로 김일손 등 사림을 탄압한 무오사화가 일어난 조선의 왕은?",
+     "question_image": "조의제문을 구실로 김일손 등 사림을 탄압한 무오사화가 일어난 조선의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 2차 원문 대조] 7개 원문은 조의제문 작성이 아니라 무오사화의 탄압 문맥이다. 작성은 세조 때이므로 원래의 \"어느 왕 때의 것인가\"는 모호했다. 원문에 있는 탄압 행위를 키워드로 명시했다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "62cc0e5d7caf",
+     "old_keyword": "무오사화",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 연산군 1498년",
+     "match": "키워드",
+     "question": "무오사화·조의제문은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "d677eefa02c0": {
    "old": [
     {
@@ -17156,25 +17998,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "b29ddd463b06": {
-   "old": [
-    {
-     "old_card": "c6956aa11195",
-     "old_keyword": "주자감",
-     "old_cond": "해당 국가/-",
-     "old_answer": "발해",
-     "match": "키워드",
-     "question": "주자감은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -17493,6 +18316,52 @@
      "tier": "필수",
      "pool_status": "자동",
      "hand_distractors": []
+    },
+    {
+     "old_card": "78aecf9fbe97",
+     "old_keyword": "중종반정",
+     "old_cond": "해당 주체/왕",
+     "old_answer": "조선 연산군",
+     "match": "키워드",
+     "question": "중종반정으로 폐위된 왕은?",
+     "question_image": "중종반정으로 폐위된 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": [
+      {
+       "answer": "조선 연산군",
+       "option": "조선 광해군",
+       "source": "지정"
+      },
+      {
+       "answer": "조선 연산군",
+       "option": "조선 단종",
+       "source": "지정"
+      },
+      {
+       "answer": "조선 연산군",
+       "option": "조선 중종",
+       "source": "지정"
+      },
+      {
+       "answer": "조선 연산군",
+       "option": "조선 명종",
+       "source": "지정"
+      },
+      {
+       "answer": "조선 연산군",
+       "option": "조선 세조",
+       "source": "지정"
+      },
+      {
+       "answer": "조선 연산군",
+       "option": "조선 인종",
+       "source": "지정"
+      }
+     ]
     }
    ]
   },
@@ -17587,7 +18456,7 @@
     }
    ]
   },
-  "c1afdd15dc20": {
+  "49d01819900b": {
    "old": [
     {
      "old_card": "0fe5c1553c8c",
@@ -17599,6 +18468,21 @@
      "question_image": "지계아문을 설치한 왕은?",
      "review_status": "재검토",
      "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "628a398c1875",
+     "old_keyword": "지계",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "대한제국 고종",
+     "match": "자리",
+     "question": "지계는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -17644,7 +18528,7 @@
     }
    ]
   },
-  "9be63eea7235": {
+  "6d4aab965fef": {
    "old": [
     {
      "old_card": "e00d3b44b65b",
@@ -17682,33 +18566,18 @@
     }
    ]
   },
-  "9a60695082a9": {
+  "ece7e8c2c413": {
    "old": [
     {
-     "old_card": "954155549ebc",
-     "old_keyword": "진대법",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고구려",
+     "old_card": "9fd91c8333d8",
+     "old_keyword": "진묘수",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "백제 무령왕",
      "match": "키워드",
-     "question": "진대법은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "49621f79a41c",
-     "old_keyword": "진대법",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고구려 고국천왕",
-     "match": "키워드",
-     "question": "진대법을 실시한 왕은?",
-     "question_image": "진대법을 실시한 왕은?",
-     "review_status": "재검토",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "question": "진묘수는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "[과다추출] 57회 5번 — 같은 정답(백제 무령왕)을 '남조 양나라 국서 전달' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n[2026-10-06 적용] 같은 학습 관계 표준화·통합; 사용자 메모와 전체 출처 보존 / 통합 대표 카드: 출처·메모 병합\n[2026-10-07 적용] 진묘수→백제 무령왕은 사용자가 지정한 무덤 주인 관계. 제작 시기의 왕을 묻는 자동 질문 대신 출토 무덤의 주인을 명시하여 왕릉 주인과 제작 시기를 혼동하지 않도록 교정.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -18114,7 +18983,7 @@
     }
    ]
   },
-  "20757dc3185b": {
+  "c0fe5f24efdc": {
    "old": [
     {
      "old_card": "d9cc6d33f688",
@@ -18152,7 +19021,7 @@
     }
    ]
   },
-  "1ad634465822": {
+  "0b55e7896294": {
    "old": [
     {
      "old_card": "8f768bf651db",
@@ -18167,21 +19036,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "fd19b2ab6792",
-     "old_keyword": "청연각·보문각",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "청연각·보문각은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -18349,26 +19203,7 @@
     }
    ]
   },
-  "72fd68bb86fb": {
-   "old": [
-    {
-     "old_card": "6e82bc1b6556",
-     "old_keyword": "초계문신제",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 정조",
-     "match": "키워드",
-     "question": "초계문신제를 시행한 왕은?",
-     "question_image": "초계문신제를 시행한 왕은?",
-     "review_status": "재검토",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "67695fe18f92": {
+  "b97c7632fe57": {
    "old": [
     {
      "old_card": "6e82bc1b6556",
@@ -18444,6 +19279,40 @@
     }
    ]
   },
+  "98814e602f87": {
+   "old": [
+    {
+     "old_card": "dad531ff0b19",
+     "old_keyword": "초량 왜관",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 후기",
+     "match": "키워드",
+     "question": "초량 왜관은 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "[합침] '변박' 카드를 이 카드로 모았다 (출처 1개). 키워드 되돌리기 2026-10-22: 변박 → 초량 왜관\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).\n─── 합친 카드 '변박' 의 메모 ───\n[2026-09-23 K 제외] 과다 추출 — 77회 23번의 '초량 왜관' 와 같은 정답이라 학습에서 뺀다",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "7cb1a41ce948",
+     "old_keyword": "초량 왜관",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 숙종",
+     "match": "키워드",
+     "question": "초량 왜관은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "bbbb23ed71ab": {
    "old": [
     {
@@ -18476,6 +19345,25 @@
        "source": "보충"
       }
      ]
+    }
+   ]
+  },
+  "dffc8818c255": {
+   "old": [
+    {
+     "old_card": "2e4f33ec4c67",
+     "old_keyword": "초조대장경",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 현종",
+     "match": "키워드",
+     "question": "초조대장경은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
     }
    ]
   },
@@ -18551,7 +19439,7 @@
     }
    ]
   },
-  "aedb20815462": {
+  "017f5a40c320": {
    "old": [
     {
      "old_card": "e262511b0613",
@@ -18886,6 +19774,25 @@
     }
    ]
   },
+  "8c4568d0b359": {
+   "old": [
+    {
+     "old_card": "dba274dc72e3",
+     "old_keyword": "칠정산",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "칠정산은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d4fd3f885e7a": {
    "old": [
     {
@@ -18981,7 +19888,7 @@
     }
    ]
   },
-  "a7c8c0b817c0": {
+  "7da63fe13682": {
    "old": [
     {
      "old_card": "0bf4f636a56b",
@@ -19019,7 +19926,7 @@
     }
    ]
   },
-  "a72ae8456625": {
+  "126ce44062bb": {
    "old": [
     {
      "old_card": "8d664e5db601",
@@ -19095,7 +20002,7 @@
     }
    ]
   },
-  "cb79dfb22b0c": {
+  "51de0e4e312e": {
    "old": [
     {
      "old_card": "9471adc2c5c1",
@@ -19107,21 +20014,6 @@
      "question_image": "태학을 설립한 왕은?",
      "review_status": "재검토",
      "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "4f4b5149bfca",
-     "old_keyword": "태학",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고구려",
-     "match": "키워드",
-     "question": "태학은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -19216,6 +20108,40 @@
     }
    ]
   },
+  "997d3292d9fc": {
+   "old": [
+    {
+     "old_card": "d52b1bf2ea4e",
+     "old_keyword": "통리기무아문",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "통리기무아문은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "b1091a50b2c1",
+     "old_keyword": "통리기무아문 설치",
+     "old_cond": "해당 시대/왕·연도",
+     "old_answer": "조선 고종 1880년",
+     "match": "키워드",
+     "question": "통리기무아문 설치는 언제인가?",
+     "question_image": "어느 왕 때이며 몇 년인가?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
   "d06f467e3185": {
    "old": [
     {
@@ -19292,6 +20218,25 @@
     }
    ]
   },
+  "a34b5c72f189": {
+   "old": [
+    {
+     "old_card": "11e0fbc94f46",
+     "old_keyword": "팔도지리지",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "팔도지리지는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "동문선이 들어간 카드가 한 장도 없어 학습제외 조건이 성립하지 않는다. 팔도지리지는 조선 성종 편찬으로 확정한다. (K 결정 2026-10-19)",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "e7281e04f3b2": {
    "old": [
     {
@@ -19317,7 +20262,7 @@
     }
    ]
   },
-  "6e49a2ffcec2": {
+  "8dd335df50da": {
    "old": [
     {
      "old_card": "adc49a67f195",
@@ -19336,8 +20281,23 @@
     }
    ]
   },
-  "4080cc66f8db": {
+  "eb3526703629": {
    "old": [
+    {
+     "old_card": "d29bf94b660c",
+     "old_keyword": "평양성 공격",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "백제 근초고왕",
+     "match": "자리",
+     "question": "평양성 공격은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
     {
      "old_card": "ff0938f253f4",
      "old_keyword": "평양성 전투",
@@ -19374,7 +20334,7 @@
     }
    ]
   },
-  "f8945cff1792": {
+  "0d2ea8091aad": {
    "old": [
     {
      "old_card": "d327b940a9e4",
@@ -19390,25 +20350,10 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
-    },
-    {
-     "old_card": "e14d88f47c4e",
-     "old_keyword": "폐모살제",
-     "old_cond": "촉발/관련 사건/관련",
-     "old_answer": "계축옥사",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "폐모살제와 관련된 사건은?",
-     "question_image": "이와 관련된 사건은?",
-     "review_status": "미검토",
-     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
     }
    ]
   },
-  "7c8e5022f1ea": {
+  "92d635924c2b": {
    "old": [
     {
      "old_card": "407edf782027",
@@ -19847,6 +20792,25 @@
     }
    ]
   },
+  "9c65de702b0f": {
+   "old": [
+    {
+     "old_card": "12c6ef70ecc2",
+     "old_keyword": "한성 전기 회사 설립",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "대한제국 고종",
+     "match": "키워드",
+     "question": "한성 전기 회사 설립은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[D] 같은 키워드·요구조건에 답이 2개\n시기상 대한제국 고종이 맞다. 다른 곳에 이렇게 적혀있다면 수정해야 한다.\n[D] 같은 키워드·요구조건에 답이 2개\n이건 다른 곳에 작성해두었는데 이건 날짜가 더 중요한거다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "7d87afe892ac": {
    "old": [
     {
@@ -19904,7 +20868,7 @@
     }
    ]
   },
-  "0f7b9b9282aa": {
+  "46c81222c725": {
    "old": [
     {
      "old_card": "aa1ba25695c1",
@@ -20199,7 +21163,7 @@
     }
    ]
   },
-  "54944ec67f3c": {
+  "247fd16101b9": {
    "old": [
     {
      "old_card": "0aafab8da4ff",
@@ -20214,21 +21178,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "1471fc66a5b9",
-     "old_keyword": "삼한통보·해동통보",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "자리",
-     "question": "삼한통보·해동통보는 어느 나라의 문화유산인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -20442,7 +21391,7 @@
     }
    ]
   },
-  "3e52c081b8ae": {
+  "d9b157ff6304": {
    "old": [
     {
      "old_card": "b7a878e0a1f4",
@@ -20473,6 +21422,25 @@
      "question_image": "어느 시기의 문화유산인가?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "6aabf29da082": {
+   "old": [
+    {
+     "old_card": "8c77d59c88b8",
+     "old_keyword": "현량과",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 중종",
+     "match": "키워드",
+     "question": "현량과를 시행한 왕은?",
+     "question_image": "현량과를 시행한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -20533,7 +21501,7 @@
     }
    ]
   },
-  "990c7c3517e7": {
+  "c74681ba9418": {
    "old": [
     {
      "old_card": "9bd1dbc4fe52",
@@ -20571,23 +21539,8 @@
     }
    ]
   },
-  "7b51acbaa447": {
+  "2cd40883d53b": {
    "old": [
-    {
-     "old_card": "d5e86826a61d",
-     "old_keyword": "호우총 청동 그릇 바닥면",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "이 유물이 출토된 무덤이 속한 국가는?",
-     "question_image": "이 유물이 출토된 무덤이 속한 국가는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-07 적용] 호우총 청동 그릇 바닥면의 신라 답은 출토된 무덤의 국가로 한정. 제작 국가 고구려와 혼동하지 않도록 질문 문구를 명시. 답과 원본 출처는 유지.",
-     "excluded": "보류 — 당장 학습카드로 사용하지 않음",
-     "tier": "필수",
-     "pool_status": "자동",
-     "hand_distractors": []
-    },
     {
      "old_card": "6481174c98cb",
      "old_keyword": "호우총 청동그릇",
@@ -20598,21 +21551,6 @@
      "question_image": "이 그릇에 시호가 새겨진 왕은?",
      "review_status": "확인 완료",
      "review_note": "[2026-10-07 적용] 73회 6번 ⑤는 시호가 새겨진 왕이 핵심. 제작 시기의 왕을 묻던 질문을 시호의 주인공으로 변경. 광개토대왕 재위 중 제작했다는 오해를 방지.",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "9782ff010bad",
-     "old_keyword": "호우총 청동그릇",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고구려",
-     "match": "키워드",
-     "question": "이 청동 그릇을 제작한 국가는?",
-     "question_image": "이 청동 그릇을 제작한 국가는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-07 적용] 63회 15번 ②·76회 4번 ③은 문화유산의 국가 분류 단서. 왕과 국가가 섞인 답을 해소하고 제작 국가 고구려로 명확화. 국립중앙박물관 광개토대왕명 청동그릇 설명 대조.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -20658,7 +21596,7 @@
     }
    ]
   },
-  "2f0cd57deaa0": {
+  "c23d9f8fcd4a": {
    "old": [
     {
      "old_card": "fba72b083d44",
@@ -20677,7 +21615,7 @@
     }
    ]
   },
-  "adab34644477": {
+  "11b09207cba3": {
    "old": [
     {
      "old_card": "28f07ed6d42f",
@@ -20753,7 +21691,7 @@
     }
    ]
   },
-  "4985afe2c7ee": {
+  "86a3d7853441": {
    "old": [
     {
      "old_card": "a25479a1b8b2",
@@ -20791,7 +21729,7 @@
     }
    ]
   },
-  "86e297007229": {
+  "87666611d5d3": {
    "old": [
     {
      "old_card": "34cf3af7692b",
@@ -20807,25 +21745,10 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
-    },
-    {
-     "old_card": "186ae5ff6105",
-     "old_keyword": "화랑도",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "화랑도는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
     }
    ]
   },
-  "665e2954e14b": {
+  "9d378c7d9e10": {
    "old": [
     {
      "old_card": "260304c27c47",
@@ -20897,40 +21820,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "bd8fd33878e4": {
-   "old": [
-    {
-     "old_card": "4a08e3ba68e4",
-     "old_keyword": "화통도감",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "화통도감은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "e608ceb215e6",
-     "old_keyword": "화통도감",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고려 우왕",
-     "match": "키워드",
-     "question": "화통도감을 설치한 왕은?",
-     "question_image": "화통도감을 설치한 왕은?",
-     "review_status": "재검토",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -21106,6 +21995,25 @@
     }
    ]
   },
+  "2a9c8922f812": {
+   "old": [
+    {
+     "old_card": "92ca2cd73f07",
+     "old_keyword": "회답 겸 쇄환사",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 선조",
+     "match": "키워드",
+     "question": "회답 겸 쇄환사를 파견한 왕은?",
+     "question_image": "회답 겸 쇄환사를 파견한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "8ffcfeabceaf": {
    "old": [
     {
@@ -21163,7 +22071,7 @@
     }
    ]
   },
-  "d3a8670e8754": {
+  "da1ca929dc6b": {
    "old": [
     {
      "old_card": "5d42482edf2c",
@@ -21179,59 +22087,10 @@
      "tier": "필수",
      "pool_status": "검토 필요",
      "hand_distractors": []
-    },
-    {
-     "old_card": "bd6efb933468",
-     "old_keyword": "후당·오월 사신",
-     "old_cond": "해당 국가/-",
-     "old_answer": "후백제",
-     "match": "키워드",
-     "question": "후당·오월 사신은 어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[A 검토 2026-09-23] 원문 문항과 대조해 관계가 사실임을 확인했다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
     }
    ]
   },
-  "7b279b67dc77": {
-   "old": [
-    {
-     "old_card": "5d42482edf2c",
-     "old_keyword": "후당·오월 사신",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "후백제 견훤",
-     "match": "키워드",
-     "question": "후당·오월 사신은 어느 왕 때의 일인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "재검토",
-     "review_note": "[합침] '오월에 사신 파견·검교태보' 카드를 이 카드로 모았다 (출처 1개). 보류 판정 반영 2026-10-22: 오월에 사신 파견·검교태보 → 후당·오월 사신\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).\n─── 합친 카드 '오월에 사신 파견·검교태보' 의 메모 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "bd6efb933468",
-     "old_keyword": "후당·오월 사신",
-     "old_cond": "해당 국가/-",
-     "old_answer": "후백제",
-     "match": "키워드",
-     "question": "후당·오월 사신은 어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[A 검토 2026-09-23] 원문 문항과 대조해 관계가 사실임을 확인했다.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
-  "0e8879e69d9a": {
+  "158d4846b22a": {
    "old": [
     {
      "old_card": "985732aa93fe",
@@ -21250,7 +22109,7 @@
     }
    ]
   },
-  "e33af97976ed": {
+  "22839b184690": {
    "old": [
     {
      "old_card": "0b94fd7cd385",
@@ -21269,7 +22128,7 @@
     }
    ]
   },
-  "3d1cb03f71dd": {
+  "5ae02d32c211": {
    "old": [
     {
      "old_card": "cca8f6a7d20c",
@@ -21288,7 +22147,7 @@
     }
    ]
   },
-  "b441efd201f9": {
+  "982ed868a392": {
    "old": [
     {
      "old_card": "0a43742ddabb",
@@ -21300,6 +22159,21 @@
      "question_image": "흑창을 설치한 왕은?",
      "review_status": "재검토",
      "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "70d2db87411f",
+     "old_keyword": "흑창에서 곡식 대여",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "고려 전기",
+     "match": "자리",
+     "question": "흑창에서 곡식을 빌리는 장면이 나타나는 시기는?",
+     "question_image": "흑창에서 곡식을 빌리는 장면이 나타나는 시기는?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 35장 마무리] 설치와 곡식 대여 장면을 분리했다. 흑창은 태조 설치 후 성종 때 의창으로 개편되므로 대여 장면을 태조 한 왕에 제한하지 않는다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -21421,25 +22295,6 @@
     }
    ]
   },
-  "06cc89301696": {
-   "old": [
-    {
-     "old_card": "e6264ef63988",
-     "old_keyword": "흥왕사 창건",
-     "old_cond": "해당 국가/-",
-     "old_answer": "고려",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 63회 18번의 '도병마사' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 63회 18번에서 '도병마사' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "2f735ab9fcb5": {
    "old": [
     {
@@ -21535,6 +22390,25 @@
     }
    ]
   },
+  "8134717022f3": {
+   "old": [
+    {
+     "old_card": "ac807c7092f5",
+     "old_keyword": "23부 개편",
+     "old_cond": "해당 제도/기구/개혁",
+     "old_answer": "2차 갑오개혁",
+     "match": "키워드",
+     "question": "23부 개편은 어느 개혁의 내용인가?",
+     "question_image": "사진 속 문화유산 — 어느 개혁의 내용인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
   "68cae22ddb12": {
    "old": [
     {
@@ -21573,6 +22447,25 @@
     }
    ]
   },
+  "93c85280066a": {
+   "old": [
+    {
+     "old_card": "34de18521f77",
+     "old_keyword": "3저 호황",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 전두환 정부",
+     "match": "키워드",
+     "question": "3저 호황은 어느 정부 때의 일인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "910438fa1c43": {
    "old": [
     {
@@ -21588,6 +22481,55 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "8e945fe4ecb5": {
+   "old": [
+    {
+     "old_card": "0fd94afdbaca",
+     "old_keyword": "4군 6진",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "최윤덕과 김종서가 4군과 6진을 개척한 당시 조선의 왕은?",
+     "question_image": "최윤덕과 김종서가 4군과 6진을 개척한 당시 조선의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 원문 대조] 4군·6진이라는 함께 학습할 국토 개척 정책을 유지한다. 실제 개척 장군과 재위 왕을 구별했다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "abed9b9c7ba0",
+     "old_keyword": "김종서",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "자리",
+     "question": "김종서는 어느 왕 때의 인물인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "[합침] '김종서 6진 개척' 카드를 이 카드로 모았다 (출처 1개). 키워드 흡수 (2026-10-22): 김종서 6진 개척 → 김종서\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).\n─── 합친 카드 '김종서 6진 개척' 의 메모 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "0afe62114a6a",
+     "old_keyword": "4군 6진 개척",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "이 일을 한 왕은?",
+     "question_image": "이 일을 한 왕은?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -21649,6 +22591,25 @@
     }
    ]
   },
+  "4d44a8f394a4": {
+   "old": [
+    {
+     "old_card": "dacc7880bc39",
+     "old_keyword": "5경 15부 62주",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "발해 선왕",
+     "match": "키워드",
+     "question": "5경 15부 62주 확립은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "330357296192": {
    "old": [
     {
@@ -21668,7 +22629,7 @@
     }
    ]
   },
-  "c6a96160f2d5": {
+  "8c90fdde1bd4": {
    "old": [
     {
      "old_card": "8202ab6684ba",
@@ -22010,6 +22971,25 @@
     }
    ]
   },
+  "18e773c9a97d": {
+   "old": [
+    {
+     "old_card": "46e3e87ccc0d",
+     "old_keyword": "간도관리사",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "대한제국",
+     "match": "키워드",
+     "question": "간도관리사는 어느 시기의 관직인가?",
+     "question_image": "간도관리사는 어느 시기의 관직인가?",
+     "review_status": "확인 완료",
+     "review_note": "'해당 국가' 축에 있었는데 원문(60회 32번)이 묻는 것은 나라가 아니라 시기였다. 대한제국은 나라 이름이기도 하지만 정답으로 쓰일 때는 1897~1910 의 시기를 뜻한다. '해당 시대/시대' 축으로 옮기고 질문을 다시 썼다 (K 결정 2026-10-19).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
   "ca27c24c6528": {
    "old": [
     {
@@ -22162,7 +23142,7 @@
     }
    ]
   },
-  "b1a7ad36da72": {
+  "8860bed2fdbc": {
    "old": [
     {
      "old_card": "95423ab1dd8d",
@@ -22238,7 +23218,7 @@
     }
    ]
   },
-  "f13dd6ffb546": {
+  "800dbd18800c": {
    "old": [
     {
      "old_card": "8b2cff2bf730",
@@ -22352,7 +23332,7 @@
     }
    ]
   },
-  "dcbbb239f596": {
+  "e28b317a617b": {
    "old": [
     {
      "old_card": "4fea638fdab5",
@@ -22605,25 +23585,6 @@
     }
    ]
   },
-  "d8ed4c29289c": {
-   "old": [
-    {
-     "old_card": "54eb40958e1a",
-     "old_keyword": "계해약조",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 세종",
-     "match": "키워드",
-     "question": "계해약조를 체결한 왕은?",
-     "question_image": "계해약조를 체결한 왕은?",
-     "review_status": "재검토",
-     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
   "f800f1d11a3c": {
    "old": [
     {
@@ -22658,6 +23619,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "9494eba467c7": {
+   "old": [
+    {
+     "old_card": "544b926ffdaf",
+     "old_keyword": "고국원왕 전사",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "백제 근초고왕",
+     "match": "키워드",
+     "question": "고국원왕이 전사한 평양성 공격 당시 백제의 왕은?",
+     "question_image": "고국원왕이 전사한 평양성 공격 당시 백제의 왕은?",
+     "review_status": "재검토",
+     "review_note": "10-12 검토 지적: 이 왕이 직접 시행한 것이 아니라 그 왕 때 일어난 일이다. 묻는 일은 행위 칸으로 옮기고 요구조건을 해당 시대(왕) 로 바꿔 '언제 일어난 일인가' 를 묻는다 (K 결정 2026-10-15).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -23023,7 +24003,7 @@
     }
    ]
   },
-  "b81e2fe343cd": {
+  "a13d8b3bc5e5": {
    "old": [
     {
      "old_card": "049c94eb5d12",
@@ -23035,6 +24015,21 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "7f28f2dc78c7",
+     "old_keyword": "광혜원",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "광혜원을 설립한 왕은?",
+     "question_image": "광혜원을 설립한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
@@ -23137,7 +24132,26 @@
     }
    ]
   },
-  "42815a62686a": {
+  "260023a3e972": {
+   "old": [
+    {
+     "old_card": "0ee4b937ef67",
+     "old_keyword": "교정청",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "교정청은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "770d26ab4b5f": {
    "old": [
     {
      "old_card": "d37ca0b88f68",
@@ -23152,6 +24166,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b295e60326c9": {
+   "old": [
+    {
+     "old_card": "4df39243dd92",
+     "old_keyword": "구황촬요",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 명종",
+     "match": "키워드",
+     "question": "구황촬요는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -23242,6 +24275,44 @@
      "match": "키워드",
      "question": "국군 묘지와 관련된 문화유산은?",
      "question_image": "어떤 종류의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "bcca15e5b9a4": {
+   "old": [
+    {
+     "old_card": "717408586702",
+     "old_keyword": "국내성 천도",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고구려 유리왕",
+     "match": "키워드",
+     "question": "국내성 천도는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "e1f49545600c": {
+   "old": [
+    {
+     "old_card": "5c70b974eefb",
+     "old_keyword": "국문 연구소",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "대한제국 순종",
+     "match": "자리(정답·키워드 바뀜)",
+     "question": "국문 연구소는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -23612,7 +24683,7 @@
     }
    ]
   },
-  "0c79cc1927a7": {
+  "cc353bb0b542": {
    "old": [
     {
      "old_card": "e719941f382b",
@@ -23707,7 +24778,7 @@
     }
    ]
   },
-  "c0f4a6b46cc1": {
+  "9c7cc8e1cc2c": {
    "old": [
     {
      "old_card": "57819a895a11",
@@ -23722,6 +24793,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "a9e3315921ea": {
+   "old": [
+    {
+     "old_card": "8bd8e767cf6e",
+     "old_keyword": "금산 전투",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 선조",
+     "match": "키워드",
+     "question": "금산 전투는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -23755,6 +24845,25 @@
      "match": "키워드",
      "question": "기기국: 이 활동을 한 단체는?",
      "question_image": "사진 속 문화유산 — 이 활동을 한 단체는?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "7855b7be512d": {
+   "old": [
+    {
+     "old_card": "08303873ecbb",
+     "old_keyword": "기기창 설치",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "기기창 설치는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
@@ -23802,7 +24911,7 @@
     }
    ]
   },
-  "d42fdeccca7f": {
+  "0e901031072d": {
    "old": [
     {
      "old_card": "8e00c9ef0794",
@@ -23817,21 +24926,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "bb301588954f",
-     "old_keyword": "기유약조",
-     "old_cond": "해당 국가/-",
-     "old_answer": "조선",
-     "match": "키워드",
-     "question": "기유약조는 어느 나라가 맺은 조약인가?",
-     "question_image": "기유약조는 어느 나라가 맺은 조약인가?",
-     "review_status": "확인 완료",
-     "review_note": "'해당 국가' 축의 질문 틀에 이 타입이 없어서 '어느 나라의 일인가?' 로 떨어져 있었다 (2026-10-16 일괄 작업에서 내가 빠뜨린 타입이다). 타입에 맞게 다시 썼다. 카드 내용은 그대로다. (K 결정 2026-10-19)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -23851,6 +24945,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "ce77fd784c3f": {
+   "old": [
+    {
+     "old_card": "e761202d3dc0",
+     "old_keyword": "기해예송",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 현종 1659년",
+     "match": "키워드",
+     "question": "기해예송은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -23988,7 +25101,7 @@
     }
    ]
   },
-  "63961216b1b4": {
+  "c68f2f88e8f6": {
    "old": [
     {
      "old_card": "e0300b133ea1",
@@ -24007,7 +25120,7 @@
     }
    ]
   },
-  "0bf1e59b1579": {
+  "00867d9d231a": {
    "old": [
     {
      "old_card": "ae0135d18326",
@@ -24026,7 +25139,7 @@
     }
    ]
   },
-  "ea25c5e6e02e": {
+  "32b23a6d6fb8": {
    "old": [
     {
      "old_card": "e2863b1b4659",
@@ -24368,6 +25481,25 @@
     }
    ]
   },
+  "94c0cc456079": {
+   "old": [
+    {
+     "old_card": "fd5cc66529fa",
+     "old_keyword": "도살성",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "백제 성왕",
+     "match": "자리",
+     "question": "달기 도살성 점령은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "e7b7f00cd6c9": {
    "old": [
     {
@@ -24463,7 +25595,7 @@
     }
    ]
   },
-  "05a2e5d3da32": {
+  "8238bc3c28a7": {
    "old": [
     {
      "old_card": "1665d6853d64",
@@ -24592,7 +25724,7 @@
     }
    ]
   },
-  "f4530ab98bb7": {
+  "b5c83952b6d2": {
    "old": [
     {
      "old_card": "a7908b754747",
@@ -24608,11 +25740,7 @@
      "tier": "필수",
      "pool_status": "확인",
      "hand_distractors": []
-    }
-   ]
-  },
-  "b5c83952b6d2": {
-   "old": [
+    },
     {
      "old_card": "f232cb2c18ef",
      "old_keyword": "대전회통",
@@ -24661,6 +25789,25 @@
      "question_image": "관련된 헌법·개헌은?",
      "review_status": "확인 완료",
      "review_note": "요구조건 조합이 requirements 표에 없어 질문 칸에 분류 이름('체결 조약/법령')이 그대로 들어가 있었다. 조합을 등록하고 질문을 '관련된 헌법·개헌은?' 로 다시 썼다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "0914a3d70957": {
+   "old": [
+    {
+     "old_card": "76987209cd5d",
+     "old_keyword": "제헌 국회 대통령 선출",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 이승만 정부",
+     "match": "자리",
+     "question": "제헌 국회 대통령 선출은 어느 정부 때의 일인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-06 적용] 간접선거에 제헌 국회 맥락 복원\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
@@ -24759,25 +25906,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "e7ccb74e5a96": {
-   "old": [
-    {
-     "old_card": "7f36f87f72f8",
-     "old_keyword": "대한국 국제",
-     "old_cond": "해당 시대/시대",
-     "old_answer": "대한제국",
-     "match": "키워드",
-     "question": "대한국 국제는 어느 시기의 제도인가?",
-     "question_image": "대한국 국제는 어느 시기의 제도인가?",
-     "review_status": "확인 완료",
-     "review_note": "'해당 국가' 축에 있었는데 원문(60회 32번)이 묻는 것은 나라가 아니라 시기였다. 대한제국은 나라 이름이기도 하지만 정답으로 쓰일 때는 1897~1910 의 시기를 뜻한다. '해당 시대/시대' 축으로 옮기고 질문을 다시 썼다 (K 결정 2026-10-19).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -25108,6 +26236,25 @@
     }
    ]
   },
+  "e871510b4305": {
+   "old": [
+    {
+     "old_card": "a8f9bf83045a",
+     "old_keyword": "동국문헌비고",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 영조",
+     "match": "키워드",
+     "question": "동국문헌비고는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "15c56d83f0c5": {
    "old": [
     {
@@ -25184,56 +26331,6 @@
     }
    ]
   },
-  "47b9a706a786": {
-   "old": [
-    {
-     "old_card": "8ed374940319",
-     "old_keyword": "동모산 개국",
-     "old_cond": "주도/관련 인물/-",
-     "old_answer": "대조영",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "고구려 유민을 모아 동모산에서 발해를 건국한 인물은?",
-     "question_image": "고구려 유민을 모아 동모산에서 발해를 건국한 인물은?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '건국한 인물은?' 인데 답이 왕 칭호(발해 고왕)였다. 묻는 것이 사람이므로 인물 축으로 옮기고 이름을 답으로 둔다. 왕 축의 '발해 건국 → 발해 고왕' 카드는 그대로 남는다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": [
-      {
-       "answer": "대조영",
-       "option": "검모잠",
-       "source": "지정"
-      },
-      {
-       "answer": "대조영",
-       "option": "김유신",
-       "source": "지정"
-      },
-      {
-       "answer": "대조영",
-       "option": "장보고",
-       "source": "지정"
-      },
-      {
-       "answer": "대조영",
-       "option": "최치원",
-       "source": "지정"
-      },
-      {
-       "answer": "대조영",
-       "option": "설총",
-       "source": "지정"
-      },
-      {
-       "answer": "대조영",
-       "option": "강수",
-       "source": "지정"
-      }
-     ]
-    }
-   ]
-  },
   "1436a8a6575d": {
    "old": [
     {
@@ -25268,6 +26365,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "c00c88b96b4b": {
+   "old": [
+    {
+     "old_card": "c7643a30139d",
+     "old_keyword": "동문휘고",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 정조",
+     "match": "키워드",
+     "question": "동문휘고는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "사용자 승인: 조선 영조 → 조선 정조\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -25338,6 +26454,25 @@
        "source": "지정"
       }
      ]
+    }
+   ]
+  },
+  "87cdae2dfc23": {
+   "old": [
+    {
+     "old_card": "2cc5b8398c0c",
+     "old_keyword": "동시전",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 지증왕",
+     "match": "키워드",
+     "question": "수도의 시장을 감독하는 관청인 동시전을 설치한 신라의 왕은?",
+     "question_image": "수도의 시장을 감독하는 관청인 동시전을 설치한 신라의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 4차 — 자동 신호 없는 카드 원문 대조] 11개 출처에 설치 행위가 직접 있다. 정책이 아니라 시장 감독 관청이므로 단체>기관으로 고쳤다. 지증왕 답은 유지한다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
     }
    ]
   },
@@ -25537,25 +26672,6 @@
     }
    ]
   },
-  "45ad6af032db": {
-   "old": [
-    {
-     "old_card": "a9cdebf561e5",
-     "old_keyword": "마립간",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "마립간은 어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "9e12278fd7b9": {
    "old": [
     {
@@ -25575,7 +26691,7 @@
     }
    ]
   },
-  "1521e4d5fff8": {
+  "6797a1637e93": {
    "old": [
     {
      "old_card": "4534dcbbcfee",
@@ -25590,6 +26706,40 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "db28bb024512",
+     "old_keyword": "이제현 만권당 교유",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "고려 충숙왕",
+     "match": "자리(정답·키워드 바뀜)",
+     "question": "이제현이 만권당에서 학문을 교류하던 당시 재위한 왕은?",
+     "question_image": "이제현이 만권당에서 학문을 교류하던 당시 재위한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 묶음 원문 검토] 6714301은 이제현의 학자 교유 장면이며 만권당 설립이 아니다. 1314년 이후 교유 시기의 재위 왕 충숙왕 답을 유지하고 키워드를 원문 행위로 교정. 설립자 충선왕과 구분. 근거: https://contents.history.go.kr/front/km/view.do?levelId=km_024_0040_0010_0020\n\n[2026-10-08 35장 마무리] 6714301은 이제현의 학자 교유 장면이며 만권당 설립이 아니다. 1314년 이후 교유 시기의 재위 왕 충숙왕 답을 유지하고 키워드를 원문 행위로 교정. 설립자 충선왕과 구분.",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "278dd62a7c37": {
+   "old": [
+    {
+     "old_card": "8aea36793950",
+     "old_keyword": "만기요람",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 순조",
+     "match": "키워드",
+     "question": "만기요람은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -25890,14 +27040,14 @@
     }
    ]
   },
-  "fcc9110fded0": {
+  "81e75a45c9ee": {
    "old": [
     {
      "old_card": "cd516ea3fcf4",
      "old_keyword": "진묘수",
      "old_cond": "해당 국가/-",
      "old_answer": "백제",
-     "match": "키워드",
+     "match": "자리",
      "question": "진묘수는 어느 나라의 문화유산인가?",
      "question_image": "어느 나라의 문화유산인가?",
      "review_status": "확인 완료",
@@ -26509,6 +27659,40 @@
     }
    ]
   },
+  "ad65c80b089b": {
+   "old": [
+    {
+     "old_card": "e7ce55693542",
+     "old_keyword": "별기군",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "별기군을 창설한 왕은?",
+     "question_image": "별기군을 창설한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "91f125fbbd32",
+     "old_keyword": "별기군",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "별기군을 폐지한 왕은?",
+     "question_image": "별기군을 폐지한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "e6df90f68e0f": {
    "old": [
     {
@@ -26549,7 +27733,7 @@
     }
    ]
   },
-  "9021c8e0062d": {
+  "e0b9918eaf19": {
    "old": [
     {
      "old_card": "bc6036f48f65",
@@ -26644,6 +27828,40 @@
     }
    ]
   },
+  "51561f272da0": {
+   "old": [
+    {
+     "old_card": "d4910aebf234",
+     "old_keyword": "보빙사",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 개항기",
+     "match": "키워드",
+     "question": "보빙사는 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "906a9eac332e",
+     "old_keyword": "보빙사",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "보빙사를 파견한 왕은?",
+     "question_image": "보빙사를 파견한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "a85765e1f966": {
    "old": [
     {
@@ -26720,7 +27938,7 @@
     }
    ]
   },
-  "27f9e650f0c8": {
+  "73eca95d3752": {
    "old": [
     {
      "old_card": "4eaa66cdeca6",
@@ -26872,7 +28090,7 @@
     }
    ]
   },
-  "3d71f00d0147": {
+  "6a67a548a64f": {
    "old": [
     {
      "old_card": "0d43b58bd475",
@@ -26891,7 +28109,7 @@
     }
    ]
   },
-  "ebac34701135": {
+  "b0527488c4b2": {
    "old": [
     {
      "old_card": "e399f6936844",
@@ -27182,7 +28400,7 @@
     }
    ]
   },
-  "10f9f6292c54": {
+  "3fab8abd5c32": {
    "old": [
     {
      "old_card": "e50d57a6e32a",
@@ -27239,7 +28457,7 @@
     }
    ]
   },
-  "51ed5437ac1b": {
+  "4f13373f7af0": {
    "old": [
     {
      "old_card": "1fca5bd8ef9f",
@@ -27353,6 +28571,25 @@
     }
    ]
   },
+  "a5835216a694": {
+   "old": [
+    {
+     "old_card": "7af1250069bc",
+     "old_keyword": "사림 진출",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "사림 진출은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "f019d3f6b241": {
    "old": [
     {
@@ -27410,7 +28647,7 @@
     }
    ]
   },
-  "b9fd1fd7e2bf": {
+  "b102c8242800": {
    "old": [
     {
      "old_card": "6a98f904fc11",
@@ -27425,40 +28662,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "1b558d4eca9c": {
-   "old": [
-    {
-     "old_card": "d0ed7ade4714",
-     "old_keyword": "사액서원",
-     "old_cond": "해당 국가/-",
-     "old_answer": "조선",
-     "match": "키워드",
-     "question": "사액서원은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
-    },
-    {
-     "old_card": "bf0dfb8b599a",
-     "old_keyword": "사액서원",
-     "old_cond": "해당 제도/기구/제도",
-     "old_answer": "서원장려책",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "사액서원과 관련된 제도·정책은?",
-     "question_image": "사진 속 문화유산 — 관련된 제도·정책은?",
-     "review_status": "확인 완료",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -27668,6 +28871,25 @@
     }
    ]
   },
+  "8950f292dbf1": {
+   "old": [
+    {
+     "old_card": "fdc0e943cc13",
+     "old_keyword": "삼대목",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "신라 진성여왕",
+     "match": "키워드",
+     "question": "삼대목은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "ef6766106957": {
    "old": [
     {
@@ -27683,6 +28905,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "a1de9f1d628c": {
+   "old": [
+    {
+     "old_card": "d8bb2dcb8fab",
+     "old_keyword": "삼백 산업",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 이승만 정부",
+     "match": "키워드",
+     "question": "삼백 산업은 어느 정부 때의 일인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -27706,7 +28947,7 @@
     }
    ]
   },
-  "75cb9b371448": {
+  "4dd2aa65046f": {
    "old": [
     {
      "old_card": "ed9f4703099a",
@@ -27782,25 +29023,6 @@
     }
    ]
   },
-  "efd891f19b61": {
-   "old": [
-    {
-     "old_card": "b0a79357a302",
-     "old_keyword": "상수리 제도",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "지방 세력을 견제하기 위해 상수리 제도를 시행한 국가는?",
-     "question_image": "지방 세력을 견제하기 위해 상수리 제도를 시행한 국가는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-10-08 묶음 원문 검토] 4개 출처는 신라의 지방 세력 통제를 가리키며 신문왕을 특정하지 않는다. 국사편찬위원회 자료에는 문무왕 때부터 상수리가 등장한다. 특정 왕 대신 시행 국가를 묻도록 보완. 근거: https://contents.history.go.kr/front/tg/view.do?levelId=tg_001_0730\n\n[2026-10-08 35장 마무리] 4개 출처는 신라의 지방 세력 통제를 가리키며 신문왕을 특정하지 않는다. 국사편찬위원회 자료에는 문무왕 때부터 상수리가 등장한다. 특정 왕 대신 시행 국가를 묻도록 보완.",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
   "e06451cd29d1": {
    "old": [
     {
@@ -27820,21 +29042,21 @@
     }
    ]
   },
-  "fbde1ba0422a": {
+  "4303e0909253": {
    "old": [
     {
-     "old_card": "4ec543217db5",
-     "old_keyword": "상평통보",
+     "old_card": "92a49db5e17c",
+     "old_keyword": "상정고금예문",
      "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 숙종",
-     "match": "키워드",
-     "question": "상평통보는 어느 왕 때의 것인가?",
+     "old_answer": "고려 인종",
+     "match": "자리",
+     "question": "상정고금예문은 어느 왕 때의 것인가?",
      "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "재검토",
+     "review_status": "확인 완료",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -27915,7 +29137,7 @@
     }
    ]
   },
-  "2c00863a8e06": {
+  "8aaf08ba66ba": {
    "old": [
     {
      "old_card": "76edd6bc4865",
@@ -28025,6 +29247,25 @@
     }
    ]
   },
+  "8ce49dbcb0e6": {
+   "old": [
+    {
+     "old_card": "74519753b65e",
+     "old_keyword": "서적포",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 숙종",
+     "match": "키워드",
+     "question": "서적포는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "c95b659d8661": {
    "old": [
     {
@@ -28103,7 +29344,7 @@
     }
    ]
   },
-  "6502ffb0d691": {
+  "6ec9ef8f36f0": {
    "old": [
     {
      "old_card": "4f1785bccc37",
@@ -28122,7 +29363,7 @@
     }
    ]
   },
-  "f893a1d1879a": {
+  "3c07f2574bf1": {
    "old": [
     {
      "old_card": "b8d978f3c943",
@@ -28293,7 +29534,7 @@
     }
    ]
   },
-  "51371cc4e458": {
+  "7665a0a6c36c": {
    "old": [
     {
      "old_card": "458e0e7e67a3",
@@ -28331,7 +29572,7 @@
     }
    ]
   },
-  "a564c1bc9d9d": {
+  "8daefa99ec98": {
    "old": [
     {
      "old_card": "b0ce76f4d28a",
@@ -28745,7 +29986,7 @@
     }
    ]
   },
-  "1d4052c53dcd": {
+  "12247313bca5": {
    "old": [
     {
      "old_card": "d9d6d3d6a3b4",
@@ -29163,6 +30404,25 @@
     }
    ]
   },
+  "92cfc2c661b5": {
+   "old": [
+    {
+     "old_card": "8a48a9dc0bc9",
+     "old_keyword": "안핵사 이용태",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "안핵사 이용태는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "[날짜 확인] 값이 여러 개다: 1894-01/1894/1894-02 — 음력·양력이 섞인 것으로 보임. 하나로 정해 연월일 칸에 적어 주세요.\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).\n\n",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
   "875530ae9de2": {
    "old": [
     {
@@ -29315,23 +30575,8 @@
     }
    ]
   },
-  "bb75cd521d20": {
+  "6c3dcb89530f": {
    "old": [
-    {
-     "old_card": "c7f15010fab3",
-     "old_keyword": "연분9등법",
-     "old_cond": "해당 국가/-",
-     "old_answer": "조선",
-     "match": "키워드",
-     "question": "연분 9등법은 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
     {
      "old_card": "ad938de691b6",
      "old_keyword": "연분9등법",
@@ -29421,7 +30666,7 @@
     }
    ]
   },
-  "704969af926d": {
+  "a7731a8fc3cf": {
    "old": [
     {
      "old_card": "58c254fa2152",
@@ -29436,6 +30681,36 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "893b2e545b35",
+     "old_keyword": "영선사",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "영선사를 파견한 왕은?",
+     "question_image": "영선사를 파견한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "8c2393cea43c",
+     "old_keyword": "영선사 파견",
+     "old_cond": "해당 시대/왕·연도",
+     "old_answer": "조선 고종 1881년",
+     "match": "키워드",
+     "question": "영선사 파견은 언제인가?",
+     "question_image": "어느 왕 때이며 몇 년인가?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -29459,7 +30734,7 @@
     }
    ]
   },
-  "5496a9508901": {
+  "4ade07496078": {
    "old": [
     {
      "old_card": "01963deb5d99",
@@ -29668,7 +30943,7 @@
     }
    ]
   },
-  "8592c82ca417": {
+  "b4866ded6db0": {
    "old": [
     {
      "old_card": "13cfac1de7fa",
@@ -29883,7 +31158,7 @@
     }
    ]
   },
-  "c796c06b87e5": {
+  "ed37ed22fc56": {
    "old": [
     {
      "old_card": "f4aefe5fbed2",
@@ -29895,6 +31170,21 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "확인 완료",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "fe639e85423d",
+     "old_keyword": "우정총국",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "우정총국을 설치한 왕은?",
+     "question_image": "우정총국을 설치한 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
@@ -30054,21 +31344,21 @@
     }
    ]
   },
-  "243a69a37e23": {
+  "e959966c7a47": {
    "old": [
     {
-     "old_card": "1f4a8bd513e4",
+     "old_card": "42484f79e26d",
      "old_keyword": "위화부",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "신라 진평왕",
      "match": "키워드",
-     "question": "위화부는 어느 나라의 제도·기구인가?",
-     "question_image": "어느 나라의 제도·기구인가?",
-     "review_status": "확인 완료",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "question": "위화부 설치: 어느 왕 때의 일인가?",
+     "question_image": "위화부 설치: 어느 왕 때의 일인가?",
+     "review_status": "재검토",
+     "review_note": "10-12 검토 지적: 이 왕이 직접 시행한 것이 아니라 그 왕 때 일어난 일이다. 묻는 일은 행위 칸으로 옮기고 요구조건을 해당 시대(왕) 로 바꿔 '언제 일어난 일인가' 를 묻는다 (K 결정 2026-10-15). 정답도 진평왕으로 고쳤다 (K 확인).",
      "excluded": null,
      "tier": "참고",
-     "pool_status": null,
+     "pool_status": "검토 필요",
      "hand_distractors": []
     }
    ]
@@ -30149,7 +31439,7 @@
     }
    ]
   },
-  "11bfebc18d3f": {
+  "2d0c22e42bbc": {
    "old": [
     {
      "old_card": "4a1afb2f5651",
@@ -30161,6 +31451,36 @@
      "question_image": "어느 왕 때 만들어졌나?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "c7c7f6f7537b",
+     "old_keyword": "육영공원",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "키워드",
+     "question": "육영공원을 설립한 왕은?",
+     "question_image": "육영공원을 설립한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "5eb1f4356b6e",
+     "old_keyword": "길모어 육영공원 교사 초빙",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "조선 고종",
+     "match": "자리",
+     "question": "길모어 등이 육영공원 교사로 초빙된 당시 왕은?",
+     "question_image": "길모어 등이 육영공원 교사로 초빙된 당시 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 35장 마무리] 설립과 길모어 교사 초빙을 분리했다. 각각 조선 고종이라는 시기 답은 유지한다.",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -30282,6 +31602,25 @@
     }
    ]
   },
+  "c4447726eb6a": {
+   "old": [
+    {
+     "old_card": "4b7e103a6cee",
+     "old_keyword": "의방유취",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "의방유취는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "38775b9db080": {
    "old": [
     {
@@ -30377,6 +31716,25 @@
     }
    ]
   },
+  "383a9ca2eeae": {
+   "old": [
+    {
+     "old_card": "c165235ff15a",
+     "old_keyword": "이만주 정벌",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "이만주 정벌은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "9923881f9c0c": {
    "old": [
     {
@@ -30449,6 +31807,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "e38a33477076": {
+   "old": [
+    {
+     "old_card": "f780155abfbc",
+     "old_keyword": "이인임 축출",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 우왕",
+     "match": "키워드",
+     "question": "이인임 축출은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -31137,7 +32514,7 @@
     }
    ]
   },
-  "bbb69712f8f9": {
+  "daa089fbdc01": {
    "old": [
     {
      "old_card": "11cc3c2a1b26",
@@ -31228,6 +32605,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "937d08de99eb": {
+   "old": [
+    {
+     "old_card": "02774e5649d6",
+     "old_keyword": "전시과",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 경종",
+     "match": "키워드",
+     "question": "전시과는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -31384,7 +32780,7 @@
     }
    ]
   },
-  "0833ba13190f": {
+  "317f8ad8c7dd": {
    "old": [
     {
      "old_card": "d027d9b20bc0",
@@ -31415,25 +32811,6 @@
      "question_image": "어느 나라의 제도·기구인가?",
      "review_status": "재검토",
      "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "596e12ba0c99": {
-   "old": [
-    {
-     "old_card": "e220f4de1225",
-     "old_keyword": "정여립 모반 사건",
-     "old_cond": "해당 시대/왕",
-     "old_answer": "조선 선조",
-     "match": "자리",
-     "question": "정여립 모반 사건: 어느 왕 때의 일인가?",
-     "question_image": "정여립 모반 사건: 어느 왕 때의 일인가?",
-     "review_status": "확인 완료",
-     "review_note": "",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -31589,7 +32966,7 @@
     }
    ]
   },
-  "6e9116891388": {
+  "c389e0e85857": {
    "old": [
     {
      "old_card": "a7bc52ff3bfb",
@@ -32193,7 +33570,7 @@
     }
    ]
   },
-  "5f74737c1b4d": {
+  "2e4212cab2ff": {
    "old": [
     {
      "old_card": "a9d19983afb4",
@@ -32210,25 +33587,6 @@
      "pool_status": null,
      "hand_distractors": []
     },
-    {
-     "old_card": "92e5c2b3aefc",
-     "old_keyword": "조선학 운동",
-     "old_cond": "주도/관련 인물/-",
-     "old_answer": "정인보",
-     "match": "키워드",
-     "question": "조선학 운동과 관련된 인물은?",
-     "question_image": "이 작품을 남긴 인물은?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "2e4212cab2ff": {
-   "old": [
     {
      "old_card": "92e5c2b3aefc",
      "old_keyword": "조선학 운동",
@@ -32417,6 +33775,25 @@
     }
    ]
   },
+  "69920a414287": {
+   "old": [
+    {
+     "old_card": "552d89394451",
+     "old_keyword": "주자감",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "발해 문왕",
+     "match": "키워드",
+     "question": "주자감은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "622f074ee86c": {
    "old": [
     {
@@ -32531,7 +33908,7 @@
     }
    ]
   },
-  "1a38b6b6a89f": {
+  "25c0b0f2546d": {
    "old": [
     {
      "old_card": "8fc26b471b1a",
@@ -32759,6 +34136,25 @@
     }
    ]
   },
+  "e096c99dc4ac": {
+   "old": [
+    {
+     "old_card": "49621f79a41c",
+     "old_keyword": "진대법",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고구려 고국천왕",
+     "match": "키워드",
+     "question": "진대법을 실시한 왕은?",
+     "question_image": "진대법을 실시한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "912f9bcd5db6": {
    "old": [
     {
@@ -32835,7 +34231,7 @@
     }
    ]
   },
-  "c103c4f42507": {
+  "0c948e72e1f4": {
    "old": [
     {
      "old_card": "6ad6ae3efaac",
@@ -32850,6 +34246,21 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
+     "hand_distractors": []
+    },
+    {
+     "old_card": "9c88db76ca90",
+     "old_keyword": "집현전",
+     "old_cond": "해당 시대/시대",
+     "old_answer": "조선 전기",
+     "match": "키워드",
+     "question": "집현전은 어느 시기의 일인가?",
+     "question_image": "어느 시기의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -32968,25 +34379,6 @@
     }
    ]
   },
-  "48a2c5503219": {
-   "old": [
-    {
-     "old_card": "d959e72dd137",
-     "old_keyword": "천리장성",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "고구려 영류왕",
-     "match": "자리",
-     "question": "천리장성은 어느 왕 때의 것인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "확인 완료",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "cf242a58d849": {
    "old": [
     {
@@ -33006,7 +34398,7 @@
     }
    ]
   },
-  "5c89eae99b26": {
+  "fa74d07b9218": {
    "old": [
     {
      "old_card": "d17b6afbaf05",
@@ -33101,7 +34493,7 @@
     }
    ]
   },
-  "3c0161187ab0": {
+  "732710956311": {
    "old": [
     {
      "old_card": "4c2242948d60",
@@ -33234,7 +34626,7 @@
     }
    ]
   },
-  "d206c95dd662": {
+  "529790a1acf7": {
    "old": [
     {
      "old_card": "175ed94ef19f",
@@ -33340,25 +34732,6 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
-  "249c77451db2": {
-   "old": [
-    {
-     "old_card": "7cb1a41ce948",
-     "old_keyword": "초량 왜관",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 숙종",
-     "match": "키워드",
-     "question": "초량 왜관은 어느 왕 때의 것인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "재검토",
-     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -33606,6 +34979,25 @@
     }
    ]
   },
+  "ec4551223a3a": {
+   "old": [
+    {
+     "old_card": "bd8bdbc23550",
+     "old_keyword": "컬러텔레비전",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 전두환 정부",
+     "match": "키워드",
+     "question": "컬러텔레비전은 어느 정부 때의 일인가?",
+     "question_image": "어느 시대의 문화유산인가?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
   "7a41c5bb154d": {
    "old": [
     {
@@ -33663,7 +35055,7 @@
     }
    ]
   },
-  "694f28b7809d": {
+  "52d56da6f4ab": {
    "old": [
     {
      "old_card": "e8d41e3f74aa",
@@ -33682,7 +35074,7 @@
     }
    ]
   },
-  "f6dca1c7d49b": {
+  "c5e53b635ba5": {
    "old": [
     {
      "old_card": "16e4a216a238",
@@ -33834,7 +35226,7 @@
     }
    ]
   },
-  "6df91ce8d65a": {
+  "0f26171b8dfe": {
    "old": [
     {
      "old_card": "1ad3a4ea4045",
@@ -34100,7 +35492,7 @@
     }
    ]
   },
-  "aa15001f734e": {
+  "56634397c592": {
    "old": [
     {
      "old_card": "0633517ed587",
@@ -34252,7 +35644,7 @@
     }
    ]
   },
-  "0b2e41c60a56": {
+  "14ac761ea0df": {
    "old": [
     {
      "old_card": "1c7eaff20b03",
@@ -34290,7 +35682,26 @@
     }
    ]
   },
-  "38e8c28c8b88": {
+  "7a90e5dc89d4": {
+   "old": [
+    {
+     "old_card": "7bb191e78178",
+     "old_keyword": "한·청 통상 조약",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "대한제국 고종",
+     "match": "키워드",
+     "question": "한·청 통상 조약은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "ad367ec117e1": {
    "old": [
     {
      "old_card": "6db9c39860e4",
@@ -34309,7 +35720,7 @@
     }
    ]
   },
-  "fbdb852e4750": {
+  "8cb9d85fb5b4": {
    "old": [
     {
      "old_card": "b68d43a34f74",
@@ -34442,7 +35853,7 @@
     }
    ]
   },
-  "1e011234679d": {
+  "9ded73c97d65": {
    "old": [
     {
      "old_card": "513c71d23350",
@@ -34647,6 +36058,25 @@
     }
    ]
   },
+  "8529f7db4118": {
+   "old": [
+    {
+     "old_card": "4f686c284282",
+     "old_keyword": "해동 천태종",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 숙종",
+     "match": "키워드",
+     "question": "의천이 국청사를 중심으로 해동 천태종을 개창한 당시 고려의 왕은?",
+     "question_image": "의천이 국청사를 중심으로 해동 천태종을 개창한 당시 고려의 왕은?",
+     "review_status": "확인 완료",
+     "review_note": "[2026-10-08 3차 원문 대조] 다섯 출처 모두 개창이며 실제 개창자는 의천이다. 숙종은 재위 시기를 뜻하도록 질문을 명시했다.",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "42e3fbd732c9": {
    "old": [
     {
@@ -34662,6 +36092,25 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "3fe57c187af2": {
+   "old": [
+    {
+     "old_card": "42ba5d91ea32",
+     "old_keyword": "해동제국기",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 성종",
+     "match": "키워드",
+     "question": "해동제국기는 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "확인 완료",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -34719,6 +36168,25 @@
      "excluded": null,
      "tier": "참고",
      "pool_status": null,
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b1470960300a": {
+   "old": [
+    {
+     "old_card": "0869a8bda91a",
+     "old_keyword": "향약집성방",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 세종",
+     "match": "키워드",
+     "question": "향약집성방은 어느 왕 때의 것인가?",
+     "question_image": "어느 왕 때 만들어졌나?",
+     "review_status": "재검토",
+     "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -35100,6 +36568,25 @@
     }
    ]
   },
+  "9d3041761395": {
+   "old": [
+    {
+     "old_card": "e608ceb215e6",
+     "old_keyword": "화통도감",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "고려 우왕",
+     "match": "키워드",
+     "question": "화통도감을 설치한 왕은?",
+     "question_image": "화통도감을 설치한 왕은?",
+     "review_status": "재검토",
+     "review_note": "질문이 요구조건 틀 그대로라 행위가 사라져 있었다 ('이 일을 한 왕은?'). 무슨 일인지 질문에 드러나게 서술형으로 바꿨다. 카드 내용은 그대로다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
+     "hand_distractors": []
+    }
+   ]
+  },
   "df60adb6384e": {
    "old": [
     {
@@ -35195,7 +36682,7 @@
     }
    ]
   },
-  "02cb2e6e4f0d": {
+  "81c52e8658ce": {
    "old": [
     {
      "old_card": "cb05881da53b",
@@ -36419,7 +37906,7 @@
     }
    ]
   },
-  "0960709c0ed9": {
+  "a009be87885f": {
    "old": [
     {
      "old_card": "f921a36541ea",
@@ -36429,6 +37916,25 @@
      "match": "키워드",
      "question": "국회의원 2년 임기와 관련된 사건은?",
      "question_image": "이와 관련된 사건은?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "e50d6452ee73": {
+   "old": [
+    {
+     "old_card": "7d16e60996ad",
+     "old_keyword": "제헌 국회",
+     "old_cond": "해당 시대/정부",
+     "old_answer": "대한민국 이승만 정부",
+     "match": "키워드",
+     "question": "제헌 국회는 어느 정부 때의 일인가?",
+     "question_image": "어느 정부 때의 일인가?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,
@@ -36742,16 +38248,16 @@
     }
    ]
   },
-  "8da3da38236d": {
+  "dd0eb325d358": {
    "old": [
     {
-     "old_card": "a8099e995314",
-     "old_keyword": "동북 9성 축조",
-     "old_cond": "해당 시대/왕·연도",
-     "old_answer": "고려 예종 1107년",
+     "old_card": "8a616725bc0b",
+     "old_keyword": "공험진",
+     "old_cond": "촉발/관련 사건/관련",
+     "old_answer": "동북 9성 축조",
      "match": "키워드",
-     "question": "동북 9성 축조는 언제인가?",
-     "question_image": "어느 왕 때이며 몇 년인가?",
+     "question": "공험진과 관련된 사건은?",
+     "question_image": "이와 관련된 사건은?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,
@@ -36818,7 +38324,7 @@
     }
    ]
   },
-  "eaf2302ec1c3": {
+  "cf8522d282c6": {
    "old": [
     {
      "old_card": "5266c08a33c3",
@@ -36846,25 +38352,6 @@
      "old_answer": "병자호란",
      "match": "키워드",
      "question": "삼전도의 굴욕과 관련된 사건은?",
-     "question_image": "이와 관련된 사건은?",
-     "review_status": "미검토",
-     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "c89bb184dfda": {
-   "old": [
-    {
-     "old_card": "5722c8892d12",
-     "old_keyword": "별기군 창설",
-     "old_cond": "촉발/관련 사건/관련",
-     "old_answer": "통리기무아문 개화 정책",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "별기군 창설과 관련된 사건은?",
      "question_image": "이와 관련된 사건은?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
@@ -36989,16 +38476,16 @@
     }
    ]
   },
-  "f4f9ae60e135": {
+  "81ae6e44b289": {
    "old": [
     {
-     "old_card": "f00dce481134",
-     "old_keyword": "정도전 숙청",
-     "old_cond": "촉발/관련 사건/관련",
-     "old_answer": "왕자의 난",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "정도전 숙청과 관련된 사건은?",
-     "question_image": "이와 관련된 사건은?",
+     "old_card": "8d6b6b28e3ed",
+     "old_keyword": "왕자의 난",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 태종",
+     "match": "자리",
+     "question": "이 일을 한 왕은?",
+     "question_image": "이 일을 한 왕은?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,
@@ -37017,6 +38504,25 @@
      "old_answer": "조선 고종 1876년",
      "match": "자리",
      "question": "조일 무역 규칙은 언제인가?",
+     "question_image": "어느 왕 때이며 몇 년인가?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "90cc95aeeeda": {
+   "old": [
+    {
+     "old_card": "2c1baff0dab2",
+     "old_keyword": "조·일 통상 장정",
+     "old_cond": "해당 시대/왕·연도",
+     "old_answer": "조선 고종 1883년",
+     "match": "키워드",
+     "question": "조·일 통상 장정은 언제인가?",
      "question_image": "어느 왕 때이며 몇 년인가?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
@@ -37122,6 +38628,25 @@
     }
    ]
   },
+  "f3124ead0645": {
+   "old": [
+    {
+     "old_card": "4cc9183dd641",
+     "old_keyword": "백제 건국",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "백제 온조왕",
+     "match": "키워드",
+     "question": "백제 건국은 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때의 일인가?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
   "b405b27bf1f3": {
    "old": [
     {
@@ -37151,6 +38676,25 @@
      "match": "키워드",
      "question": "사비와 관련된 지역·장소는?",
      "question_image": "관련된 지역·장소는?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
+  "b8b374d3920e": {
+   "old": [
+    {
+     "old_card": "ed31bd1d3fa3",
+     "old_keyword": "세자 건저 문제",
+     "old_cond": "실시한 국왕/-",
+     "old_answer": "조선 선조 1589년",
+     "match": "키워드",
+     "question": "이 일을 한 왕은?",
+     "question_image": "이 일을 한 왕은?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,

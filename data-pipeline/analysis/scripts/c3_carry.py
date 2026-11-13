@@ -23,6 +23,14 @@ for ep in TT:
             A=per.get('age','')
             if A: UP[f'{X} {A}']={X}
             for k in per.get('list',[]): UP[f"{X} {k['name']}"]=({f'{X} {A}'} if A else set())|{X}
+TIMEV=set()
+for ep in TT:
+    for g in ep.get('group',[]):
+        X=g['item']
+        if X in ('일제강점기','미군정기') or ep.get('epic')=='선사시대': TIMEV.add(X)
+        for per in (g.get('period') or []):
+            if per.get('age'): TIMEV.add(f"{X} {per['age']}")
+            for k in per.get('list',[]): TIMEV.add(f"{X} {k['name']}")
 def kin(a,b): return a==b or a in UP.get(b,()) or b in UP.get(a,())
 new=json.load(open('output/cards.json',encoding='utf-8'))['cards']
 byrep=collections.defaultdict(list); bypos=collections.defaultdict(list)
@@ -59,7 +67,8 @@ for o in db.execute('select * from cards'):
     ans=[DATE.sub('',a).strip() for a in (o['answer'] or '').split(', ') if a.strip()]
     ans=[SPLIT.get(a,(a,))[0] for a in ans]
     cond=REL.get((o['req'],o['sub'] or '-'),None)
-    ok=GROUP.get(cond,set())
+    ok=set(GROUP.get(cond,set()))
+    if ok&{'관련','주체'} and any(a in TIMEV for a in ans): ok.add('시기')   # 왕·정부·시대 정답은 시기로 통일 (K 11-13)
     def hit(c): return any(kin(a,n['name']) for a in ans for n in c['answers'])
     cand=[c for c in byrep.get(rep,[]) if hit(c) and (c['cond'] in ok or not ok)]
     if len(cand)>1:
