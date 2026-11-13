@@ -47,14 +47,21 @@ def time_word(n):
     if n in QN['시대값']: return QN['시대값'][n]
     if k=='RULER' and n.endswith('정부'): return QN['시대값']['정부']
     return QN['시대값'].get(k or '', '시기')
+def verb_of(c):
+    """`12목 설치` → ('12목','설치'). 행위 칸이 비어도 키워드가 두 어절이고 끝 어절이 목적어를 받는 행위면 같은 꼴로 쓴다 (`감은사 건립`)."""
+    if c['act'] in TRANS: return c['keyword'],c['act']
+    t=c['keyword'].split(' ')
+    if not c['act'] and len(t)==2 and t[1] in TRANS: return t[0],t[1]
+    return None
 def gen_2(c,a,country):
     F=c['front_a']; W=time_word(a['name']); k=KIND.get(a['name']); X=(country+'의 ') if country else ''
     if k=='PRE': return f"{j_eun(F)} 어느 시대의 것인가?"
     if k=='TOP' and W=='나라': return f"{j_eun(F)} 어느 나라의 일인가?"
-    if c['ask']=='주체' and c['act'] in TRANS: return f"{j_eul(c['keyword'])} {c['act']}한 {X}{j_eun(W)}?"
-    if c['ask']=='주체': return f"{F}: 이 일을 한 {X}{j_eun(W)}?"
-    if c['ask']=='관련': return f"{j_wa(F)} 관련된 {X}{j_eun(W)}?"
-    return f"{j_eun(F)} {X}어느 {W} 때의 일인가?"
+    v=verb_of(c)
+    if c['ask']=='주체' and v and W in ('왕','정부'): return f"{j_eul(v[0])} {v[1]}한 {X}{j_eun(W)}?"
+    if c['ask']=='관련' and W in ('왕','정부'): return f"{j_wa(F)} 관련된 {X}{j_eun(W)}?"
+    if W=='시기': return f"{j_eun(F)} 어느 시기의 일인가?"
+    return f"{j_eun(F)} {X}어느 {W} 때의 일인가?"   # 주체인데 동사 꼴을 만들 수 없으면 이 틀 (옛 확인 문구 `사비 천도는 어느 왕 때의 일인가?` 와 같다)
 def gen_1(c):
     F=c['front_a']; N=noun_of(c['category'])
     if c['category'] and c['category'].startswith('고유키워드'): N='것'
@@ -62,7 +69,9 @@ def gen_1(c):
     if cd=='관련':
         if c['sources'] and all(s['how']=='2단 A' for s in c['sources']): return f"다음에 해당하는 {j_eun(N)}? — {F}"
         return f"{j_wa(F)} 관련된 {j_eun(N)}?"
-    if cd=='주체': return f"{j_eul(c['keyword'])} {c['act']}한 {j_eun(N)}?" if c['act'] in TRANS else f"{F}: 이 일을 한 {j_eun(N)}?"
+    if cd=='주체':
+        v=verb_of(c)
+        return f"{j_eul(v[0])} {v[1]}한 {j_eun(N)}?" if v else f"{j_wa(F)} 관련된 {j_eun(N)}?"   # 동사 꼴이 안 되면 관련 틀 (주체는 관련의 세부)
     if cd=='대상': return f"{F}의 대상이 된 {j_eun(N)}?"
     if cd=='상대': return f"{F}의 상대 {j_eun(N)}?"
     if cd=='배경': return f"{F}의 배경이 된 {j_eun(N)}?"
@@ -87,8 +96,8 @@ def old_q(c,a):
     for o in OLD.get(c['card_id'],[]):
         q=o['question']; f=OLDOK.get(o['old_cond'].split('/')[0])
         if '모두 고르면' in q or not f or not f(c): continue
-        if DATE.sub('',o['old_answer']).strip() not in a['accept']: continue
-        if nz(c['keyword']) not in nz(q) and nz(o['old_keyword']) not in nz(q): continue
+        if DATE.sub('',o['old_answer']).strip()!=a['name'] or a['display']!=a['name']: continue   # 정답이 그대로인 카드만 (합친 값·상위 시대에서 내려온 정답은 새로 만든다)
+        if nz(c['keyword']) not in nz(q): continue   # 지금 카드의 제시 키워드가 문구에 있어야 한다
         return q
     return None
 OUT={}; R=collections.Counter(); multi=[]
@@ -108,7 +117,7 @@ for c in icards:
     for nm in c['answers']:
         if c['ask']=='이름': q=f"이 {N}의 이름은?"
         elif c['ask']=='국가': q=f"이 {j_eun(N)} 어느 나라의 것인가?"
-        elif c['ask']=='시대': q=f"이 {j_eun(N)} 어느 {time_word(nm)} 때의 것인가?"
+        elif c['ask']=='시대': q=f"이 {j_eun(N)} 어느 시기의 것인가?" if time_word(nm)=='시기' else f"이 {j_eun(N)} 어느 {time_word(nm)} 때의 것인가?"
         elif c['ask']=='인물': q='이 그림을 그린 사람은?' if N=='그림' else f"이 {j_wa(N)} 관련된 인물은?"
         else: q=f"이 {j_wa(N)} 관련된 것은?"
         e[nm]=dict(question=q,source='생성 (이미지)'); R['이미지']+=1

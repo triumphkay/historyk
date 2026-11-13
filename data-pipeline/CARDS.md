@@ -53,6 +53,19 @@
 - `cards.json` 의 `order_only` — 순서 문항에서만 나온 시기 자리(유형 3 묶음 재료, F)
 - 옛 `canonical/cards.sqlite3` 는 C-3(지정 오답·검토 상태·손질 문구 이관)에만 쓴다
 
+### 0.4 오답·질문·앱 DB (D-7~D-10, 11-13 초안 — K 검토 대기)
+
+`analysis/scripts/build_all.sh` 가 검사 → 카드 → 오답 → 질문 → DB 를 차례로 다시 만든다.
+
+| 파일 | 만드는 것 | 내용 |
+|---|---|---|
+| `output/distractors.json` | `build_distractors.py` | card_id → 정답 → `options`(이름·보이는 값·출처) · `year_options` · `review`(K 검토 사유). 규칙은 PROJECT.md 3.2 |
+| `analysis/distractor-review.tsv` | 〃 | K 검토 목록(D-8). `review` 가 있는 정답 한 줄씩 |
+| `output/questions.json` | `build_questions.py` | card_id → 정답 → `question` · `source`(옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지)). 분류 이름은 `hardcodes/question-names.json` |
+| `output/historyk.db` | `build_app_db.py` | 아래 표들. 14장은 **옛 DB**(canonical 내보내기) 설명이다 |
+
+새 DB 의 표: `cards`(글·이미지 카드) · `card_front_b` · `card_answers`(정답·보이는 값·질문) · `card_accept` · `card_exclude_options` · `card_sources` · `card_images` · `distractors` · `year_options` · `review`(K 검토, `status` 대기/통과/수정) · `exam_questions` · `range_questions`(유형 2) · `order_questions`(유형 3 문항 묶음) · `flow_groups`·`flow_steps`(흐름 묶음) · `timevalues` · `categories` · `meta`. 칸 설명은 `build_app_db.py` 의 CREATE 문 주석.
+
 
 카드가 무엇이고 어떤 칸·규칙으로 되어 있는지만 적는다. **작업 기록은 [CHANGELOG.md](CHANGELOG.md),
 파이프라인 사용법은 [README.md](sources/original/README.md).** 숫자는 시간이 지나면 낡으므로 현재 값은
@@ -546,6 +559,8 @@
 
 
 ## 14. 데이터베이스 (`data-pipeline/output/historyk.db`)
+
+> **옛 DB 설명이다 (11-13).** 지금 `output/historyk.db` 는 `build_app_db.py` 가 json 기준 카드로 만든다 — 0.4. 아래는 `canonical/cards.sqlite3` 에서 내보내던 옛 구조다.
 
 **원본은 파일이고 DB 는 결과물이다.** `run_all.sh` 마지막의 `build_db.py` 가 매번 새로 만든다. DB 를 직접 고치지 않는다 (다음 실행 때 사라진다).
 기존 `data-pipeline/database/korean-history.db` 는 쓰지 않는다. 학습 기록(복습일·정답률)은 이 DB 에 넣지 않고 앱 쪽 DB 에 두며 `card_id` 로 연결한다.

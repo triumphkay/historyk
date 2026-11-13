@@ -81,6 +81,25 @@ for c in cards:
 FREQ=collections.Counter()
 for c in cards:
     for a in c['answers']: FREQ[a['name']]+=len(a['sources'])
+# 연도를 모르는 정답 이름(외국·인물·단체 등)은 그 이름이 정답인 카드들의 제시 키워드 연도 중앙값으로 어림한다 — 가까운 시대의 이름부터 오답으로 고르기 위해
+_ky=collections.defaultdict(list)
+for c in cards:
+    y=YEAR.get(c['keyword'])
+    if y is None: continue
+    for a in c['answers']:
+        if a['name'] not in YEAR: _ky[a['name']].append(y)
+LV={n:0 for n,v in YEAR.items() if v is not None}   # 연도의 믿을 만한 정도: 0 시대값·시기 카드 / 1 제시 키워드에서 / 2 함께 나온 이름에서
+for n,ys in _ky.items(): ys.sort(); YEAR[n]=ys[len(ys)//2]; LV[n]=1
+# 그래도 모르는 이름은 문항 번호로 어림한다 — 시험지는 1번(선사)부터 50번(현대)까지 시대순이라, 번호가 비슷한(±2) 이름들의 연도 중앙값을 쓴다. 순서를 정하는 데만 쓴다
+_qn=collections.defaultdict(list)
+for (rd,no),names in QANS.items():
+    for n in set(names): _qn[n].append(no)
+_qmed={n:sorted(v)[len(v)//2] for n,v in _qn.items()}
+_known=[(m,YEAR[n]) for n,m in _qmed.items() if LV.get(n,9)<=1 and KIND.get(n) is None]
+for n,m in _qmed.items():
+    if YEAR.get(n) is None:
+        ys=sorted(y for q_,y in _known if abs(q_-m)<=2)
+        if ys: YEAR[n]=ys[len(ys)//2]; LV[n]=2
 USED_RULER={a['name'] for c in cards for a in c['answers'] if KIND.get(a['name'])=='RULER'}
 SAMEREP=collections.defaultdict(set)
 for c in cards:
@@ -94,7 +113,7 @@ top=lambda c:(c or '').split(' > ')[0]
 def near_sort(names,y,seed):
     rng=random.Random(seed); names=list(dict.fromkeys(names))
     if y is None: return sorted(names,key=lambda n:(-FREQ[n],n))
-    return sorted(names,key=lambda n:((abs(YEAR[n]-y) if YEAR.get(n) is not None else 150)*rng.uniform(0.85,1.15),n))   # 연도 모르는 이름(외국 등)은 150년 거리로 친다
+    return sorted(names,key=lambda n:((abs(YEAR[n]-y)*rng.uniform(0.85,1.15) if YEAR.get(n) is not None else 150-min(FREQ[n],50)),n))   # 연도 모르는 이름은 150년 거리로 치고 자주 나온 것부터
 def outward(seq,x):
     if x not in seq: return []
     i=seq.index(x); out=[]
@@ -114,13 +133,23 @@ def age_outward(age):   # 같은 나라의 시대부터 한 칸씩, 그다음 �
 def combined_age(display,name):
     X=next(iter(u for u in UP.get(name,()) if KIND.get(u)=='TOP'),'')
     return display[:-(len(name)-len(X))].strip() if display!=name else None
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None):
+def compat(ca,cb):
+    """기출 보기가 정답과 같은 종류인가 (3.2 '정답과 같은 종류여야 오답이 성립한다'). 대분류가 같아야 하고,
+    나라↔나라 아닌 단체, 왕↔왕 아닌 인물은 섞지 않는다. 문화는 둘째 층(유산·기록·종교 …)까지 같아야 한다."""
+    if not ca or not cb or top(ca)!=top(cb): return False
+    sec=lambda c:(c.split(' > ')+[''])[1]
+    if top(ca)=='단체' and (sec(ca)=='국가')!=(sec(cb)=='국가'): return False
+    if top(ca)=='인물' and (sec(ca)=='왕')!=(sec(cb)=='왕'): return False
+    if top(ca)=='문화' and sec(ca)!=sec(cb): return False
+    return True
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
         if KIND.get(x) and KIND.get(ans) and (related_time(x,ans) or same_person(x,ans)): return False
+        if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
     def add(x,src,disp=None):
         if len(picked)>=N or not ok(x): return
@@ -139,10 +168,17 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None):
                 for k in near_sort(ks,y,seed)[:1]:
                     X=next(iter(u for u in UP[k] if KIND.get(u)=='TOP')); add(k,'인접',f"{age} {k[len(X)+1:]}")
         else:
+            # 미군정기와 대한민국의 정부들은 한 줄(미군정기 → 이승만 정부 → …)로 본다 — 기출이 그렇게 섞어 내고 옛 손 지정 오답도 그렇다
+            gov=lambda n:n=='미군정기' or (KIND.get(n)=='RULER' and topof(n)=='대한민국')
+            same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans))
             for x in exam:
-                if KIND.get(x)==K: add(x,'기출')
+                if same(x): add(x,'기출')
             for x in HAND.get(cid,[]):
-                if x[0]==ans and KIND.get(x[1])==K: add(x[1],'손 지정')
+                if x[0]==ans and same(x[1]): add(x[1],'손 지정')
+            if gov(ans):
+                GOVSEQ=['미군정기']+KINGSEQ['대한민국']
+                if ans=='미군정기': add('일제강점기','인접')
+                for x in outward(GOVSEQ,ans): add(x,'인접')
             seq={'RULER':KINGSEQ.get(next(iter(u for u in UP.get(ans,()) if KIND.get(u)=='TOP'),''),[]),'AGE':AGESEQ,'TOP':TOPSEQ}.get(K,[])
             for x in (age_outward(ans) if K=='AGE' else outward(seq,ans)): add(x,'인접')
             if K=='RULER' and len(picked)<N:   # 나라에 왕이 적으면(대한제국·후고구려) 앞뒤 나라의 왕으로 이어 간다 — 왕이면 왕, 정부면 정부
@@ -156,10 +192,10 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None):
     else:
         C=category or REG.get(ans,'')
         for x in exam:
-            if top(REG.get(x) or ('단체 > 국가' if KIND.get(x)=='TOP' else ''))==top(C) and top(C): add(x,'기출')
+            if compat(C,REG.get(x) or ('단체 > 국가' if KIND.get(x)=='TOP' else '')): add(x,'기출')
         for x in HAND.get(cid,[]):
             if x[0]==ans: add(x[1],'손 지정')
-        y=YEAR.get(ans) if YEAR.get(ans) is not None else yhint; lvl=C
+        y=min([(LV.get(ans,9),0,YEAR.get(ans)),(LV.get(yhint,9),1,YEAR.get(yhint))])[2]; lvl=C   # 정답과 제시 키워드 중 더 믿을 만한 연도
         pool=[n for n in POOLNAME if REG.get(n)==C]
         for x in near_sort(pool,y,seed): add(x,'분류')
         while len(picked)<N and ' > ' in lvl:
@@ -192,7 +228,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],YEAR.get(c['keyword']))
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'])
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
@@ -212,8 +248,14 @@ for c in icards:
             for k in qkeys:
                 for x in QIMG.get(k,[]): add(x,'기출')
             C=c['category'] or '문화 > 유산'; lvl=C
-            pool=sorted({x for v in QIMG.values() for x in v if REG.get(x)==C}|{n for n in POOLNAME if REG.get(n)==C})
-            for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'분류')
+            if REG.get(nm):
+                pool=sorted({x for v in QIMG.values() for x in v if REG.get(x)==C}|{n for n in POOLNAME if REG.get(n)==C})
+                for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'분류')
+            else:   # 레지스트리에 분류가 없는 이미지 이름: 다른 이미지 이름에서 채우고 표시를 남긴다
+                hop1={x for k in qkeys for x in QIMG.get(k,[])}
+                hop2=sorted({x for v in QIMG.values() if hop1&set(v) for x in v})   # 기출 보기와 함께 나온 이미지(같은 갈래일 가능성이 높다)부터
+                for x in hop2: add(x,'상위 분류')
+                for x in near_sort(sorted({x for v in QIMG.values() for x in v}),YEAR.get(nm),c['card_id']): add(x,'상위 분류')
             while len(picked)<N and ' > ' in lvl:
                 lvl=lvl.rsplit(' > ',1)[0]
                 pool=sorted({x for v in QIMG.values() for x in v if (REG.get(x) or '').startswith(lvl)}|{n for n in POOLNAME if (REG.get(n) or '').startswith(lvl)})
