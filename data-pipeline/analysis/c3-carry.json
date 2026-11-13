@@ -1,7 +1,7 @@
 {
  "built": "2026-11-13",
  "note": "C-3: 새 card_id → 옛 카드 값 (D 단계에서 읽는다)",
- "count": 1876,
+ "count": 1867,
  "cards": {
   "6429460657c7": {
    "old": [
@@ -6198,40 +6198,6 @@
     }
    ]
   },
-  "3806cc8a7c95": {
-   "old": [
-    {
-     "old_card": "cb6adab67c13",
-     "old_keyword": "능산리 고분군",
-     "old_cond": "해당 국가/-",
-     "old_answer": "백제",
-     "match": "키워드",
-     "question": "능산리 고분군은 어느 나라의 문화유산인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "재검토",
-     "review_note": "질문이 '어느 나라의 일인가?' 였다. 문화유산·풍속·신분·지역·제도에 '일' 은 맞지 않아 타입에 맞게 다시 썼다. 기관과 제도는 분류가 흔들려(문적원=기관 / 도병마사=제도, 둘 다 고려 관청) 한 문구로 묶었다. 카드 내용은 그대로다 (K 결정 2026-10-16).\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    },
-    {
-     "old_card": "107802da935a",
-     "old_keyword": "송산리 고분군",
-     "old_cond": "해당 국가/-",
-     "old_answer": "백제",
-     "match": "자리",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 74회 05번의 '능산리 고분군' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 74회 05번에서 '능산리 고분군' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "2b4425cc938f": {
    "old": [
     {
@@ -6906,25 +6872,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "77b04ffdf182": {
-   "old": [
-    {
-     "old_card": "712e24e73a13",
-     "old_keyword": "대한매일신보",
-     "old_cond": "소속 단체/부대/단체",
-     "old_answer": "신민회",
-     "match": "키워드",
-     "question": "이 활동을 한 단체는?",
-     "question_image": "사진 속 문화유산 — 이 활동을 한 단체는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 62회 34번의 '태극 서관' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 62회 34번에서 '태극 서관' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -7960,25 +7907,6 @@
     }
    ]
   },
-  "3da9f16884ed": {
-   "old": [
-    {
-     "old_card": "a8be856841f7",
-     "old_keyword": "만부교 사건",
-     "old_cond": "관련 지역/장소/-",
-     "old_answer": "개성",
-     "match": "키워드",
-     "question": "관련된 지역·장소는?",
-     "question_image": "사진 속 문화유산 — 관련된 지역·장소는?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 76회 15번의 '만월대' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 76회 15번에서 '만월대' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "c30650661370": {
    "old": [
     {
@@ -8565,14 +8493,14 @@
     }
    ]
   },
-  "d71e0b668f55": {
+  "db1c57219721": {
    "old": [
     {
      "old_card": "f9b40a565750",
      "old_keyword": "문종의 아들",
      "old_cond": "주도/관련 인물/-",
      "old_answer": "의천",
-     "match": "키워드",
+     "match": "자리",
      "question": "관련된 인물은?",
      "question_image": "이 작품을 남긴 인물은?",
      "review_status": "확인 완료",
@@ -8861,7 +8789,7 @@
     }
    ]
   },
-  "80ee56e2b7f5": {
+  "f57da4184564": {
    "old": [
     {
      "old_card": "809e6c92ecc4",
@@ -14137,7 +14065,7 @@
     }
    ]
   },
-  "00768d1879c8": {
+  "ece7e8c2c413": {
    "old": [
     {
      "old_card": "25afe3f3b521",
@@ -14152,6 +14080,21 @@
      "excluded": "과다 추출 — 77회 05번에서 '백가의 난 평정' 와 같은 정답 (K 제외)",
      "tier": "필수",
      "pool_status": null,
+     "hand_distractors": []
+    },
+    {
+     "old_card": "9fd91c8333d8",
+     "old_keyword": "진묘수",
+     "old_cond": "해당 시대/왕",
+     "old_answer": "백제 무령왕",
+     "match": "키워드",
+     "question": "진묘수는 어느 왕 때의 일인가?",
+     "question_image": "어느 왕 때의 일인가?",
+     "review_status": "확인 완료",
+     "review_note": "[과다추출] 57회 5번 — 같은 정답(백제 무령왕)을 '남조 양나라 국서 전달' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n[2026-10-06 적용] 같은 학습 관계 표준화·통합; 사용자 메모와 전체 출처 보존 / 통합 대표 카드: 출처·메모 병합\n[2026-10-07 적용] 진묘수→백제 무령왕은 사용자가 지정한 무덤 주인 관계. 제작 시기의 왕을 묻는 자동 질문 대신 출토 무덤의 주인을 명시하여 왕릉 주인과 제작 시기를 혼동하지 않도록 교정.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
+     "excluded": null,
+     "tier": "필수",
+     "pool_status": "확인",
      "hand_distractors": []
     }
    ]
@@ -17831,25 +17774,6 @@
     }
    ]
   },
-  "3c03440a8890": {
-   "old": [
-    {
-     "old_card": "efad28e9ebe1",
-     "old_keyword": "좌·우사정",
-     "old_cond": "해당 국가/-",
-     "old_answer": "발해",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 57회 09번의 '정당성' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 57회 09번에서 '정당성' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "0529dfb657ea": {
    "old": [
     {
@@ -18281,25 +18205,6 @@
     }
    ]
   },
-  "1c8a5cfffdef": {
-   "old": [
-    {
-     "old_card": "5a303be189a9",
-     "old_keyword": "중종반정",
-     "old_cond": "실시한 국왕/-",
-     "old_answer": "조선 중종",
-     "match": "키워드",
-     "question": "어느 왕 때의 일인가?",
-     "question_image": "어느 왕 때 만들어졌나?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 64회 23번의 '삼포왜란' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 64회 23번에서 '삼포왜란' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "f88259db8867": {
    "old": [
     {
@@ -18559,25 +18464,6 @@
      "question_image": "어느 시기의 문화유산인가?",
      "review_status": "재검토",
      "review_note": "질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
-     "excluded": null,
-     "tier": "필수",
-     "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "ece7e8c2c413": {
-   "old": [
-    {
-     "old_card": "9fd91c8333d8",
-     "old_keyword": "진묘수",
-     "old_cond": "해당 시대/왕",
-     "old_answer": "백제 무령왕",
-     "match": "키워드",
-     "question": "진묘수는 어느 왕 때의 일인가?",
-     "question_image": "어느 왕 때의 일인가?",
-     "review_status": "확인 완료",
-     "review_note": "[과다추출] 57회 5번 — 같은 정답(백제 무령왕)을 '남조 양나라 국서 전달' 가 이미 가리킨다. 이 키워드는 이 문항에서만 나오므로 빼면 카드가 사라진다. 뺄 것이면 메모 맨 앞에 '제외' 라고 적어 주세요.\n[2026-10-06 적용] 같은 학습 관계 표준화·통합; 사용자 메모와 전체 출처 보존 / 통합 대표 카드: 출처·메모 병합\n[2026-10-07 적용] 진묘수→백제 무령왕은 사용자가 지정한 무덤 주인 관계. 제작 시기의 왕을 묻는 자동 질문 대신 출토 무덤의 주인을 명시하여 왕릉 주인과 제작 시기를 혼동하지 않도록 교정.\n─── 2026-10-16 질문 문구 변경 ───\n질문만 읽어도 말이 되도록 키워드를 넣었다. 앱에서 키워드 줄을 따로 두지 않기 위해서다. 키워드를 목적어로 받으면 깨지는 틀은 '키워드: 질문' 으로 뒀다 (K 결정 2026-10-16).",
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
@@ -20659,25 +20545,6 @@
     }
    ]
   },
-  "bca193934ef1": {
-   "old": [
-    {
-     "old_card": "d8259e88e2ab",
-     "old_keyword": "한국대독립당",
-     "old_cond": "소속 단체/부대/부대",
-     "old_answer": "조선혁명군",
-     "match": "자리(정답·키워드 바뀜)",
-     "question": "이 활동을 한 부대·군대는?",
-     "question_image": "사진 속 문화유산 — 이 활동을 한 부대·군대는?",
-     "review_status": "확인 완료",
-     "review_note": "사용자 결정: 66회 36번 한국대독립당은 학습 키워드로 사용하지 않음. ③ 대전자령 전투의 연결 정답은 한국 독립군으로 유지.",
-     "excluded": "사용자 결정: 66회 36번 한국대독립당은 학습 키워드로 사용하지 않음. ③ 대전자령 전투의 연결 정답은 한국 독립군으로 유지.",
-     "tier": "필수",
-     "pool_status": null,
-     "hand_distractors": []
-    }
-   ]
-  },
   "6fb583a9eac2": {
    "old": [
     {
@@ -20712,25 +20579,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "자동",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "a4d303d23820": {
-   "old": [
-    {
-     "old_card": "7d9dc6aad7bb",
-     "old_keyword": "한글 맞춤법 통일안",
-     "old_cond": "해당 시대/시대",
-     "old_answer": "일제강점기 문화통치기",
-     "match": "키워드",
-     "question": "어느 시기의 일인가?",
-     "question_image": "어느 시기의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 67회 42번의 '조선어 연구회' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 67회 42번에서 '조선어 연구회' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
@@ -33570,7 +33418,7 @@
     }
    ]
   },
-  "2e4212cab2ff": {
+  "c0651882403f": {
    "old": [
     {
      "old_card": "a9d19983afb4",
@@ -37184,6 +37032,25 @@
     }
    ]
   },
+  "7c6c04881b2e": {
+   "old": [
+    {
+     "old_card": "9a365a56ca36",
+     "old_keyword": "미군정 선포",
+     "old_cond": "해당 시대/정부·날짜",
+     "old_answer": "미군정기 1945년",
+     "match": "자리",
+     "question": "미군정 선포는 언제인가?",
+     "question_image": "어느 정부 때이며 정확한 날짜는?",
+     "review_status": "미검토",
+     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
+     "excluded": null,
+     "tier": "참고",
+     "pool_status": "검토 필요",
+     "hand_distractors": []
+    }
+   ]
+  },
   "08d3f51f837a": {
    "old": [
     {
@@ -37906,25 +37773,6 @@
     }
    ]
   },
-  "a009be87885f": {
-   "old": [
-    {
-     "old_card": "f921a36541ea",
-     "old_keyword": "국회의원 2년 임기",
-     "old_cond": "촉발/관련 사건/관련",
-     "old_answer": "제헌 국회",
-     "match": "키워드",
-     "question": "국회의원 2년 임기와 관련된 사건은?",
-     "question_image": "이와 관련된 사건은?",
-     "review_status": "미검토",
-     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
-    }
-   ]
-  },
   "e50d6452ee73": {
    "old": [
     {
@@ -38581,25 +38429,6 @@
      "match": "키워드",
      "question": "충주성 점령과 관련된 사건은?",
      "question_image": "이와 관련된 사건은?",
-     "review_status": "미검토",
-     "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
-     "excluded": null,
-     "tier": "참고",
-     "pool_status": "검토 필요",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "ee6640b817e9": {
-   "old": [
-    {
-     "old_card": "9ff9891a9505",
-     "old_keyword": "을미의병",
-     "old_cond": "해당 시대/왕·연도",
-     "old_answer": "조선 고종 1895년",
-     "match": "키워드",
-     "question": "을미의병은 언제인가?",
-     "question_image": "어느 왕 때이며 몇 년인가?",
      "review_status": "미검토",
      "review_note": "2단 분리로 새로 만든 카드 (2026-10-22)",
      "excluded": null,
