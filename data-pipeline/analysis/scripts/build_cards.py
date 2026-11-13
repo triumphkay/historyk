@@ -181,6 +181,19 @@ for c in cards.values():
         front_a=(c['keyword']+' '+c['act']).strip(),front_b=fb,sources=[{k:v for k,v in s_.items() if k!='excerpt'} for s_ in srcs],
         exam_count=len(exams),slot_count=len(srcs),no_quiz=noq,
         exclude_options=sorted(front[(c['keyword'],c['act'])]-set(c['answers'])) ))
+# D-6 학습 제외·중요도 (PROJECT.md 3.2, CARDS.md importance)
+#  학습 제외: 오답 선택지로만, 한 문항에서만 나온 카드 (그 밖은 모두 학습 대상 — 빈도는 가중치)
+#  중요도: 자리마다 (정답 쪽 1.0 / 오답 쪽 0.5) × 최근성(마지막 회차 1.0, 20회 전 0.5) × 배점 을 더하고 × (1 + 0.1 × 나온 회차 수)
+LATEST=max(x['rd'] for x in slots)
+def study(srcs):
+    qs={(s_['exam'],s_['no']) for s_ in srcs}
+    ex='오답으로 한 번만 등장' if len(qs)==1 and all(s_['side']=='오답' for s_ in srcs) else ''
+    seen={}
+    for s_ in srcs:   # 한 문항 한 칸에서 여러 줄·단계로 나와도 한 번만 센다
+        k_=(s_['exam'],s_['no'],s_['place']); w=(1.0 if s_['side']=='정답' else 0.5)*0.5**((LATEST-s_['exam'])/20)*(s_['score'] or 1)
+        seen[k_]=max(seen.get(k_,0),w)
+    return ex,round(sum(seen.values())*(1+0.1*len({s_['exam'] for s_ in srcs})),3)
+for o in out: o['excluded'],o['importance']=study(o['sources'])
 # 9 검사
 ids=collections.Counter(o['card_id'] for o in out)
 problems=[]
@@ -203,6 +216,7 @@ with open('analysis/_scratch/cards.tsv','w',encoding='utf-8') as w:
 C=collections.Counter(o['cond'] for o in out); F=collections.Counter(o['form'] for o in out)
 lines=[f"자리 {len(slots)+len(order_only)+len(flow_only)} (순서 문항 전용 {len(order_only)} · 흐름 묶음 시기 {len(flow_only)} 빼고 {len(slots)}) → 카드 {len(out)} (카드에 든 자리 {nslot})",
  f"형: {dict(F)} · 조건: {dict(C)}", f"R1 행위 붙임 {dict(r1)} · R2 합침 {r2}",
+ f"학습 제외(오답 한 번) {sum(1 for o in out if o['excluded'])} · 중요도 {min(o['importance'] for o in out)}~{max(o['importance'] for o in out)}",
  f"정답 여럿인 카드 {sum(1 for o in out if len(o['answers'])>1)} · 출제 제외(고유키워드) {sum(1 for o in out if o['no_quiz'])}",
  f"검사 문제 {len(problems)}"]+[f"  {p}" for p in problems[:30]]
 for k,v in report.items(): lines+= [f"[{k}] {len(v)}"]+[f"  {x}" for x in v[:40]]

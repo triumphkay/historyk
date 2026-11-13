@@ -25,7 +25,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
             nm=m.group(1).strip()
             fn=f"i{rd}{q['number']:02d}{i+1:02d}.png"
             e=img.setdefault(nz(nm),dict(name=nm,files=[],sources=[]))
-            e['sources'].append(dict(exam=rd,no=q['number'],option=i+1,side='정답' if i+1==q.get('answer') else '오답'))
+            e['sources'].append(dict(exam=rd,no=q['number'],option=i+1,side='정답' if i+1==q.get('answer') else '오답',score=q.get('score') or 1))
             if os.path.exists('sources/images/'+fn): e['files'].append(fn)
             else: miss.append(f"{rd}-{q['number']} ⑤{i+1} {nm} {fn}")
 out=[]; R=collections.Counter(); noname=[]
@@ -44,6 +44,13 @@ for k,e in img.items():
             answers=[a.get('display',a['name']) for a in c['answers']],accept=sorted({x for a in c['answers'] for x in a.get('accept',[a['name']])}),category=c['category'],text_card=c['card_id']))
         R[ask]+=1
     if not bykw.get(k): noname.append(e['name'])
+# D-6 학습 제외·중요도 — 글 카드(build_cards.py)와 같은 규칙. 이미지 카드는 그 이미지가 나온 자리로 센다
+LATEST=79
+for o in out:
+    srcs=o['sources']; qs={(x['exam'],x['no']) for x in srcs}
+    o['excluded']='오답으로 한 번만 등장' if len(qs)==1 and all(x['side']=='오답' for x in srcs) else ''
+    o['importance']=round(sum((1.0 if x['side']=='정답' else 0.5)*0.5**((LATEST-x['exam'])/20)*x['score'] for x in srcs)*(1+0.1*len({x['exam'] for x in srcs})),3)
+R['학습 제외(오답 한 번)']=sum(1 for o in out if o['excluded'])
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),count=len(out),cards=out),open('output/image_cards.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 L=[f"이미지 {len(img)}개 → 3형 카드 {len(out)}장 {dict(R)}",f"이미지 파일 없는 자리 {len(miss)}",f"글 카드가 없어 이름만 묻는 이미지 {len(noname)}"]+['  '+m for m in miss]+['[이름만]']+['  '+n for n in noname]
 os.makedirs('analysis/_scratch',exist_ok=True); open('analysis/_scratch/image-cards-report.txt','w',encoding='utf-8').write('\n'.join(L)+'\n')
