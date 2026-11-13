@@ -1,7 +1,7 @@
 {
  "built": "2026-11-13",
  "note": "C-3: 새 card_id → 옛 카드 값 (D 단계에서 읽는다)",
- "count": 1866,
+ "count": 1865,
  "cards": {
   "6429460657c7": {
    "old": [
@@ -5042,25 +5042,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "760be8ec58c8": {
-   "old": [
-    {
-     "old_card": "d77ebe690553",
-     "old_keyword": "천마총",
-     "old_cond": "해당 국가/-",
-     "old_answer": "신라",
-     "match": "키워드",
-     "question": "어느 나라의 일인가?",
-     "question_image": "어느 나라의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "[2026-09-23 K 제외] 과다 추출 — 77회 04번의 '천마도' 와 같은 정답이라 학습에서 뺀다",
-     "excluded": "과다 추출 — 77회 04번에서 '천마도' 와 같은 정답 (K 제외)",
-     "tier": "필수",
-     "pool_status": null,
      "hand_distractors": []
     }
    ]
