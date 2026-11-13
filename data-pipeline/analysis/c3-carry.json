@@ -1,7 +1,7 @@
 {
  "built": "2026-11-13",
  "note": "C-3: 새 card_id → 옛 카드 값 (D 단계에서 읽는다)",
- "count": 1867,
+ "count": 1866,
  "cards": {
   "6429460657c7": {
    "old": [
@@ -1092,25 +1092,6 @@
      "excluded": null,
      "tier": "필수",
      "pool_status": "확인",
-     "hand_distractors": []
-    }
-   ]
-  },
-  "22c706a15838": {
-   "old": [
-    {
-     "old_card": "270986ae8075",
-     "old_keyword": "8.15 광복",
-     "old_cond": "해당 시대/시대",
-     "old_answer": "일제강점기 민족말살기",
-     "match": "키워드",
-     "question": "어느 시기의 일인가?",
-     "question_image": "어느 시기의 문화유산인가?",
-     "review_status": "확인 완료",
-     "review_note": "",
-     "excluded": "사용자 메모 검토 후 제외 · 270986ae8075",
-     "tier": "필수",
-     "pool_status": "자동",
      "hand_distractors": []
     }
    ]
