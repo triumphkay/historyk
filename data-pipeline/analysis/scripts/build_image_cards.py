@@ -30,7 +30,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
             else: miss.append(f"{rd}-{q['number']} ⑤{i+1} {nm} {fn}")
 out=[]; R=collections.Counter(); noname=[]
 for k,e in img.items():
-    cat=REG.get(e['name']) or next((c['category'] for c in bykw.get(k,[]) if c['category']),None)
+    cat=REG.get(e['name']) or None   # 이름 카드의 분류는 이름 자신의 것 — 글 카드 정답의 분류(국가·인물)를 쓰면 안 된다 (11-13)
     base=dict(image=e['name'],files=e['files'],sources=e['sources'])
     out.append(dict(base,card_id=hashlib.sha1(f"img|{e['name']}|이름".encode()).hexdigest()[:12],ask='이름',order=1,answers=[e['name']],category=cat or '문화 > 유산'))
     R['이름']+=1
