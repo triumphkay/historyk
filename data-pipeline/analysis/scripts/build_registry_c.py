@@ -1,3 +1,4 @@
+import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import json,re,collections,os
 os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 S='analysis/_scratch/'
@@ -113,6 +114,14 @@ for i,(k,cl,how) in enumerate(rows):
     if re.search(r'(천도|점령|수복|함락|획득|전투|대첩)$',k): continue   # 분해 불가 끝말 — 명사의 분류를 따르지 않는다
     ncl=KFIX.get(m.group(1)) or _cls.get(m.group(1))
     if ncl and ncl!=cl: rows[i]=(k,ncl,'명사 따름')
+# json 기준 분류가 먼저다 (K 11-16): 줄의 @분류 꼬리, 없으면 문항 type. 판정표(kfix)·승계는 json 에 분류가 없는 이름에만 쓴다. 시대축은 그대로
+import json_category as JC
+JCAT=JC.derive(split); JSPLIT=[]
+for i,(k,cl,how) in enumerate(rows):
+    if how=='시대축' or k not in JCAT: continue
+    c,split_=JCAT[k]
+    if split_: JSPLIT.append(k)
+    rows[i]=(k,c,'json 갈림' if split_ else 'json')
 agg=collections.Counter(how for k,cl,how in rows)
 # 분류는 오답 풀을 뽑기 위한 것이라 **정답으로 쓰이는 키워드에만** 필요하다.
 # 제시로만 쓰이는 키워드는 같은 목록에 이름은 두되 분류를 비운다 (사람이 판정한 값과 시대축은 남긴다).
@@ -143,5 +152,6 @@ with open('analysis/split-applied.tsv','w',encoding='utf-8') as f:
     for k,n in sorted(split.items()): f.write(f'{k}\t{n}\t{k[len(n):].strip()}\n')
 print(len(rows),dict(agg)); print('json type 과 줄기가 갈리는 키워드:',len(CONF))
 print('미정:',', '.join(k for k,cl,how in rows if how=='미정'))
+print('json 분류가 문항마다 갈린 이름 (가장 많이 쓰인 것):',len(JSPLIT),JSPLIT[:30])
 byc=collections.Counter(cl for k,cl,how in rows if cl)
 print(); [print(f'{v:>5} {k}') for k,v in byc.most_common(40)]

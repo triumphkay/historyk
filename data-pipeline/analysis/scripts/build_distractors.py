@@ -1,14 +1,15 @@
 # D-7 오답 보기 채우기 (PROJECT.md 3.2). output/cards.json · output/image_cards.json → output/distractors.json
 #  출처 순서: 기출(그 문항의 다른 분석 줄 정답) → 손 지정(C-3) → 분류(같은 최하위 분류, 모자라면 한 층 위 = 상위 분류)
 #            → 보충(K 가 쓴 것, hardcodes/distractor-supplement.json) → 인접(시기 카드: 가장 큰 층에서 한 칸씩 옆) → 연도 자동(날짜 있는 정답)
-#  기본 6개 · 최소 4개 (선사시대는 나머지 셋).
+#  기본 6개 · 최소 5개 (K 11-16: 정답 1 + 오답 5. 선사시대는 나머지 셋). FILL=False 동안은 기출·손 지정·K 보충만.
 #  K 검토(D-8): 기출·분류(최하위) 밖 출처(손 지정 중 정답 바뀜·상위 분류·인접·연도 자동)가 든 정답, 최소를 못 채운 정답
 #  보고: analysis/_scratch/distractors-report.txt · 검토 목록: analysis/distractor-review.tsv
 import json,glob,re,os,sys,collections,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import assign_cond as AC
 os.chdir(AC.ROOT)
-N,NMIN=6,4
+N,NMIN=6,5   # 최소 세트 = 정답 1 + 오답 5 (5지선다 + 예비 1, K 11-16)
+FILL=False   # K 11-16: 지금은 기출(같은 문항의 다른 줄 정답)·K 보충·손 지정만. 분류·상위 분류·인접·연도 자동으로 채우는 것은 나중에 켠다
 SPLIT=AC.split
 cards=json.load(open('output/cards.json',encoding='utf-8'))['cards']
 icards=json.load(open('output/image_cards.json',encoding='utf-8'))['cards']
@@ -56,10 +57,24 @@ def related_time(a,b):   # 위아래(고려 ⊃ 고려 전기 ⊃ 고려 성종)
 DATE=re.compile(r'\s*(-\d{1,4}|\d{3,4})년(?:\s*(\d{1,2})월)?(?:\s*(\d{1,2})일)?\s*$')
 def clean(n): n=DATE.sub('',n.strip()).strip(); return SPLIT.get(n,(n,))[0]
 QANS=collections.defaultdict(list); QIMG=collections.defaultdict(list)
+import json_category as JC; CPATH=JC._cpath()
+QL=collections.defaultdict(list)   # (회차,번호) → [(자리, 줄번호, 분류, [정답 — 줄여 쓰지 않은 그대로])] — 분류 = 그 줄의 @꼬리, 없으면 문항 type (K 11-16)
+def line_tag(left,t):
+    tg=re.findall(r'@([^:@\]>,]+)',left)
+    if tg:
+        ps=CPATH.get(tg[-1].strip(),[]); return ps[0] if len(ps)==1 else '@'+tg[-1].strip()
+    return t
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
     for q in json.load(open(f,encoding='utf-8')):
         key=(rd,q['number'])
+        for k_,arr in (('지문',q.get('passage-analyze') or []),('선택지',q.get('analyze') or [])):
+            for i_,s_ in enumerate(arr):
+                s_=str(s_)
+                if ' - ' not in s_: continue
+                l_,_,r_=s_.rpartition(' - ')
+                an=[DATE.sub('',x.strip()).strip() for x in r_.split(',') if x.strip()]+[re.split(r'[:@]',b)[0].strip() for b in re.findall(r'>\s*([^,\]>]+)',l_)]
+                QL[key].append(('지문' if k_=='지문' else f'선택지{i_+1}',i_+1,line_tag(l_,q.get('type') or ''),[x for x in an if x]))
         for s in list(q.get('passage-analyze') or [])+list(q.get('analyze') or []):
             s=str(s)
             if ' - ' not in s: continue
@@ -153,7 +168,19 @@ def compat(ca,cb):
     if top(ca)=='인물' and (sec(ca)=='왕')!=(sec(cb)=='왕'): return False
     if top(ca)=='문화' and sec(ca)!=sec(cb): return False
     return True
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None):
+def exam_of(srcs):
+    """같은 문항의 다른 줄(지문·선택지) 정답 — 자기 줄과 분류(@꼬리, 없으면 문항 type)가 같은 줄만. K 가 꼬리로 분류가 다르다고 표시한 줄은 빠진다 (K 11-16)"""
+    out=[]
+    for s in srcs:
+        L=QL.get((s['exam'],s['no']),[])
+        own=[x for x in L if x[0]==s['place'] and x[1]==s['line']]
+        tag=own[0][2] if own else None
+        for pl,ln,tg,an in L:
+            if (pl,ln)==(s['place'],s['line']): continue
+            if tag is not None and tg!=tag: continue
+            out+=an
+    return list(dict.fromkeys(out))
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
@@ -169,12 +196,12 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     if K=='PRE':
         for x in PRE: add(x,'선사')
         return picked,[]
-    exam=[x for k in qkeys for x in QANS.get(k,[])]
+    exam=exam_of(srcs) if srcs is not None else [x for k in qkeys for x in QANS.get(k,[])]
     if form=='2형':
         if comb:   # 합친 값: 시대가 다른 왕 (같은 시대의 왕은 내지 않는다)
             for x in exam:
                 if KIND.get(x)=='RULER' and AGEOF.get(x) and AGEOF[x]!=comb: add(x,'기출',f"{AGEOF[x]} {x[len(next(iter(u for u in UP[x] if KIND.get(u)=='TOP')))+1:]}")
-            for age in age_outward(comb):
+            for age in (age_outward(comb) if FILL else []):
                 ks=[k for k in KINGS_IN[age] if k in USED_RULER]
                 y=YEAR.get(ans)
                 for k in near_sort(ks,y,seed)[:1]:
@@ -182,18 +209,18 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         else:
             # 미군정기와 대한민국의 정부들은 한 줄(미군정기 → 이승만 정부 → …)로 본다 — 기출이 그렇게 섞어 내고 옛 손 지정 오답도 그렇다
             gov=lambda n:n=='미군정기' or (KIND.get(n)=='RULER' and topof(n)=='대한민국')
-            same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans))
+            same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans)) or (not FILL and KIND.get(x) is not None)   # K 11-16: 같은 문항의 다른 줄 정답이면 나라·시기·왕이 섞여도 오답으로 쓴다 (겹치는 시기는 ok() 가 뺀다)
             for x in exam:
                 if same(x): add(x,'기출')
             for x in HAND.get(cid,[]):
                 if x[0]==ans and same(x[1]): add(x[1],'손 지정')
-            if gov(ans):
+            if FILL and gov(ans):
                 GOVSEQ=['미군정기']+KINGSEQ['대한민국']
                 if ans=='미군정기': add('일제강점기','인접')
                 for x in outward(GOVSEQ,ans): add(x,'인접')
             seq={'RULER':KINGSEQ.get(next(iter(u for u in UP.get(ans,()) if KIND.get(u)=='TOP'),''),[]),'AGE':AGESEQ,'TOP':TOPSEQ}.get(K,[])
-            for x in (age_outward(ans) if K=='AGE' else outward(seq,ans)): add(x,'인접')
-            if K=='RULER' and len(picked)<N:   # 나라에 왕이 적으면(대한제국·후고구려) 앞뒤 나라의 왕으로 이어 간다 — 왕이면 왕, 정부면 정부
+            for x in ((age_outward(ans) if K=='AGE' else outward(seq,ans)) if FILL else []): add(x,'인접')
+            if FILL and K=='RULER' and len(picked)<N:   # 나라에 왕이 적으면(대한제국·후고구려) 앞뒤 나라의 왕으로 이어 간다 — 왕이면 왕, 정부면 정부
                 gov=ans.endswith('정부')
                 for X in outward(TOPSEQ,topof(ans)):
                     ks=KINGSEQ.get(X,[]); ks=[k for k in ks if k.endswith('정부')==gov]
@@ -203,21 +230,20 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
                     if len(picked)>=N: break
     else:
         C=category or REG.get(ans,'')
-        for x in exam:
-            if compat(C,REG.get(x) or ('단체 > 국가' if KIND.get(x)=='TOP' else '')): add(x,'기출')
+        for x in exam: add(x,'기출')   # 분류를 따지지 않는다 — 다른 분류인 줄은 exam_of 가 꼬리로 이미 뺐다 (K 11-16)
         for x in HAND.get(cid,[]):
             if x[0]==ans: add(x[1],'손 지정')
         y=min([(LV.get(ans,9),0,YEAR.get(ans)),(LV.get(yhint,9),1,YEAR.get(yhint))])[2]; lvl=C   # 정답과 제시 키워드 중 더 믿을 만한 연도
         pool=[n for n in POOLNAME if REG.get(n)==C]
-        for x in near_sort(pool,y,seed): add(x,'분류')
+        for x in (near_sort(pool,y,seed) if FILL else []): add(x,'분류')
         for x in SUPP['분류'].get(C,[])+SUPP['카드'].get(front or '',[]): add(x,'보충')   # K 가 쓴 보충 (hardcodes/distractor-supplement.json)
-        while len(picked)<N and ' > ' in lvl:
+        while FILL and len(picked)<N and ' > ' in lvl:
             lvl=lvl.rsplit(' > ',1)[0]
             pool=[n for n in POOLNAME if (REG.get(n) or '')==lvl or (REG.get(n) or '').startswith(lvl+' > ')]
             for x in near_sort(pool,y,seed): add(x,'상위 분류')
     for o in picked:
         if o['source'] in ('인접','상위 분류'): why.append('기출 밖 오답'); break
-    if len(picked)<NMIN: why.append(f'보충 필요 ({len(picked)}개)')
+    if len(picked)<NMIN: why.append(f'오답 부족 ({len(picked)}개)')
     return picked,why
 def dparse(d):   # '1950-01-15' → (1950,1) · '-108' → (-108,None). 일까지 적힌 날짜는 월까지만 묻는다
     neg=d.startswith('-'); p=d.lstrip('-').split('-'); return (-int(p[0]) if neg else int(p[0])),(int(p[1]) if len(p)>1 else None)
@@ -237,17 +263,17 @@ def year_opts(cid,a,seed):
     sp=SPAN.get(ans); inspan=lambda y,m:bool(sp and None not in sp and sp[0]-0.01<=y+((m or 1)-1)/12<=sp[1]+0.01)
     if M is None:
         for y in sorted({y for y,_ in oth},key=lambda y:(abs(y-Y),y)): add(y,None,'기출 연도')
-        if len(out)<N and sp and None not in sp:
+        if FILL and len(out)<N and sp and None not in sp:
             rng=random.Random(seed); cand=[y for y in range(int(sp[0]),int(sp[1])+1) if y!=0]; rng.shuffle(cand)
             for y in cand:
                 if inspan(y,None) or int(sp[0])<=y<=int(sp[1]): add(y,None,'연도 자동')
     else:
         for y,m in sorted({x for x in oth if x[1]},key=lambda x:(abs((x[0]-Y)*12+x[1]-M),x)): add(y,m,'기출 연도')
-        for y,m in [(Y,M+6 if M<=6 else M-6),(Y-1,M),(Y+1,M),(Y-2,M),(Y+2,M),(Y-3,M),(Y+3,M),(Y-4,M),(Y+4,M)]:
+        for y,m in [] if not FILL else [(Y,M+6 if M<=6 else M-6),(Y-1,M),(Y+1,M),(Y-2,M),(Y+2,M),(Y-3,M),(Y+3,M),(Y-4,M),(Y+4,M)]:
             if inspan(y,m): add(y,m,'연도 자동')
     out.sort(key=lambda o:(o['source']!='기출 연도',))
     if any(o['source']=='연도 자동' for o in out): why.append('연도 자동')
-    if len(out)<NMIN: why.append(f'연도 보충 필요 ({len(out)}개)')
+    if len(out)<NMIN: why.append(f'연도 오답 부족 ({len(out)}개)')
     return out,why
 # ---- 글 카드
 OUT={}; review=[]; stat=collections.Counter(); short=collections.Counter()
@@ -257,7 +283,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c))
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']])
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
@@ -286,7 +312,8 @@ for c in icards:
             for k in qkeys:
                 for x in QIMG.get(k,[]): add(x,'기출')
             C=c['category'] or '문화 > 유산'; lvl=C
-            if REG.get(nm):
+            if not FILL: pass
+            elif REG.get(nm):
                 pool=sorted({x for v in QIMG.values() for x in v if REG.get(x)==C}|{n for n in POOLNAME if REG.get(n)==C})
                 for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'분류')
             else:   # 레지스트리에 분류가 없는 이미지 이름: 다른 이미지 이름에서 채우고 표시를 남긴다
@@ -294,11 +321,11 @@ for c in icards:
                 hop2=sorted({x for v in QIMG.values() if hop1&set(v) for x in v})   # 기출 보기와 함께 나온 이미지(같은 갈래일 가능성이 높다)부터
                 for x in hop2: add(x,'상위 분류')
                 for x in near_sort(sorted({x for v in QIMG.values() for x in v}),YEAR.get(nm),c['card_id']): add(x,'상위 분류')
-            while len(picked)<N and ' > ' in lvl:
+            while FILL and len(picked)<N and ' > ' in lvl:
                 lvl=lvl.rsplit(' > ',1)[0]
                 pool=sorted({x for v in QIMG.values() for x in v if (REG.get(x) or '').startswith(lvl)}|{n for n in POOLNAME if (REG.get(n) or '').startswith(lvl)})
                 for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'상위 분류')
-            why=(['기출 밖 오답'] if any(o['source']=='상위 분류' for o in picked) else [])+([f'보충 필요 ({len(picked)}개)'] if len(picked)<NMIN else [])
+            why=(['기출 밖 오답'] if any(o['source']=='상위 분류' for o in picked) else [])+([f'오답 부족 ({len(picked)}개)'] if len(picked)<NMIN else [])
             opts=picked
         else:
             tc=OUT.get(c.get('text_card') or '',{}).get('answers',{}).get(nm)
@@ -324,7 +351,7 @@ with open('analysis/distractor-review.tsv','w',encoding='utf-8') as w:
             ', '.join(f"{o['display']}({o['source']})" for o in opts),', '.join(f"{o['display']}({o['source']})" for o in yo),''])+'\n')
 R=collections.Counter(w for *_,why in review for w in why for w in [re.sub(r'\s*\(.*|:.*','',w)])
 lines=[f"K 판정 {len(DEC)} (쓰임 {len(DEC_USED)} · {dict(collections.Counter({'통과':'확인'}.get(v.get('status'),v.get('status')) for v in DEC.values()))} · 판정 짝 없음 {len(set(DEC)-DEC_USED)}: {sorted(set(DEC)-DEC_USED)[:20]} · 모르는 status {DEC_BAD[:10]})",f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
- f"보기 출처: {dict(stat)}", f"최소 4개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
+ f"보기 출처: {dict(stat)}", f"최소 5개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
  f"K 검토 대상 정답 {len(review)} — 사유별 {dict(R)}",
  f"학습 대상만: {sum(1 for c,*_ in review if not c.get('excluded'))}"]
 open('analysis/_scratch/distractors-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); print('\n'.join(lines))
