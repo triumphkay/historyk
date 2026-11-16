@@ -3,7 +3,7 @@
 # 옛 파이프라인(canonical·review-web·run_all.sh)은 11-16 에 _waste/old-pipeline-2026-11-16/ 로 옮겼다. 옛 카드에서 가져오는 값은 analysis/old-cards-snapshot.json 에서 읽는다.
 set -e
 cd "$(dirname "$0")/../.."
-for v in fields excerpt years type rules match; do python3 analysis/scripts/verify_$v.py | tail -1; done
+for v in fields excerpt years type cat rules match; do python3 analysis/scripts/verify_$v.py | tail -1; done
 python3 analysis/scripts/build_cards.py | tail -3
 python3 analysis/scripts/build_image_cards.py | tail -1
 python3 analysis/scripts/c3_carry.py | tail -1
