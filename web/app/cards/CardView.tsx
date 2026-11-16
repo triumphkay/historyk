@@ -1,72 +1,92 @@
 "use client";
-// 카드 한 장 (G-2 "화면" 2): 앞면 · 질문 · 정답 · 오답 · 연도 문제 · 나온 문항 원문 · 같은 제시 키워드의 다른 카드
+// 카드 한 장 (G-2 "화면" 2, HANDOFF H-2): 위는 앱의 문제 화면처럼 — 앞면 · 질문 · 5지선다(정답 ① 고정 + 앞 4개 오답) · 예비 오답 · 연도 문제.
+// 상세(형·조건·분류·accept·나온 문항 원문·같은 제시 키워드의 다른 카드)는 아래에 접어 두고, 펼친 상태는 기억한다.
+import { useState } from "react";
 import type { CardDetail, ExamQ, Source } from "@/lib/cards";
 
 const img = (f: string) => `/api/img/${encodeURIComponent(f)}`;
+const NUM = ["①", "②", "③", "④", "⑤", "⑥", "⑦"];
+// 기출에서 온 오답은 그대로, 기출 밖(인접·분류·상위 분류·보충·선사·연도 자동…)은 색을 달리한다. K 지정은 따로
+const srcClass = (s: string) => (s === "K 지정" ? "k" : /^(기출|기출 연도|손 지정)$/.test(s) ? "exam" : "out");
 
 export function StatusTag({ s }: { s: string }) { return <span className={"tag st-" + s}>{s}</span>; }
 
-export default function CardView({ c, onGo }: { c: CardDetail; onGo?: (key: string) => void }) {
+export function QuizCard({ c }: { c: CardDetail }) {
   const r = c.row;
+  const main = c.options.slice(0, 4), spare = c.options.slice(4);
   return (
-    <div className="card">
-      <div className="meta">
-        <span className="tag">{r.form}</span><span className="tag">{r.cond}</span>
-        {r.category && <span className="dim">{r.category}</span>}
-        {r.excluded && <span className="tag warn">학습 제외: {r.excluded}</span>}
-        {r.noQuiz && <span className="tag warn">출제 안 함: {r.noQuiz}</span>}
+    <div className="quiz">
+      <div className="qtop">
+        <span className="tag">{r.form} · {r.cond}</span>
+        {r.excluded && <span className="tag warn">학습 제외</span>}
         {!r.asked && <span className="tag warn" title="양쪽 당사자 카드의 적게 나온 쪽 (D-11)">문제로 안 냄</span>}
-        <span className="dim">{r.examCount}회차 · 중요도 {r.importance}</span>
-        <code className="dim">{r.id}</code>
+        <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
       </div>
-      {r.reasons.length > 0 && <div className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason">{w}</span>)}</div>}
 
-      <section className="front">
-        {r.kind === "이미지" ? (
-          <div className="imgs">{c.images.map((f) => <img key={f} src={img(f)} alt={r.keyword} />)}
-            <div className="dim small">그림: {r.keyword}{r.textCard && <> · 정답을 가져온 글 카드 <code>{r.textCard}</code></>}</div></div>
-        ) : (
-          <>
-            <div className="fa">{r.frontA}</div>
-            {c.frontB.length > 0 && <ul className="fb">{c.frontB.map((t, i) => <li key={i}>{t}</li>)}</ul>}
-          </>
-        )}
-      </section>
-
-      <section className="qa">
-        <div className="q">{r.question ?? <span className="dim">(질문 없음)</span>} {r.questionSource && <span className="src">{r.questionSource}</span>}</div>
-        <div className="ans">→ <b>{r.display}</b>
-          {c.accept.filter((a) => a !== r.display).length > 0 && <span className="dim small"> · 정답으로 받는 값: {c.accept.join(", ")}</span>}</div>
-      </section>
-
-      <section>
-        <h3>오답 <span className="dim small">앞 4개가 기본</span></h3>
-        <ol className="opts">{c.options.map((o, i) => (
-          <li key={i} className={i < 4 ? "" : "spare"}>{o.display} <span className={"src s-" + o.source.replace(/\s/g, "")}>{o.source}</span></li>))}
-          {c.options.length === 0 && <li className="dim">(오답 없음)</li>}
-        </ol>
-      </section>
-
-      {c.year && (
-        <section>
-          <h3>연도 문제</h3>
-          <div className="q">{c.year.question} → <b>{c.year.display}</b></div>
-          <ol className="opts">{c.yearOptions.map((o, i) => <li key={i} className={i < 4 ? "" : "spare"}>{o.display} <span className="src">{o.source}</span></li>)}</ol>
-        </section>
+      {r.kind === "이미지" ? (
+        <div className="qimgs">{c.images.map((f) => <img key={f} src={img(f)} alt="" />)}</div>
+      ) : (
+        <div className="qfront">
+          <div className="fa">{r.frontA}</div>
+          {c.frontB.length > 0 && <div className="fb" title={c.frontB.join("\n")}>{c.frontB.map((t) => `"${t}"`).join(" · ")}</div>}
+        </div>
       )}
 
-      <section>
-        <h3>나온 문항 <span className="dim small">{c.sources.length}자리</span></h3>
-        {c.sources.map((s, i) => <SourceView key={i} s={s} open={i < 2} />)}
-      </section>
+      <div className="qq">{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
+      <ol className="choices">
+        <li className="right"><span className="n">{NUM[0]}</span><span className="nm">{r.display}</span><span className="mark">✔ 정답</span></li>
+        {main.map((o, i) => <li key={i}><span className="n">{NUM[i + 1]}</span><span className="nm">{o.display}</span><span className={"src " + srcClass(o.source)}>{o.source}</span></li>)}
+        {c.options.length < 4 && <li className="dim">(오답 {c.options.length}개뿐)</li>}
+      </ol>
+      {spare.length > 0 && <div className="spare">예비: {spare.map((o, i) => <span key={i}>{o.display} <span className={"src " + srcClass(o.source)}>{o.source}</span></span>)}</div>}
 
-      {c.siblings.length > 0 && (
-        <section>
+      {c.year && (
+        <div className="yearq">
+          <div className="qq small">{c.year.question}</div>
+          <div className="ychips">
+            <span className="chip right">{NUM[0]} {c.year.display} ✔</span>
+            {c.yearOptions.slice(0, 4).map((o, i) => <span key={i} className="chip">{NUM[i + 1]} {o.display} <span className={"src " + srcClass(o.source)}>{o.source}</span></span>)}
+            {c.yearOptions.length > 4 && <span className="spare">예비: {c.yearOptions.slice(4).map((o) => o.display).join(", ")}</span>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// 상세 — 접어 두고, 펼친 상태는 브라우저에 기억한다 (다음 카드에서도 이어진다)
+const OPEN_KEY = "historyk.cards.detailOpen";
+export function Details({ c, onGo }: { c: CardDetail; onGo?: (key: string) => void }) {
+  // 카드를 받은 뒤에만 그려지므로(서버에서 그리지 않는다) 처음부터 기억한 값을 읽는다 — 넘길 때 깜빡이지 않게
+  const [open, setOpen] = useState(() => { try { return localStorage.getItem(OPEN_KEY) === "1"; } catch { return false; } });
+  const toggle = () => setOpen((o) => { try { localStorage.setItem(OPEN_KEY, o ? "0" : "1"); } catch {} return !o; });
+  const r = c.row;
+  return (
+    <div className="details">
+      <button tabIndex={-1} className="dtoggle" onClick={toggle}>{open ? "▼" : "▶"} 상세 <span className="dim small">나온 문항 {c.sources.length}자리{c.siblings.length ? ` · 같은 제시의 다른 카드 ${c.siblings.length}` : ""}</span></button>
+      {open && <div className="dbody">
+        <div className="meta">
+          <span className="tag">{r.form}</span><span className="tag">{r.cond}</span>
+          {r.category && <span className="dim">{r.category}</span>}
+          {r.excluded && <span className="tag warn">학습 제외: {r.excluded}</span>}
+          {r.noQuiz && <span className="tag warn">출제 안 함: {r.noQuiz}</span>}
+          <span className="dim">{r.examCount}회차 · 중요도 {r.importance}</span>
+          <code className="dim">{r.id}</code>
+        </div>
+        {r.reasons.length > 0 && <div className="small">검토 사유: {r.reasons.join(" · ")}</div>}
+        <div className="small">정답으로 받는 값: {c.accept.join(", ")}</div>
+        {r.kind === "이미지" && <div className="dim small">그림: {r.keyword} ({c.images.join(", ")}){r.textCard && <> · 정답을 가져온 글 카드 <code>{r.textCard}</code></>}</div>}
+        {c.frontB.length > 1 && <ul className="fbl small">{c.frontB.map((t, i) => <li key={i}>{t}</li>)}</ul>}
+
+        <h3>나온 문항</h3>
+        {c.sources.map((s, i) => <SourceView key={i} s={s} open={i < 2} />)}
+
+        {c.siblings.length > 0 && <>
           <h3>같은 제시 키워드의 다른 카드</h3>
           <ul className="sib">{c.siblings.map((x) => (
             <li key={x.key} onClick={() => onGo?.(x.key)} className={onGo ? "link" : ""}>{x.cond} → {x.display} <StatusTag s={x.status} /></li>))}</ul>
-        </section>
-      )}
+        </>}
+      </div>}
     </div>
   );
 }
@@ -85,7 +105,7 @@ function SourceView({ s, open }: { s: Source & { q?: ExamQ }; open: boolean }) {
       {q.passageAnalyze.length > 0 && <ul className="an">{q.passageAnalyze.map((l, i) => <li key={i} className={onPassage && s.line === i + 1 ? "hit" : ""}>{l}</li>)}</ul>}
       {q.timeline && <div className="dim small">선택지: {q.options.join(" ")} · 정답 {q.answer}</div>}
       <ol className="exopts">{rows.map((o, i) => (
-        <li key={i} className={(!onPassage && s.line === i + 1 ? "hit " : "") + (!q.timeline && q.answer === i + 1 ? "right" : "")}>
+        <li key={i} className={!onPassage && s.line === i + 1 ? "hit" : ""}>
           {q.optionImages[i] && !q.timeline ? <img src={img(q.optionImages[i]!)} alt={o} className="thumb" /> : null}
           <span>{o}</span>{!q.timeline && q.answer === i + 1 && <span className="tag 정답">정답</span>}{q.analyze[i] ? <div className="an1">{q.analyze[i]}</div> : null}
         </li>))}</ol>

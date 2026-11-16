@@ -3,7 +3,7 @@
 // 판정은 누를 때마다 hardcodes/review-decisions.json 에 바로 쓴다. 확인·점검은 카드 내용을 바꾸지 않으므로 다시 만들지 않는다.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CardDetail, CardList, CardRow, Decision } from "@/lib/cards";
-import CardView, { StatusTag } from "./CardView";
+import { QuizCard, Details, StatusTag } from "./CardView";
 
 const GROUP = { 1: "검토 사유 있는 학습 대상", 2: "검토 사유 있는 학습 제외", 3: "나머지 카드" } as const;
 
@@ -102,30 +102,35 @@ export default function Review() {
     <main className="wrap review">
       <header>
         <h1>카드 검토</h1>
-        <span className="prog"><b>{prog.done} / {prog.total}</b> · 점검 {prog.chk}</span>
-        {row && <span className="dim">묶음 {row.group} {GROUP[row.group]} · 전체 {at + 1} / {rows.length.toLocaleString()} · 판정 없는 카드 {prog.left.toLocaleString()}</span>}
+        {row && <span className="dim small">묶음 {row.group} {GROUP[row.group]} · 전체 {at + 1} / {rows.length.toLocaleString()} · 판정 없는 카드 {prog.left.toLocaleString()}</span>}
         <nav><a href="/cards/check">점검 모음 ({prog.chk})</a> · <a href="/cards/list">목록</a> · <a href="/">키워드</a></nav>
       </header>
       {list.error && <pre className="err">읽기 오류{"\n"}{list.error}</pre>}
       {err && <pre className="err">{err}</pre>}
 
-      <div className="actions">
-        <button tabIndex={-1} onClick={() => go(at - 1)} disabled={at <= 0}>← 이전</button>
-        <button tabIndex={-1} className="ok" onClick={() => decide({ status: "확인" })} disabled={!key || busy}>확인 <kbd>Enter</kbd></button>
-        <button tabIndex={-1} className="chk" onClick={openNote} disabled={!key || busy}>점검 <kbd>Space</kbd></button>
-        <button tabIndex={-1} onClick={() => go(at + 1)} disabled={at < 0 || at >= rows.length - 1}>다음 →</button>
-        {row && status !== "대기" && <span className="now">이 카드 판정: <StatusTag s={status} />{row.note && <span className="small"> {row.note}</span>}
-          <button tabIndex={-1} className="small" onClick={() => decide(null)}>대기로 되돌리기</button></span>}
-      </div>
-      {note !== null && (
-        <form className="note" onSubmit={(e) => { e.preventDefault(); decide({ status: "점검", note }); }}>
-          <input ref={noteRef} value={note} onChange={(e) => setNote(e.target.value)} placeholder="점검 메모 — Enter 로 저장하고 다음 카드, Esc 로 닫기"
-            onKeyDown={(e) => { if (e.key === "Escape") setNote(null); }} />
-          <button type="submit" disabled={busy}>점검 저장</button>
-        </form>
-      )}
+      {!key ? <p className="done">판정 없는 카드가 없다. 끝.</p> : <>
+        {cur ? <QuizCard c={cur} /> : <div className="quiz"><p className="dim">불러오는 중…</p></div>}
 
-      {!key ? <p className="done">판정 없는 카드가 없다. 끝.</p> : cur ? <CardView c={cur} onGo={(k) => { setNote(null); setKey(k); }} /> : <p className="dim">불러오는 중…</p>}
+        {/* 버튼과 진행은 카드 바로 밑 — 상세를 펼쳐도 움직이지 않는다 */}
+        <div className="actions">
+          <button tabIndex={-1} className="ok" onClick={() => decide({ status: "확인" })} disabled={!key || busy}>확인 <kbd>Enter</kbd></button>
+          <button tabIndex={-1} className="chk" onClick={openNote} disabled={!key || busy}>점검 <kbd>Space</kbd></button>
+          <button tabIndex={-1} onClick={() => go(at - 1)} disabled={at <= 0}>← 이전</button>
+          <button tabIndex={-1} onClick={() => go(at + 1)} disabled={at < 0 || at >= rows.length - 1}>다음 →</button>
+          {row && status !== "대기" && <span className="now">판정 <StatusTag s={status} />{row.note && <span className="small"> {row.note}</span>}
+            <button tabIndex={-1} className="small" onClick={() => decide(null)}>대기로</button></span>}
+          <span className="prog"><b>{prog.done} / {prog.total}</b> · 점검 {prog.chk}</span>
+        </div>
+        {note !== null && (
+          <form className="note" onSubmit={(e) => { e.preventDefault(); decide({ status: "점검", note }); }}>
+            <input ref={noteRef} value={note} onChange={(e) => setNote(e.target.value)} placeholder="점검 메모 — Enter 로 저장하고 다음 카드, Esc 로 닫기"
+              onKeyDown={(e) => { if (e.key === "Escape") setNote(null); }} />
+            <button type="submit" disabled={busy}>점검 저장</button>
+          </form>
+        )}
+
+        {cur && <Details c={cur} onGo={(k) => { setNote(null); setKey(k); }} />}
+      </>}
     </main>
   );
 }

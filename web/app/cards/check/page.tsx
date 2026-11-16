@@ -3,7 +3,7 @@
 // 고쳐 저장하면 status 수정 + 고친 값만 판정 파일에 쓰고 build_all.sh 를 돌린다. 고칠 것이 없으면 확인.
 import { useCallback, useEffect, useState } from "react";
 import type { CardDetail, CardList, Decision } from "@/lib/cards";
-import CardView, { StatusTag } from "../CardView";
+import { QuizCard, Details, StatusTag } from "../CardView";
 
 type Rb = { running: boolean; again: boolean; at: number; ok?: boolean; log: string };
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -72,8 +72,9 @@ export default function Check() {
         </ul>
         <div className="pane">
           {card && card.row?.key === key ? <>
+            <QuizCard c={card} />
             <Editor key={key + list.version} c={card} onSave={save} />
-            <CardView c={card} />
+            <Details c={card} />
           </> : key ? <p className="dim">불러오는 중…</p> : null}
         </div>
       </div>
@@ -114,7 +115,7 @@ function Editor({ c, onSave }: { c: CardDetail; onSave: (d: Decision, rebuild: b
 
       <h3>오답 <span className="dim small">위에서부터 이 순서 (앞 4개가 기본) · 저장하면 출처 `K 지정`</span></h3>
       <ol className="ed">{opts.map((o, i) => (
-        <li key={i} className={i < 4 ? "" : "spare"}>
+        <li key={i} className={i < 4 ? "" : "extra"}>
           <span className="nm">{o}</span> <span className="src">{src.get(o) ?? "새로 씀"}</span>
           <span className="btns"><button onClick={() => setOpts(move(opts, i, i - 1))}>↑</button><button onClick={() => setOpts(move(opts, i, i + 1))}>↓</button>
             <button onClick={() => setOpts(opts.filter((_, j) => j !== i))}>빼기</button></span>
@@ -127,7 +128,7 @@ function Editor({ c, onSave }: { c: CardDetail; onSave: (d: Decision, rebuild: b
       {c.year && <>
         <h3>연도 오답 <span className="dim small">`1950` 또는 `1950-01`</span></h3>
         <ol className="ed">{years.map((y, i) => (
-          <li key={i} className={i < 4 ? "" : "spare"}><span className="nm">{y}</span>
+          <li key={i} className={i < 4 ? "" : "extra"}><span className="nm">{y}</span>
             <span className="btns"><button onClick={() => setYears(move(years, i, i - 1))}>↑</button><button onClick={() => setYears(move(years, i, i + 1))}>↓</button>
               <button onClick={() => setYears(years.filter((_, j) => j !== i))}>빼기</button></span></li>))}</ol>
         <form className="row" onSubmit={(e) => { e.preventDefault(); const v = addY.trim(); if (v && !years.includes(v)) setYears([...years, v]); setAddY(""); }}>
