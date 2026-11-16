@@ -1,6 +1,6 @@
 # D-7 오답 보기 채우기 (PROJECT.md 3.2). output/cards.json · output/image_cards.json → output/distractors.json
 #  출처 순서: 기출(그 문항의 다른 분석 줄 정답) → 손 지정(C-3) → 분류(같은 최하위 분류, 모자라면 한 층 위 = 상위 분류)
-#            → 인접(시기 카드: 가장 큰 층에서 한 칸씩 옆) → 연도 자동(날짜 있는 정답) → 모자라면 보충(K)
+#            → 보충(K 가 쓴 것, hardcodes/distractor-supplement.json) → 인접(시기 카드: 가장 큰 층에서 한 칸씩 옆) → 연도 자동(날짜 있는 정답)
 #  기본 6개 · 최소 4개 (선사시대는 나머지 셋).
 #  K 검토(D-8): 기출·분류(최하위) 밖 출처(손 지정 중 정답 바뀜·상위 분류·인접·연도 자동)가 든 정답, 최소를 못 채운 정답
 #  보고: analysis/_scratch/distractors-report.txt · 검토 목록: analysis/distractor-review.tsv
@@ -109,6 +109,7 @@ HAND=collections.defaultdict(list)
 for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards'].items():
     for o in v['old']:
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
+SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
 top=lambda c:(c or '').split(' > ')[0]
 def near_sort(names,y,seed):
     rng=random.Random(seed); names=list(dict.fromkeys(names))
@@ -142,7 +143,7 @@ def compat(ca,cb):
     if top(ca)=='인물' and (sec(ca)=='왕')!=(sec(cb)=='왕'): return False
     if top(ca)=='문화' and sec(ca)!=sec(cb): return False
     return True
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None):
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
@@ -198,6 +199,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None):
         y=min([(LV.get(ans,9),0,YEAR.get(ans)),(LV.get(yhint,9),1,YEAR.get(yhint))])[2]; lvl=C   # 정답과 제시 키워드 중 더 믿을 만한 연도
         pool=[n for n in POOLNAME if REG.get(n)==C]
         for x in near_sort(pool,y,seed): add(x,'분류')
+        for x in SUPP['분류'].get(C,[])+SUPP['카드'].get(front or '',[]): add(x,'보충')   # K 가 쓴 보충 (hardcodes/distractor-supplement.json)
         while len(picked)<N and ' > ' in lvl:
             lvl=lvl.rsplit(' > ',1)[0]
             pool=[n for n in POOLNAME if (REG.get(n) or '')==lvl or (REG.get(n) or '').startswith(lvl+' > ')]
@@ -228,7 +230,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'])
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'])
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
