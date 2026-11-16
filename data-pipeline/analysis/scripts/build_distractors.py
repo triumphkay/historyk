@@ -211,7 +211,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
             gov=lambda n:n=='미군정기' or (KIND.get(n)=='RULER' and topof(n)=='대한민국')
             same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans)) or (not FILL and KIND.get(x) is not None)   # K 11-16: 같은 문항의 다른 줄 정답이면 나라·시기·왕이 섞여도 오답으로 쓴다 (겹치는 시기는 ok() 가 뺀다)
             for x in exam:
-                if K=='AGE' and KIND.get(x)=='RULER' and AGEOF.get(x) and not gov(x): x=AGEOF[x]   # 정답이 시기면 왕 오답은 그 왕의 시기로 (K 11-16: 9산 선문 → 신라 하대 의 오답 신라 신문왕 → 신라 중대). 대한민국 정부는 그대로
+                if K=='AGE' and KIND.get(x)=='RULER' and AGEOF.get(x) and not gov(x) and len(set(KINGS_IN[AGEOF[x]]))>1: x=AGEOF[x]   # 정답이 시기면 왕 오답은 그 왕의 시기로 (K 11-16: 9산 선문 → 신라 하대 의 오답 신라 신문왕 → 신라 중대). 대한민국 정부, 시기에 왕이 하나뿐인 것(조선 개항기 = 조선 고종)은 왕 이름 그대로
                 if same(x): add(x,'기출')
             for x in HAND.get(cid,[]):
                 if x[0]==ans and same(x[1]): add(x[1],'손 지정')
