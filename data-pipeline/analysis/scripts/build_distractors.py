@@ -122,7 +122,7 @@ def frame(c):
     return '시기'
 top=lambda c:(c or '').split(' > ')[0]
 def near_sort(names,y,seed):
-    rng=random.Random(seed); names=list(dict.fromkeys(names))
+    rng=random.Random(seed); names=sorted(set(names))   # 입력 순서(집합 순서는 실행마다 다르다)에 기대지 않게 먼저 정렬 — 같은 json 이면 늘 같은 오답
     if y is None: return sorted(names,key=lambda n:(-FREQ[n],n))
     return sorted(names,key=lambda n:((abs(YEAR[n]-y)*rng.uniform(0.85,1.15) if YEAR.get(n) is not None else 150-min(FREQ[n],50)),n))   # 연도 모르는 이름은 150년 거리로 치고 자주 나온 것부터
 def outward(seq,x):
@@ -236,13 +236,13 @@ def year_opts(cid,a,seed):
     oth={dparse(d) for c in cards for b in c['answers'] if b['name']==ans for d in b['dates']}
     sp=SPAN.get(ans); inspan=lambda y,m:bool(sp and None not in sp and sp[0]-0.01<=y+((m or 1)-1)/12<=sp[1]+0.01)
     if M is None:
-        for y in sorted({y for y,_ in oth},key=lambda y:abs(y-Y)): add(y,None,'기출 연도')
+        for y in sorted({y for y,_ in oth},key=lambda y:(abs(y-Y),y)): add(y,None,'기출 연도')
         if len(out)<N and sp and None not in sp:
             rng=random.Random(seed); cand=[y for y in range(int(sp[0]),int(sp[1])+1) if y!=0]; rng.shuffle(cand)
             for y in cand:
                 if inspan(y,None) or int(sp[0])<=y<=int(sp[1]): add(y,None,'연도 자동')
     else:
-        for y,m in sorted({x for x in oth if x[1]},key=lambda x:abs((x[0]-Y)*12+x[1]-M)): add(y,m,'기출 연도')
+        for y,m in sorted({x for x in oth if x[1]},key=lambda x:(abs((x[0]-Y)*12+x[1]-M),x)): add(y,m,'기출 연도')
         for y,m in [(Y,M+6 if M<=6 else M-6),(Y-1,M),(Y+1,M),(Y-2,M),(Y+2,M),(Y-3,M),(Y+3,M),(Y-4,M),(Y+4,M)]:
             if inspan(y,m): add(y,m,'연도 자동')
     out.sort(key=lambda o:(o['source']!='기출 연도',))
