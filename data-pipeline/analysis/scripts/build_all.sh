@@ -1,6 +1,6 @@
 #!/bin/sh
 # json(sources/handchecked) → 카드 → 오답 → 질문 → 앱 DB(output/historyk.db) 를 차례로 다시 만든다 (D-10, 11-13).
-# 옛 run_all.sh 는 canonical/store.py export 로 옛 DB 를 같은 자리에 쓴다 — 둘 중 하나만 쓴다.
+# 옛 파이프라인(canonical·review-web·run_all.sh)은 11-16 에 _waste/old-pipeline-2026-11-16/ 로 옮겼다. 옛 카드에서 가져오는 값은 analysis/old-cards-snapshot.json 에서 읽는다.
 set -e
 cd "$(dirname "$0")/../.."
 for v in fields excerpt years type rules match; do python3 analysis/scripts/verify_$v.py | tail -1; done

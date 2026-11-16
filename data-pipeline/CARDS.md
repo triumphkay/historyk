@@ -51,7 +51,7 @@
 - `data-pipeline/output/cards.json` — 카드 목록 (위 칸). 웹(`web/`)이 이것을 읽는다
 - `analysis/_scratch/cards.tsv` — AI 참조용 표 (카드 한 줄). 만드는 스크립트는 `analysis/scripts/build_cards.py`, 보고는 `analysis/_scratch/cards-report.txt`
 - `cards.json` 의 `order_only` — 순서 문항에서만 나온 시기 자리(유형 3 묶음 재료, F)
-- 옛 `canonical/cards.sqlite3` 는 C-3(지정 오답·검토 상태·손질 문구 이관)에만 쓴다
+- 옛 카드 DB(`canonical/cards.sqlite3`)는 11-16 에 `_waste/old-pipeline-2026-11-16/` 로 옮겼다. C-3(지정 오답·검토 상태·손질 문구 이관)과 분류 승계에 쓰는 값은 `analysis/old-cards-snapshot.json` 에 떠 두었다
 
 ### 0.4 오답·질문·앱 DB (D-7~D-10, 11-13 초안 — K 검토 대기)
 
@@ -560,7 +560,7 @@
 
 ## 14. 데이터베이스 (`data-pipeline/output/historyk.db`)
 
-> **옛 DB 설명이다 (11-13).** 지금 `output/historyk.db` 는 `build_app_db.py` 가 json 기준 카드로 만든다 — 0.4. 아래는 `canonical/cards.sqlite3` 에서 내보내던 옛 구조다.
+> **옛 DB 설명이다 (11-13).** 지금 `output/historyk.db` 는 `build_app_db.py` 가 json 기준 카드로 만든다 — 0.4. 아래는 `canonical/cards.sqlite3` 에서 내보내던 옛 구조다. 옛 DB 와 그것을 만들던 도구는 11-16 에 `_waste/old-pipeline-2026-11-16/` 로 옮겼다.
 
 **원본은 파일이고 DB 는 결과물이다.** `run_all.sh` 마지막의 `build_db.py` 가 매번 새로 만든다. DB 를 직접 고치지 않는다 (다음 실행 때 사라진다).
 기존 `data-pipeline/database/korean-history.db` 는 쓰지 않는다. 학습 기록(복습일·정답률)은 이 DB 에 넣지 않고 앱 쪽 DB 에 두며 `card_id` 로 연결한다.

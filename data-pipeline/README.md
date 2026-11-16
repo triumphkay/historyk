@@ -1,5 +1,7 @@
 # 한능검 카드 데이터 — 현재 운영 안내
 
+> **2026-11-16: 아래는 옛 설명이다.** 지금 기준은 [../PROJECT.md](../PROJECT.md) — 카드와 앱 DB 는 `data-pipeline/sources/handchecked/*.json` 에서 `data-pipeline/analysis/scripts/build_all.sh` 로 다시 만든다. 옛 카드 DB(`canonical/`)·옛 검토 웹(`review-web/`)·`run_all.sh` 는 `data-pipeline/_waste/old-pipeline-2026-11-16/` 로 옮겼다.
+
 ## 지금 수정하는 곳
 
 **검토 웹에서 보이는 카드 상태가 최종본이다.** 미검토 카드도 포함한다. 최종본은 역사적 사실의 검토가 모두 끝났다는 의미가 아니다.

@@ -92,12 +92,35 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
     for o in v['old']:
         if o['review_status']=='확인 완료' and o.get('question'): OLD[cid].append(o)
 nz=lambda s:re.sub(r'\s+','',s)
+OLD_DROP=collections.Counter()
+OLD_NO={   # 눈으로 보고 뺀 것 (11-16) — (제시, 정답): 사유
+ ('흑창 개편','의창'):'`흑창을 개편한 기구는?` — 개편한 주체로 읽힌다',
+ ('향토 예비군','대한민국 박정희 정부'):'`향토 예비군의 날이 생긴 것은` — 카드와 다른 사실',
+ ('박문국','개화 정책'):'`박문국·한성순보는 어느 개혁의 내용인가?` — 다른 키워드가 섞였고 보기(제도)와 묻는 말(개혁)이 다르다',
+ ('통리기무아문 설치','개화 정책'):'`통리기무아문 설치 배경은 어느 개혁의 내용인가?` — 묻는 말이 어긋난다',
+ ('거란 적대','고려 태조'):'`거란 적대는 어느 왕 때의 것인가?` — 일인데 `것` 으로 묻는다',
+}
 def old_q(c,a):
+    """옛 카드의 확인 완료 문구 가운데 **손질한 문구만** 쓴다 (11-16 재확인).
+    옛 틀로 찍은 문구(`K: 이 활동을 한 …`·`K와 관련된 …은?`·`K는 어느 왕 때의 일인가?`)는 지금 생성기가 같은 꼴을 더 고르게 만들므로 새로 만든다.
+    남기는 문구도 지금 카드와 맞아야 한다 — 제시 키워드(행위 포함)가 문구에 있고, 묻는 낱말이 정답의 종류와 맞아야 한다."""
+    F=c['front_a']
     for o in OLD.get(c['card_id'],[]):
         q=o['question']; f=OLDOK.get(o['old_cond'].split('/')[0])
-        if '모두 고르면' in q or not f or not f(c): continue
-        if DATE.sub('',o['old_answer']).strip()!=a['name'] or a['display']!=a['name']: continue   # 정답이 그대로인 카드만 (합친 값·상위 시대에서 내려온 정답은 새로 만든다)
-        if nz(c['keyword']) not in nz(q): continue   # 지금 카드의 제시 키워드가 문구에 있어야 한다
+        def drop(why): OLD_DROP[why]+=1
+        if '모두 고르면' in q or not f or not f(c): drop('종류 다름'); continue
+        if DATE.sub('',o['old_answer']).strip()!=a['name'] or a['display']!=a['name']: drop('정답 바뀜'); continue   # 정답이 그대로인 카드만 (합친 값·상위 시대에서 내려온 정답은 새로 만든다)
+        if (F,a['name']) in OLD_NO: drop('눈으로 뺌'); continue
+        # 옛 틀
+        if ': ' in q: drop('옛 틀 (K: …)'); continue
+        m=re.match(r'^(.+?)(와|과) 관련된 (\S+( \S+)?)(은|는)\?$',q)
+        if m and len(m.group(1))<=len(F)+8: drop('옛 틀 (관련된 …은?)'); continue
+        if re.match(r'^(.+?)(은|는) 어느 (왕|정부|시기|시대|나라)( 때)?의 일인가\?$',q): drop('옛 틀 (어느 … 일인가)'); continue
+        # 지금 카드와 맞는가
+        if not (nz(F) in nz(q) or (c['act'] and nz(c['keyword']) in nz(q) and c['act'] in q)): drop('키워드·행위가 문구와 다름'); continue
+        if '언제인가' in q or '어떤 사건 중에' in q: drop('묻는 말이 흐림'); continue
+        k=KIND.get(a['name']); gov=a['name'].endswith('정부')
+        if c['form']=='2형' and (('정부' in q.replace('대한민국 정부','정부') and not gov) or (('왕은?' in q or '어느 왕' in q or '황제는?' in q) and (k!='RULER' or gov)) or ('시기' in q and k=='RULER')): drop('묻는 낱말이 정답 종류와 다름'); continue
         return q
     return None
 OUT={}; R=collections.Counter(); multi=[]
@@ -130,5 +153,5 @@ with open('analysis/_scratch/questions.tsv','w',encoding='utf-8') as w:
     for c in cards:
         for a in c['answers']:
             x=OUT[c['card_id']][a['name']]; w.write('\t'.join([c['card_id'],c['form'],c['cond'],c['ask'],c['front_a'],a['display'],x['question'],x['source']])+'\n')
-lines=[f"질문: {dict(R)}",f"양쪽 당사자 카드 {len(multi)}장 — 많이 나온 쪽만 묻는다 (D-11, K 11-16)"]+[f"  {c['front_a']} → "+', '.join(a['display']+'('+str(len(a['sources']))+'문항'+('' if OUT[c['card_id']][a['name']]['asked'] else ' · 묻지 않음')+')' for a in c['answers']) for c in multi]
+lines=[f"질문: {dict(R)}",f"옛 문구에서 쓰지 않은 것: {dict(OLD_DROP)}",f"양쪽 당사자 카드 {len(multi)}장 — 많이 나온 쪽만 묻는다 (D-11, K 11-16)"]+[f"  {c['front_a']} → "+', '.join(a['display']+'('+str(len(a['sources']))+'문항'+('' if OUT[c['card_id']][a['name']]['asked'] else ' · 묻지 않음')+')' for a in c['answers']) for c in multi]
 open('analysis/_scratch/questions-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); print('\n'.join(lines))

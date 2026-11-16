@@ -1,4 +1,4 @@
-# C-3 보존 이관: 옛 카드(canonical/cards.sqlite3)의 손 지정 오답(지정·보충·손)·검토 상태·질문 문구·학습 제외를 새 카드(output/cards.json)에 짝짓는다.
+# C-3 보존 이관: 옛 카드(analysis/old-cards-snapshot.json — 옛 canonical/cards.sqlite3 에서 떠 둔 것)의 손 지정 오답(지정·보충·손)·검토 상태·질문 문구·학습 제외를 새 카드(output/cards.json)에 짝짓는다.
 # 짝짓기: ① 같은 대표 키워드·행위 + 정답이 겹침(상하위 포함) + 조건이 맞음(relation-map.md: 관련 쪽은 관련·주체·대상)
 #         ② ①이 없으면 같은 출제 자리(회차·문항·지문/선택지) + 정답이 겹치는 새 카드
 # 결과: analysis/c3-carry.json (새 card_id → 옛 카드에서 가져온 값) · 보고 analysis/_scratch/C-run/c3-report.txt
@@ -38,9 +38,9 @@ for c in new:
     byrep[c['keyword']].append(c)
     for s in c['sources']:
         bypos[(s['exam'],s['no'],0 if s['place']=='지문' else int(s['place'][3:]))].append(c)
-db=sqlite3.connect('canonical/cards.sqlite3'); db.row_factory=sqlite3.Row
+SNAP=json.load(open('analysis/old-cards-snapshot.json',encoding='utf-8'))   # 옛 카드 DB 에서 떠 둔 것 (11-16, 옛 DB 는 _waste 로)
 src=collections.defaultdict(list); hints=collections.defaultdict(set)
-for r in db.execute('select card_id,session,qnum,slot,hint from card_sources'):
+for r in SNAP['card_sources']:
     src[r['card_id']].append((r['session'],r['qnum'],r['slot']))
     if r['hint']: hints[r['card_id']].add(r['hint'])
 STOP={'조선','고려','신라','백제','고구려','발해','대한민국','대한제국','일제강점기','정부','1차','2차','3차','4차','5차','설치','설립','시행','실시','제정','반포','조직','결성','사건','운동','전투','개혁'}
@@ -56,12 +56,12 @@ def same_text(o,c,strict=False):   # 같은 자리로 짝지을 때: 옛 키워�
         if len(X)>=2 and any(X in e.replace(' ','') for e in c['front_b'] if ', ' not in e): return True
     return False
 dist=collections.defaultdict(list)
-for r in db.execute("select card_id,shown_answer,rank,option,source from distractors where source in ('지정','보충','손') order by card_id,shown_answer,rank"):
+for r in SNAP['distractors']:
     dist[r['card_id']].append(dict(answer=r['shown_answer'],option=r['option'],source=r['source']))
-rev={r['card_id']:json.loads(r['payload']) for r in db.execute('select card_id,payload from reviews')}
+rev={r['card_id']:r for r in SNAP['reviews']}
 carry=collections.defaultdict(lambda: dict(old=[]))
 stat=collections.Counter(); unmatched=[]; multi=[]; photo=[]; changed=[]
-for o in db.execute('select * from cards'):
+for o in SNAP['cards']:
     kw=o['keyword']; rep,act=SPLIT.get(kw,(kw,''))
     if o['act']: act=o['act']
     ans=[DATE.sub('',a).strip() for a in (o['answer'] or '').split(', ') if a.strip()]

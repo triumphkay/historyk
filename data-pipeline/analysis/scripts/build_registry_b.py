@@ -29,9 +29,8 @@ def _root(k,seen=()):
     return k if not n or n in seen else _root(n,seen+(k,))
 split={k:_root(k) for k in split}
 U2=sorted({split.get(k,k) for k in keep})
-c=sqlite3.connect('file:canonical/cards.sqlite3?mode=ro',uri=True)
 cls=collections.defaultdict(collections.Counter)
-for k,t,s,n in c.execute("select keyword,type,coalesce(nullif(type_sub,''),''),count(*) from cards group by 1,2,3"): cls[k][(t,s)]+=n
+for _o in json.load(open('analysis/old-cards-snapshot.json',encoding='utf-8'))['cards']: cls[_o['keyword']][(_o['type'],_o['type_sub'] or '')]+=1   # 옛 카드의 타입 승계 (옛 DB 에서 떠 둔 것, 11-16)
 def inherit(k):
     v=cls.get(k)
     if not v: return None
