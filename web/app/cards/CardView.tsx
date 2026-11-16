@@ -1,6 +1,6 @@
 "use client";
-// 카드 한 장 (G-2 "화면" 2, HANDOFF H-2): 위는 앱의 문제 화면처럼 — 앞면 · 질문 · 5지선다(정답 ① 고정 + 앞 4개 오답) · 예비 오답 · 연도 문제.
-// 상세(형·조건·분류·accept·나온 문항 원문·같은 제시 키워드의 다른 카드)는 아래에 접어 두고, 펼친 상태는 기억한다.
+// 카드 한 장 (G-2 "화면" 2, HANDOFF H-2·H-3): 위는 앱의 문제 화면처럼 — (이미지 카드만 그림) · 질문 · 5지선다(정답 ① 고정 + 앞 4개 오답) · 예비 오답 · 연도 문제.
+// 상세(제시 키워드·실제 문구 · 형·조건·분류·accept·나온 문항 원문·같은 제시 키워드의 다른 카드)는 아래에 접어 두고, 펼친 상태는 기억한다.
 import { useState } from "react";
 import type { CardDetail, ExamQ, Source } from "@/lib/cards";
 
@@ -23,16 +23,11 @@ export function QuizCard({ c }: { c: CardDetail }) {
         <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
       </div>
 
-      {r.kind === "이미지" ? (
-        <div className="qimgs">{c.images.map((f) => <img key={f} src={img(f)} alt="" />)}</div>
-      ) : (
-        <div className="qfront">
-          <div className="fa">{r.frontA}</div>
-          {c.frontB.length > 0 && <div className="fb" title={c.frontB.join("\n")}>{c.frontB.map((t) => `"${t}"`).join(" · ")}</div>}
-        </div>
-      )}
+      {/* 글 카드는 앞면(제시 키워드·실제 문구)을 보이지 않는다 — 질문에 이미 들어 있다. 상세 맨 위에 있다 (H-3).
+          이미지 카드는 그림이 곧 문제라 카드에 남긴다 */}
+      {r.kind === "이미지" && <div className="qimgs">{c.images.map((f) => <img key={f} src={img(f)} alt="" />)}</div>}
 
-      <div className="qq">{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
+      <div className={"qq" + (r.kind === "이미지" ? "" : " qmain")}>{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
       <ol className="choices">
         <li className="right"><span className="n">{NUM[0]}</span><span className="nm">{r.display}</span><span className="mark">✔ 정답</span></li>
         {main.map((o, i) => <li key={i}><span className="n">{NUM[i + 1]}</span><span className="nm">{o.display}</span><span className={"src " + srcClass(o.source)}>{o.source}</span></li>)}
@@ -65,6 +60,10 @@ export function Details({ c, onGo }: { c: CardDetail; onGo?: (key: string) => vo
     <div className="details">
       <button tabIndex={-1} className="dtoggle" onClick={toggle}>{open ? "▼" : "▶"} 상세 <span className="dim small">나온 문항 {c.sources.length}자리{c.siblings.length ? ` · 같은 제시의 다른 카드 ${c.siblings.length}` : ""}</span></button>
       {open && <div className="dbody">
+        {r.kind === "글" && <dl className="front2">
+          <dt>제시 키워드</dt><dd className="fa2">{r.frontA}</dd>
+          <dt>실제 문구</dt><dd>{c.frontB.length ? <ul>{c.frontB.map((t, i) => <li key={i}>{t}</li>)}</ul> : <span className="dim">(없음)</span>}</dd>
+        </dl>}
         <div className="meta">
           <span className="tag">{r.form}</span><span className="tag">{r.cond}</span>
           {r.category && <span className="dim">{r.category}</span>}
@@ -76,7 +75,6 @@ export function Details({ c, onGo }: { c: CardDetail; onGo?: (key: string) => vo
         {r.reasons.length > 0 && <div className="small">검토 사유: {r.reasons.join(" · ")}</div>}
         <div className="small">정답으로 받는 값: {c.accept.join(", ")}</div>
         {r.kind === "이미지" && <div className="dim small">그림: {r.keyword} ({c.images.join(", ")}){r.textCard && <> · 정답을 가져온 글 카드 <code>{r.textCard}</code></>}</div>}
-        {c.frontB.length > 1 && <ul className="fbl small">{c.frontB.map((t, i) => <li key={i}>{t}</li>)}</ul>}
 
         <h3>나온 문항</h3>
         {c.sources.map((s, i) => <SourceView key={i} s={s} open={i < 2} />)}
