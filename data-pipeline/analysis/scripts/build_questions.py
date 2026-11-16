@@ -62,12 +62,14 @@ def gen_2(c,a,country):
     if c['ask']=='관련' and W in ('왕','정부'): return f"{j_wa(F)} 관련된 {X}{j_eun(W)}?"
     if W=='시기': return f"{j_eun(F)} 어느 시기의 일인가?"
     return f"{j_eun(F)} {X}어느 {W} 때의 일인가?"   # 주체인데 동사 꼴을 만들 수 없으면 이 틀 (옛 확인 문구 `사비 천도는 어느 왕 때의 일인가?` 와 같다)
+DESC_END=set(QN['서술구 끝말'])
 def gen_1(c):
     F=c['front_a']; N=noun_of(c['category'])
     if c['category'] and c['category'].startswith('고유키워드'): N='것'
     cd=c['cond']
     if cd=='관련':
-        if c['sources'] and all(s['how']=='2단 A' for s in c['sources']): return f"다음에 해당하는 {j_eun(N)}? — {F}"
+        # 2단 A 는 대개 이름·단서다(`송상현 → 동래성 전투`). 정답을 풀어 쓴 서술구일 때만 `다음에 해당하는` 으로 묻는다 — 끝말이 종류 이름인 것 (`조선과 청 사이 경계 비석` → 백두산정계비)
+        if c['sources'] and all(s['how']=='2단 A' for s in c['sources']) and F.split(' ')[-1] in DESC_END and len(F.split(' '))>=2: return f"다음에 해당하는 {j_eun(N)}? — {F}"
         return f"{j_wa(F)} 관련된 {j_eun(N)}?"
     if cd=='주체':
         v=verb_of(c)
