@@ -51,7 +51,8 @@ CREATE TABLE distractors (           -- 오답 보기 (D-7). rank 순서대로 �
   card_id TEXT, answer TEXT, rank INTEGER, option TEXT, display TEXT,
   source TEXT,                       -- 기출 / 손 지정 / 분류 / 상위 분류 / 인접 / 선사
   PRIMARY KEY (card_id, answer, rank));
-CREATE TABLE year_options (card_id TEXT, answer TEXT, rank INTEGER, date TEXT, source TEXT, PRIMARY KEY (card_id, answer, rank));   -- 연도를 물을 때의 오답 연도 (기출 연도 / 연도 자동)
+CREATE TABLE year_questions (card_id TEXT, answer TEXT, question TEXT, date TEXT, display TEXT, PRIMARY KEY (card_id, answer));   -- 연도 문제 (json 줄 끝에 날짜가 있는 정답만). 그 카드의 `어느 왕 때` 문제와 따로 낸다
+CREATE TABLE year_options (card_id TEXT, answer TEXT, rank INTEGER, date TEXT, display TEXT, source TEXT, PRIMARY KEY (card_id, answer, rank));   -- 연도를 물을 때의 오답 연도 (기출 연도 / 연도 자동)
 CREATE TABLE review (card_id TEXT, answer TEXT, reason TEXT, status TEXT);   -- K 검토(D-8) 대상. status: 대기 / 통과 / 수정
 CREATE TABLE exam_questions (exam INTEGER, no INTEGER, form TEXT, score INTEGER, type TEXT, req TEXT,
   question TEXT, passage TEXT, options TEXT, answer INTEGER, actual_answer TEXT, timeline TEXT, statements TEXT,   -- 배열은 JSON
@@ -72,7 +73,8 @@ def put_answers(cid,answers):
         for v in a.get('accept',[a['name']]): x('INSERT OR IGNORE INTO card_accept VALUES (?,?,?)',(cid,a['name'],v))
         d=DIS.get(cid,{}).get('answers',{}).get(a['name'],{})
         for r,o in enumerate(d.get('options',[])): x('INSERT INTO distractors VALUES (?,?,?,?,?,?)',(cid,a['name'],r+1,o['name'],o['display'],o['source'])); R['오답']+=1
-        for r,o in enumerate(d.get('year_options',[])): x('INSERT INTO year_options VALUES (?,?,?,?,?)',(cid,a['name'],r+1,o['date'],o['source']))
+        for r,o in enumerate(d.get('year_options',[])): x('INSERT INTO year_options VALUES (?,?,?,?,?,?)',(cid,a['name'],r+1,o['date'],o['display'],o['source']))
+        if q.get('year'): x('INSERT INTO year_questions VALUES (?,?,?,?,?)',(cid,a['name'],q['year']['question'],q['year']['date'],q['year']['display']))
         for w in d.get('review',[]): x('INSERT INTO review VALUES (?,?,?,?)',(cid,a['name'],w,'대기')); R['검토']+=1
 for c in cards:
     x('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(c['card_id'],'글',c['form'],c['keyword'],c['act'] or None,c['front_a'],c['cond'],c['ask'],c['category'],None,None,

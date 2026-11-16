@@ -148,6 +148,15 @@ for c in icards:
         elif c['ask']=='인물': q='이 그림을 그린 사람은?' if N=='그림' else f"이 {j_wa(N)} 관련된 인물은?"
         else: q=f"이 {j_wa(N)} 관련된 것은?"
         e[nm]=dict(question=q,source='생성 (이미지)',asked=True); R['이미지']+=1
+# 연도 문제 (K 11-16): json 에서 연도가 필요해 줄 끝에 날짜를 적은 정답은 카드에서도 연도를 묻는다. 연만 있으면 `몇 년`, 월까지 있으면 `언제`(연·월)
+def _dp(d):
+    neg=d.startswith('-'); p=d.lstrip('-').split('-'); return (-int(p[0]) if neg else int(p[0])),(int(p[1]) if len(p)>1 else None)
+for c in cards:
+    for a in c['answers']:
+        if not a['dates']: continue
+        y,m=_dp(a['dates'][0]); F=c['front_a']
+        OUT[c['card_id']][a['name']]['year']=dict(question=f"{j_eun(F)} 언제의 일인가?" if m else f"{j_eun(F)} 몇 년의 일인가?",
+            date=(f"{y}-{m:02d}" if m else str(y)),display=(f"기원전 {-y}년" if y<0 else f"{y}년")+(f" {m}월" if m else '')); R['연도 문제']+=1
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-9 질문 문구. card_id → 정답 → {question, source}. source: 옛 문구(K 확인 완료 C-3) / 생성 / 생성 (기준 나라) / 생성 (이미지)',cards=OUT),
     open('output/questions.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 with open('analysis/_scratch/questions.tsv','w',encoding='utf-8') as w:

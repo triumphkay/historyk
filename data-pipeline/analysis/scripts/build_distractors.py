@@ -217,17 +217,33 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if o['source'] in ('인접','상위 분류'): why.append('기출 밖 오답'); break
     if len(picked)<NMIN: why.append(f'보충 필요 ({len(picked)}개)')
     return picked,why
+def dparse(d):   # '1950-01-15' → (1950,1) · '-108' → (-108,None). 일까지 적힌 날짜는 월까지만 묻는다
+    neg=d.startswith('-'); p=d.lstrip('-').split('-'); return (-int(p[0]) if neg else int(p[0])),(int(p[1]) if len(p)>1 else None)
+def dfmt(y,m): return (f"기원전 {-y}년" if y<0 else f"{y}년")+(f" {m}월" if m else '')
+def dkey(y,m): return f"{y}-{m:02d}" if m else str(y)
 def year_opts(cid,a,seed):
+    """연도 문제의 오답 (K 11-16: json 에서 연도가 필요한 줄이면 카드에서도 연도를 묻는다). 정답 날짜의 정밀도(연 / 연·월)에 맞춘다.
+    출처: 기출 연도(같은 시대값을 정답으로 가진 다른 카드의 날짜) → 연도 자동(그 시대값 기간 안에서 만든 날짜)"""
     if not a.get('dates'): return [],[]
-    ans=a['name']; d0=a['dates'][0]; Y=int(yr(d0)); have={int(yr(d)) for d in a['dates']}
-    out=[]; why=[]
-    oth=sorted({int(yr(d)) for c in cards for b in c['answers'] if b['name']==ans for d in b['dates']}-have,key=lambda y:abs(y-Y))
-    for y in oth[:N]: out.append(dict(date=str(y),source='기출 연도'))
-    sp=SPAN.get(ans)
-    if len(out)<N and sp and None not in sp:
-        rng=random.Random(seed); cand=[y for y in range(int(sp[0]),int(sp[1])+1) if y not in have and str(y) not in {o['date'] for o in out}]
-        rng.shuffle(cand)
-        for y in sorted(cand[:N-len(out)]): out.append(dict(date=str(y),source='연도 자동'))
+    ans=a['name']; Y,M=dparse(a['dates'][0]); have={dparse(d) for d in a['dates']}
+    out=[]; why=[]; seen=set(have)|{(y,None) for y,_ in have}
+    def add(y,m,src):
+        if len(out)>=N or (y,m) in seen: return
+        if m is None and any(y==hy for hy,_ in have): return
+        seen.add((y,m)); out.append(dict(date=dkey(y,m),display=dfmt(y,m),source=src))
+    oth={dparse(d) for c in cards for b in c['answers'] if b['name']==ans for d in b['dates']}
+    sp=SPAN.get(ans); inspan=lambda y,m:bool(sp and None not in sp and sp[0]-0.01<=y+((m or 1)-1)/12<=sp[1]+0.01)
+    if M is None:
+        for y in sorted({y for y,_ in oth},key=lambda y:abs(y-Y)): add(y,None,'기출 연도')
+        if len(out)<N and sp and None not in sp:
+            rng=random.Random(seed); cand=[y for y in range(int(sp[0]),int(sp[1])+1) if y!=0]; rng.shuffle(cand)
+            for y in cand:
+                if inspan(y,None) or int(sp[0])<=y<=int(sp[1]): add(y,None,'연도 자동')
+    else:
+        for y,m in sorted({x for x in oth if x[1]},key=lambda x:abs((x[0]-Y)*12+x[1]-M)): add(y,m,'기출 연도')
+        for y,m in [(Y,M+6 if M<=6 else M-6),(Y-1,M),(Y+1,M),(Y-2,M),(Y+2,M),(Y-3,M),(Y+3,M),(Y-4,M),(Y+4,M)]:
+            if inspan(y,m): add(y,m,'연도 자동')
+    out.sort(key=lambda o:(o['source']!='기출 연도',))
     if any(o['source']=='연도 자동' for o in out): why.append('연도 자동')
     if len(out)<NMIN: why.append(f'연도 보충 필요 ({len(out)}개)')
     return out,why
@@ -288,7 +304,7 @@ with open('analysis/distractor-review.tsv','w',encoding='utf-8') as w:
     w.write('card_id\t형\t학습제외\t제시\t정답\t사유\t오답 보기(출처)\t연도 보기(출처)\tK 판정\n')
     for c,a,opts,yo,why in sorted(review,key=lambda r:(r[0]['form'],r[0]['front_a'])):
         w.write('\t'.join([c['card_id'],c['form'],'제외' if c.get('excluded') else '',c['front_a'],a['display'],' · '.join(why),
-            ', '.join(f"{o['display']}({o['source']})" for o in opts),', '.join(f"{o['date']}({o['source']})" for o in yo),''])+'\n')
+            ', '.join(f"{o['display']}({o['source']})" for o in opts),', '.join(f"{o['display']}({o['source']})" for o in yo),''])+'\n')
 R=collections.Counter(w for *_,why in review for w in why for w in [re.sub(r'\s*\(.*|:.*','',w)])
 lines=[f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
  f"보기 출처: {dict(stat)}", f"최소 4개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
