@@ -1,0 +1,29 @@
+# 검토 웹(G-2): output/historyk.db 를 읽기 전용으로 열어 카드 목록과 카드 상세를 JSON 으로 낸다.
+# SQLite 는 마운트 폴더에서 임시 파일을 못 지우므로 immutable 로 연다. 판정은 웹(lib/cards.ts)이 json 에서 붙인다.
+import sqlite3, json, sys, collections
+db = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro&immutable=1", uri=True)
+db.row_factory = sqlite3.Row
+Q = lambda s: [dict(r) for r in db.execute(s)]
+G = collections.defaultdict
+rows = Q("""
+SELECT c.card_id AS id, c.kind, c.form, c.keyword, c.act, c.front_a AS frontA, c.cond, c.category, c.excluded, c.no_quiz AS noQuiz,
+       c.importance, c.exam_count AS examCount, c.text_card AS textCard, a.ord, a.answer, a.display, a.question, a.question_source AS questionSource,
+       a.asked, a.dates, a.sources AS answerSources,
+       (SELECT group_concat(text, ' / ') FROM card_front_b b WHERE b.card_id = c.card_id) AS frontB,
+       (SELECT json_group_array(reason) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS reasons
+FROM cards c JOIN card_answers a USING (card_id)""")
+for r in rows:
+    r["reasons"] = [w for w in json.loads(r["reasons"]) if w is not None]
+    r["asked"] = bool(r["asked"]); r["dates"] = json.loads(r["dates"] or "[]"); r["answerSources"] = json.loads(r["answerSources"] or "[]")
+detail = G(lambda: dict(frontB=[], sources=[], images=[], accept=G(list), options=G(list), year=G(dict), yearOptions=G(list)))
+for r in Q("SELECT * FROM card_front_b ORDER BY card_id, ord"): detail[r["card_id"]]["frontB"].append(r["text"])
+for r in Q("SELECT * FROM card_sources ORDER BY card_id, exam, no, place, line, step"):
+    cid = r.pop("card_id"); detail[cid]["sources"].append(r)
+for r in Q("SELECT * FROM card_images ORDER BY card_id, file"): detail[r["card_id"]]["images"].append(r["file"])
+for r in Q("SELECT * FROM card_accept"): detail[r["card_id"]]["accept"][r["answer"]].append(r["accept"])
+for r in Q("SELECT * FROM distractors ORDER BY card_id, answer, rank"):
+    detail[r["card_id"]]["options"][r["answer"]].append(dict(name=r["option"], display=r["display"], source=r["source"]))
+for r in Q("SELECT * FROM year_questions"): detail[r["card_id"]]["year"][r["answer"]] = dict(question=r["question"], date=r["date"], display=r["display"])
+for r in Q("SELECT * FROM year_options ORDER BY card_id, answer, rank"):
+    detail[r["card_id"]]["yearOptions"][r["answer"]].append(dict(date=r["date"], display=r["display"], source=r["source"]))
+json.dump(dict(rows=rows, detail=detail), sys.stdout, ensure_ascii=False)

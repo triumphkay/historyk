@@ -48,6 +48,7 @@ export default function Page() {
     <main className="wrap">
       <header>
         <h1>키워드 목록</h1>
+        <nav><a href="/cards">카드 검토</a></nav>
         <span className={"stamp" + (fresh ? " fresh" : "")}>
           전체 {d.rows.length.toLocaleString()} · 정답 {nAns.toLocaleString()} · 오답풀 {nWr.toLocaleString()} · 제시만 {(d.rows.length - nAns - nWr).toLocaleString()} · 갱신 {new Date(d.builtAt).toLocaleTimeString("ko-KR")}
         </span>
