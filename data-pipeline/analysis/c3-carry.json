@@ -1,5 +1,5 @@
 {
- "built": "2026-11-13",
+ "built": "2026-11-16",
  "note": "C-3: 새 card_id → 옛 카드 값 (D 단계에서 읽는다)",
  "count": 1865,
  "cards": {
@@ -35742,7 +35742,7 @@
      "old_keyword": "한인 비행 학교",
      "old_cond": "관련 지역/장소/-",
      "old_answer": "미국",
-     "match": "키워드",
+     "match": "자리(정답·키워드 바뀜)",
      "question": "한인 비행 학교와 관련된 지역·장소는?",
      "question_image": "사진 속 문화유산 — 관련된 지역·장소는?",
      "review_status": "확인 완료",
@@ -36739,7 +36739,7 @@
      "old_keyword": "흥사단",
      "old_cond": "관련 지역/장소/-",
      "old_answer": "미국",
-     "match": "키워드",
+     "match": "자리(정답·키워드 바뀜)",
      "question": "흥사단과 관련된 지역·장소는?",
      "question_image": "사진 속 문화유산 — 관련된 지역·장소는?",
      "review_status": "재검토",

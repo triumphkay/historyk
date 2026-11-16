@@ -110,6 +110,14 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
     for o in v['old']:
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
+TRANS=set(json.load(open('hardcodes/question-names.json',encoding='utf-8'))['목적어로 받는 행위'])
+def frame(c):
+    """2형 질문이 시기를 묻는 꼴(`어느 왕 때의 일인가`)이면 '시기'. build_questions.py 의 gen_2 와 같은 기준 — 주체는 동사 꼴이 될 때만 `~한 왕은?`"""
+    if c['form']!='2형' or c['ask']=='관련': return c['ask']
+    if c['ask']=='주체':
+        t=c['keyword'].split(' ')
+        if c['act'] in TRANS or (not c['act'] and len(t)==2 and t[1] in TRANS): return '주체'
+    return '시기'
 top=lambda c:(c or '').split(' > ')[0]
 def near_sort(names,y,seed):
     rng=random.Random(seed); names=list(dict.fromkeys(names))
@@ -143,13 +151,14 @@ def compat(ca,cb):
     if top(ca)=='인물' and (sec(ca)=='왕')!=(sec(cb)=='왕'): return False
     if top(ca)=='문화' and sec(ca)!=sec(cb): return False
     return True
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None):
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
-        if KIND.get(x) and KIND.get(ans) and (related_time(x,ans) or same_person(x,ans)): return False
+        if KIND.get(x) and KIND.get(ans) and related_time(x,ans): return False
+        if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
     def add(x,src,disp=None):
@@ -230,7 +239,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'])
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c))
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
