@@ -1,14 +1,14 @@
 # D-7 오답 보기 채우기 (PROJECT.md 3.2). output/cards.json · output/image_cards.json → output/distractors.json
 #  출처 순서: 기출(그 문항의 다른 분석 줄 정답) → 손 지정(C-3) → 분류(같은 최하위 분류, 모자라면 한 층 위 = 상위 분류)
 #            → 보충(K 가 쓴 것, hardcodes/distractor-supplement.json) → 인접(시기 카드: 가장 큰 층에서 한 칸씩 옆) → 연도 자동(날짜 있는 정답)
-#  기본 6개 · 최소 5개 (K 11-16: 정답 1 + 오답 5. 선사시대는 나머지 셋). FILL=False 동안은 기출·손 지정·K 보충만.
+#  기본 6개 · 최소 4개 (K 11-16: 3개 이하면 검토. 선사시대는 나머지 셋). FILL=False 동안은 기출·손 지정·K 보충만.
 #  K 검토(D-8): 기출·분류(최하위) 밖 출처(손 지정 중 정답 바뀜·상위 분류·인접·연도 자동)가 든 정답, 최소를 못 채운 정답
 #  보고: analysis/_scratch/distractors-report.txt · 검토 목록: analysis/distractor-review.tsv
 import json,glob,re,os,sys,collections,random
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import assign_cond as AC
 os.chdir(AC.ROOT)
-N,NMIN=6,5   # 최소 세트 = 정답 1 + 오답 5 (5지선다 + 예비 1, K 11-16)
+N,NMIN=6,4   # 오답 3개 이하면 검토 (K 11-16)
 FILL=False   # K 11-16: 지금은 기출(같은 문항의 다른 줄 정답)·K 보충·손 지정만. 분류·상위 분류·인접·연도 자동으로 채우는 것은 나중에 켠다
 SPLIT=AC.split
 cards=json.load(open('output/cards.json',encoding='utf-8'))['cards']
@@ -211,6 +211,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
             gov=lambda n:n=='미군정기' or (KIND.get(n)=='RULER' and topof(n)=='대한민국')
             same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans)) or (not FILL and KIND.get(x) is not None)   # K 11-16: 같은 문항의 다른 줄 정답이면 나라·시기·왕이 섞여도 오답으로 쓴다 (겹치는 시기는 ok() 가 뺀다)
             for x in exam:
+                if K=='AGE' and KIND.get(x)=='RULER' and AGEOF.get(x) and not gov(x): x=AGEOF[x]   # 정답이 시기면 왕 오답은 그 왕의 시기로 (K 11-16: 9산 선문 → 신라 하대 의 오답 신라 신문왕 → 신라 중대). 대한민국 정부는 그대로
                 if same(x): add(x,'기출')
             for x in HAND.get(cid,[]):
                 if x[0]==ans and same(x[1]): add(x[1],'손 지정')
@@ -351,7 +352,7 @@ with open('analysis/distractor-review.tsv','w',encoding='utf-8') as w:
             ', '.join(f"{o['display']}({o['source']})" for o in opts),', '.join(f"{o['display']}({o['source']})" for o in yo),''])+'\n')
 R=collections.Counter(w for *_,why in review for w in why for w in [re.sub(r'\s*\(.*|:.*','',w)])
 lines=[f"K 판정 {len(DEC)} (쓰임 {len(DEC_USED)} · {dict(collections.Counter({'통과':'확인'}.get(v.get('status'),v.get('status')) for v in DEC.values()))} · 판정 짝 없음 {len(set(DEC)-DEC_USED)}: {sorted(set(DEC)-DEC_USED)[:20]} · 모르는 status {DEC_BAD[:10]})",f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
- f"보기 출처: {dict(stat)}", f"최소 5개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
+ f"보기 출처: {dict(stat)}", f"최소 4개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
  f"K 검토 대상 정답 {len(review)} — 사유별 {dict(R)}",
  f"학습 대상만: {sum(1 for c,*_ in review if not c.get('excluded'))}"]
 open('analysis/_scratch/distractors-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); print('\n'.join(lines))
