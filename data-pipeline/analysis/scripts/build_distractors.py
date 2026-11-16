@@ -111,7 +111,7 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
 DEC=json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정']   # K 검토 판정 (G-2)
-DEC_USED=set()
+DEC_USED=set(); DEC_BAD=[]
 TRANS=set(json.load(open('hardcodes/question-names.json',encoding='utf-8'))['목적어로 받는 행위'])
 def frame(c):
     """2형 질문이 시기를 묻는 꼴(`어느 왕 때의 일인가`)이면 '시기'. build_questions.py 의 gen_2 와 같은 기준 — 주체는 동사 꼴이 될 때만 `~한 왕은?`"""
@@ -262,12 +262,15 @@ for c in cards:
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
         k=f"{c['card_id']}|{a['name']}"; d=DEC.get(k)
+        st=None
         if d:
-            DEC_USED.add(k)
-            if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]; why=[w for w in why if w.startswith('손 지정')]
-            if d.get('year_options'): yo=[dict(date=x,display=dfmt(*dparse(x)),source='K 지정') for x in d['year_options']]; yw=[]
-            if d.get('status')=='통과': why,yw=[],[]
-        e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,decision=d.get('status') if d else None)
+            DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
+            if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]
+            if d.get('year_options'): yo=[dict(date=x,display=dfmt(*dparse(x)),source='K 지정') for x in d['year_options']]
+            if st in ('확인','수정'): why,yw=[],[]                       # K 가 보고 끝낸 것
+            elif st=='점검' and not why+yw: why=['K 점검']              # 사유가 없던 카드도 점검 목록에 남긴다
+            elif st not in ('점검',None): DEC_BAD.append(f"{k}: status {d.get('status')}")
+        e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,decision=st,note=(d or {}).get('note',''))
         stat.update(o['source'] for o in opts)
         if why+yw: review.append((c,a,opts,yo,why+yw))
         if len(opts)<NMIN and KIND.get(a['name'])!='PRE': short[c['form']]+=1
@@ -303,7 +306,13 @@ for c in icards:
             else:
                 form='2형' if KIND.get(nm) in ('RULER','AGE','PRE') else '1형'
                 opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'])
-        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why)
+        k=f"{c['card_id']}|{nm}"; d=DEC.get(k); st=None
+        if d:
+            DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
+            if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]
+            if st in ('확인','수정'): why=[]
+            elif st=='점검' and not why: why=['K 점검']
+        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,decision=st,note=(d or {}).get('note',''))
         stat.update(o['source'] for o in opts)
         if why: review.append((dict(card_id=c['card_id'],front_a=f"[이미지] {c['image']} ({c['ask']})",form='3형',excluded=c['excluded']),dict(name=nm,display=nm),opts,[],why))
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-7 오답 보기. 출처: 기출·손 지정·분류·상위 분류·인접·선사·기출 연도·연도 자동. review 가 있으면 K 검토(D-8)',cards=OUT),
@@ -314,7 +323,7 @@ with open('analysis/distractor-review.tsv','w',encoding='utf-8') as w:
         w.write('\t'.join([c['card_id'],c['form'],'제외' if c.get('excluded') else '',c['front_a'],a['display'],' · '.join(why),
             ', '.join(f"{o['display']}({o['source']})" for o in opts),', '.join(f"{o['display']}({o['source']})" for o in yo),''])+'\n')
 R=collections.Counter(w for *_,why in review for w in why for w in [re.sub(r'\s*\(.*|:.*','',w)])
-lines=[f"K 판정 {len(DEC)} (쓰임 {len(DEC_USED)} · 판정 짝 없음 {len(set(DEC)-DEC_USED)}: {sorted(set(DEC)-DEC_USED)[:20]})",f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
+lines=[f"K 판정 {len(DEC)} (쓰임 {len(DEC_USED)} · {dict(collections.Counter({'통과':'확인'}.get(v.get('status'),v.get('status')) for v in DEC.values()))} · 판정 짝 없음 {len(set(DEC)-DEC_USED)}: {sorted(set(DEC)-DEC_USED)[:20]} · 모르는 status {DEC_BAD[:10]})",f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
  f"보기 출처: {dict(stat)}", f"최소 4개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
  f"K 검토 대상 정답 {len(review)} — 사유별 {dict(R)}",
  f"학습 대상만: {sum(1 for c,*_ in review if not c.get('excluded'))}"]
