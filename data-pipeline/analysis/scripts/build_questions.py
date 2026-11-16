@@ -157,6 +157,11 @@ for c in cards:
         y,m=_dp(a['dates'][0]); F=c['front_a']
         OUT[c['card_id']][a['name']]['year']=dict(question=f"{j_eun(F)} 언제의 일인가?" if m else f"{j_eun(F)} 몇 년의 일인가?",
             date=(f"{y}-{m:02d}" if m else str(y)),display=(f"기원전 {-y}년" if y<0 else f"{y}년")+(f" {m}월" if m else '')); R['연도 문제']+=1
+# K 검토 판정의 질문 문구 (G-2) — 덮어쓴다
+for k,d in json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정'].items():
+    cid,_,nm=k.partition('|')
+    if d.get('question') and nm in OUT.get(cid,{}): OUT[cid][nm].update(question=d['question'],source='K 지정'); R['K 지정']+=1
+    if d.get('year_question') and OUT.get(cid,{}).get(nm,{}).get('year'): OUT[cid][nm]['year']['question']=d['year_question']
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-9 질문 문구. card_id → 정답 → {question, source}. source: 옛 문구(K 확인 완료 C-3) / 생성 / 생성 (기준 나라) / 생성 (이미지)',cards=OUT),
     open('output/questions.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 with open('analysis/_scratch/questions.tsv','w',encoding='utf-8') as w:
