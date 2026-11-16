@@ -37,6 +37,7 @@ CREATE TABLE card_answers (          -- 카드의 정답 (복수 정답이면 �
   card_id TEXT, ord INTEGER, answer TEXT,
   display TEXT,                      -- 보이는 값 (합친 값 `조선 후기 숙종`)
   question TEXT, question_source TEXT,   -- 질문 문구와 출처 (옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지))
+  asked INTEGER,                     -- 1 문제로 낸다 / 0 내지 않는다 (양쪽 당사자 카드의 적게 나온 쪽 — 답 확인에 덧붙인다, D-11)
   dates TEXT,                        -- JSON 배열 (연도를 묻는 줄의 날짜)
   sources TEXT,                      -- JSON 배열 `회차-번호`
   PRIMARY KEY (card_id, answer));
@@ -67,7 +68,7 @@ R=collections.Counter()
 def put_answers(cid,answers):
     for i,a in enumerate(answers):
         q=QS.get(cid,{}).get(a['name'],{})
-        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),J(a.get('dates',[])),J(a.get('sources',[]))))
+        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),1 if q.get('asked',True) else 0,J(a.get('dates',[])),J(a.get('sources',[]))))
         for v in a.get('accept',[a['name']]): x('INSERT OR IGNORE INTO card_accept VALUES (?,?,?)',(cid,a['name'],v))
         d=DIS.get(cid,{}).get('answers',{}).get(a['name'],{})
         for r,o in enumerate(d.get('options',[])): x('INSERT INTO distractors VALUES (?,?,?,?,?,?)',(cid,a['name'],r+1,o['name'],o['display'],o['source'])); R['오답']+=1

@@ -106,11 +106,13 @@ for c in cards:
     both=c['form']=='2형' and len(c['answers'])>1 and len(tops)>1 and None not in tops
     if both: multi.append(c)
     e=OUT[c['card_id']]={}
+    # 양쪽 당사자 카드는 기출에 많이 나온 쪽만 묻는다 (K 11-16, D-11). 다른 쪽은 asked=False — 문제로 내지 않고 답 확인에 덧붙인다
+    major=max(c['answers'],key=lambda a:len(a['sources']))['name'] if both else None
     for a in c['answers']:
         q=None if both or len(c['answers'])>1 else old_q(c,a)
-        if q: e[a['name']]=dict(question=q,source='옛 문구'); R['옛 문구']+=1; continue
+        if q: e[a['name']]=dict(question=q,source='옛 문구',asked=True); R['옛 문구']+=1; continue
         q=gen_2(c,a,TOPOF.get(a['name']) if both else None) if c['form']=='2형' else gen_1(c)
-        e[a['name']]=dict(question=q,source='생성'+(' (기준 나라)' if both else '')); R['생성']+=1
+        e[a['name']]=dict(question=q,source='생성'+(' (기준 나라)' if both else ''),asked=(not both or a['name']==major)); R['생성']+=1
 NAMECAT={c['image']:c['category'] for c in icards if c['ask']=='이름'}
 for c in icards:
     N=noun_of(NAMECAT.get(c['image']) or '문화 > 유산'); e=OUT[c['card_id']]={}
@@ -120,7 +122,7 @@ for c in icards:
         elif c['ask']=='시대': q=f"이 {j_eun(N)} 어느 시기의 것인가?" if time_word(nm)=='시기' else f"이 {j_eun(N)} 어느 {time_word(nm)} 때의 것인가?"
         elif c['ask']=='인물': q='이 그림을 그린 사람은?' if N=='그림' else f"이 {j_wa(N)} 관련된 인물은?"
         else: q=f"이 {j_wa(N)} 관련된 것은?"
-        e[nm]=dict(question=q,source='생성 (이미지)'); R['이미지']+=1
+        e[nm]=dict(question=q,source='생성 (이미지)',asked=True); R['이미지']+=1
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-9 질문 문구. card_id → 정답 → {question, source}. source: 옛 문구(K 확인 완료 C-3) / 생성 / 생성 (기준 나라) / 생성 (이미지)',cards=OUT),
     open('output/questions.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 with open('analysis/_scratch/questions.tsv','w',encoding='utf-8') as w:
@@ -128,5 +130,5 @@ with open('analysis/_scratch/questions.tsv','w',encoding='utf-8') as w:
     for c in cards:
         for a in c['answers']:
             x=OUT[c['card_id']][a['name']]; w.write('\t'.join([c['card_id'],c['form'],c['cond'],c['ask'],c['front_a'],a['display'],x['question'],x['source']])+'\n')
-lines=[f"질문: {dict(R)}",f"기준 나라를 넣은 양쪽 당사자 카드 {len(multi)}장 (D-11)"]+[f"  {c['front_a']} → "+', '.join(a['display']+'('+str(len(a['sources']))+'문항)' for a in c['answers']) for c in multi]
+lines=[f"질문: {dict(R)}",f"양쪽 당사자 카드 {len(multi)}장 — 많이 나온 쪽만 묻는다 (D-11, K 11-16)"]+[f"  {c['front_a']} → "+', '.join(a['display']+'('+str(len(a['sources']))+'문항'+('' if OUT[c['card_id']][a['name']]['asked'] else ' · 묻지 않음')+')' for a in c['answers']) for c in multi]
 open('analysis/_scratch/questions-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); print('\n'.join(lines))
