@@ -88,18 +88,22 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
 # ---- 이름별 연도(가까운 것부터 고르기 위해)·빈도
 YEAR={}
 for n in KIND: YEAR[n]=mid(n)
-for c in cards:
-    if c['form']=='2형' and c['keyword'] not in YEAR:
-        a=c['answers'][0]
-        y=yr(a['dates'][0]) if a['dates'] else mid(a['name'])
-        if y is not None: YEAR[c['keyword']]=y
+FRONTY={}   # 제시(대표 + 행위)의 연도 — 시기 카드(2형) 정답의 날짜·시대값에서
+for c in sorted(cards,key=lambda c:(c['act'] or '')!=''):   # 대표 키워드 자신의 연도는 행위 없는 카드부터 (`과거제` 는 고려 광종, `과거제 폐지` 는 1894)
+    if c['form']!='2형': continue
+    a=c['answers'][0]
+    y=yr(a['dates'][0]) if a['dates'] else mid(a['name'])
+    if y is None: continue
+    FRONTY.setdefault(c['front_a'],y)
+    if c['keyword'] not in YEAR: YEAR[c['keyword']]=y
+for f,y in FRONTY.items(): YEAR.setdefault(f,y)
 FREQ=collections.Counter()
 for c in cards:
     for a in c['answers']: FREQ[a['name']]+=len(a['sources'])
 # 연도를 모르는 정답 이름(외국·인물·단체 등)은 그 이름이 정답인 카드들의 제시 키워드 연도 중앙값으로 어림한다 — 가까운 시대의 이름부터 오답으로 고르기 위해
 _ky=collections.defaultdict(list)
 for c in cards:
-    y=YEAR.get(c['keyword'])
+    y=FRONTY.get(c['front_a'],YEAR.get(c['keyword']))   # 행위까지의 연도가 있으면 그것 (점검 11-17)
     if y is None: continue
     for a in c['answers']:
         if a['name'] not in YEAR: _ky[a['name']].append(y)
@@ -364,7 +368,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
