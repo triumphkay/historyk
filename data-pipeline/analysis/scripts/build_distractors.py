@@ -145,7 +145,7 @@ def qnoun(c):   # 질문에 쓰는 분류 이름 (build_questions 와 같은 방
     return c or ''
 # 검토 우선순위 (K 11-17): 1 = K 가 직접 확인할 것(모자람·의심), 2 = AI 가 채운 오답·모호한 기출. 검토 웹이 이 순서로 먼저 보인다
 PRIO1=('오답 부족','연도 오답 부족','손 지정','상위 분류 —','오답끼리 상하위','K 점검')
-PRIO2=('기출 밖 오답','분류 풀로 채움','연도 자동','기출 분류 다름')
+PRIO2=('기출 밖 오답','분류 풀로 채움','연도 자동','기출 분류 다름','기출 상위 분류')
 def prio(rs): return 1 if any(r.startswith(PRIO1) for r in rs) else 2 if any(r.startswith(PRIO2) for r in rs) else None
 def frame(c):
     """2형 질문이 시기를 묻는 꼴(`어느 왕 때의 일인가`)이면 '시기'. build_questions.py 의 gen_2 와 같은 기준 — 주체는 동사 꼴이 될 때만 `~한 왕은?`"""
@@ -224,6 +224,15 @@ for k,L in QL.items():
 def slot_tag(s,form,category,a):
     k=(s['exam'],s['no'])
     return '시대' if form=='2형' else (category if is_inner(k,s,a) else LTAG.get((k,s['place'],s['line'])))
+def exam_up(srcs,cid,lvl):
+    """같은 문항의 다른 정답 중 위 분류 lvl 에 드는 것 (K 11-17: 65-33 의 정미의병 카드 — 같은 문항의 의열단·대한광복회·독립의군부).
+    같은 분류 오답이 모자라 위 분류로 올라갈 때, 연도가 가까운 아무 이름보다 시험이 함께 낸 이름을 먼저 쓴다"""
+    out=[]
+    for s in srcs or []:
+        for ocid,pl,ln,tg,x in SLOT.get((s['exam'],s['no']),[]):
+            if ocid is not None and ocid==cid: continue
+            if tg and (tg==lvl or tg.startswith(lvl+' > ')): out.append(x)
+    return list(dict.fromkeys(out))
 def exam_of(srcs,cid=None,form=None,category=None,a=None):
     """같은 문항의 다른 카드 정답 — 자기 칸과 분류가 같은 칸만 (K 11-16)"""
     out=[]
@@ -302,13 +311,15 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         for x in SUPP['분류'].get(C,[])+SUPP['카드'].get(front or '',[]): add(x,'보충')   # K 가 쓴 보충 (hardcodes/distractor-supplement.json)
         while FILL and len(picked)<N and ' > ' in lvl:
             lvl=lvl.rsplit(' > ',1)[0]
+            for x in near_sort(exam_up(srcs,cid,lvl),y,seed): add(x,'기출 상위')   # 같은 문항에서 시험이 함께 낸 위 분류 이름 먼저, 연도가 가까운 것부터 (K 11-17)
             pool=[n for n in POOLNAME if (REG.get(n) or '')==lvl or (REG.get(n) or '').startswith(lvl+' > ')]
             for x in near_sort(pool,y,seed): add(x,'상위 분류')
     for o in picked:
         if o['source'] in ('인접','상위 분류'): why.append('기출 밖 오답'); break
+    if any(o['source']=='기출 상위' for o in picked): why.append('기출 상위 분류')   # 같은 문항의 위 분류 이름 — 시험이 함께 냈지만 분류가 다르다 (우선순위 2)
     if any(o['source']=='분류' for o in picked): why.append('분류 풀로 채움')   # 다른 문항에 나온 이름으로 AI 가 채운 것 (K 11-17 우선 검토)
     C1=category or REG.get(ans,'')
-    if form=='1형' and any(o['source']=='상위 분류' and qnoun(REG.get(o['name'],''))!=qnoun(C1) for o in picked): why.append('상위 분류 — 질문 낱말과 다름')
+    if form=='1형' and any(o['source']=='상위 분류' and qnoun(REG.get(o['name'],''))!=qnoun(C1) for o in picked[:NMIN]): why.append('상위 분류 — 질문 낱말과 다름')   # 문제에 나오는 앞 4개만 본다 — 예비 칸은 빼고 (11-17)
     t4=[o['name'] for o in picked[:4]]
     if any(KIND.get(p) and KIND.get(r) and related_time(p,r) for i,p in enumerate(t4) for r in t4[i+1:]): why.append('오답끼리 상하위')
     if form=='1형' and C1 and any(o['source']=='기출' and REG.get(o['name']) and REG[o['name']].split(' > ')[0]!=C1.split(' > ')[0] for o in picked): why.append('기출 분류 다름')
@@ -430,7 +441,7 @@ for c in icards:
         e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,decision=st,note=(d or {}).get('note',''),priority=prio(why))
         stat.update(o['source'] for o in opts)
         if why: review.append((dict(card_id=c['card_id'],front_a=f"[이미지] {c['image']} ({c['ask']})",form='3형',excluded=c['excluded']),dict(name=nm,display=nm),opts,[],why))
-json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-7 오답 보기. 출처: 기출·손 지정·분류·상위 분류·인접·선사·기출 연도·연도 자동. review 가 있으면 K 검토(D-8)',cards=OUT),
+json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-7 오답 보기. 출처: 기출·손 지정·분류·기출 상위(같은 문항의 위 분류)·상위 분류·인접·선사·기출 연도·연도 자동. review 가 있으면 K 검토(D-8)',cards=OUT),
     open('output/distractors.json','w',encoding='utf-8'),ensure_ascii=False,indent=1)
 with open('analysis/distractor-review.tsv','w',encoding='utf-8') as w:
     w.write('card_id\t형\t학습제외\t제시\t정답\t사유\t오답 보기(출처)\t연도 보기(출처)\tK 판정\n')
