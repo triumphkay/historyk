@@ -31,7 +31,7 @@ def uses(split=None):
                     if tags:
                         ps=CP.get(tags[-1].strip(),[]); c=ps[0] if len(ps)==1 else None; tl=True
                     else:
-                        c=None if (not t or t.startswith(SKIP)) else t; tl=False
+                        c=None if (not t or t.startswith(SKIP) or ':시기' in left) else t; tl=False   # `:시기` 줄의 정답은 시대값이다 — 문항 type 을 받지 않는다 (3.2, build_distractors 의 칸 분류와 같다)
                     if not c: continue
                     for p in right.split(','):
                         n=DATE.sub('',p.strip()).strip()

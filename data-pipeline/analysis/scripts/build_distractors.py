@@ -9,7 +9,7 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import assign_cond as AC
 os.chdir(AC.ROOT)
 N,NMIN=6,4   # 오답 3개 이하면 검토 (K 11-16)
-FILL=False   # K 11-16: 지금은 기출(같은 문항의 다른 줄 정답)·K 보충·손 지정만. 분류·상위 분류·인접·연도 자동으로 채우는 것은 나중에 켠다
+FILL=True    # K 11-17: 채운다 (분류 풀·상위 분류·인접·연도 자동). 11-16 에는 기출·K 보충·손 지정만이었다
 SPLIT=AC.split
 cards=json.load(open('output/cards.json',encoding='utf-8'))['cards']
 icards=json.load(open('output/image_cards.json',encoding='utf-8'))['cards']
@@ -132,6 +132,16 @@ for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정�
 DEC=json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정']   # K 검토 판정 (G-2)
 DEC_USED=set(); DEC_BAD=[]
 TRANS=set(json.load(open('hardcodes/question-names.json',encoding='utf-8'))['목적어로 받는 행위'])
+QNAME=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['분류']
+def qnoun(c):   # 질문에 쓰는 분류 이름 (build_questions 와 같은 방식)
+    p=(c or '').split(' > ')
+    for i in range(len(p),0,-1):
+        if ' > '.join(p[:i]) in QNAME: return QNAME[' > '.join(p[:i])]
+    return c or ''
+# 검토 우선순위 (K 11-17): 1 = K 가 직접 확인할 것(모자람·의심), 2 = AI 가 채운 오답·모호한 기출. 검토 웹이 이 순서로 먼저 보인다
+PRIO1=('오답 부족','연도 오답 부족','손 지정','상위 분류 —','오답끼리 상하위','K 점검')
+PRIO2=('기출 밖 오답','분류 풀로 채움','연도 자동','기출 분류 다름')
+def prio(rs): return 1 if any(r.startswith(PRIO1) for r in rs) else 2 if any(r.startswith(PRIO2) for r in rs) else None
 def frame(c):
     """2형 질문이 시기를 묻는 꼴(`어느 왕 때의 일인가`)이면 '시기'. build_questions.py 의 gen_2 와 같은 기준 — 주체는 동사 꼴이 될 때만 `~한 왕은?`"""
     if c['form']!='2형' or c['ask']=='관련': return c['ask']
@@ -152,6 +162,8 @@ def outward(seq,x):
             if 0<=j<len(seq): out.append(seq[j])
     return out
 def topof(n): return next(iter(u for u in UP.get(n,()) if KIND.get(u)=='TOP'),'')
+QTIME=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['시대값']   # 2형 질문 낱말 (build_questions 의 time_word 와 같다)
+NONNATION=lambda x: x!='대한제국' and (KIND.get(x)=='PRE' or QTIME.get(x)=='시기' or REG.get(x) in ('시대','선사시대'))   # 나라가 아닌 시대값(일제강점기·미군정기·삼국시대·선사) — 나라를 묻는 카드의 오답에 내지 않는다 (K 11-17). 대한제국은 나라로 묻는다(질문 낱말)
 def shortnm(n): X=topof(n); return n[len(X)+1:] if X else n
 def same_person(a,b):   # 조선 고종 ↔ 대한제국 고종: 이름이 같고 재위가 이어진다
     if KIND.get(a)!='RULER' or KIND.get(b)!='RULER' or shortnm(a)!=shortnm(b) or a==b: return False
@@ -209,11 +221,13 @@ def exam_of(srcs,cid=None,form=None,category=None,a=None):
 def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None,ansobj=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
+    nat=(qnoun(category or REG.get(ans,''))=='나라') if form!='2형' else (K=='TOP' and QTIME.get(ans,QTIME['TOP'])=='나라')   # 질문 낱말이 `나라` 인 카드
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
         if KIND.get(x) and KIND.get(ans) and related_time(x,ans): return False
         if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
+        if nat and NONNATION(x): return False   # 나라를 물으면 나라 오답만 (K 11-17)
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
     def add(x,src,disp=None):
@@ -235,9 +249,10 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         else:
             # 미군정기와 대한민국의 정부들은 한 줄(미군정기 → 이승만 정부 → …)로 본다 — 기출이 그렇게 섞어 내고 옛 손 지정 오답도 그렇다
             gov=lambda n:n=='미군정기' or (KIND.get(n)=='RULER' and topof(n)=='대한민국')
-            same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans)) or (not FILL and KIND.get(x) is not None)   # K 11-16: 같은 문항의 다른 줄 정답이면 나라·시기·왕이 섞여도 오답으로 쓴다 (겹치는 시기는 ok() 가 뺀다)
+            same=lambda x:KIND.get(x)==K or (gov(x) and gov(ans)) or KIND.get(x) is not None   # K 11-16: 같은 문항의 다른 줄 정답이면 나라·시기·왕이 섞여도 오답으로 쓴다 — 채우기를 켜도 그대로 (11-17) (겹치는 시기는 ok() 가 뺀다)
             for x in exam:
                 if K=='AGE' and KIND.get(x)=='RULER' and AGEOF.get(x) and not gov(x) and len(set(KINGS_IN[AGEOF[x]]))>1: x=AGEOF[x]   # 정답이 시기면 왕 오답은 그 왕의 시기로 (K 11-16: 9산 선문 → 신라 하대 의 오답 신라 신문왕 → 신라 중대). 대한민국 정부, 시기에 왕이 하나뿐인 것(조선 개항기 = 조선 고종)은 왕 이름 그대로
+                if K=='TOP' and KIND.get(x) in ('RULER','AGE') and topof(x): x=topof(x)   # 나라를 물으면 시대·왕 오답은 그 나라로 (K 11-17)
                 if same(x): add(x,'기출')
             for x in HAND.get(cid,[]):
                 if x[0]==ans and same(x[1]): add(x[1],'손 지정')
@@ -257,11 +272,11 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
                     if len(picked)>=N: break
     else:
         C=category or REG.get(ans,'')
-        for x in exam: add(x,'기출')   # 분류를 따지지 않는다 — 다른 분류인 줄은 exam_of 가 꼬리로 이미 뺐다 (K 11-16)
+        for x in exam: add(topof(x) if C=='단체 > 국가' and KIND.get(x) in ('RULER','AGE') and topof(x) else x,'기출')   # 분류를 따지지 않는다 — 다른 분류인 줄은 exam_of 가 꼬리로 이미 뺐다 (K 11-16). 나라를 물으면 시대·왕 오답은 그 나라로 (K 11-17)
         for x in HAND.get(cid,[]):
             if x[0]==ans: add(x[1],'손 지정')
         y=min([(LV.get(ans,9),0,YEAR.get(ans)),(LV.get(yhint,9),1,YEAR.get(yhint))])[2]; lvl=C   # 정답과 제시 키워드 중 더 믿을 만한 연도
-        pool=[n for n in POOLNAME if REG.get(n)==C]
+        pool=[n for n in POOLNAME if REG.get(n)==C and (C!='단체 > 국가' or KIND.get(n) not in ('RULER','AGE','PRE'))]   # 나라를 물으면 나라 이름만 (K 11-17 — 청동기 같은 시대값이 섞이지 않게)
         for x in (near_sort(pool,y,seed) if FILL else []): add(x,'분류')
         for x in SUPP['분류'].get(C,[])+SUPP['카드'].get(front or '',[]): add(x,'보충')   # K 가 쓴 보충 (hardcodes/distractor-supplement.json)
         while FILL and len(picked)<N and ' > ' in lvl:
@@ -270,6 +285,12 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
             for x in near_sort(pool,y,seed): add(x,'상위 분류')
     for o in picked:
         if o['source'] in ('인접','상위 분류'): why.append('기출 밖 오답'); break
+    if any(o['source']=='분류' for o in picked): why.append('분류 풀로 채움')   # 다른 문항에 나온 이름으로 AI 가 채운 것 (K 11-17 우선 검토)
+    C1=category or REG.get(ans,'')
+    if form=='1형' and any(o['source']=='상위 분류' and qnoun(REG.get(o['name'],''))!=qnoun(C1) for o in picked): why.append('상위 분류 — 질문 낱말과 다름')
+    t4=[o['name'] for o in picked[:4]]
+    if any(KIND.get(p) and KIND.get(r) and related_time(p,r) for i,p in enumerate(t4) for r in t4[i+1:]): why.append('오답끼리 상하위')
+    if form=='1형' and C1 and any(o['source']=='기출' and REG.get(o['name']) and REG[o['name']].split(' > ')[0]!=C1.split(' > ')[0] for o in picked): why.append('기출 분류 다름')
     if len(picked)<NMIN: why.append(f'오답 부족 ({len(picked)}개)')
     return picked,why
 def dparse(d):   # '1950-01-15' → (1950,1) · '-108' → (-108,None). 일까지 적힌 날짜는 월까지만 묻는다
@@ -331,7 +352,7 @@ for c in cards:
         for a in c['answers']:
             for o in e['answers'][a['name']]['options']:
                 if o['name'] not in seen: seen.add(o['name']); merged.append(o)
-        merged=merged[:N]
+        merged=sorted(merged,key=lambda o:o['source'] not in ('기출','손 지정','K 지정'))[:N]   # 정답마다 채운 분류 오답보다 기출이 먼저
         rs=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review'] if not w.startswith('오답 부족')))
         if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)')
         a0=e['answers'][c['answers'][0]['name']]   # 판정은 첫 정답의 키(card_id|첫 정답)로 카드 전체에 쓴다 (HANDOFF H-4)
@@ -341,7 +362,7 @@ for c in cards:
         for i,a in enumerate(c['answers']):
             e['answers'][a['name']]['options']=merged; e['answers'][a['name']]['review']=rs if i==0 else []
     for i,a in enumerate(c['answers']):
-        x_=e['answers'][a['name']]
+        x_=e['answers'][a['name']]; x_['priority']=prio(x_['review'])
         if x_['review']: review.append((c,a,x_['options'],x_['year_options'],x_['review']))
         if c.get('multi') and i: continue
         stat.update(o['source'] for o in x_['options'])
@@ -385,7 +406,7 @@ for c in icards:
             if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]
             if st in ('확인','수정'): why=[]
             elif st=='점검' and not why: why=['K 점검']
-        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,decision=st,note=(d or {}).get('note',''))
+        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,decision=st,note=(d or {}).get('note',''),priority=prio(why))
         stat.update(o['source'] for o in opts)
         if why: review.append((dict(card_id=c['card_id'],front_a=f"[이미지] {c['image']} ({c['ask']})",form='3형',excluded=c['excluded']),dict(name=nm,display=nm),opts,[],why))
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-7 오답 보기. 출처: 기출·손 지정·분류·상위 분류·인접·선사·기출 연도·연도 자동. review 가 있으면 K 검토(D-8)',cards=OUT),
