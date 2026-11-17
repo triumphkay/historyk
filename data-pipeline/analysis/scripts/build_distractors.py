@@ -131,6 +131,11 @@ for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정�
     elif mv: HAND[c['card_id']]=[(mv.get(a,a),o,src) for a,o,src in HAND.get(c['card_id'],[])]
 DEC=json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정']   # K 검토 판정 (G-2)
 DEC_USED=set(); DEC_BAD=[]
+def dec_get(cid,nm,rk):
+    """K 판정 — 키는 review_key(`제시|조건|정답`, 이미지 `img|그림|묻는 것|정답`). 분류를 고쳐 card_id 가 바뀌어도 판정이 남는다 (K 11-17). 옛 키 `card_id|정답` 도 받는다"""
+    for k in (rk,f"{cid}|{nm}"):
+        if k and k in DEC: return k,DEC[k]
+    return None,None
 TRANS=set(json.load(open('hardcodes/question-names.json',encoding='utf-8'))['목적어로 받는 행위'])
 QNAME=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['분류']
 def qnoun(c):   # 질문에 쓰는 분류 이름 (build_questions 와 같은 방식)
@@ -351,7 +356,7 @@ for c in cards:
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
-        k=f"{c['card_id']}|{a['name']}"; d=DEC.get(k)
+        k,d=dec_get(c['card_id'],a['name'],a.get('review_key'))
         st=None
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
@@ -371,8 +376,8 @@ for c in cards:
         merged=sorted(merged,key=lambda o:o['source'] not in ('기출','손 지정','K 지정'))[:N]   # 정답마다 채운 분류 오답보다 기출이 먼저
         rs=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review'] if not w.startswith('오답 부족')))
         if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)')
-        a0=e['answers'][c['answers'][0]['name']]   # 판정은 첫 정답의 키(card_id|첫 정답)로 카드 전체에 쓴다 (HANDOFF H-4)
-        if (DEC.get(f"{c['card_id']}|{c['answers'][0]['name']}") or {}).get('options'): merged=a0['options']
+        a0=next((e['answers'][a['name']] for a in c['answers'] if e['answers'][a['name']]['decision']),e['answers'][c['answers'][0]['name']])   # 판정은 카드 전체에 쓴다 — 웹은 첫 정답의 키로 쓰고, 정답 순서가 바뀌어도 판정이 있는 정답의 것을 쓴다 (HANDOFF H-4·H-6)
+        if any((dec_get(c['card_id'],a['name'],a.get('review_key'))[1] or {}).get('options') for a in c['answers']): merged=a0['options']
         if a0['decision'] in ('확인','수정'): rs=[]
         elif a0['decision']=='점검' and not rs: rs=['K 점검']
         for i,a in enumerate(c['answers']):
@@ -416,7 +421,7 @@ for c in icards:
             else:
                 form='2형' if KIND.get(nm) in ('RULER','AGE','PRE') else '1형'
                 opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'])
-        k=f"{c['card_id']}|{nm}"; d=DEC.get(k); st=None
+        k,d=dec_get(c['card_id'],nm,c.get('review_keys',{}).get(nm)); st=None
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
             if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]

@@ -18,13 +18,13 @@
 
 | 칸 | 뜻 | 어디서 |
 |---|---|---|
-| `card_id` | `대표|행위|조건|분류` 의 sha1 앞 12자리. 같은 신원이면 늘 같다 | 계산 |
+| `card_id` | `대표|행위|조건|분류` 의 sha1 앞 12자리. 같은 신원이면 늘 같다 — **분류를 고치면 바뀐다** | 계산 |
 | `keyword` | 대표 키워드 | `split-applied.tsv` / 레지스트리 |
 | `act` | 행위. 없으면 빈칸 | 분해 + R1 (PROJECT.md 2.2) |
 | `cond` | 조건 8종 중 하나 | `assign_cond.py` (꼬리 → 같은 쌍 표 → 2단 A → 주체·대상 표 → req) — **정답이 왕·정부·시대인 관련·주체는 `시기` 로 통일** (K 11-13, PROJECT.md 4.3) |
 | `ask` | 질문 문구를 고르는 원래 조건 (주체면 "…한 왕은?", 아니면 "…은 어느 왕 때인가?") | 자리의 원래 조건 중 가장 많은 것 |
 | `form` | `1형`·`2형` — 조건이 `시기` 면 2형, 나머지 1형. (순서 묶음·3형 이미지는 따로, F) | 조건 |
-| `answers` | 정답 목록. 정답마다 `이름`·`날짜`(있으면)·`출처`. 상하위 정답은 가장 세부 하나(R2) | 분석 줄 ` - ` 오른쪽 · `display` 보이는 값(왕과 그 시대가 함께 쓰였으면 `조선 후기 숙종`) · `accept` 정답으로 인정하는 값들 |
+| `answers` | 정답 목록. 정답마다 `이름`·`날짜`(있으면)·`출처`·`review_key`(K 판정 키 `제시|조건|정답` — 분류가 바뀌어도 그대로, K 11-17. 이미지 카드는 `review_keys` 에 `img|그림|묻는 것|정답`). 상하위 정답은 가장 세부 하나(R2) | 분석 줄 ` - ` 오른쪽 · `display` 보이는 값(왕과 그 시대가 함께 쓰였으면 `조선 후기 숙종`) · `accept` 정답으로 인정하는 값들 |
 | `category` | 정답의 분류. 시기 카드는 없음(시대값) | 레지스트리 (`@분류` 꼬리가 있으면 그것) |
 | `multi` | 복수 정답 카드 — 보기 5개에 정답을 모두 넣고 `(모두 고르시오)`, 모두 골라야 맞음. 오답은 카드에 한 벌(모든 정답 줄에 같은 것), 검토 사유는 첫 정답 줄에만 | 1형이고 정답이 여럿, 또는 `MULTI_2`(`6조 직계제`) (PROJECT.md 5.1, K 11-17) |
 | `front_a` | 앞면 A — 제시 키워드 (`12목 설치`) | `keyword + act` |
@@ -65,7 +65,7 @@
 | `output/questions.json` | `build_questions.py` | card_id → 정답 → `question` · `source`(옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지)). 분류 이름은 `hardcodes/question-names.json` |
 | `output/historyk.db` | `build_app_db.py` | 아래 표들. 14장은 **옛 DB**(canonical 내보내기) 설명이다 |
 
-새 DB 의 표: `cards`(글·이미지 카드) · `card_front_b` · `card_answers`(정답·보이는 값·질문) · `card_accept` · `card_exclude_options` · `card_sources` · `card_images` · `distractors` · `year_options` · `review`(K 검토, `status` 대기/통과/수정, `priority` 1/2) · `exam_questions` · `range_questions`(유형 2) · `order_questions`(유형 3 문항 묶음) · `flow_groups`·`flow_steps`(흐름 묶음) · `timevalues` · `categories` · `meta`. 칸 설명은 `build_app_db.py` 의 CREATE 문 주석.
+새 DB 의 표: `cards`(글·이미지 카드) · `card_front_b` · `card_answers`(정답·보이는 값·질문·판정 키 `review_key`) · `card_accept` · `card_exclude_options` · `card_sources` · `card_images` · `distractors` · `year_options` · `review`(K 검토, `status` 대기/통과/수정, `priority` 1/2) · `exam_questions` · `range_questions`(유형 2) · `order_questions`(유형 3 문항 묶음) · `flow_groups`·`flow_steps`(흐름 묶음) · `timevalues` · `categories` · `meta`. 칸 설명은 `build_app_db.py` 의 CREATE 문 주석.
 
 
 카드가 무엇이고 어떤 칸·규칙으로 되어 있는지만 적는다. **작업 기록은 [CHANGELOG.md](CHANGELOG.md),

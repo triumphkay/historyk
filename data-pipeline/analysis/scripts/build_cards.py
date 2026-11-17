@@ -178,7 +178,7 @@ for c in cards.values():
         if s_['excerpt'] and s_['excerpt'] not in fb: fb.append(s_['excerpt'])
     exams=sorted({s_['exam'] for s_ in srcs})
     out.append(dict(card_id=cid,keyword=c['keyword'],act=c['act'],cond=c['cond'],form=form,category=cat,ask=c['ask'].most_common(1)[0][0],
-        answers=[dict(name=a['name'],display=show(a),accept=sorted({a['name']}|a.get('merged',set())),dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
+        answers=[dict(name=a['name'],review_key=f"{(c['keyword']+' '+c['act']).strip()}|{c['cond']}|{a['name']}",display=show(a),accept=sorted({a['name']}|a.get('merged',set())),dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
         front_a=(c['keyword']+' '+c['act']).strip(),front_b=fb,sources=[{k:v for k,v in s_.items() if k!='excerpt'} for s_ in srcs],
         exam_count=len(exams),slot_count=len(srcs),no_quiz=noq,
         multi=len(c['answers'])>1 and (form=='1형' or c['keyword'] in MULTI_2),   # 복수 정답 카드: 정답을 모두 고른다 (PROJECT.md 5.1, K 11-17)

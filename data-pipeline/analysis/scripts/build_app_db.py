@@ -41,6 +41,7 @@ CREATE TABLE card_answers (          -- 카드의 정답 (복수 정답이면 �
   asked INTEGER,                     -- 1 문제로 낸다 / 0 내지 않는다 (양쪽 당사자 카드의 적게 나온 쪽 — 답 확인에 덧붙인다, D-11)
   dates TEXT,                        -- JSON 배열 (연도를 묻는 줄의 날짜)
   sources TEXT,                      -- JSON 배열 `회차-번호`
+  review_key TEXT,                   -- K 판정 키 (hardcodes/review-decisions.json). `제시|조건|정답`, 이미지 `img|그림|묻는 것|정답` — 분류가 바뀌어 card_id 가 바뀌어도 그대로 (K 11-17)
   PRIMARY KEY (card_id, answer));
 CREATE TABLE card_accept (card_id TEXT, answer TEXT, accept TEXT, PRIMARY KEY (card_id, answer, accept));   -- 채점에서 정답으로 받는 값
 CREATE TABLE card_exclude_options (card_id TEXT, name TEXT, PRIMARY KEY (card_id, name));   -- 오답에 내면 안 되는 이름 (같은 제시 키워드의 다른 카드 정답)
@@ -70,7 +71,7 @@ R=collections.Counter()
 def put_answers(cid,answers):
     for i,a in enumerate(answers):
         q=QS.get(cid,{}).get(a['name'],{})
-        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),1 if q.get('asked',True) else 0,J(a.get('dates',[])),J(a.get('sources',[]))))
+        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),1 if q.get('asked',True) else 0,J(a.get('dates',[])),J(a.get('sources',[])),a.get('review_key')))
         for v in a.get('accept',[a['name']]): x('INSERT OR IGNORE INTO card_accept VALUES (?,?,?)',(cid,a['name'],v))
         d=DIS.get(cid,{}).get('answers',{}).get(a['name'],{})
         for r,o in enumerate(d.get('options',[])): x('INSERT INTO distractors VALUES (?,?,?,?,?,?)',(cid,a['name'],r+1,o['name'],o['display'],o['source'])); R['오답']+=1
@@ -89,7 +90,7 @@ for c in icards:
         c['excluded'] or None,None,c['importance'],len({s['exam'] for s in c['sources']}),len(c['sources']),0))
     for f in c['files']: x('INSERT OR IGNORE INTO card_images VALUES (?,?)',(c['card_id'],f))
     for s in c['sources']: x('INSERT INTO card_sources VALUES (?,?,?,?,?,?,?,?,?)',(c['card_id'],s['exam'],s['no'],f"선택지{s['option']}",s['option'],1,s['side'],s['score'],'이미지'))
-    put_answers(c['card_id'],[dict(name=n,accept=c.get('accept',[n])) for n in c['answers']])
+    put_answers(c['card_id'],[dict(name=n,accept=c.get('accept',[n]),review_key=c.get('review_keys',{}).get(n)) for n in c['answers']])
 # 문항
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))

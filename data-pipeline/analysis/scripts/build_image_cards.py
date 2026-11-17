@@ -32,7 +32,8 @@ out=[]; R=collections.Counter(); noname=[]
 for k,e in img.items():
     cat=REG.get(e['name']) or None   # 이름 카드의 분류는 이름 자신의 것 — 글 카드 정답의 분류(국가·인물)를 쓰면 안 된다 (11-13)
     base=dict(image=e['name'],files=e['files'],sources=e['sources'])
-    out.append(dict(base,card_id=hashlib.sha1(f"img|{e['name']}|이름".encode()).hexdigest()[:12],ask='이름',order=1,answers=[e['name']],category=cat or '문화 > 유산'))
+    out.append(dict(base,card_id=hashlib.sha1(f"img|{e['name']}|이름".encode()).hexdigest()[:12],ask='이름',order=1,answers=[e['name']],category=cat or '문화 > 유산',
+        review_keys={e['name']:f"img|{e['name']}|이름|{e['name']}"}))   # K 판정 키 (K 11-17) — card_id 와 달리 분류가 바뀌어도 그대로
     R['이름']+=1
     for c in bykw.get(k,[]):
         top=(c['category'] or '')
@@ -41,7 +42,8 @@ for k,e in img.items():
         elif top.startswith('인물'): ask='인물'
         else: R['이미지로 못 묻는 글 카드(지역·사건 등)']+=1; continue
         out.append(dict(base,card_id=hashlib.sha1(f"img|{e['name']}|{ask}|{c['card_id']}".encode()).hexdigest()[:12],ask=ask,order=2,
-            answers=[a.get('display',a['name']) for a in c['answers']],accept=sorted({x for a in c['answers'] for x in a.get('accept',[a['name']])}),category=c['category'],text_card=c['card_id']))
+            answers=[a.get('display',a['name']) for a in c['answers']],accept=sorted({x for a in c['answers'] for x in a.get('accept',[a['name']])}),category=c['category'],text_card=c['card_id'],
+            review_keys={a.get('display',a['name']):f"img|{e['name']}|{ask}|{a.get('display',a['name'])}" for a in c['answers']}))
         R[ask]+=1
     if not bykw.get(k): noname.append(e['name'])
 # D-6 학습 제외·중요도 — 글 카드(build_cards.py)와 같은 규칙. 이미지 카드는 그 이미지가 나온 자리로 센다
