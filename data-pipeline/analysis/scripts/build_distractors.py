@@ -368,7 +368,7 @@ for c in cards:
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
         k,d=dec_get(c['card_id'],a['name'],a.get('review_key'))
-        st=None
+        st=None; pre=why+yw   # 판정 전 사유 — 확인·수정한 정답도 DB review 에 남겨 우선순위를 잃지 않는다 (HANDOFF 데이터 세션 요청, 11-17)
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
             if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]
@@ -376,7 +376,7 @@ for c in cards:
             if st in ('확인','수정'): why,yw=[],[]                       # K 가 보고 끝낸 것
             elif st=='점검' and not why+yw: why=['K 점검']              # 사유가 없던 카드도 점검 목록에 남긴다
             elif st not in ('점검',None): DEC_BAD.append(f"{k}: status {d.get('status')}")
-        e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,decision=st,note=(d or {}).get('note',''))
+        e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,review_all=(pre if st in ('확인','수정') else why+yw),decision=st,note=(d or {}).get('note',''))
     need=NMIN
     if c.get('multi'):   # 복수 정답 카드 (PROJECT.md 5.1, K 11-17): 보기 5개 = 정답 모두 + 오답 (5 − 정답 수). 오답·검토 사유는 카드에 한 벌 — 모든 정답 줄에 같은 오답, 사유는 첫 정답 줄에만
         need=5-len(c['answers']); e['multi']=True
@@ -386,15 +386,19 @@ for c in cards:
                 if o['name'] not in seen: seen.add(o['name']); merged.append(o)
         merged=sorted(merged,key=lambda o:o['source'] not in ('기출','손 지정','K 지정'))[:N]   # 정답마다 채운 분류 오답보다 기출이 먼저
         rs=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review'] if not w.startswith('오답 부족')))
-        if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)')
+        rs_all=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review_all'] if not w.startswith('오답 부족')))
+        if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)'); rs_all.append(f'오답 부족 ({len(merged)}개)')
         a0=next((e['answers'][a['name']] for a in c['answers'] if e['answers'][a['name']]['decision']),e['answers'][c['answers'][0]['name']])   # 판정은 카드 전체에 쓴다 — 웹은 첫 정답의 키로 쓰고, 정답 순서가 바뀌어도 판정이 있는 정답의 것을 쓴다 (HANDOFF H-4·H-6)
         if any((dec_get(c['card_id'],a['name'],a.get('review_key'))[1] or {}).get('options') for a in c['answers']): merged=a0['options']
         if a0['decision'] in ('확인','수정'): rs=[]
         elif a0['decision']=='점검' and not rs: rs=['K 점검']
+        if a0['decision']=='점검' and not rs_all: rs_all=['K 점검']
+        if a0['decision'] not in ('확인','수정'): rs_all=rs
         for i,a in enumerate(c['answers']):
-            e['answers'][a['name']]['options']=merged; e['answers'][a['name']]['review']=rs if i==0 else []
+            e['answers'][a['name']]['options']=merged; e['answers'][a['name']]['review']=rs if i==0 else []; e['answers'][a['name']]['review_all']=rs_all if i==0 else []
+            e['answers'][a['name']]['decision']=a0['decision']; e['answers'][a['name']]['note']=a0['note']   # 복수 정답 카드의 판정은 카드 전체의 것
     for i,a in enumerate(c['answers']):
-        x_=e['answers'][a['name']]; x_['priority']=prio(x_['review'])
+        x_=e['answers'][a['name']]; x_['priority']=prio(x_['review_all'])   # 판정 전 사유로 매긴다 — 확인·수정해도 그대로
         if x_['review']: review.append((c,a,x_['options'],x_['year_options'],x_['review']))
         if c.get('multi') and i: continue
         stat.update(o['source'] for o in x_['options'])
@@ -432,13 +436,14 @@ for c in icards:
             else:
                 form='2형' if KIND.get(nm) in ('RULER','AGE','PRE') else '1형'
                 opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'])
-        k,d=dec_get(c['card_id'],nm,c.get('review_keys',{}).get(nm)); st=None
+        k,d=dec_get(c['card_id'],nm,c.get('review_keys',{}).get(nm)); st=None; pre=list(why)
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
             if d.get('options'): opts=[dict(name=x,display=x,source='K 지정') for x in d['options']]
             if st in ('확인','수정'): why=[]
             elif st=='점검' and not why: why=['K 점검']
-        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,decision=st,note=(d or {}).get('note',''),priority=prio(why))
+        ra=pre if st in ('확인','수정') else why
+        e['answers'][nm]=dict(display=nm,options=opts,year_options=[],review=why,review_all=ra,decision=st,note=(d or {}).get('note',''),priority=prio(ra))
         stat.update(o['source'] for o in opts)
         if why: review.append((dict(card_id=c['card_id'],front_a=f"[이미지] {c['image']} ({c['ask']})",form='3형',excluded=c['excluded']),dict(name=nm,display=nm),opts,[],why))
 json.dump(dict(built=__import__('datetime').date.today().isoformat(),note='D-7 오답 보기. 출처: 기출·손 지정·분류·기출 상위(같은 문항의 위 분류)·상위 분류·인접·선사·기출 연도·연도 자동. review 가 있으면 K 검토(D-8)',cards=OUT),

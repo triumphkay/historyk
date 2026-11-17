@@ -65,7 +65,7 @@
 | `output/questions.json` | `build_questions.py` | card_id → 정답 → `question` · `source`(옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지)). 분류 이름은 `hardcodes/question-names.json` |
 | `output/historyk.db` | `build_app_db.py` | 아래 표들. 14장은 **옛 DB**(canonical 내보내기) 설명이다 |
 
-새 DB 의 표: `cards`(글·이미지 카드) · `card_front_b` · `card_answers`(정답·보이는 값·질문·판정 키 `review_key`) · `card_accept` · `card_exclude_options` · `card_sources` · `card_images` · `distractors` · `year_options` · `review`(K 검토, `status` 대기/통과/수정, `priority` 1/2) · `exam_questions` · `range_questions`(유형 2) · `order_questions`(유형 3 문항 묶음) · `flow_groups`·`flow_steps`(흐름 묶음) · `timevalues` · `categories` · `meta`. 칸 설명은 `build_app_db.py` 의 CREATE 문 주석.
+새 DB 의 표: `cards`(글·이미지 카드) · `card_front_b` · `card_answers`(정답·보이는 값·질문·판정 키 `review_key`) · `card_accept` · `card_exclude_options` · `card_sources` · `card_images` · `distractors` · `year_options` · `review`(K 검토, `status` 대기/점검/확인/수정 — 확인·수정한 정답도 판정 전 사유로 남는다, `priority` 1/2) · `exam_questions` · `range_questions`(유형 2) · `order_questions`(유형 3 문항 묶음) · `flow_groups`·`flow_steps`(흐름 묶음) · `timevalues` · `categories` · `meta`. 칸 설명은 `build_app_db.py` 의 CREATE 문 주석.
 
 
 카드가 무엇이고 어떤 칸·규칙으로 되어 있는지만 적는다. **작업 기록은 [CHANGELOG.md](CHANGELOG.md),
