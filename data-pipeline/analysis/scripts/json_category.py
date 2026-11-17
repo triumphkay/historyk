@@ -26,8 +26,8 @@ def uses(split=None):
                     s=str(s)
                     if ' - ' not in s: continue
                     left,_,right=s.rpartition(' - ')
-                    empty=bool(re.search(r'\[\s*\]\s*$',left))
-                    tags=re.findall(r'@([^:@\]>,]+)',left)
+                    empty=bool(re.search(r'\[\s*(?:@[^\]]*)?\]\s*$',left))   # [@분류] 도 [] 줄이다
+                    tags=right_tags(left)
                     if tags:
                         ps=CP.get(tags[-1].strip(),[]); c=ps[0] if len(ps)==1 else None; tl=True
                     else:
@@ -37,6 +37,9 @@ def uses(split=None):
                         n=DATE.sub('',p.strip()).strip()
                         if n: U[split.get(n,n)].append((c,f"{rd}-{q['number']}",'지문' if k=='passage-analyze' else f'선택지{i+1}',tl,empty))
     return U
+def right_tags(left):   # 줄 끝 정답에 걸리는 @꼬리만 — 2단 [A@분류 > B] 의 꼬리는 A 카드(정답 B)의 것이다 (PROJECT.md 4.2, K 11-17)
+    m=re.search(r'\[([^\]]*)\]\s*$',left); body=m.group(1) if m else left
+    return [t for part in body.split(', ') for t in re.findall(r'@([^:@\]>,]+)',part.split(' > ')[-1])]
 def derive(split=None):
     """이름 → (분류, 갈렸나)"""
     out={}

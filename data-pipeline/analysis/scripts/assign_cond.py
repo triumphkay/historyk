@@ -37,7 +37,7 @@ def cards(q):
             if ' - ' not in s: continue
             left,_,ans=s.rpartition(' - ')
             m=re.search(r'\[([^\]]*)\]\s*$',left)
-            if m and not m.group(1).strip(): continue
+            if m and not re.split(r'[:@]',m.group(1))[0].strip(): continue   # [] · [@분류] — 카드를 만들지 않는다 (PROJECT.md 6.2)
             body=m.group(1) if m else left.strip()
             for pi,part in enumerate(body.split(', ')):
                 segs=part.split(' > ')

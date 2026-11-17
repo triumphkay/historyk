@@ -17,7 +17,7 @@ db=sqlite3.connect(TMP); x=db.execute
 J=lambda v:json.dumps(v,ensure_ascii=False)
 db.executescript("""
 CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
-CREATE TABLE cards (                 -- 학습 카드 한 장 = 질문 하나 (정답이 여럿이면 정답마다 따로 낸다, 5.1)
+CREATE TABLE cards (                 -- 학습 카드 한 장 = 질문 하나 (복수 정답 카드는 정답을 모두 고르는 문제 하나, 5.1)
   card_id TEXT PRIMARY KEY,          -- 글: sha1(대표|행위|조건|분류) 앞 12 · 이미지: sha1(img|이름|물음)
   kind TEXT,                         -- 글 / 이미지
   form TEXT,                         -- 1형(대상 추론) / 2형(시기) / 3형(이미지)
@@ -31,7 +31,8 @@ CREATE TABLE cards (                 -- 학습 카드 한 장 = 질문 하나 (�
   excluded TEXT,                     -- 학습 제외 사유 (NULL 이면 학습 대상). 제외 카드도 오답 보기로는 쓴다
   no_quiz TEXT,                      -- 출제하지 않는 사유 (정답 분류 고유키워드)
   importance REAL,                   -- 중요도 (가중치)
-  exam_count INTEGER, slot_count INTEGER);
+  exam_count INTEGER, slot_count INTEGER,
+  multi INTEGER);                   -- 1 = 복수 정답 카드: 보기 5개에 정답 모두, 모두 골라야 맞음. 오답(distractors)은 모든 정답 줄에 같은 것, 검토 사유는 첫 정답 줄에만 (PROJECT.md 5.1, K 11-17)
 CREATE TABLE card_front_b (card_id TEXT, ord INTEGER, text TEXT, PRIMARY KEY (card_id, ord));   -- 앞면 B = 실제 문구
 CREATE TABLE card_answers (          -- 카드의 정답 (복수 정답이면 여러 줄)
   card_id TEXT, ord INTEGER, answer TEXT,
@@ -77,15 +78,15 @@ def put_answers(cid,answers):
         if q.get('year'): x('INSERT INTO year_questions VALUES (?,?,?,?,?)',(cid,a['name'],q['year']['question'],q['year']['date'],q['year']['display']))
         for w in d.get('review',[]): x('INSERT INTO review VALUES (?,?,?,?,?)',(cid,a['name'],w,d.get('decision') or '대기',d.get('note') or None)); R['검토']+=1
 for c in cards:
-    x('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(c['card_id'],'글',c['form'],c['keyword'],c['act'] or None,c['front_a'],c['cond'],c['ask'],c['category'],None,None,
-        c['excluded'] or None,c['no_quiz'] or None,c['importance'],c['exam_count'],c['slot_count']))
+    x('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(c['card_id'],'글',c['form'],c['keyword'],c['act'] or None,c['front_a'],c['cond'],c['ask'],c['category'],None,None,
+        c['excluded'] or None,c['no_quiz'] or None,c['importance'],c['exam_count'],c['slot_count'],1 if c.get('multi') else 0))
     for i,t in enumerate(c['front_b']): x('INSERT INTO card_front_b VALUES (?,?,?)',(c['card_id'],i+1,t))
     for n in c['exclude_options']: x('INSERT OR IGNORE INTO card_exclude_options VALUES (?,?)',(c['card_id'],n))
     for s in c['sources']: x('INSERT INTO card_sources VALUES (?,?,?,?,?,?,?,?,?)',(c['card_id'],s['exam'],s['no'],s['place'],s['line'],s['step'],s['side'],s['score'],s['how']))
     put_answers(c['card_id'],c['answers'])
 for c in icards:
-    x('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(c['card_id'],'이미지','3형',c['image'],None,None,c['ask'],c['ask'],c['category'],c['order'],c.get('text_card'),
-        c['excluded'] or None,None,c['importance'],len({s['exam'] for s in c['sources']}),len(c['sources'])))
+    x('INSERT INTO cards VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',(c['card_id'],'이미지','3형',c['image'],None,None,c['ask'],c['ask'],c['category'],c['order'],c.get('text_card'),
+        c['excluded'] or None,None,c['importance'],len({s['exam'] for s in c['sources']}),len(c['sources']),0))
     for f in c['files']: x('INSERT OR IGNORE INTO card_images VALUES (?,?)',(c['card_id'],f))
     for s in c['sources']: x('INSERT INTO card_sources VALUES (?,?,?,?,?,?,?,?,?)',(c['card_id'],s['exam'],s['no'],f"선택지{s['option']}",s['option'],1,s['side'],s['score'],'이미지'))
     put_answers(c['card_id'],[dict(name=n,accept=c.get('accept',[n])) for n in c['answers']])

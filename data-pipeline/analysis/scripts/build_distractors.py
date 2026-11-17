@@ -60,7 +60,7 @@ QANS=collections.defaultdict(list); QIMG=collections.defaultdict(list)
 import json_category as JC; CPATH=JC._cpath()
 QL=collections.defaultdict(list)   # (회차,번호) → [(자리, 줄번호, 분류, [정답 — 줄여 쓰지 않은 그대로])] — 분류 = 그 줄의 @꼬리, 없으면 문항 type (K 11-16)
 def line_tag(left,t):
-    tg=re.findall(r'@([^:@\]>,]+)',left)
+    tg=JC.right_tags(left)   # 2단 앞 자리 꼬리는 줄 끝 정답의 분류가 아니다 (4.2)
     if tg:
         ps=CPATH.get(tg[-1].strip(),[]); return ps[0] if len(ps)==1 else '@'+tg[-1].strip()
     return '시대' if t.startswith('시대') else t
@@ -324,9 +324,28 @@ for c in cards:
             elif st=='점검' and not why+yw: why=['K 점검']              # 사유가 없던 카드도 점검 목록에 남긴다
             elif st not in ('점검',None): DEC_BAD.append(f"{k}: status {d.get('status')}")
         e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,decision=st,note=(d or {}).get('note',''))
-        stat.update(o['source'] for o in opts)
-        if why+yw: review.append((c,a,opts,yo,why+yw))
-        if len(opts)<NMIN and KIND.get(a['name'])!='PRE': short[c['form']]+=1
+    need=NMIN
+    if c.get('multi'):   # 복수 정답 카드 (PROJECT.md 5.1, K 11-17): 보기 5개 = 정답 모두 + 오답 (5 − 정답 수). 오답·검토 사유는 카드에 한 벌 — 모든 정답 줄에 같은 오답, 사유는 첫 정답 줄에만
+        need=5-len(c['answers']); e['multi']=True
+        merged=[]; seen=set()
+        for a in c['answers']:
+            for o in e['answers'][a['name']]['options']:
+                if o['name'] not in seen: seen.add(o['name']); merged.append(o)
+        merged=merged[:N]
+        rs=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review'] if not w.startswith('오답 부족')))
+        if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)')
+        a0=e['answers'][c['answers'][0]['name']]   # 판정은 첫 정답의 키(card_id|첫 정답)로 카드 전체에 쓴다 (HANDOFF H-4)
+        if (DEC.get(f"{c['card_id']}|{c['answers'][0]['name']}") or {}).get('options'): merged=a0['options']
+        if a0['decision'] in ('확인','수정'): rs=[]
+        elif a0['decision']=='점검' and not rs: rs=['K 점검']
+        for i,a in enumerate(c['answers']):
+            e['answers'][a['name']]['options']=merged; e['answers'][a['name']]['review']=rs if i==0 else []
+    for i,a in enumerate(c['answers']):
+        x_=e['answers'][a['name']]
+        if x_['review']: review.append((c,a,x_['options'],x_['year_options'],x_['review']))
+        if c.get('multi') and i: continue
+        stat.update(o['source'] for o in x_['options'])
+        if len(x_['options'])<need and KIND.get(a['name'])!='PRE': short[c['form']]+=1
 # ---- 이미지 카드
 for c in icards:
     qkeys=[(s['exam'],s['no']) for s in c['sources']]

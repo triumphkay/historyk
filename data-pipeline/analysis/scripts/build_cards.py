@@ -158,6 +158,7 @@ def show(a):
     if nm in RULER and ages:
         X=next(u for u in UP.get(nm,[]) if u in COUNTRY); return f"{ages[0]} {nm[len(X)+1:]}"
     return nm
+MULTI_2=('6조 직계제',)   # 2형인데 복수 정답으로 내는 카드 — 두 왕이 각각 시행 (K 11-17, PROJECT.md 5.1)
 # 8 분류·제외 (C-5: 날짜는 정답과 따로 · 같은 정답의 날짜가 1952 와 1952-07 이면 자세한 쪽 하나만)
 out=[]
 front=collections.defaultdict(set)
@@ -180,6 +181,7 @@ for c in cards.values():
         answers=[dict(name=a['name'],display=show(a),accept=sorted({a['name']}|a.get('merged',set())),dates=sorted(x for x in a['dates'] if not any(y!=x and y.startswith(x+'-') for y in a['dates'])),sources=sorted({f"{x['exam']}-{x['no']}" for x in a['src']})) for a in c['answers'].values()],
         front_a=(c['keyword']+' '+c['act']).strip(),front_b=fb,sources=[{k:v for k,v in s_.items() if k!='excerpt'} for s_ in srcs],
         exam_count=len(exams),slot_count=len(srcs),no_quiz=noq,
+        multi=len(c['answers'])>1 and (form=='1형' or c['keyword'] in MULTI_2),   # 복수 정답 카드: 정답을 모두 고른다 (PROJECT.md 5.1, K 11-17)
         exclude_options=sorted(front[(c['keyword'],c['act'])]-set(c['answers'])) ))
 # D-6 학습 제외·중요도 (PROJECT.md 3.2, CARDS.md importance)
 #  학습 제외: 오답 선택지로만, 한 문항에서만 나온 카드 (그 밖은 모두 학습 대상 — 빈도는 가중치)

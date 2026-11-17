@@ -51,5 +51,24 @@ with open('analysis/_scratch/cat-vs-type.tsv','w',encoding='utf-8') as w:
     for r in rows: w.write('\t'.join([r[0],r[1],r[2],r[3],', '.join(f'{k} {v}' for k,v in r[4].items()),' '.join(r[5])])+'\n')
 top=lambda c:c.split(' > ')[0]+(' > '+c.split(' > ')[1] if c.startswith('문화 > ') and c.count(' > ') else '')
 big=[r for r in rows if all(top(t)!=top(r[1]) for t in r[4])]
+# 3.2 (K 11-17): 같은 줄기면 가장 세부를 쓴다. 세부 쪽이 더 많이 나오지 않았는데 질문 낱말까지 바뀐 이름은 상위가 맞는 줄에 꼬리가 빠졌을 수 있다
+import json_category as JC
+QN=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['분류']
+def noun(c):
+    p=(c or '').split(' > ')
+    for i in range(len(p),0,-1):
+        if ' > '.join(p[:i]) in QN: return QN[' > '.join(p[:i])]
+    return c
+deep=[]
+for n,us in JC.uses(AC.split).items():
+    nm=n if isinstance(n,str) else n[0]
+    if nm in OK: continue
+    cs=collections.Counter(c for c,*_ in us)
+    if len(cs)<2: continue
+    d=sorted(cs,key=lambda x:x.count(' > '))[-1]
+    if not all(d==k or d.startswith(k+' > ') for k in cs): continue
+    o=max((k for k in cs if k!=d),key=lambda k:cs[k])
+    if cs[d]<=cs[o] and noun(d)!=noun(o): deep.append((nm,d,dict(cs)))
 for r in big[:40]: print(f"  {r[0]} | {r[1]} | type {r[4]} | {' '.join(r[5][:4])}")
-print(f"분류 ↔ 문항 type 어긋남 {len(rows)} (오답이 달라지는 것 {len(big)} · 갈래만 다른 것 {len(rows)-len(big)}) — 판정 끝난 것은 cat_ok.tsv")
+for r in deep: print(f"  세부 분류 {r[0]} → {r[1]} | {r[2]}")
+print(f"분류 ↔ 문항 type 어긋남 {len(rows)} (오답이 달라지는 것 {len(big)} · 갈래만 다른 것 {len(rows)-len(big)}) · 덜 나온 세부 분류로 질문 낱말이 바뀐 이름 {len(deep)} — 판정 끝난 것은 cat_ok.tsv")

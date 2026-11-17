@@ -131,6 +131,10 @@ for c in cards:
     both=c['form']=='2형' and len(c['answers'])>1 and len(tops)>1 and None not in tops
     if both: multi.append(c)
     e=OUT[c['card_id']]={}
+    if c.get('multi'):   # 복수 정답 카드: 질문 하나, 정답을 모두 고른다 (PROJECT.md 5.1, K 11-17)
+        q=(gen_2(c,c['answers'][0],None) if c['form']=='2형' else gen_1(c))+' (모두 고르시오)'
+        for a in c['answers']: e[a['name']]=dict(question=q,source='생성 (복수 정답)',asked=True)
+        R['생성 (복수 정답)']+=1; continue
     # 양쪽 당사자 카드는 기출에 많이 나온 쪽만 묻는다 (K 11-16, D-11). 다른 쪽은 asked=False — 문제로 내지 않고 답 확인에 덧붙인다
     major=max(c['answers'],key=lambda a:len(a['sources']))['name'] if both else None
     for a in c['answers']:
