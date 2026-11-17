@@ -26,9 +26,15 @@ export default function Review() {
     if (!p) { p = fetch("/api/cards/one?k=" + encodeURIComponent(k)).then((r) => r.json()); pre.current.set(k, p); }
     return p;
   };
+  // 다음 카드: 판정 없는 카드가 남은 가장 높은 우선순위 띠에서 — 지금 자리 뒤 → 그 띠의 처음(→ 로 건너뛴 것)부터.
+  // 지금 카드가 더 낮은 띠에 있으면 높은 띠로 돌아간다 (K 11-17: 우선 봐야 할 것이 먼저 — 데이터 세션이 다시 만들어
+  // 보던 카드가 우선 1 → 2 로 바뀌자 우선 2 안에서 이어 가 우선 1 80장을 건너뛰었다)
   const nextOpen = (rs: CardRow[], from: number) => {
-    for (let i = from + 1; i < rs.length; i++) if (rs[i].status === "대기") return rs[i].key;
-    for (let i = 0; i <= from && i < rs.length; i++) if (rs[i].status === "대기") return rs[i].key;
+    let top = 5;
+    for (const r of rs) if (r.status === "대기") top = Math.min(top, band(r));
+    const ok = (r: CardRow) => r.status === "대기" && band(r) === top;
+    for (let i = from + 1; i < rs.length; i++) if (ok(rs[i])) return rs[i].key;
+    for (let i = 0; i <= from && i < rs.length; i++) if (ok(rs[i])) return rs[i].key;
     return null;
   };
 
