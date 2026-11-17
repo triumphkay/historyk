@@ -251,6 +251,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
         if KIND.get(x) and KIND.get(ans) and related_time(x,ans): return False
+        if KIND.get(x) and any(KIND.get(o['name']) and related_time(x,o['name']) for o in picked): return False   # 오답끼리 상하위면 함께 내지 않는다 — 가야와 대가야·금관가야 (K 11-17)
         if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
         if nat and NONNATION(x): return False   # 나라를 물으면 나라 오답만 (K 11-17)
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
@@ -384,7 +385,11 @@ for c in cards:
         for a in c['answers']:
             for o in e['answers'][a['name']]['options']:
                 if o['name'] not in seen: seen.add(o['name']); merged.append(o)
-        merged=sorted(merged,key=lambda o:o['source'] not in ('기출','손 지정','K 지정'))[:N]   # 정답마다 채운 분류 오답보다 기출이 먼저
+        merged=sorted(merged,key=lambda o:o['source'] not in ('기출','손 지정','K 지정'))
+        keep=[]
+        for o in merged:   # 정답마다 고른 오답을 합치면 상하위가 섞일 수 있다 — 먼저 온 것만 (K 11-17)
+            if o['source']=='K 지정' or not KIND.get(o['name']) or not any(KIND.get(k['name']) and related_time(o['name'],k['name']) for k in keep): keep.append(o)
+        merged=keep[:N]   # 정답마다 채운 분류 오답보다 기출이 먼저
         rs=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review'] if not w.startswith('오답 부족')))
         rs_all=list(dict.fromkeys(w for a in c['answers'] for w in e['answers'][a['name']]['review_all'] if not w.startswith('오답 부족')))
         if len(merged)<need: rs.append(f'오답 부족 ({len(merged)}개)'); rs_all.append(f'오답 부족 ({len(merged)}개)')
