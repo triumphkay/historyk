@@ -63,7 +63,7 @@ def line_tag(left,t):
     tg=re.findall(r'@([^:@\]>,]+)',left)
     if tg:
         ps=CPATH.get(tg[-1].strip(),[]); return ps[0] if len(ps)==1 else '@'+tg[-1].strip()
-    return t
+    return '시대' if t.startswith('시대') else t
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
     for q in json.load(open(f,encoding='utf-8')):
@@ -73,8 +73,8 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
                 s_=str(s_)
                 if ' - ' not in s_: continue
                 l_,_,r_=s_.rpartition(' - ')
-                an=[DATE.sub('',x.strip()).strip() for x in r_.split(',') if x.strip()]+[re.split(r'[:@]',b)[0].strip() for b in re.findall(r'>\s*([^,\]>]+)',l_)]
-                QL[key].append(('지문' if k_=='지문' else f'선택지{i_+1}',i_+1,line_tag(l_,q.get('type') or ''),[x for x in an if x]))
+                an=[DATE.sub('',x.strip()).strip() for x in r_.split(',') if x.strip()]   # 2단 [A > B] 의 B 는 넣지 않는다 — B 는 A 카드의 정답(카드 칸에서 들어간다)
+                QL[key].append(('지문' if k_=='지문' else f'선택지{i_+1}',i_+1,'시대' if ':시기' in l_ else line_tag(l_,q.get('type') or ''),[x for x in an if x]))
         for s in list(q.get('passage-analyze') or [])+list(q.get('analyze') or []):
             s=str(s)
             if ' - ' not in s: continue
@@ -125,6 +125,10 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
     for o in v['old']:
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
+for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정답으로 옮기거나 버린다
+    mv=SUPP.get('손 지정 옮김',{}).get(c['front_a'])
+    if c['front_a'] in SUPP.get('손 지정 버림',[]): HAND[c['card_id']]=[]
+    elif mv: HAND[c['card_id']]=[(mv.get(a,a),o,src) for a,o,src in HAND.get(c['card_id'],[])]
 DEC=json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정']   # K 검토 판정 (G-2)
 DEC_USED=set(); DEC_BAD=[]
 TRANS=set(json.load(open('hardcodes/question-names.json',encoding='utf-8'))['목적어로 받는 행위'])
@@ -168,19 +172,41 @@ def compat(ca,cb):
     if top(ca)=='인물' and (sec(ca)=='왕')!=(sec(cb)=='왕'): return False
     if top(ca)=='문화' and sec(ca)!=sec(cb): return False
     return True
-def exam_of(srcs):
-    """같은 문항의 다른 줄(지문·선택지) 정답 — 자기 줄과 분류(@꼬리, 없으면 문항 type)가 같은 줄만. K 가 꼬리로 분류가 다르다고 표시한 줄은 빠진다 (K 11-16)"""
+# ---- 문항별 정답 칸 (K 11-16): 줄이 아니라 카드 정답 하나하나가 칸이다. 칸의 분류:
+#   2형(시대를 묻는) 카드 → '시대' · 2단 [A > B] 의 A 카드 → 그 카드 분류(B 의 분류) · 그 밖 → 그 줄의 @꼬리, 없으면 문항 type
+#   카드가 없는 줄([] 등)은 줄 정답을 그 줄 분류로 넣는다. `:시기` 줄은 '시대'
+LTAG={(k,pl,ln):tg for k,L in QL.items() for pl,ln,tg,an in L}
+LANS={(k,pl,ln):set(an) for k,L in QL.items() for pl,ln,tg,an in L}   # 줄 오른쪽(` - ` 뒤) 정답
+def is_inner(k,s,a):   # 카드 정답이 줄 오른쪽이 아니라 괄호 안(2단 [A > B] 의 B)에서 왔나 — how 가 '2단 A' 가 아니어도(꼬리 등) 그렇다
+    return s['how']=='2단 A' or not (set(a['accept'])|{a['name']})&LANS.get((k,s['place'],s['line']),set())
+SLOT=collections.defaultdict(list); COVER=set()
+for c in cards:
+    for a in c['answers']:
+        for s in c['sources']:
+            if f"{s['exam']}-{s['no']}" not in a['sources']: continue
+            k=(s['exam'],s['no'])
+            inner=is_inner(k,s,a)
+            tg='시대' if c['form']=='2형' else (c['category'] if inner else LTAG.get((k,s['place'],s['line'])))
+            SLOT[k].append((c['card_id'],s['place'],s['line'],tg,a['name']))
+            if not inner: COVER.add((k,s['place'],s['line']))
+for k,L in QL.items():
+    for pl,ln,tg,an in L:
+        if (k,pl,ln) not in COVER:
+            for x in an: SLOT[k].append((None,pl,ln,tg,x))
+def slot_tag(s,form,category,a):
+    k=(s['exam'],s['no'])
+    return '시대' if form=='2형' else (category if is_inner(k,s,a) else LTAG.get((k,s['place'],s['line'])))
+def exam_of(srcs,cid=None,form=None,category=None,a=None):
+    """같은 문항의 다른 카드 정답 — 자기 칸과 분류가 같은 칸만 (K 11-16)"""
     out=[]
     for s in srcs:
-        L=QL.get((s['exam'],s['no']),[])
-        own=[x for x in L if x[0]==s['place'] and x[1]==s['line']]
-        tag=own[0][2] if own else None
-        for pl,ln,tg,an in L:
-            if (pl,ln)==(s['place'],s['line']): continue
+        tag=slot_tag(s,form,category,a) if a else None
+        for ocid,pl,ln,tg,x in SLOT.get((s['exam'],s['no']),[]):
+            if ocid is not None and ocid==cid: continue
             if tag is not None and tg!=tag: continue
-            out+=an
+            out.append(x)
     return list(dict.fromkeys(out))
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None):
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None,ansobj=None):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
@@ -196,7 +222,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     if K=='PRE':
         for x in PRE: add(x,'선사')
         return picked,[]
-    exam=exam_of(srcs) if srcs is not None else [x for k in qkeys for x in QANS.get(k,[])]
+    exam=exam_of(srcs,cid,form,category,ansobj) if srcs is not None else [x for k in qkeys for x in QANS.get(k,[])]
     if form=='2형':
         if comb:   # 합친 값: 시대가 다른 왕 (같은 시대의 왕은 내지 않는다)
             for x in exam:
@@ -284,7 +310,7 @@ for c in cards:
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']])
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
