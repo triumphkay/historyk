@@ -71,4 +71,8 @@ for n,us in JC.uses(AC.split).items():
     if cs[d]<=cs[o] and noun(d)!=noun(o): deep.append((nm,d,dict(cs)))
 for r in big[:40]: print(f"  {r[0]} | {r[1]} | type {r[4]} | {' '.join(r[5][:4])}")
 for r in deep: print(f"  세부 분류 {r[0]} → {r[1]} | {r[2]}")
-print(f"분류 ↔ 문항 type 어긋남 {len(rows)} (오답이 달라지는 것 {len(big)} · 갈래만 다른 것 {len(rows)-len(big)}) · 덜 나온 세부 분류로 질문 낱말이 바뀐 이름 {len(deep)} — 판정 끝난 것은 cat_ok.tsv")
+# K 11-17: kfix.tsv 의 K 판정과 지금 분류가 다른 이름 — json 이 이겼다는 뜻이다. 꼬리 없는 줄(오답 선택지·지문의 다른 이름)이 문항 type 을 받은 것일 수 있다.
+# K 판정대로 그 줄에 꼬리를 달거나(3.2), 판정이 낡았으면 kfix 를 고친다. 판정 끝난 것은 cat_ok.tsv
+kdiff=sorted((n,p[1],REG.get(n)) for n,p in KF.items() if len(p)>2 and p[2]=='K' and REG.get(n) and REG[n]!=p[1] and n not in OK)
+for r in kdiff: print(f"  K 판정과 다름 {r[0]} | K {r[1]} | 지금 {r[2]}")
+print(f"분류 ↔ 문항 type 어긋남 {len(rows)} (오답이 달라지는 것 {len(big)} · 갈래만 다른 것 {len(rows)-len(big)}) · 덜 나온 세부 분류로 질문 낱말이 바뀐 이름 {len(deep)} · K 판정과 다른 분류 {len(kdiff)} — 판정 끝난 것은 cat_ok.tsv")

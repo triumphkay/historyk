@@ -12,7 +12,7 @@ for f in glob.glob('sources/handchecked/*.json'):
                 l=str(x)
                 if not l.strip() or l=='-': continue
                 m=re.search(r'\[([^\]]*)\]',l)
-                has=(m is None) or bool(m.group(1).strip())
+                has=(m is None) or bool(re.split(r'[:@]',m.group(1))[0].strip())   # [] · [@분류] 줄은 카드가 없다 (6.2)
                 body=m.group(1) if m else l.split(' - ')[0]
                 for p in body.split(','):
                     for seg in p.split(' > '):

@@ -163,7 +163,18 @@ def outward(seq,x):
     return out
 def topof(n): return next(iter(u for u in UP.get(n,()) if KIND.get(u)=='TOP'),'')
 QTIME=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['시대값']   # 2형 질문 낱말 (build_questions 의 time_word 와 같다)
-NONNATION=lambda x: x!='대한제국' and (KIND.get(x)=='PRE' or QTIME.get(x)=='시기' or REG.get(x) in ('시대','선사시대'))   # 나라가 아닌 시대값(일제강점기·미군정기·삼국시대·선사) — 나라를 묻는 카드의 오답에 내지 않는다 (K 11-17). 대한제국은 나라로 묻는다(질문 낱말)
+NONNATION=lambda x: KIND.get(x)=='PRE' or QTIME.get(x)=='시기' or REG.get(x) in ('시대','선사시대')   # 나라가 아닌 시대값(일제강점기·미군정기·삼국시대·선사) — 나라를 묻는 카드의 오답에 내지 않는다 (K 11-17). 대한제국도 시기다 (K 10-19)
+ACTW={w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')}
+NOSPLIT={l.split('\t')[0] for l in open('analysis/scripts/nosplit.tsv',encoding='utf-8').read().splitlines()[1:] if l.strip()}
+def rep_show(x):
+    """오답 보기에 보일 이름 (K 11-17 B). 행위가 붙은 정답 이름(`회사령 공포`·`송죽회 결성`)은 대표 키워드만 — 분류가 대표 키워드의 것이므로(2.2)
+    그 분류를 묻는 카드에서는 대표 키워드가 보기다. 사건·고유키워드는 행위까지가 그 일이고, 정책은 행위까지가 이름이라(`산미 증식 계획`·`공사 노비법 혁파`) 그대로"""
+    if x in SPLIT: r=SPLIT[x][0]
+    else:
+        t=x.rsplit(' ',1); r=t[0] if len(t)==2 and t[1] in ACTW else x
+    c=REG.get(x) or REG.get(r) or ''
+    if r==x or x in NOSPLIT or c.startswith(('사건','고유키워드','시대','제도 > 정책')): return x
+    return r
 def shortnm(n): X=topof(n); return n[len(X)+1:] if X else n
 def same_person(a,b):   # 조선 고종 ↔ 대한제국 고종: 이름이 같고 재위가 이어진다
     if KIND.get(a)!='RULER' or KIND.get(b)!='RULER' or shortnm(a)!=shortnm(b) or a==b: return False
@@ -230,9 +241,14 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if nat and NONNATION(x): return False   # 나라를 물으면 나라 오답만 (K 11-17)
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
+    C0=category or REG.get(ans,'')
+    nd=form!='2형' and C0 and not C0.startswith(('사건','고유키워드','시대'))   # 사건이 아닌 것을 묻는 카드 — 행위 붙은 오답 이름은 대표 키워드로 보인다 (K 11-17 B)
+    shown=set()
     def add(x,src,disp=None):
         if len(picked)>=N or not ok(x): return
-        picked.append(dict(name=x,display=disp or x,source=src)); names.add(x)
+        d=disp or (rep_show(x) if nd else x)
+        if d in shown or (d!=x and (d==ans or d==display or d in bad or d in names or d in ALIAS.get(ans,()))): return   # 대표 키워드로 보이면 정답·다른 보기와 같아질 수 있다
+        picked.append(dict(name=x,display=d,source=src)); names.add(x); shown.add(d)
     if K=='PRE':
         for x in PRE: add(x,'선사')
         return picked,[]

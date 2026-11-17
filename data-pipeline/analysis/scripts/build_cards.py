@@ -34,7 +34,7 @@ for ep in TT:
             A=per.get('age','')
             if A: AGE.add(f'{X} {A}')
             for k in per.get('list',[]): RULER.add(f"{X} {k['name']}")
-ERA_X={'일제강점기','미군정기'}|{g['item'] for ep in TT if ep.get('epic')=='선사시대' for g in ep.get('group',[])}   # 국가가 아니라 시대인 맨 윗값
+ERA_X={'대한제국','일제강점기','미군정기'}|{g['item'] for ep in TT if ep.get('epic')=='선사시대' for g in ep.get('group',[])}   # 국가가 아니라 시대인 맨 윗값 — 대한제국도 시기다 (K 10-19: 한능검에서 대한제국 정답은 1897~1910 시기를 묻는다)
 TIMEVAL=RULER|AGE|ERA_X
 def eff_cond(cond,nm):
     """왕·정부·시대가 정답이면 시기(2형)로 통일한다 — 그 왕이 직접 한 일이어도 (K 11-13). 질문 문구용으로 원래 조건은 ask 에 남긴다.

@@ -60,7 +60,7 @@
 
 | 파일 | 만드는 것 | 내용 |
 |---|---|---|
-| `output/distractors.json` | `build_distractors.py` | card_id → 정답 → `options`(이름·보이는 값·출처) · `year_options` · `review`(K 검토 사유) · `priority`(검토 우선순위 1 직접 확인 / 2 AI 채움). 규칙은 PROJECT.md 3.2 |
+| `output/distractors.json` | `build_distractors.py` | card_id → 정답 → `options`(이름·보이는 값·출처 — 보이는 값은 합친 시대값, 사건이 아닌 카드에서는 행위를 뗀 대표 키워드) · `year_options` · `review`(K 검토 사유) · `priority`(검토 우선순위 1 직접 확인 / 2 AI 채움). 규칙은 PROJECT.md 3.2 |
 | `analysis/distractor-review.tsv` | 〃 | K 검토 목록(D-8). `review` 가 있는 정답 한 줄씩 |
 | `output/questions.json` | `build_questions.py` | card_id → 정답 → `question` · `source`(옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지)). 분류 이름은 `hardcodes/question-names.json` |
 | `output/historyk.db` | `build_app_db.py` | 아래 표들. 14장은 **옛 DB**(canonical 내보내기) 설명이다 |
