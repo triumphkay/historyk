@@ -3,11 +3,12 @@
 // 상세(제시 키워드·실제 문구 · 형·조건·분류·accept·나온 문항 원문·같은 제시 키워드의 다른 카드)는 아래에 접어 두고, 펼친 상태는 기억한다.
 import { useState } from "react";
 import type { CardDetail, ExamQ, Source } from "@/lib/cards";
+import { AI_SOURCES, PRIO_TITLE, srcClass } from "@/lib/review";
 
 const img = (f: string) => `/api/img/${encodeURIComponent(f)}`;
 const NUM = ["①", "②", "③", "④", "⑤", "⑥", "⑦"];
-// 기출에서 온 오답은 그대로, 기출 밖(인접·분류·상위 분류·보충·선사·연도 자동…)은 색을 달리한다. K 지정은 따로
-const srcClass = (s: string) => (s === "K 지정" ? "k" : /^(기출|기출 연도|손 지정)$/.test(s) ? "exam" : "out");
+// 오답 출처 (H-5): AI 가 채운 것(분류·인접·상위 분류·연도 자동)은 붉게 — K 가 먼저 볼 것. K 지정은 파랗게
+const Src = ({ s }: { s: string }) => <span className={"src " + srcClass(s)} title={AI_SOURCES.has(s) ? "AI 가 채운 오답" : undefined}>{s}</span>;
 
 export function StatusTag({ s }: { s: string }) { return <span className={"tag st-" + s}>{s}</span>; }
 
@@ -21,8 +22,9 @@ export function QuizCard({ c }: { c: CardDetail }) {
   return (
     <div className="quiz">
       <div className="qtop">
+        {r.priority && <span className={"tag prio p" + r.priority} title={PRIO_TITLE[r.priority]}>우선 {r.priority}</span>}
         <span className="tag">{r.form} · {r.cond}</span>
-        {r.multi && <span className="tag multi" title="보기 5개에 정답을 모두 넣고 모두 골라야 맞다 (PROJECT.md 5.1)">복수 정답 {n}</span>}
+        {r.multi &&<span className="tag multi" title="보기 5개에 정답을 모두 넣고 모두 골라야 맞다 (PROJECT.md 5.1)">복수 정답 {n}</span>}
         {r.excluded && <span className="tag warn">학습 제외</span>}
         {!r.asked && <span className="tag warn" title="양쪽 당사자 카드의 적게 나온 쪽 (D-11)">문제로 안 냄</span>}
         <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
@@ -35,17 +37,17 @@ export function QuizCard({ c }: { c: CardDetail }) {
       <div className={"qq" + (r.kind === "이미지" ? "" : " qmain")}>{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
       <ol className="choices">
         {c.answers.map((a, i) => <li key={"a" + i} className="right"><span className="n">{NUM[i]}</span><span className="nm">{a.display}</span><span className="mark">✔ 정답</span></li>)}
-        {main.map((o, i) => <li key={i}><span className="n">{NUM[n + i]}</span><span className="nm">{o.display}</span><span className={"src " + srcClass(o.source)}>{o.source}</span></li>)}
+        {main.map((o, i) => <li key={i} className={AI_SOURCES.has(o.source) ? "ai" : ""}><span className="n">{NUM[n + i]}</span><span className="nm">{o.display}</span><Src s={o.source} /></li>)}
         {c.options.length < need && <li className="dim">(오답 {c.options.length}개뿐 — {need}개가 필요)</li>}
       </ol>
-      {spare.length > 0 && <div className="spare">예비: {spare.map((o, i) => <span key={i}>{o.display} <span className={"src " + srcClass(o.source)}>{o.source}</span></span>)}</div>}
+      {spare.length > 0 && <div className="spare">예비: {spare.map((o, i) => <span key={i}>{o.display} <Src s={o.source} /></span>)}</div>}
 
       {c.year && (
         <div className="yearq">
           <div className="qq small">{c.year.question}</div>
           <div className="ychips">
             <span className="chip right">{NUM[0]} {c.year.display} ✔</span>
-            {c.yearOptions.slice(0, 4).map((o, i) => <span key={i} className="chip">{NUM[i + 1]} {o.display} <span className={"src " + srcClass(o.source)}>{o.source}</span></span>)}
+            {c.yearOptions.slice(0, 4).map((o, i) => <span key={i} className={"chip" + (AI_SOURCES.has(o.source) ? " ai" : "")}>{NUM[i + 1]} {o.display} <Src s={o.source} /></span>)}
             {c.yearOptions.length > 4 && <span className="spare">예비: {c.yearOptions.slice(4).map((o) => o.display).join(", ")}</span>}
           </div>
         </div>

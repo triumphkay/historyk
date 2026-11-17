@@ -3,6 +3,7 @@
 // 고쳐 저장하면 status 수정 + 고친 값만 판정 파일에 쓰고 build_all.sh 를 돌린다. 고칠 것이 없으면 확인.
 import { useCallback, useEffect, useState } from "react";
 import type { CardDetail, CardList, Decision } from "@/lib/cards";
+import { srcClass } from "@/lib/review";
 import { QuizCard, Details, StatusTag, mainCount } from "../CardView";
 
 type Rb = { running: boolean; again: boolean; at: number; ok?: boolean; log: string };
@@ -117,7 +118,7 @@ function Editor({ c, onSave }: { c: CardDetail; onSave: (d: Decision, rebuild: b
       <h3>오답 <span className="dim small">위에서부터 이 순서 (앞 {need}개가 보기{c.row.multi ? ` — 복수 정답 ${c.answers.length}개` : ""}) · 저장하면 출처 `K 지정`{c.row.multi ? " · 모든 정답에 같은 오답" : ""}</span></h3>
       <ol className="ed">{opts.map((o, i) => (
         <li key={i} className={i < need ? "" : "extra"}>
-          <span className="nm">{o}</span> <span className="src">{src.get(o) ?? "새로 씀"}</span>
+          <span className="nm">{o}</span> <span className={"src " + srcClass(src.get(o) ?? "")}>{src.get(o) ?? "새로 씀"}</span>
           <span className="btns"><button onClick={() => setOpts(move(opts, i, i - 1))}>↑</button><button onClick={() => setOpts(move(opts, i, i + 1))}>↓</button>
             <button onClick={() => setOpts(opts.filter((_, j) => j !== i))}>빼기</button></span>
         </li>))}</ol>

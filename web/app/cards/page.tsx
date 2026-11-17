@@ -4,9 +4,8 @@
 // 한 장 = 정답 하나. 복수 정답 카드는 카드 한 장이고 진행도 한 장으로 센다 (H-4).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CardDetail, CardList, CardRow, Decision } from "@/lib/cards";
+import { BAND, PRIO_TITLE, band } from "@/lib/review";
 import { QuizCard, Details, StatusTag } from "./CardView";
-
-const GROUP = { 1: "검토 사유 있는 학습 대상", 2: "검토 사유 있는 학습 제외", 3: "나머지 카드" } as const;
 
 export default function Review() {
   const [list, setList] = useState<CardList | null>(null);
@@ -89,10 +88,10 @@ export default function Review() {
     return () => window.removeEventListener("keydown", h);
   });
 
+  // 진행은 우선순위별 (H-5) — 판정(확인·점검·수정)이 있는 장 / 그 우선순위의 장 전체 (학습 대상·제외 모두, 복수 정답 카드는 한 장)
   const prog = useMemo(() => {
-    const g1 = rows.filter((r) => r.group === 1);
-    return { done: g1.filter((r) => r.status !== "대기").length, total: g1.length, chk: rows.filter((r) => r.status === "점검").length,
-      left: rows.filter((r) => r.status === "대기").length };
+    const of = (b: number) => { const rs = rows.filter((r) => band(r) === b); return { done: rs.filter((r) => r.status !== "대기").length, total: rs.length }; };
+    return { p1: of(1), p2: of(2), none: of(3), chk: rows.filter((r) => r.status === "점검").length, left: rows.filter((r) => r.status === "대기").length };
   }, [rows]);
 
   if (!list) return <main className="wrap">불러오는 중…</main>;
@@ -103,7 +102,7 @@ export default function Review() {
     <main className="wrap review">
       <header>
         <h1>카드 검토</h1>
-        {row && <span className="dim small">묶음 {row.group} {GROUP[row.group]} · 전체 {at + 1} / {rows.length.toLocaleString()} · 판정 없는 카드 {prog.left.toLocaleString()}</span>}
+        {row && <span className="dim small">{BAND[band(row)]}{row.group < 3 && (row.excluded ? " · 학습 제외" : " · 학습 대상")} · 전체 {at + 1} / {rows.length.toLocaleString()} · 판정 없는 카드 {prog.left.toLocaleString()}</span>}
         <nav><a href="/cards/check">점검 모음 ({prog.chk})</a> · <a href="/cards/list">목록</a> · <a href="/">키워드</a></nav>
       </header>
       {list.error && <pre className="err">읽기 오류{"\n"}{list.error}</pre>}
@@ -120,7 +119,11 @@ export default function Review() {
           <button tabIndex={-1} onClick={() => go(at + 1)} disabled={at < 0 || at >= rows.length - 1}>다음 →</button>
           {row && status !== "대기" && <span className="now">판정 <StatusTag s={status} />{row.note && <span className="small"> {row.note}</span>}
             <button tabIndex={-1} className="small" onClick={() => decide(null)}>대기로</button></span>}
-          <span className="prog"><b>{prog.done} / {prog.total}</b> · 점검 {prog.chk}</span>
+          <span className="prog">
+            <span className="pp" title={PRIO_TITLE[1]}>우선 1 <b>{prog.p1.done} / {prog.p1.total}</b></span> · <span className="pp" title={PRIO_TITLE[2]}>우선 2 <b>{prog.p2.done} / {prog.p2.total.toLocaleString()}</b></span>
+            {prog.none.total > 0 && <> · <span className="pp" title={BAND[3] + " — 확인·수정한 정답은 다시 만든 DB 에서 우선순위가 지워진다"}>우선순위 없음 {prog.none.done} / {prog.none.total}</span></>}
+            {" "}· 점검 {prog.chk}
+          </span>
         </div>
         {note !== null && (
           <form className="note" onSubmit={(e) => { e.preventDefault(); decide({ status: "점검", note }); }}>

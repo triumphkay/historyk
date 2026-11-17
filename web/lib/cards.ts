@@ -3,6 +3,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
+import { band, reasonKind } from "./review";
 
 export const DP = path.resolve(process.cwd(), "..", "data-pipeline");
 const DB = path.join(DP, "output/historyk.db");
@@ -27,7 +28,8 @@ export type CardRow = {
   dates: string[]; answerSources: string[]; frontB: string | null;
   multi: boolean; answers: Ans[];   // answer·display 는 첫 정답 (display 는 복수 정답이면 `장인환, 전명운`), answers 는 정답 모두
   reasons: string[]; reasonKinds: string[]; status: Status; note?: string;
-  group: 1 | 2 | 3;   // 검토 순서 묶음: 1 검토 사유 있는 학습 대상 · 2 검토 사유 있는 학습 제외 · 3 나머지
+  priority: 1 | 2 | null;   // 검토 우선순위 (DB review.priority, H-5): 1 K 가 직접 확인할 것 · 2 AI 가 채운 오답·모호한 기출
+  group: 1 | 2 | 3;   // 1 검토 사유 있는 학습 대상 · 2 검토 사유 있는 학습 제외 · 3 나머지. 검토 순서는 우선순위 띠(lib/review.ts band) → group
 };
 type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "group"> & { reviewKey: string | null };
 type Detail = { frontB: string[]; sources: Source[]; images: string[]; accept: Record<string, string[]>; options: Record<string, Opt[]>;
@@ -42,9 +44,6 @@ export type CardDetail = {
   sources: (Source & { q?: ExamQ })[]; siblings: { key: string; cond: string; display: string; status: Status }[];
 };
 
-// 검토 사유를 걸러 보기 묶음으로 ("연도 보충 필요 (3개)" → "연도 보충 필요", "손 지정 — 정답 바뀜: …" → "손 지정 — 정답 바뀜")
-export const REASON_KINDS = ["기출 밖 오답", "연도 자동", "연도 보충 필요", "손 지정 — 정답 바뀜", "K 점검"] as const;
-export const reasonKind = (r: string) => REASON_KINDS.find((k) => r.startsWith(k)) ?? r;
 const normStatus = (s?: string): Status => (s === "통과" ? "확인" : (s as Status)) || "대기";
 
 const mtime = (f: string) => { try { return Math.floor(fs.statSync(f).mtimeMs); } catch { return 0; } };
@@ -122,12 +121,14 @@ export function getCards(): CardList {
     // `K 점검` 은 점검 판정이 붙인 사유다 — 원래 검토 대상인지 가를 때는 뺀다. 판정이 있으면 검토 대상으로 친다
     // (확인·수정한 정답은 다시 만든 DB 에서 사유가 지워지므로)
     const has = reasons.some((w) => w !== "K 점검") || !!d;
+    const ps = grp.map((x) => x.priority).filter((p): p is 1 | 2 => p != null);
     rows.push({ ...r, key: keyOf(grp[0]), keys: [...new Set(keys)], answers: grp.map((x) => ({ answer: x.answer, display: x.display, key: keyOf(x) })),
       display: grp.map((x) => x.display).join(", "), reasons, reasonKinds: [...new Set(reasons.map(reasonKind))], status: normStatus(d?.status), note: d?.note,
-      group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"] });
+      priority: ps.length ? (Math.min(...ps) as 1 | 2) : null, group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"] });
   }
+  // 검토 순서 (H-5): 우선순위 1 → 2 → 우선순위 없는 검토 대상 → 나머지. 같은 띠 안은 그전 순서 — 학습 대상 → 학습 제외, 형 · 제시 · 조건
   const ko = (a: string, b: string) => a.localeCompare(b, "ko");
-  rows.sort((a, b) => a.group - b.group || ko(formKey(a.form), formKey(b.form)) || ko(a.frontA ?? a.keyword, b.frontA ?? b.keyword) || ko(a.cond, b.cond) || ko(a.id, b.id) || a.ord - b.ord);
+  rows.sort((a, b) => band(a) - band(b) || a.group - b.group || ko(formKey(a.form), formKey(b.form)) || ko(a.frontA ?? a.keyword, b.frontA ?? b.keyword) || ko(a.cond, b.cond) || ko(a.id, b.id) || a.ord - b.ord);
   index = new Map(rows.flatMap((r) => r.keys.map((k) => [k, r] as const)));
   cache = { version: v, builtAt: new Date().toISOString(), rows, error };
   return cache;

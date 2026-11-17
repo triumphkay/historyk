@@ -11,7 +11,8 @@ SELECT c.card_id AS id, c.kind, c.form, c.keyword, c.act, c.front_a AS frontA, c
        c.importance, c.exam_count AS examCount, c.text_card AS textCard, c.multi, a.ord, a.answer, a.display, a.question, a.question_source AS questionSource,
        a.asked, a.dates, a.sources AS answerSources, a.review_key AS reviewKey,
        (SELECT group_concat(text, ' / ') FROM card_front_b b WHERE b.card_id = c.card_id) AS frontB,
-       (SELECT json_group_array(reason) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS reasons
+       (SELECT json_group_array(reason) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS reasons,
+       (SELECT min(priority) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS priority   -- 검토 우선순위 1·2 (H-5). 한 정답의 줄은 모두 같은 값
 FROM cards c JOIN card_answers a USING (card_id) ORDER BY c.card_id, a.ord""")
 for r in rows:
     r["reasons"] = [w for w in json.loads(r["reasons"]) if w is not None]
