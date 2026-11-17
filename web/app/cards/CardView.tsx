@@ -1,5 +1,5 @@
 "use client";
-// 카드 한 장 (G-2 "화면" 2, HANDOFF H-2·H-3): 위는 앱의 문제 화면처럼 — (이미지 카드만 그림) · 질문 · 5지선다(정답 ① 고정 + 앞 4개 오답) · 예비 오답 · 연도 문제.
+// 카드 한 장 (G-2 "화면" 2, HANDOFF H-2·H-3·H-4): 위는 앱의 문제 화면처럼 — (이미지 카드만 그림) · 질문 · 5지선다(정답 ①부터 고정 — 복수 정답 카드는 정답 모두 — + 앞 오답) · 예비 오답 · 연도 문제.
 // 상세(제시 키워드·실제 문구 · 형·조건·분류·accept·나온 문항 원문·같은 제시 키워드의 다른 카드)는 아래에 접어 두고, 펼친 상태는 기억한다.
 import { useState } from "react";
 import type { CardDetail, ExamQ, Source } from "@/lib/cards";
@@ -11,13 +11,18 @@ const srcClass = (s: string) => (s === "K 지정" ? "k" : /^(기출|기출 연�
 
 export function StatusTag({ s }: { s: string }) { return <span className={"tag st-" + s}>{s}</span>; }
 
+// 보기 5개 = 정답(①부터, 복수 정답이면 모두 ✔) + 앞 오답 (5 − 정답 수)개. 나머지 오답은 예비 (PROJECT.md 5.1, HANDOFF H-4)
+export const mainCount = (c: CardDetail) => 5 - c.answers.length;
+
 export function QuizCard({ c }: { c: CardDetail }) {
   const r = c.row;
-  const main = c.options.slice(0, 4), spare = c.options.slice(4);
+  const n = c.answers.length, need = mainCount(c);
+  const main = c.options.slice(0, need), spare = c.options.slice(need);
   return (
     <div className="quiz">
       <div className="qtop">
         <span className="tag">{r.form} · {r.cond}</span>
+        {r.multi && <span className="tag multi" title="보기 5개에 정답을 모두 넣고 모두 골라야 맞다 (PROJECT.md 5.1)">복수 정답 {n}</span>}
         {r.excluded && <span className="tag warn">학습 제외</span>}
         {!r.asked && <span className="tag warn" title="양쪽 당사자 카드의 적게 나온 쪽 (D-11)">문제로 안 냄</span>}
         <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
@@ -29,9 +34,9 @@ export function QuizCard({ c }: { c: CardDetail }) {
 
       <div className={"qq" + (r.kind === "이미지" ? "" : " qmain")}>{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
       <ol className="choices">
-        <li className="right"><span className="n">{NUM[0]}</span><span className="nm">{r.display}</span><span className="mark">✔ 정답</span></li>
-        {main.map((o, i) => <li key={i}><span className="n">{NUM[i + 1]}</span><span className="nm">{o.display}</span><span className={"src " + srcClass(o.source)}>{o.source}</span></li>)}
-        {c.options.length < 4 && <li className="dim">(오답 {c.options.length}개뿐)</li>}
+        {c.answers.map((a, i) => <li key={"a" + i} className="right"><span className="n">{NUM[i]}</span><span className="nm">{a.display}</span><span className="mark">✔ 정답</span></li>)}
+        {main.map((o, i) => <li key={i}><span className="n">{NUM[n + i]}</span><span className="nm">{o.display}</span><span className={"src " + srcClass(o.source)}>{o.source}</span></li>)}
+        {c.options.length < need && <li className="dim">(오답 {c.options.length}개뿐 — {need}개가 필요)</li>}
       </ol>
       {spare.length > 0 && <div className="spare">예비: {spare.map((o, i) => <span key={i}>{o.display} <span className={"src " + srcClass(o.source)}>{o.source}</span></span>)}</div>}
 
@@ -70,10 +75,11 @@ export function Details({ c, onGo }: { c: CardDetail; onGo?: (key: string) => vo
           {r.excluded && <span className="tag warn">학습 제외: {r.excluded}</span>}
           {r.noQuiz && <span className="tag warn">출제 안 함: {r.noQuiz}</span>}
           <span className="dim">{r.examCount}회차 · 중요도 {r.importance}</span>
-          <code className="dim">{r.id}</code>
+          <code className="dim" title="card_id — 분류가 바뀌면 바뀐다">{r.id}</code>
+          <code className="dim" title="판정 키 (review_key) — hardcodes/review-decisions.json">{r.key}</code>
         </div>
         {r.reasons.length > 0 && <div className="small">검토 사유: {r.reasons.join(" · ")}</div>}
-        <div className="small">정답으로 받는 값: {c.accept.join(", ")}</div>
+        <div className="small">정답으로 받는 값: {c.answers.length > 1 ? c.answers.map((a) => `${a.display} (${a.accept.join(", ")})`).join(" · ") : c.answers[0]?.accept.join(", ")}</div>
         {r.kind === "이미지" && <div className="dim small">그림: {r.keyword} ({c.images.join(", ")}){r.textCard && <> · 정답을 가져온 글 카드 <code>{r.textCard}</code></>}</div>}
 
         <h3>나온 문항</h3>

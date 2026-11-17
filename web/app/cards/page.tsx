@@ -1,6 +1,7 @@
 "use client";
 // G-2 카드 검토 — 한 장씩 (HANDOFF H-1). 확인(Enter) · 점검(Space → 메모 → Enter) · ← 이전 · → 다음.
-// 판정은 누를 때마다 hardcodes/review-decisions.json 에 바로 쓴다. 확인·점검은 카드 내용을 바꾸지 않으므로 다시 만들지 않는다.
+// 판정은 누를 때마다 hardcodes/review-decisions.json 에 바로 쓴다(키 review_key, H-6). 확인·점검은 카드 내용을 바꾸지 않으므로 다시 만들지 않는다.
+// 한 장 = 정답 하나. 복수 정답 카드는 카드 한 장이고 진행도 한 장으로 센다 (H-4).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CardDetail, CardList, CardRow, Decision } from "@/lib/cards";
 import { QuizCard, Details, StatusTag } from "./CardView";
@@ -32,11 +33,11 @@ export default function Review() {
     return null;
   };
 
-  // 처음: 주소의 ?k= 또는 판정 없는 첫 카드
+  // 처음: 주소의 ?k= (판정 키 review_key. 옛 키 card_id|정답 도 그 장으로) 또는 판정 없는 첫 카드
   useEffect(() => {
     loadList().then((l) => {
       const k = new URLSearchParams(window.location.search).get("k");
-      setKey(k && l.rows.some((r) => r.key === k) ? k : nextOpen(l.rows, -1));
+      setKey((k && l.rows.find((r) => r.key === k || r.keys.includes(k))?.key) || nextOpen(l.rows, -1));
     });
   }, [loadList]);
   // 판정 파일·DB 가 바뀌면 다시 읽는다

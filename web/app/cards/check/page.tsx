@@ -3,7 +3,7 @@
 // 고쳐 저장하면 status 수정 + 고친 값만 판정 파일에 쓰고 build_all.sh 를 돌린다. 고칠 것이 없으면 확인.
 import { useCallback, useEffect, useState } from "react";
 import type { CardDetail, CardList, Decision } from "@/lib/cards";
-import { QuizCard, Details, StatusTag } from "../CardView";
+import { QuizCard, Details, StatusTag, mainCount } from "../CardView";
 
 type Rb = { running: boolean; again: boolean; at: number; ok?: boolean; log: string };
 const same = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
@@ -96,6 +96,7 @@ function Editor({ c, onSave }: { c: CardDetail; onSave: (d: Decision, rebuild: b
   const [add, setAdd] = useState("");
   const [addY, setAddY] = useState("");
   const src = new Map(c.options.map((o) => [o.name, o.source]));
+  const need = mainCount(c);   // 보기에 드는 오답 수 — 복수 정답 카드는 5 − 정답 수 (H-4)
 
   // 이미 수정 판정에 들어 있던 값은 DB 와 같아도 남긴다 (DB 가 그 값으로 만들어졌으므로)
   const out: Decision = { status: "수정", note };
@@ -113,9 +114,9 @@ function Editor({ c, onSave }: { c: CardDetail; onSave: (d: Decision, rebuild: b
       <div className="now">판정: <StatusTag s={c.row.status} /></div>
       <label>메모<textarea value={note} onChange={(e) => setNote(e.target.value)} rows={2} /></label>
 
-      <h3>오답 <span className="dim small">위에서부터 이 순서 (앞 4개가 기본) · 저장하면 출처 `K 지정`</span></h3>
+      <h3>오답 <span className="dim small">위에서부터 이 순서 (앞 {need}개가 보기{c.row.multi ? ` — 복수 정답 ${c.answers.length}개` : ""}) · 저장하면 출처 `K 지정`{c.row.multi ? " · 모든 정답에 같은 오답" : ""}</span></h3>
       <ol className="ed">{opts.map((o, i) => (
-        <li key={i} className={i < 4 ? "" : "extra"}>
+        <li key={i} className={i < need ? "" : "extra"}>
           <span className="nm">{o}</span> <span className="src">{src.get(o) ?? "새로 씀"}</span>
           <span className="btns"><button onClick={() => setOpts(move(opts, i, i - 1))}>↑</button><button onClick={() => setOpts(move(opts, i, i + 1))}>↓</button>
             <button onClick={() => setOpts(opts.filter((_, j) => j !== i))}>빼기</button></span>

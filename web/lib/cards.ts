@@ -16,21 +16,28 @@ export type Decision = { status: Exclude<Status, "대기">; note?: string; optio
 export type Opt = { name: string; display: string; source: string };
 export type YearOpt = { date: string; display: string; source: string };
 export type Source = { exam: number; no: number; place: string; line: number; step: number; side: string; score: number; how: string };
+export type Ans = { answer: string; display: string; key: string };
+// 검토 한 장. 정답마다 한 장이고, 복수 정답 카드(multi)만 카드 한 장에 정답을 모두 담는다 (HANDOFF H-4, PROJECT.md 5.1)
 export type CardRow = {
-  key: string; id: string; kind: "글" | "이미지"; form: string; keyword: string; act: string | null; frontA: string | null; cond: string;
+  key: string;      // 판정 키 = DB card_answers.review_key (글 `제시|조건|정답`, 이미지 `img|그림|묻는 것|정답`). 복수 정답 카드는 첫 정답의 키 (H-4·H-6)
+  keys: string[];   // 이 장의 판정을 찾는 키 — 정답 순서대로 review_key, 옛 키 `card_id|정답`. 생성기(dec_get)가 찾는 순서와 같다
+  id: string; kind: "글" | "이미지"; form: string; keyword: string; act: string | null; frontA: string | null; cond: string;
   category: string | null; excluded: string | null; noQuiz: string | null; importance: number; examCount: number; textCard: string | null;
   ord: number; answer: string; display: string; question: string | null; questionSource: string | null; asked: boolean;
   dates: string[]; answerSources: string[]; frontB: string | null;
+  multi: boolean; answers: Ans[];   // answer·display 는 첫 정답 (display 는 복수 정답이면 `장인환, 전명운`), answers 는 정답 모두
   reasons: string[]; reasonKinds: string[]; status: Status; note?: string;
   group: 1 | 2 | 3;   // 검토 순서 묶음: 1 검토 사유 있는 학습 대상 · 2 검토 사유 있는 학습 제외 · 3 나머지
 };
+type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "group"> & { reviewKey: string | null };
 type Detail = { frontB: string[]; sources: Source[]; images: string[]; accept: Record<string, string[]>; options: Record<string, Opt[]>;
   year: Record<string, { question: string; date: string; display: string }>; yearOptions: Record<string, YearOpt[]> };
 export type CardList = { version: string; builtAt: string; rows: CardRow[]; error?: string };
 export type ExamQ = { exam: number; no: number; form: string; question: string; type?: string; req?: string; passage: string[]; passageAnalyze: string[];
   options: string[]; analyze: string[]; answer: number; timeline?: string[]; statements?: string[]; optionImages: (string | null)[] };
 export type CardDetail = {
-  row: CardRow; decision?: Decision; frontB: string[]; images: string[]; accept: string[]; options: Opt[];
+  row: CardRow; decision?: Decision; decisionKey?: string; frontB: string[]; images: string[];
+  answers: (Ans & { accept: string[] })[]; options: Opt[];   // 복수 정답 카드의 오답은 모든 정답 줄에 같다 — 첫 정답 것을 쓴다
   year?: { question: string; date: string; display: string }; yearOptions: YearOpt[];
   sources: (Source & { q?: ExamQ })[]; siblings: { key: string; cond: string; display: string; status: Status }[];
 };
@@ -52,24 +59,32 @@ function readDecFile(): { 안내?: string; 판정: Record<string, Decision> } {
 export const readDecisions = () => readDecFile()["판정"];
 
 // 판정 한 개를 쓴다 (d 가 null 이면 판정을 지운다 — 대기로 되돌림). 파일은 웹만 쓰므로 통째로 쓴다, 들여쓰기 2칸.
-export function writeDecision(key: string, d: Decision | null) {
+// 키는 그 장의 review_key (H-6). 같은 장의 다른 키(옛 키 `card_id|정답`, 복수 정답 카드의 다른 정답 키)에 남은 판정은 지운다 — 한 장에 판정 하나.
+// 받는 key 는 그 장의 어느 키든 된다. 없는 카드면 null.
+export function writeDecision(key: string, d: Decision | null): string | null {
+  const row = findRow(key);
+  if (!row) return null;
   const j = readDecFile();
+  for (const k of row.keys) if (k !== row.key) delete j["판정"][k];
   if (d) {
     const clean: Record<string, unknown> = { status: d.status };
     for (const k of ["options", "year_options", "question", "year_question", "note"] as const) {
       const v = d[k];
       if (Array.isArray(v) ? v.length : typeof v === "string" && v.trim()) clean[k] = typeof v === "string" ? v.trim() : v;
     }
-    j["판정"][key] = clean as Decision;
-  } else delete j["판정"][key];
+    j["판정"][row.key] = clean as Decision;
+  } else delete j["판정"][row.key];
   fs.writeFileSync(DEC, JSON.stringify(j, null, 2) + "\n", "utf8");
   cache = null;
+  return row.key;
 }
 
 // ── DB ───────────────────────────────────────────────
-let base: { at: number; rows: Omit<CardRow, "key" | "reasonKinds" | "status" | "note" | "group">[]; detail: Record<string, Detail> } | null = null;
+let base: { at: number; rows: RawRow[]; detail: Record<string, Detail> } | null = null;
 let cache: CardList | null = null;
+let index = new Map<string, CardRow>();   // 판정 키(옛 키 포함) → 장
 let baseError: string | undefined;
+export function findRow(key: string) { getCards(); return index.get(key) ?? null; }
 
 function loadBase() {
   const at = mtime(DB);
@@ -90,17 +105,30 @@ export function getCards(): CardList {
   let error = baseError;
   let dec: Record<string, Decision> = {};
   try { dec = readDecisions(); } catch (e: any) { error = (error ? error + "\n" : "") + "판정 파일: " + e.message; }
-  const rows: CardRow[] = (base?.rows ?? []).map((r) => {
-    const key = `${r.id}|${r.answer}`, d = dec[key];
+  const raws = base?.rows ?? [];   // card_id · ord 순
+  const rows: CardRow[] = [];
+  const keyOf = (x: RawRow) => x.reviewKey || `${x.id}|${x.answer}`;
+  for (let i = 0; i < raws.length; ) {
+    // 복수 정답 카드는 정답을 모두 묶어 한 장 (H-4). 아니면 정답마다 한 장
+    let j = i + 1;
+    if (raws[i].multi) while (j < raws.length && raws[j].id === raws[i].id) j++;
+    const grp = raws.slice(i, j); i = j;
+    const { reviewKey: _rk, ...r } = grp[0];
+    // 판정은 정답 순서대로 review_key → 옛 키 `card_id|정답` 로 찾는다 — 생성기가 카드 전체에 쓰는 판정과 같은 것 (build_distractors.py dec_get·a0)
+    const keys = grp.flatMap((x) => [x.reviewKey, `${x.id}|${x.answer}`]).filter((k): k is string => !!k);
+    const dk = keys.find((k) => dec[k]), d = dk ? dec[dk] : undefined;
+    // 검토 사유는 복수 정답 카드면 첫 정답 줄에만 있다 (생성기) — 모두 모아 둔다
+    const reasons = [...new Set(grp.flatMap((x) => x.reasons))];
     // `K 점검` 은 점검 판정이 붙인 사유다 — 원래 검토 대상인지 가를 때는 뺀다. 판정이 있으면 검토 대상으로 친다
     // (확인·수정한 정답은 다시 만든 DB 에서 사유가 지워지므로)
-    const real = r.reasons.filter((w) => w !== "K 점검");
-    const has = real.length > 0 || !!d;
-    return { ...r, key, reasonKinds: [...new Set(r.reasons.map(reasonKind))], status: normStatus(d?.status), note: d?.note,
-      group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"] };
-  });
+    const has = reasons.some((w) => w !== "K 점검") || !!d;
+    rows.push({ ...r, key: keyOf(grp[0]), keys: [...new Set(keys)], answers: grp.map((x) => ({ answer: x.answer, display: x.display, key: keyOf(x) })),
+      display: grp.map((x) => x.display).join(", "), reasons, reasonKinds: [...new Set(reasons.map(reasonKind))], status: normStatus(d?.status), note: d?.note,
+      group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"] });
+  }
   const ko = (a: string, b: string) => a.localeCompare(b, "ko");
   rows.sort((a, b) => a.group - b.group || ko(formKey(a.form), formKey(b.form)) || ko(a.frontA ?? a.keyword, b.frontA ?? b.keyword) || ko(a.cond, b.cond) || ko(a.id, b.id) || a.ord - b.ord);
+  index = new Map(rows.flatMap((r) => r.keys.map((k) => [k, r] as const)));
   cache = { version: v, builtAt: new Date().toISOString(), rows, error };
   return cache;
 }
@@ -131,19 +159,21 @@ function getExams() {
   return map;
 }
 
+// 장 하나. key 는 그 장의 어느 판정 키든 된다 (옛 키 `card_id|정답` 로 연 주소도 연다)
 export function getCard(key: string): CardDetail | null {
   const list = getCards();
-  const row = list.rows.find((r) => r.key === key);
+  const row = index.get(key);
   if (!row || !base) return null;
   const d = base.detail[row.id];
   const ex = getExams();
-  const dec = readDecisions()[key];
+  const decs = readDecisions();
+  const dk = row.keys.find((k) => decs[k]), dec = dk ? decs[dk] : undefined;
   return {
-    row, decision: dec ? { ...dec, status: normStatus(dec.status) as Decision["status"] } : undefined,
-    frontB: d?.frontB ?? [], images: d?.images ?? [], accept: d?.accept?.[row.answer] ?? [row.answer],
+    row, decision: dec ? { ...dec, status: normStatus(dec.status) as Decision["status"] } : undefined, decisionKey: dk,
+    frontB: d?.frontB ?? [], images: d?.images ?? [], answers: row.answers.map((a) => ({ ...a, accept: d?.accept?.[a.answer] ?? [a.answer] })),
     options: d?.options?.[row.answer] ?? [], year: d?.year?.[row.answer], yearOptions: d?.yearOptions?.[row.answer] ?? [],
     sources: (d?.sources ?? []).map((s) => ({ ...s, q: ex.get(`${s.exam}-${s.no}`) })),
-    siblings: row.kind === "글" ? list.rows.filter((r) => r.frontA === row.frontA && r.key !== key).map((r) => ({ key: r.key, cond: r.cond, display: r.display, status: r.status })) : [],
+    siblings: row.kind === "글" ? list.rows.filter((r) => r.frontA === row.frontA && r.key !== row.key).map((r) => ({ key: r.key, cond: r.cond, display: r.display, status: r.status })) : [],
   };
 }
 

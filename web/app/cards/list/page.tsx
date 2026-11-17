@@ -1,5 +1,6 @@
 "use client";
-// G-2 카드 목록 (걸러 보기). 정답 하나가 한 줄이다. 줄을 누르면 한 장씩 검토 화면으로 간다 (판정 키 `card_id|정답`).
+// G-2 카드 목록 (걸러 보기). 검토 한 장이 한 줄이다 — 정답마다 한 줄, 복수 정답 카드는 한 줄 (H-4).
+// 줄을 누르면 한 장씩 검토 화면으로 간다 (판정 키 review_key, H-6).
 import { useEffect, useMemo, useState } from "react";
 import type { CardList, CardRow } from "@/lib/cards";
 
@@ -107,7 +108,7 @@ export default function Cards() {
                 <td>{r.cond}</td>
                 <td>{r.kind === "이미지" ? <><span className="tag">그림</span>{r.keyword}</> : r.frontA}
                   {r.frontB && r.frontB !== r.frontA && <div className="dim small">{r.frontB}</div>}</td>
-                <td>{r.display}{!r.asked && <span className="tag" title="문제로 내지 않는다 (D-11)">안 냄</span>}
+                <td>{r.display}{r.multi && <span className="tag multi" title="복수 정답 — 모두 골라야 맞다 (5.1)">복수</span>}{!r.asked && <span className="tag" title="문제로 내지 않는다 (D-11)">안 냄</span>}
                   {r.excluded && <div className="dim small">제외: {r.excluded}</div>}</td>
                 <td className="small">{r.question}{r.questionSource && <span className="dim"> · {r.questionSource}</span>}</td>
                 <td>{r.reasons.map((w, j) => <div key={j} className="tag reason" title={w}>{w.length > 24 ? w.slice(0, 24) + "…" : w}</div>)}</td>
