@@ -10,6 +10,7 @@ import assign_cond as AC
 os.chdir(AC.ROOT)
 N,NMIN=6,4   # 오답 3개 이하면 검토 (K 11-16)
 FILL=True    # K 11-17: 채운다 (분류 풀·상위 분류·인접·연도 자동). 11-16 에는 기출·K 보충·손 지정만이었다
+GOUP=False   # K 11-18: 위 분류(기출 상위·상위 분류)로 올라가 채우지 않는다 — 분류가 다른 오답이라 문제가 된다. 모자란 분류는 K 가 보충(hardcodes/distractor-supplement.json)을 쓴다
 SPLIT=AC.split
 cards=json.load(open('output/cards.json',encoding='utf-8'))['cards']
 icards=json.load(open('output/image_cards.json',encoding='utf-8'))['cards']
@@ -316,7 +317,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         for x in SUPP['카드'].get(front or '',[]): add(x,'보충')   # 카드 단위 보충(K 가 그 카드에 고른 것)은 분류 풀보다 먼저 (K 11-18)
         for x in (near_sort(pool,y,seed) if FILL else []): add(x,'분류')
         for x in SUPP['분류'].get(C,[]): add(x,'보충')   # 분류 단위 보충 (hardcodes/distractor-supplement.json)
-        while FILL and len(picked)<N and ' > ' in lvl and not SUPP['분류'].get(C):   # 분류 단위 보충이 있는 분류는 위 분류로 올라가지 않는다 — 비석·의병·불경·법전 (K 11-18)
+        while GOUP and FILL and len(picked)<N and ' > ' in lvl and not SUPP['분류'].get(C):   # 위 분류로 올라가지 않는다 (GOUP=False, K 11-18). 그전에도 분류 단위 보충이 있는 분류는 가지 않았다
             lvl=lvl.rsplit(' > ',1)[0]
             for x in near_sort(exam_up(srcs,cid,lvl),y,seed): add(x,'기출 상위')   # 같은 문항에서 시험이 함께 낸 위 분류 이름 먼저, 연도가 가까운 것부터 (K 11-17)
             pool=[n for n in POOLNAME if (REG.get(n) or '')==lvl or (REG.get(n) or '').startswith(lvl+' > ')]
@@ -430,12 +431,12 @@ for c in icards:
             elif REG.get(nm):
                 pool=sorted({x for v in QIMG.values() for x in v if REG.get(x)==C}|{n for n in POOLNAME if REG.get(n)==C})
                 for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'분류')
-            else:   # 레지스트리에 분류가 없는 이미지 이름: 다른 이미지 이름에서 채우고 표시를 남긴다
+            elif GOUP:   # 레지스트리에 분류가 없는 이미지 이름: 다른 이미지 이름에서 채우고 표시를 남긴다 (GOUP=False 면 하지 않는다, K 11-18)
                 hop1={x for k in qkeys for x in QIMG.get(k,[])}
                 hop2=sorted({x for v in QIMG.values() if hop1&set(v) for x in v})   # 기출 보기와 함께 나온 이미지(같은 갈래일 가능성이 높다)부터
                 for x in hop2: add(x,'상위 분류')
                 for x in near_sort(sorted({x for v in QIMG.values() for x in v}),YEAR.get(nm),c['card_id']): add(x,'상위 분류')
-            while FILL and len(picked)<N and ' > ' in lvl:
+            while GOUP and FILL and len(picked)<N and ' > ' in lvl:
                 lvl=lvl.rsplit(' > ',1)[0]
                 pool=sorted({x for v in QIMG.values() for x in v if (REG.get(x) or '').startswith(lvl)}|{n for n in POOLNAME if (REG.get(n) or '').startswith(lvl)})
                 for x in near_sort(pool,YEAR.get(nm),c['card_id']): add(x,'상위 분류')
