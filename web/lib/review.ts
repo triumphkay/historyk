@@ -17,6 +17,21 @@ export const BAND: Record<Band, string> = {
 };
 export const PRIO_TITLE = { 1: "K 가 직접 확인할 것 (오답 부족·상하위·질문 낱말과 다름·손 지정 정답 바뀜·K 점검)", 2: "AI 가 채운 오답·모호한 기출 (분류 풀·인접·상위 분류·연도 자동·기출 분류 다름)" } as const;
 
+// 교차 검증 순위 (HANDOFF H-8 4번, PROJECT.md 8장 36번) — DB crosscheck.rank. 다른 AI(astra)가 정답을 모르고 푼 것과 Claude 검토를 맞춘 것
+export const CROSS_TITLE: Record<1 | 2 | 3, string> = {
+  1: "교차 1 — astra 답이 정답과 다르거나 큰 문제(A)로 본 것",
+  2: "교차 2 — 답은 같은데 astra 등급 B·확신 중간·낮음, 또는 astra·Claude 한쪽이라도 문제를 적은 것",
+  3: "교차 3 — astra·Claude 모두 문제 없음 (후순위 빠른 확인)",
+};
+// 한 장씩 화면의 거르개: 기본(우선순위 순) · 교차 1 · 교차 2 · 후순위(교차 3 이고 판정 없는 장). 주소 ?x=1|2|3
+export type CrossView = "" | "1" | "2" | "3";
+export const XVIEW: Record<CrossView, string> = { "": "기본 순서", "1": "교차 1", "2": "교차 2", "3": "후순위" };
+
+// 재검토 (H-8 1번): 점검을 메모 없이 버튼 하나로 — 무엇을 다시 볼지. 데이터 세션이 모아 고친다. 판정 파일에는 이 순서로 쓴다
+export const RECHECK = ["질문", "오답"] as const;
+export type Recheck = (typeof RECHECK)[number];
+export const normRecheck = (xs: readonly string[] = []): Recheck[] => RECHECK.filter((x) => xs.includes(x));
+
 // 오답 출처 — AI 가 채운 것(분류 풀·인접·상위 분류·연도 자동)은 붉게, 기출·손 지정·K 보충·선사는 그대로, K 지정(검토에서 고친 것)은 파랗게.
 // `기출 상위`(같은 문항에서 시험이 함께 낸 위 분류 이름, 11-17)는 기출과 상위 분류 사이 — 누렇게 (PROJECT.md 3.2)
 export const AI_SOURCES = new Set(["분류", "인접", "상위 분류", "연도 자동"]);

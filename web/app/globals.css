@@ -1,5 +1,5 @@
-:root { --bg:#fbfaf7; --fg:#1d1d1b; --dim:#77756f; --line:#e6e3dc; --on:#efe9da; --acc:#2f5d8a; --ok:#2f7a4a; --bad:#a3473b; --warn:#9a6a12; }
-@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#e7e5df; --dim:#94918a; --line:#2c2c31; --on:#2a2a24; --acc:#7fa8d4; --ok:#6fbf8a; --bad:#d98a7f; --warn:#d8a95a; } }
+:root { --bg:#fbfaf7; --fg:#1d1d1b; --dim:#77756f; --line:#e6e3dc; --on:#efe9da; --acc:#2f5d8a; --ok:#2f7a4a; --bad:#a3473b; --warn:#9a6a12; --x:#6a4c9c; }
+@media (prefers-color-scheme: dark) { :root { --bg:#17171a; --fg:#e7e5df; --dim:#94918a; --line:#2c2c31; --on:#2a2a24; --acc:#7fa8d4; --ok:#6fbf8a; --bad:#d98a7f; --warn:#d8a95a; --x:#b9a3e0; } }
 * { box-sizing: border-box; }
 body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.5 -apple-system, "Apple SD Gothic Neo", sans-serif; }
 .wrap { max-width:1400px; margin:0 auto; padding:16px; height:100vh; display:flex; flex-direction:column; }
@@ -56,7 +56,7 @@ kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-ra
 .qa .q { font-size:16px; } .qa .ans { font-size:18px; margin-top:4px; }
 .src { font-size:11px; color:var(--dim); border:1px solid var(--line); border-radius:4px; padding:0 4px; margin-left:4px; }
 .src.s-K지정 { color:var(--acc); border-color:var(--acc); }
-.opts { margin:0; padding-left:22px; } .opts li { padding:2px 0; } .opts li.spare, .ed li.extra { color:var(--dim); }
+.opts { margin:0; padding-left:22px; } .opts li { padding:2px 0; } .opts li.spare { color:var(--dim); }
 .srcq { border:1px solid var(--line); border-radius:6px; padding:6px 10px; margin:6px 0; }
 .srcq summary { cursor:pointer; }
 .passage { white-space:pre-wrap; background:var(--on); padding:6px 8px; border-radius:4px; margin:6px 0; font-size:13px; }
@@ -109,3 +109,20 @@ kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-ra
 /* H-7 판정 뒤 카드가 바뀐 장 */
 .tag.stale { color:var(--bg); background:var(--bad); border-color:var(--bad); font-weight:600; }
 .stalelist { margin:8px 0 0; padding:6px 10px 6px 26px; border:1px solid var(--bad); border-radius:6px; font-size:13px; }
+/* H-8 예비 오답 — 앞 오답과 같은 크기, 옅은 구분선·점선 테두리로만 가른다 */
+.choices li.sparehead { border:0; padding:0 2px; margin:10px 0 2px; font-size:12px; color:var(--dim); gap:8px; }
+.choices li.sparehead span { font-size:11px; } .choices li.sparehead::after { content:""; flex:1; border-top:1px dashed var(--line); }
+.choices li.sp { border-top-style:dashed; border-right-style:dashed; border-bottom-style:dashed; }
+.choices li.sp:not(.s-ai):not(.s-mid) { border-left-style:dashed; }
+.chip.sp { border-style:dashed; } .ysep { font-size:12px; color:var(--dim); margin-left:6px; }
+.ed .sptag { font-size:11px; color:var(--dim); border:1px dashed var(--line); border-radius:4px; padding:0 4px; }
+/* H-8 재검토 · 교차 검증 */
+.tag.recheck { color:var(--bad); border-color:var(--bad); font-weight:600; }
+.tag.cross { font-weight:600; color:var(--x); border-color:var(--x); }
+.tag.cross.x1 { color:var(--bg); background:var(--x); } .tag.cross.x3 { color:var(--dim); border-color:var(--line); font-weight:400; }
+.xmemo { margin-top:12px; padding:8px 12px; border:1px solid var(--x); border-radius:8px; font-size:13px; display:flex; flex-direction:column; gap:4px; }
+.xmemo.x1 { border-width:2px; } .xmemo b { color:var(--x); margin-right:6px; } .xmemo .xhead { display:flex; gap:6px; align-items:baseline; flex-wrap:wrap; }
+.xview { display:flex; gap:4px; flex-wrap:wrap; } .xview button { padding:3px 10px; font-size:13px; } .xview button.on { border-color:var(--x); color:var(--x); }
+.actions .rc { border-color:var(--bad); color:var(--bad); }
+.actions.fast button.big { font-size:17px; padding:12px 22px; font-weight:700; }
+.actions.fast button.small { font-size:12px; padding:4px 8px; }

@@ -14,9 +14,15 @@ SELECT c.card_id AS id, c.kind, c.form, c.keyword, c.act, c.front_a AS frontA, c
        (SELECT json_group_array(reason) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS reasons,
        (SELECT min(priority) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS priority   -- 검토 우선순위 1·2 (H-5). 한 정답의 줄은 모두 같은 값
 FROM cards c JOIN card_answers a USING (card_id) ORDER BY c.card_id, a.ord""")
+# 교차 검증 (HANDOFF H-8, PROJECT.md 8장 36번): review_key 마다 rank 1 큰 문제 · 2 한쪽이라도 문제를 적음 · 3 astra·Claude 모두 문제 없음.
+# 표가 없는 옛 DB 에서는 cross 가 모두 null 이고 hasCross 가 false 다
+has_cross = db.execute("SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'crosscheck'").fetchone() is not None
+cross = {x.pop("review_key"): x for x in Q("SELECT * FROM crosscheck")} if has_cross else {}
+for x in cross.values(): x["qids"] = [q for q in (x["qids"] or "").split(",") if q]
 for r in rows:
     r["reasons"] = [w for w in json.loads(r["reasons"]) if w is not None]
     r["asked"] = bool(r["asked"]); r["multi"] = bool(r["multi"]); r["dates"] = json.loads(r["dates"] or "[]"); r["answerSources"] = json.loads(r["answerSources"] or "[]")
+    r["cross"] = cross.get(r["reviewKey"])
 detail = G(lambda: dict(frontB=[], sources=[], images=[], accept=G(list), options=G(list), year=G(dict), yearOptions=G(list)))
 for r in Q("SELECT * FROM card_front_b ORDER BY card_id, ord"): detail[r["card_id"]]["frontB"].append(r["text"])
 for r in Q("SELECT * FROM card_sources ORDER BY card_id, exam, no, place, line, step"):
@@ -28,4 +34,4 @@ for r in Q("SELECT * FROM distractors ORDER BY card_id, answer, rank"):
 for r in Q("SELECT * FROM year_questions"): detail[r["card_id"]]["year"][r["answer"]] = dict(question=r["question"], date=r["date"], display=r["display"])
 for r in Q("SELECT * FROM year_options ORDER BY card_id, answer, rank"):
     detail[r["card_id"]]["yearOptions"][r["answer"]].append(dict(date=r["date"], display=r["display"], source=r["source"]))
-json.dump(dict(rows=rows, detail=detail), sys.stdout, ensure_ascii=False)
+json.dump(dict(rows=rows, detail=detail, hasCross=has_cross), sys.stdout, ensure_ascii=False)
