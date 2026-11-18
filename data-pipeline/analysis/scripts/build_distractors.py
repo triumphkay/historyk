@@ -84,7 +84,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
                 if p.strip(): QANS[key].append(clean(p))
             for b in re.findall(r'>\s*([^,\]>]+)',left): QANS[key].append(clean(re.split(r'[:@]',b)[0]))
         for o in q.get('options') or []:
-            m=re.match(r'\(이미지 - (.+)\)$',str(o).strip())
+            m=re.match(r'(?:\([가-마]\)\s*)?\(이미지 - (.+)\)$',str(o).strip())   # 앞에 (가)~(마) 가 붙은 선택지도 (68-49, 11-18)
             if m: QIMG[key].append(m.group(1).strip())
 # ---- 이름별 연도(가까운 것부터 고르기 위해)·빈도
 YEAR={}
