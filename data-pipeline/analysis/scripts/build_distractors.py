@@ -176,6 +176,10 @@ QTIME=json.load(open('hardcodes/question-names.json',encoding='utf-8'))['시대�
 NONNATION=lambda x: KIND.get(x)=='PRE' or QTIME.get(x)=='시기' or REG.get(x) in ('시대','선사시대')   # 나라가 아닌 시대값(일제강점기·미군정기·삼국시대·선사) — 나라를 묻는 카드의 오답에 내지 않는다 (K 11-17). 대한제국도 시기다 (K 10-19)
 ACTW={w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')}
 NOSPLIT={l.split('\t')[0] for l in open('analysis/scripts/nosplit.tsv',encoding='utf-8').read().splitlines()[1:] if l.strip()}
+def bare(x):   # 행위를 뗀 꼴 — 같은 것의 행위 있는 꼴·없는 꼴을 가리는 데만 쓴다 (2.2 R1). K 가 고유한 키워드로 정한 구(nosplit.tsv)는 그대로
+    if x in NOSPLIT: return x
+    if x in SPLIT: return SPLIT[x][0]
+    t=x.rsplit(' ',1); return t[0] if len(t)==2 and t[1] in ACTW else x
 def rep_show(x):
     """오답 보기에 보일 이름 (K 11-17 B). 행위가 붙은 정답 이름(`회사령 공포`·`송죽회 결성`)은 대표 키워드만 — 분류가 대표 키워드의 것이므로(2.2)
     그 분류를 묻는 카드에서는 대표 키워드가 보기다. 사건·고유키워드는 행위까지가 그 일이고, 정책은 행위까지가 이름이라(`산미 증식 계획`·`공사 노비법 혁파`) 그대로"""
@@ -268,6 +272,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if len(picked)>=N or not ok(x): return
         d=disp or (rep_show(x) if nd else x)
         if d in shown or (d!=x and (d==ans or d==display or d in bad or d in names or d in ALIAS.get(ans,()))): return   # 대표 키워드로 보이면 정답·다른 보기와 같아질 수 있다
+        if any(bare(o['name'])==x or bare(x)==o['name'] for o in picked): return   # 같은 것의 행위 있는 꼴·없는 꼴은 보기에 하나만 — `좌우 합작 7원칙 발표`·`좌우 합작 7원칙` (11-18)
         picked.append(dict(name=x,display=d,source=src)); names.add(x); shown.add(d)
     if K=='PRE':
         for x in PRE: add(x,'선사')
