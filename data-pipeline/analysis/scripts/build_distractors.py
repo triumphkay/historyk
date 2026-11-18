@@ -132,6 +132,9 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
 NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()
 YSPAN=SUPP.get('연도 기간',{}); KPICK=SUPP.get('오답 지정',{})   # K 11-18: 연도 오답에서 뺄 기간 · 카드 오답을 K 가 정한 이름으로
+_qj='output/questions.json'   # K 11-18: 2형 질문이 왕·정부를 바로 묻는 꼴(`~한 왕은?`·`관련된 정부는?`·`당시 대한민국 정부는?` — `어느` 가 없는 것)이면 시기·나라 오답을 내지 않는다
+QJ=json.load(open(_qj,encoding='utf-8'))['cards'] if os.path.exists(_qj) else {}   # build_all 이 질문을 먼저 한 번 만든다 (build_questions → build_distractors → build_questions). 2형 질문은 오답과 상관없이 정해진다
+def ruler_q(cid,nm): q=QJ.get(cid,{}).get(nm,{}).get('question') or ''; return KIND.get(nm)=='RULER' and bool(q) and '어느' not in q
 PERSONX={'스티븐스 외교 고문'}   # 고유키워드지만 사람 (K 11-18)
 def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
 BROADAGE={'조선 후기':{'조선 세도정치기','조선 흥선대원군 섭정기'},'고려 후기':{'고려 원간섭기'}}   # K 11-18 G3: 교과서의 큰 시기가 시대표의 좁은 구간을 품는다 — 그 구간이 정답이면 큰 시기를 오답으로 내지 않는다   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
@@ -257,7 +260,7 @@ def exam_of(srcs,cid=None,form=None,category=None,a=None):
             if tag is not None and tg!=tag: continue
             out.append(x)
     return list(dict.fromkeys(out))
-def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None,ansobj=None):
+def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None,ansobj=None,rq=False):
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     nat=(qnoun(category or REG.get(ans,''))=='나라') if form!='2형' else (K=='TOP' and QTIME.get(ans,QTIME['TOP'])=='나라')   # 질문 낱말이 `나라` 인 카드
@@ -272,6 +275,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if nat and cond!='상대' and KIND.get(ans)=='TOP' and not KIND.get(x): return False   # 우리 나라가 정답이면 상대국(몽골·여진·거란·당나라 …)은 오답으로 내지 않는다 (K 11-18 점검: 경시서·고구려 계승·관영 상점)
         if form!='2형' and not C0.startswith('고유키워드') and is_person(x)!=is_person(ans): return False   # K 11-18 교차 검증: 1형 보기에 사람과 사람 아닌 것(사건·단체·건축물)을 섞지 않는다 — 기출 보기도 뺀다. 고유키워드 카드는 1형으로 내지 않으므로 그대로
         if form!='2형' and KIND.get(x)=='AGE' and not KIND.get(ans): return False   # 같은 뜻: 시대값이 아닌 정답(사건 등)에 시기(흥선대원군 섭정기 …)를 오답으로 내지 않는다
+        if rq and KIND.get(x)!='RULER': return False   # K 11-18: `~한 왕은?`·`정부는?` 질문이면 왕·정부만 — 시기(흥선대원군 섭정기·일제강점기 …)·나라·미군정기는 내지 않는다 (11-16 의 `기출이면 섞어 쓴다` 보다 앞선다)
         if form=='2형' and x in BROADAGE and (AGEOF.get(ans) or ans) in BROADAGE[x]: return False   # K 11-18 G3
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
@@ -395,7 +399,7 @@ for c in cards:
     nocard=set(x for a in c['answers'] for x in NOOPT.get(a.get('review_key'),[])) if c.get('multi') else set()   # 복수 정답 카드는 보기를 합치므로 카드 전체에 뺀다
     for a in c['answers']:
         if a.get('review_key') in NOOPT: NOOPT_USED.add(a['review_key'])
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad|nocard|set(NOOPT.get(a.get('review_key'),[])),c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad|nocard|set(NOOPT.get(a.get('review_key'),[])),c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a,rq=c['form']=='2형' and ruler_q(c['card_id'],a['name']))
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
@@ -472,7 +476,7 @@ for c in icards:
             if tc: opts,why=tc['options'],list(tc['review'])
             else:
                 form='2형' if KIND.get(nm) in ('RULER','AGE','PRE') else '1형'
-                opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'])
+                opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'],rq=form=='2형' and ruler_q(c['card_id'],nm))
         k,d=dec_get(c['card_id'],nm,c.get('review_keys',{}).get(nm)); st=None; pre=list(why)
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))

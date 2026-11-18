@@ -7,6 +7,7 @@ for v in fields excerpt years type cat rules match; do python3 analysis/scripts/
 python3 analysis/scripts/build_cards.py | tail -3
 python3 analysis/scripts/build_image_cards.py | tail -1
 python3 analysis/scripts/c3_carry.py | tail -1
+python3 analysis/scripts/build_questions.py > /dev/null   # 1차 — 오답 생성기가 2형 질문 꼴(`~한 왕은?`)을 읽는다 (K 11-18)
 python3 analysis/scripts/build_distractors.py | tail -4
-python3 analysis/scripts/build_questions.py | head -2
+python3 analysis/scripts/build_questions.py | head -2     # 2차 — 1형 질문 끝말이 오답을 읽는다 (K 11-18)
 python3 analysis/scripts/build_app_db.py
