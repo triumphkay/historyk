@@ -96,3 +96,19 @@ sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 오답 
 
 - `python3 analysis/scripts/verify_{fields,excerpt,years,type,rules,match}.py` — 값 제약 · 발췌↔원문 · 연도↔재위 · type↔분류 · 규칙 묶음 · 지문↔선택지 정답 (`data-pipeline/` 에서)
 - 분류가 바뀌면 `build_registry_{a,b,c}.py` 를 차례로 돌려 키워드 목록표를 다시 세운다
+
+## 데이터 세션 작업 순서 (11-18)
+
+**새 채팅에서 이어 할 때:** 이 파일 → [HANDOFF.md](HANDOFF.md) → [PROJECT.md](PROJECT.md) 8장 `지금 여기`·작업 현황표 → 맨 끝 `문서 이력` 의 최근 항목을 읽는다. 대화 기록은 다음 채팅으로 넘어가지 않는다 — 남길 것은 모두 이 문서들에 적는다.
+
+도구는 `data-pipeline/analysis/scripts/` 에 있다. Cowork 에서 이 폴더는 `$HOME/mnt/historyk` 로 보인다 (아래 `R=$HOME/mnt/historyk`).
+
+1. **복사본에서 먼저 시험한다** — `sh $R/data-pipeline/analysis/scripts/sim_copy.sh simZ` → `$HOME/simZ/data-pipeline` 을 고치고 `sh $HOME/simZ/data-pipeline/analysis/scripts/run_full.sh $HOME/simZ/data-pipeline /tmp/out_Z`
+2. **바뀐 것을 본다** — `python3 $R/data-pipeline/analysis/scripts/cmp_opts.py $R/data-pipeline/output /tmp/out_Z $R/data-pipeline/hardcodes/review-decisions.json` (바뀐 오답 · K 가 확인한 카드) · `audit_cards.py <data-pipeline 경로>` (카드 점검). 오답이 4개 안 되는 것과 K 가 확인한 카드가 바뀐 것은 K 에게 표로 알린다
+3. **진짜 폴더에 같은 고침을 적용**하고 `run_full.sh $R/data-pipeline /tmp/out_X` — output 이 복사본과 같은지 본다
+4. **빌드 뒤** `analysis/c3-carry.json` 은 HEAD 것으로 되돌린다 (`git show HEAD:data-pipeline/analysis/c3-carry.json > data-pipeline/analysis/c3-carry.json`). 빌드가 매번 새로 만들어 쓰므로 결과는 같다
+5. **문서** — PROJECT.md(규칙 장 · 8장 · 문서 이력)·HANDOFF.md 를 고치고 `python3 $R/data-pipeline/analysis/scripts/doc_check.py PROJECT.md HANDOFF.md`
+6. **커밋** — `hardcodes/review-decisions.json`(검토 웹이 쓰는 파일)·`analysis/distractor-review.tsv` 는 넣지 않는다. 커밋 뒤 `.git` 의 `*.lock`·`tmp_obj_*` 를 `data-pipeline/_waste/<날짜>/git-leftovers/` 로 옮긴다
+
+- 명령이 너무 길면 `spawn E2BIG` 로 실패한다 — 데이터를 파일로 먼저 쓰고 나눠 돌린다
+- 한 번 쓰고 마는 스크립트는 `analysis/_scratch/` 에 둔다 (11-18 교차 검증 일괄 반영 때 쓴 것: `_scratch/batch-2026-11-18/`)
