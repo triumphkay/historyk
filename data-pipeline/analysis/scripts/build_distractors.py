@@ -296,6 +296,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
                 if ans=='미군정기': add('일제강점기','인접')
                 for x in outward(GOVSEQ,ans): add(x,'인접')
             seq={'RULER':KINGSEQ.get(next(iter(u for u in UP.get(ans,()) if KIND.get(u)=='TOP'),''),[]),'AGE':AGESEQ,'TOP':TOPSEQ}.get(K,[])
+            if K=='TOP' and QTIME.get(ans)=='시기' and '조선' in seq: seq=seq[seq.index('조선'):]   # 시기 값(대한제국·일제강점기·미군정기)의 인접은 조선 앞으로 가지 않는다 (K 11-18)
             for x in ((age_outward(ans) if K=='AGE' else outward(seq,ans)) if FILL else []): add(x,'인접')
             if FILL and K=='RULER' and len(picked)<N:   # 나라에 왕이 적으면(대한제국·후고구려) 앞뒤 나라의 왕으로 이어 간다 — 왕이면 왕, 정부면 정부
                 gov=ans.endswith('정부')
@@ -312,9 +313,10 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
             if x[0]==ans: add(x[1],'손 지정')
         y=min([(LV.get(ans,9),0,YEAR.get(ans)),(LV.get(yhint,9),1,YEAR.get(yhint))])[2]; lvl=C   # 정답과 제시 키워드 중 더 믿을 만한 연도
         pool=[n for n in POOLNAME if REG.get(n)==C and (C!='단체 > 국가' or KIND.get(n) not in ('RULER','AGE','PRE'))]   # 나라를 물으면 나라 이름만 (K 11-17 — 청동기 같은 시대값이 섞이지 않게)
+        for x in SUPP['카드'].get(front or '',[]): add(x,'보충')   # 카드 단위 보충(K 가 그 카드에 고른 것)은 분류 풀보다 먼저 (K 11-18)
         for x in (near_sort(pool,y,seed) if FILL else []): add(x,'분류')
-        for x in SUPP['분류'].get(C,[])+SUPP['카드'].get(front or '',[]): add(x,'보충')   # K 가 쓴 보충 (hardcodes/distractor-supplement.json)
-        while FILL and len(picked)<N and ' > ' in lvl:
+        for x in SUPP['분류'].get(C,[]): add(x,'보충')   # 분류 단위 보충 (hardcodes/distractor-supplement.json)
+        while FILL and len(picked)<N and ' > ' in lvl and not SUPP['분류'].get(C):   # 분류 단위 보충이 있는 분류는 위 분류로 올라가지 않는다 — 비석·의병·불경·법전 (K 11-18)
             lvl=lvl.rsplit(' > ',1)[0]
             for x in near_sort(exam_up(srcs,cid,lvl),y,seed): add(x,'기출 상위')   # 같은 문항에서 시험이 함께 낸 위 분류 이름 먼저, 연도가 가까운 것부터 (K 11-17)
             pool=[n for n in POOLNAME if (REG.get(n) or '')==lvl or (REG.get(n) or '').startswith(lvl+' > ')]
