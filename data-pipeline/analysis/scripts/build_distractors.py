@@ -130,6 +130,7 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
     for o in v['old']:
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
+NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
 for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정답으로 옮기거나 버린다
     mv=SUPP.get('손 지정 옮김',{}).get(c['front_a'])
     if c['front_a'] in SUPP.get('손 지정 버림',[]): HAND[c['card_id']]=[]
@@ -375,8 +376,10 @@ for c in cards:
     bad=set(c['exclude_options'])|SAMEREP[c['keyword']]|{c['keyword'],c['front_a']}
     for a in c['answers']: bad|=set(a['accept'])
     e=OUT[c['card_id']]=dict(kind='글',form=c['form'],answers={})
+    nocard=set(x for a in c['answers'] for x in NOOPT.get(a.get('review_key'),[])) if c.get('multi') else set()   # 복수 정답 카드는 보기를 합치므로 카드 전체에 뺀다
     for a in c['answers']:
-        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad,c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
+        if a.get('review_key') in NOOPT: NOOPT_USED.add(a['review_key'])
+        opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad|nocard|set(NOOPT.get(a.get('review_key'),[])),c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a)
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
@@ -474,5 +477,6 @@ R=collections.Counter(w for *_,why in review for w in why for w in [re.sub(r'\s*
 lines=[f"K 판정 {len(DEC)} (쓰임 {len(DEC_USED)} · {dict(collections.Counter({'통과':'확인'}.get(v.get('status'),v.get('status')) for v in DEC.values()))} · 판정 짝 없음 {len(set(DEC)-DEC_USED)}: {sorted(set(DEC)-DEC_USED)[:20]} · 모르는 status {DEC_BAD[:10]})",f"오답 보기: 글 카드 {len(cards)} · 이미지 카드 {len(icards)} · 정답 {sum(len(v['answers']) for v in OUT.values())}",
  f"보기 출처: {dict(stat)}", f"최소 4개 못 채움: {dict(short)} (이미지 포함 전체는 검토 목록)",
  f"K 검토 대상 정답 {len(review)} — 사유별 {dict(R)}",
- f"학습 대상만: {sum(1 for c,*_ in review if not c.get('excluded'))}"]
+ f"학습 대상만: {sum(1 for c,*_ in review if not c.get('excluded'))}",
+ f"보기 뺌 {len(NOOPT)} (짝 없음 {len(set(NOOPT)-NOOPT_USED)}: {sorted(set(NOOPT)-NOOPT_USED)[:20]})"]
 open('analysis/_scratch/distractors-report.txt','w',encoding='utf-8').write('\n'.join(lines)+'\n'); print('\n'.join(lines))
