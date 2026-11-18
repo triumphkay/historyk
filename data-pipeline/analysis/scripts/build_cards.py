@@ -195,7 +195,11 @@ def study(srcs):
         k_=(s_['exam'],s_['no'],s_['place']); w=(1.0 if s_['side']=='정답' else 0.5)*0.5**((LATEST-s_['exam'])/20)*(s_['score'] or 1)
         seen[k_]=max(seen.get(k_,0),w)
     return ex,round(sum(seen.values())*(1+0.1*len({s_['exam'] for s_ in srcs})),3)
-for o in out: o['excluded'],o['importance']=study(o['sources'])
+KEX=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8')).get('학습 제외',{})   # K 11-18: K 가 뺀 카드 (review_key → 이유)
+for o in out:
+    o['excluded'],o['importance']=study(o['sources'])
+    kx=[KEX[a['review_key']] for a in o['answers'] if a.get('review_key') in KEX]
+    if kx: o['excluded']='K 제외 — '+kx[0]
 # 9 검사
 ids=collections.Counter(o['card_id'] for o in out)
 problems=[]

@@ -63,7 +63,7 @@ CREATE TABLE range_questions (exam INTEGER, no INTEGER, kind TEXT, PRIMARY KEY (
 CREATE TABLE order_questions (exam INTEGER, no INTEGER, answer INTEGER, items TEXT, PRIMARY KEY (exam, no));   -- 2형 유형 3 문항 묶음 (순서형식 문항 그대로)
 CREATE TABLE flow_groups (flow_id INTEGER PRIMARY KEY, topic TEXT, sequence TEXT, evidence TEXT, draft INTEGER);   -- 2형 유형 3 흐름 묶음. draft=1 이면 주제가 (제안)
 CREATE TABLE flow_steps (flow_id INTEGER, ord INTEGER, keyword TEXT, aliases TEXT, date TEXT, date_source TEXT, exams TEXT, PRIMARY KEY (flow_id, ord));
-CREATE TABLE timevalues (name TEXT PRIMARY KEY, kind TEXT, top TEXT, age TEXT, date_from TEXT, date_to TEXT, ord INTEGER);   -- 시대값 (timetable.json). kind: PRE / TOP / AGE / RULER
+CREATE TABLE timevalues (name TEXT, kind TEXT, top TEXT, age TEXT, date_from TEXT, date_to TEXT, ord INTEGER, PRIMARY KEY (name, date_from));   -- 시대값 (timetable.json). kind: PRE / TOP / AGE / RULER. 같은 이름의 여러 임기(이승만 정부 3번 등)는 임기마다 한 줄 (K 11-18)
 CREATE TABLE categories (path TEXT PRIMARY KEY, noun TEXT);   -- 분류 트리와 질문에 쓰는 이름
 """)
 # 카드

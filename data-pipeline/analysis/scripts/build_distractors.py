@@ -130,7 +130,9 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
     for o in v['old']:
         for h in o['hand_distractors']: HAND[cid].append((clean(h['answer']),h['option'].strip(),h['source']))
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
-NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
+NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()
+YSPAN=SUPP.get('연도 기간',{}); KPICK=SUPP.get('오답 지정',{})   # K 11-18: 연도 오답에서 뺄 기간 · 카드 오답을 K 가 정한 이름으로
+BROADAGE={'조선 후기':{'조선 세도정치기','조선 흥선대원군 섭정기'},'고려 후기':{'고려 원간섭기'}}   # K 11-18 G3: 교과서의 큰 시기가 시대표의 좁은 구간을 품는다 — 그 구간이 정답이면 큰 시기를 오답으로 내지 않는다   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
 for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정답으로 옮기거나 버린다
     mv=SUPP.get('손 지정 옮김',{}).get(c['front_a'])
     if c['front_a'] in SUPP.get('손 지정 버림',[]): HAND[c['card_id']]=[]
@@ -264,6 +266,8 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if KIND.get(x) and any(KIND.get(o['name']) and related_time(x,o['name']) for o in picked): return False   # 오답끼리 상하위면 함께 내지 않는다 — 가야와 대가야·금관가야 (K 11-17)
         if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
         if nat and NONNATION(x): return False   # 나라를 물으면 나라 오답만 (K 11-17)
+        if nat and cond!='상대' and KIND.get(ans)=='TOP' and not KIND.get(x): return False   # 우리 나라가 정답이면 상대국(몽골·여진·거란·당나라 …)은 오답으로 내지 않는다 (K 11-18 점검: 경시서·고구려 계승·관영 상점)
+        if form=='2형' and x in BROADAGE and (AGEOF.get(ans) or ans) in BROADAGE[x]: return False   # K 11-18 G3
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
     C0=category or REG.get(ans,'')
@@ -349,9 +353,12 @@ def year_opts(cid,a,seed):
     if not a.get('dates'): return [],[]
     ans=a['name']; Y,M=dparse(a['dates'][0]); have={dparse(d) for d in a['dates']}
     out=[]; why=[]; seen=set(have)|{(y,None) for y,_ in have}
+    ys=YSPAN.get(a.get('review_key'))   # K 11-18 G5: 여러 해에 걸친 일은 그 기간 안의 날짜를 오답으로 쓰지 않는다
+    if ys: f0=dparse(ys[0]); t0=dparse(ys[1]); lo=(f0[0],f0[1] or 1); hi=(t0[0],t0[1] or 12)
     def add(y,m,src):
         if len(out)>=N or (y,m) in seen: return
         if m is None and any(y==hy for hy,_ in have): return
+        if ys and ((lo[0]<=y<=hi[0]) if m is None else (lo<=(y,m)<=hi)): return
         seen.add((y,m)); out.append(dict(date=dkey(y,m),display=dfmt(y,m),source=src))
     oth={dparse(d) for c in cards for b in c['answers'] if b['name']==ans for d in b['dates']}
     sp=SPAN.get(ans); inspan=lambda y,m:bool(sp and None not in sp and sp[0]-0.01<=y+((m or 1)-1)/12<=sp[1]+0.01)
@@ -383,6 +390,7 @@ for c in cards:
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
+        if a.get('review_key') in KPICK: opts=[dict(name=x,display=x,source='K 지정') for x in KPICK[a['review_key']]]   # K 11-18 점검 메모 (오답 지정)
         k,d=dec_get(c['card_id'],a['name'],a.get('review_key'))
         st=None; pre=why+yw   # 판정 전 사유 — 확인·수정한 정답도 DB review 에 남겨 우선순위를 잃지 않는다 (HANDOFF 데이터 세션 요청, 11-17)
         if d:
