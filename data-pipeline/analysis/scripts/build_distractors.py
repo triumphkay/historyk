@@ -132,6 +132,8 @@ for cid,v in json.load(open('analysis/c3-carry.json',encoding='utf-8'))['cards']
 SUPP=json.load(open('hardcodes/distractor-supplement.json',encoding='utf-8'))
 NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()
 YSPAN=SUPP.get('연도 기간',{}); KPICK=SUPP.get('오답 지정',{})   # K 11-18: 연도 오답에서 뺄 기간 · 카드 오답을 K 가 정한 이름으로
+PERSONX={'스티븐스 외교 고문'}   # 고유키워드지만 사람 (K 11-18)
+def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
 BROADAGE={'조선 후기':{'조선 세도정치기','조선 흥선대원군 섭정기'},'고려 후기':{'고려 원간섭기'}}   # K 11-18 G3: 교과서의 큰 시기가 시대표의 좁은 구간을 품는다 — 그 구간이 정답이면 큰 시기를 오답으로 내지 않는다   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
 for c in cards:   # K 11-16: 정답이 바뀐 카드의 손 지정 — 새 정답으로 옮기거나 버린다
     mv=SUPP.get('손 지정 옮김',{}).get(c['front_a'])
@@ -260,6 +262,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     nat=(qnoun(category or REG.get(ans,''))=='나라') if form!='2형' else (K=='TOP' and QTIME.get(ans,QTIME['TOP'])=='나라')   # 질문 낱말이 `나라` 인 카드
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
+    C0=category or REG.get(ans,'')
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
         if KIND.get(x) and KIND.get(ans) and related_time(x,ans): return False
@@ -267,10 +270,11 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
         if nat and NONNATION(x): return False   # 나라를 물으면 나라 오답만 (K 11-17)
         if nat and cond!='상대' and KIND.get(ans)=='TOP' and not KIND.get(x): return False   # 우리 나라가 정답이면 상대국(몽골·여진·거란·당나라 …)은 오답으로 내지 않는다 (K 11-18 점검: 경시서·고구려 계승·관영 상점)
+        if form!='2형' and not C0.startswith('고유키워드') and is_person(x)!=is_person(ans): return False   # K 11-18 교차 검증: 1형 보기에 사람과 사람 아닌 것(사건·단체·건축물)을 섞지 않는다 — 기출 보기도 뺀다. 고유키워드 카드는 1형으로 내지 않으므로 그대로
+        if form!='2형' and KIND.get(x)=='AGE' and not KIND.get(ans): return False   # 같은 뜻: 시대값이 아닌 정답(사건 등)에 시기(흥선대원군 섭정기 …)를 오답으로 내지 않는다
         if form=='2형' and x in BROADAGE and (AGEOF.get(ans) or ans) in BROADAGE[x]: return False   # K 11-18 G3
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
         return True
-    C0=category or REG.get(ans,'')
     nd=form!='2형' and C0 and not C0.startswith(('사건','고유키워드','시대'))   # 사건이 아닌 것을 묻는 카드 — 행위 붙은 오답 이름은 대표 키워드로 보인다 (K 11-17 B)
     shown=set()
     def add(x,src,disp=None):
@@ -372,6 +376,11 @@ def year_opts(cid,a,seed):
         for y,m in sorted({x for x in oth if x[1]},key=lambda x:(abs((x[0]-Y)*12+x[1]-M),x)): add(y,m,'기출 연도')
         for y,m in [] if not FILL else [(Y,M+6 if M<=6 else M-6),(Y-1,M),(Y+1,M),(Y-2,M),(Y+2,M),(Y-3,M),(Y+3,M),(Y-4,M),(Y+4,M)]:
             if inspan(y,m): add(y,m,'연도 자동')
+    if (ys or len(out)<NMIN) and FILL and len(out)<N:   # K 11-18: 기간을 빼서 모자라면(또는 시대가 짧아 4개도 못 채우면) 가까운 해로 채운다 — 시대 밖이어도 (연만: Y±k, 연·월: (Y±k, M))
+        for k in range(1,80):
+            for y in (Y-k,Y+k):
+                if y!=0: add(y,M,'연도 자동')
+            if len(out)>=N: break
     out.sort(key=lambda o:(o['source']!='기출 연도',))
     if any(o['source']=='연도 자동' for o in out): why.append('연도 자동')
     if len(out)<NMIN: why.append(f'연도 오답 부족 ({len(out)}개)')

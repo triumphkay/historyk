@@ -11,6 +11,13 @@ cards=json.load(open('output/cards.json',encoding='utf-8'))['cards']
 icards=json.load(open('output/image_cards.json',encoding='utf-8'))['cards']
 QN=json.load(open('hardcodes/question-names.json',encoding='utf-8'))
 TRANS=set(QN['목적어로 받는 행위'])
+REG={}
+for l in open('analysis/keyword-registry-draft.tsv',encoding='utf-8').read().splitlines()[1:]:
+    p=l.split('\t')
+    if len(p)>=2: REG[p[0]]=p[1]
+ACTW={w.strip() for w in open('hardcodes/actions.txt',encoding='utf-8') if w.strip() and not w.startswith('#')}
+_dj='output/distractors.json'   # build_all 에서 build_distractors 다음에 돈다 — 보기 이름으로 질문 끝말을 고른다 (K 11-18)
+DIST=json.load(open(_dj,encoding='utf-8'))['cards'] if os.path.exists(_dj) else {}
 TT=json.load(open('hardcodes/timetable.json',encoding='utf-8'))
 KIND={}; TOPOF={}
 for ep in TT:
@@ -36,6 +43,35 @@ def J(w,a,b): return w+(a if has_batchim(w) else b)            # 은/는 · 을/
 def j_eun(w): return J(w,'은','는')
 def j_eul(w): return J(w,'을','를')
 def j_wa(w): return J(w,'과','와')
+def j_ga(w): return J(w,'이','가')
+PERSONX=set(QN.get('등록 밖 인물',[]))|{'스티븐스 외교 고문'}
+def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
+ADV={'최초':'최초로','처음':'처음'}
+PASSIVE={'전사','처벌','유폐'}   # 사람이 당한 일 — `~이 ~한` 꼴로 쓰지 않는다
+def person_act(c):
+    """K 11-18 (4-1): 사람 + 행위 → (사람, 앞말, 행위). `일연 편찬` → ('일연','','편찬') · `조광조 폐지 건의` → ('조광조','폐지를 ','건의') · `주세붕 최초 설립` → ('주세붕','최초로 ','설립')"""
+    if c['act']:
+        return (c['keyword'],'',c['act']) if is_person(c['keyword']) and c['act'] not in PASSIVE else None
+    t=c['keyword'].split(' ')
+    for i in (2,1):
+        P=' '.join(t[:i]); rest=t[i:]
+        if len(t)>i and is_person(P):
+            act=rest[-1]; mid=rest[:-1]
+            if act in PASSIVE or not (act in ACTW or act in TRANS): return None
+            if not mid: return P,'',act
+            if len(mid)==1 and mid[0] in ADV: return P,ADV[mid[0]]+' ',act
+            if len(mid)==1 and mid[0] in ACTW: return P,j_eul(mid[0])+' ',act
+            return None
+    return None
+REL=re.compile(r'^(.+)의 (손자|아들|딸|스승|제자|전신|후신|동생|아버지|어머니|왕비)$')   # K 11-18 (4-3): 관계로 정답을 가리키는 제시 — `개로왕의 손자는?`
+REL2=re.compile(r'^(아버지|어머니|스승|아들) (.+)$')   # `아버지 사도세자` → `아버지가 사도세자인 왕은?`
+LOC=('에서','으로','로','때','후')   # `김원봉이 우한에서 결성` · `조선 세조 때 축조` — 앞말이 붙은 서술구 (K 11-18)
+def desc_verb(F):
+    t=F.split(' ')
+    if len(t)<3 or t[-1] not in TRANS: return None
+    if t[-2]=='계기': return f"{j_eul(' '.join(t[:-2]))} 계기로 {t[-1]}한"
+    if t[-2].endswith(LOC) or t[0].endswith(('이','가')) and is_person(t[0][:-1]): return f"{F}한"
+    return None
 def noun_of(cat):
     p=cat or ''
     while p:
@@ -49,9 +85,14 @@ def time_word(n):
     return QN['시대값'].get(k or '', '시기')
 def verb_of(c):
     """`12목 설치` → ('12목','설치'). 행위 칸이 비어도 키워드가 두 어절이고 끝 어절이 목적어를 받는 행위면 같은 꼴로 쓴다 (`감은사 건립`)."""
-    if c['act'] in TRANS: return c['keyword'],c['act']
+    if c['act'] in TRANS: return (None if is_person(c['keyword']) else (c['keyword'],c['act']))
     t=c['keyword'].split(' ')
-    if not c['act'] and len(t)==2 and t[1] in TRANS: return t[0],t[1]
+    if not c['act'] and len(t)>=2 and t[-1] in TRANS:   # K 11-18 (4-2): 여러 어절도 — `고구려 율령 반포` → 고구려 율령을 반포한
+        head=t[:-1]
+        if is_person(head[0]) or is_person(' '.join(head[:2])): return None   # 사람이 앞이면 목적어가 아니다 (person_act)
+        if any(' ' in x for x in ' '.join(head).split('·')[:-1]): return None   # `관료전 지급·녹읍 폐지` — 구와 구를 이은 것은 한 행위로 읽을 수 없다
+        if head[-1] in ADV: return (' '.join(head[:-1]),ADV[head[-1]]+' '+t[-1]) if len(head)>1 else None   # `비변사 처음 설치` → 비변사를 처음 설치한
+        return ' '.join(head),t[-1]
     return None
 def gen_2(c,a,country):
     F=c['front_a']; W=time_word(a['name']); k=KIND.get(a['name']); X=(country+'의 ') if country else ''
@@ -59,14 +100,31 @@ def gen_2(c,a,country):
     if k=='TOP' and W=='나라': return f"{j_eun(F)} 어느 나라의 일인가?"
     v=verb_of(c)
     if c['ask']=='주체' and v and W in ('왕','정부'): return f"{j_eul(v[0])} {v[1]}한 {X}{j_eun(W)}?"
+    if c['ask']=='관련' and REL.match(F): return f"{j_eun(F)}?"
+    if c['ask']=='관련' and REL2.match(F): m=REL2.match(F); return f"{j_ga(m.group(1))} {m.group(2)}인 {X}{j_eun(W)}?"
     if c['ask']=='관련' and W in ('왕','정부'): return f"{j_wa(F)} 관련된 {X}{j_eun(W)}?"
     if W=='시기': return f"{j_eun(F)} 어느 시기의 일인가?"
     return f"{j_eun(F)} {X}어느 {W} 때의 일인가?"   # 주체인데 동사 꼴을 만들 수 없으면 이 틀 (옛 확인 문구 `사비 천도는 어느 왕 때의 일인가?` 와 같다)
 DESC_END=set(QN['서술구 끝말'])
+ENDW=(('사화',),'사화'),(('전투','대첩'),'전투'),(('난',),'난')
+def noun_1(c):
+    """질문 끝말 (K 11-18): 사건 > 운동 이고 정답이 `~운동` → 운동. 다른 사건은 정답과 보기가 모두 같은 끝말(난·사화·전투/대첩)이면 그 말, 아니면 사건"""
+    cat=c['category'] or ''
+    if cat.startswith('고유키워드'): return '것'
+    if cat=='사건 > 운동' and all(a['name'].endswith('운동') for a in c['answers']): return '운동'   # 정답이 `~운동` 일 때만 (전태일 분신 사건·을밀대 고공농성은 사건)
+    if cat.startswith('사건'):
+        nm=[a['name'] for a in c['answers']]+[o['name'] for a in c['answers'] for o in DIST.get(c['card_id'],{}).get('answers',{}).get(a['name'],{}).get('options',[])]
+        for ends,w in ENDW:
+            if all(x.endswith(ends) for x in nm): return w
+    return noun_of(cat)
 def gen_1(c):
-    F=c['front_a']; N=noun_of(c['category'])
-    if c['category'] and c['category'].startswith('고유키워드'): N='것'
+    F=c['front_a']; N=noun_1(c)
     cd=c['cond']
+    pa=person_act(c) if cd in ('관련','주체','대상') and not any(is_person(a['name']) for a in c['answers']) else None
+    if pa: return f"{j_ga(pa[0])} {pa[1]}{pa[2]}한 {j_eun(N)}?"   # K 11-18 (4-1): `일연이 편찬한 역사서는?`
+    if cd=='관련' and (REL.match(F)): return f"{j_eun(F)}?"   # K 11-18 (4-3)
+    dv=desc_verb(F) if cd=='관련' else None
+    if dv: return f"{dv} {j_eun(N)}?"   # `김원봉이 우한에서 결성한 군사 조직은?`
     if cd=='관련':
         # 2단 A 는 대개 이름·단서다(`송상현 → 동래성 전투`). 정답을 풀어 쓴 서술구일 때만 `다음에 해당하는` 으로 묻는다 — 끝말이 종류 이름인 것 (`조선과 청 사이 경계 비석` → 백두산정계비)
         if c['sources'] and all(s['how']=='2단 A' for s in c['sources']) and F.split(' ')[-1] in DESC_END and len(F.split(' '))>=2: return f"다음에 해당하는 {j_eun(N)}? — {F}"

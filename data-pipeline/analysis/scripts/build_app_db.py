@@ -65,6 +65,7 @@ CREATE TABLE flow_groups (flow_id INTEGER PRIMARY KEY, topic TEXT, sequence TEXT
 CREATE TABLE flow_steps (flow_id INTEGER, ord INTEGER, keyword TEXT, aliases TEXT, date TEXT, date_source TEXT, exams TEXT, PRIMARY KEY (flow_id, ord));
 CREATE TABLE timevalues (name TEXT, kind TEXT, top TEXT, age TEXT, date_from TEXT, date_to TEXT, ord INTEGER, PRIMARY KEY (name, date_from));   -- 시대값 (timetable.json). kind: PRE / TOP / AGE / RULER. 같은 이름의 여러 임기(이승만 정부 3번 등)는 임기마다 한 줄 (K 11-18)
 CREATE TABLE categories (path TEXT PRIMARY KEY, noun TEXT);   -- 분류 트리와 질문에 쓰는 이름
+CREATE TABLE crosscheck (review_key TEXT PRIMARY KEY, rank INTEGER, who TEXT, astra TEXT, claude TEXT, qids TEXT);   -- 교차 검증 (analysis/crosscheck/triage.json, K 11-18). rank 1 큰 문제 / 2 한쪽이라도 문제를 적음 / 3 astra·Claude 모두 문제 없음 — 검토 웹 `후순위` 빠른 확인. who: astra / Claude / 둘 다
 """)
 # 카드
 R=collections.Counter()
@@ -127,6 +128,8 @@ def walk(node,path):
         p=' > '.join(path+[k]); x('INSERT OR IGNORE INTO categories VALUES (?,?)',(p,QN['분류'].get(p)))
         for ch in v: walk(ch,path+[k])
 for top,v in L('hardcodes/categories.json')['트리'].items(): walk(v,[])
+if os.path.exists('analysis/crosscheck/triage.json'):
+    for k,e in L('analysis/crosscheck/triage.json')['카드'].items(): x('INSERT INTO crosscheck VALUES (?,?,?,?,?,?)',(k,e['순위'],e['누가'] or None,e.get('astra'),e.get('Claude'),','.join(e['문항'])))
 M=dict(built=today,source='json(sources/handchecked) → build_cards · build_image_cards · build_distractors · build_questions → build_app_db',
   cards_text=len(cards),cards_image=len(icards),note='K 검토 전 초안: 오답(review 표) · 질문 문구(생성분) · 흐름 묶음 주제(draft) · question-names.json')
 for k,v in M.items(): x('INSERT INTO meta VALUES (?,?)',(k,str(v)))
@@ -135,7 +138,8 @@ db.commit()
 chk=[]
 for q,msg in [("SELECT count(*) FROM cards c WHERE NOT EXISTS (SELECT 1 FROM card_answers a WHERE a.card_id=c.card_id)",'정답 없는 카드'),
               ("SELECT count(*) FROM card_answers WHERE question IS NULL",'질문 없는 정답'),
-              ("SELECT count(*) FROM card_answers a WHERE (SELECT count(*) FROM distractors d WHERE d.card_id=a.card_id AND d.answer=a.answer)<3",'오답 3개 미만 정답')]:
+              ("SELECT count(*) FROM card_answers a WHERE (SELECT count(*) FROM distractors d WHERE d.card_id=a.card_id AND d.answer=a.answer)<3",'오답 3개 미만 정답'),
+              ("SELECT count(*) FROM crosscheck k WHERE NOT EXISTS (SELECT 1 FROM card_answers a WHERE a.review_key=k.review_key)",'교차 검증 짝 없음')]:
     chk.append(f"{msg} {db.execute(q).fetchone()[0]}")
 tabs={t:db.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0] for (t,) in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
 db.close()
