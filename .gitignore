@@ -17,6 +17,7 @@ data-pipeline/analysis/review_backups/
 data-pipeline/analysis/*.bak-*
 data-pipeline/analysis/analysis.db
 data-pipeline/analysis/_*
+data-pipeline/analysis/crosscheck/img/
 data-pipeline/analysis/CARD_SUSPECT.csv
 data-pipeline/analysis/REQ_AUDIT.csv
 data-pipeline/analysis/HINT_TRIM.csv
