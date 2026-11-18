@@ -106,3 +106,6 @@ kbd { font:11px ui-monospace, monospace; border:1px solid var(--line); border-ra
 .choices li.s-ai { border-left:3px solid var(--bad); } .chip.s-ai { border-color:var(--bad); }
 .src.mid { color:var(--warn); border-color:var(--warn); } .choices li.s-mid { border-left:3px solid var(--warn); } .chip.s-mid { border-color:var(--warn); }   /* 기출 상위 — 기출과 상위 분류 사이 */
 .prog .pp { white-space:nowrap; }
+/* H-7 판정 뒤 카드가 바뀐 장 */
+.tag.stale { color:var(--bg); background:var(--bad); border-color:var(--bad); font-weight:600; }
+.stalelist { margin:8px 0 0; padding:6px 10px 6px 26px; border:1px solid var(--bad); border-radius:6px; font-size:13px; }

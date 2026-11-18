@@ -132,7 +132,7 @@ export default function Cards() {
                   {r.excluded && <div className="dim small">제외: {r.excluded}</div>}</td>
                 <td className="small">{r.question}{r.questionSource && <span className="dim"> · {r.questionSource}</span>}</td>
                 <td>{r.reasons.map((w, j) => <div key={j} className="tag reason" title={w}>{w.length > 24 ? w.slice(0, 24) + "…" : w}</div>)}</td>
-                <td><span className={"tag st-" + r.status}>{r.status}</span>{r.note && <div className="dim small" title={r.note}>{r.note.slice(0, 20)}</div>}</td>
+                <td><span className={"tag st-" + r.status}>{r.status}</span>{r.changed && <span className="tag stale" title={r.changed.map((x) => `${x.what}: ${x.before} → ${x.now}`).join("\n")}>판정 뒤 바뀜</span>}{r.note && <div className="dim small" title={r.note}>{r.note.slice(0, 20)}</div>}</td>
                 <td className="num dim">{r.examCount}</td>
               </tr>))}
           </tbody>

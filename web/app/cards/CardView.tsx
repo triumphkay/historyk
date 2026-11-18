@@ -27,8 +27,12 @@ export function QuizCard({ c }: { c: CardDetail }) {
         {r.multi &&<span className="tag multi" title="보기 5개에 정답을 모두 넣고 모두 골라야 맞다 (PROJECT.md 5.1)">복수 정답 {n}</span>}
         {r.excluded && <span className="tag warn">학습 제외</span>}
         {!r.asked && <span className="tag warn" title="양쪽 당사자 카드의 적게 나온 쪽 (D-11)">문제로 안 냄</span>}
+        {r.changed && <span className="tag stale" title="판정한 뒤 카드의 보기·질문이 바뀌었다 — 다시 판정한다 (HANDOFF H-7)">판정 뒤 바뀜 · 전 판정 {r.was}</span>}
         <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
       </div>
+
+      {r.changed && <ul className="stalelist">{r.changed.map((x, i) => <li key={i}><b>{x.what}</b> <span className="dim">전</span> {x.before} <span className="dim">→ 지금</span> {x.now}</li>)}
+        {r.note && <li><b>메모</b> {r.note}</li>}</ul>}
 
       {/* 글 카드는 앞면(제시 키워드·실제 문구)을 보이지 않는다 — 질문에 이미 들어 있다. 상세 맨 위에 있다 (H-3).
           이미지 카드는 그림이 곧 문제라 카드에 남긴다 */}

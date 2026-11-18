@@ -66,15 +66,18 @@ export default function Review() {
 
   async function decide(d: Decision | null) {
     if (!key || busy) return;
+    // 수정한 카드를 확인하면 K 가 고친 값(K 지정)이 사라진다 — 수정으로 그대로 다시 쓴다 (판정 뒤 바뀐 수정 카드를 다시 확인할 때, H-7)
+    const prev = card?.row.key === key ? card.decision : undefined;
+    if (d?.status === "확인" && prev?.status === "수정") d = { ...prev, seen: undefined };
     setBusy(true); setErr("");
     try {
       const r = await fetch("/api/decide", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key, decision: d }) });
       if (!r.ok) throw new Error((await r.json()).error ?? r.statusText);
-      const rs = rows.map((x) => x.key === key ? { ...x, status: d?.status ?? "대기", note: d?.note } as CardRow : x);
+      const rs = rows.map((x) => x.key === key ? { ...x, status: d?.status ?? "대기", note: d?.note, was: undefined, changed: undefined } as CardRow : x);
       setList((l) => l && { ...l, rows: rs });
       pre.current.delete(key);
       setNote(null);
-      if (d) setKey(nextOpen(rs, at)); else setCard((c) => c && { ...c, row: { ...c.row, status: "대기", note: undefined }, decision: undefined });
+      if (d) setKey(nextOpen(rs, at)); else setCard((c) => c && { ...c, row: { ...c.row, status: "대기", note: undefined, was: undefined, changed: undefined }, decision: undefined });
     } catch (e: any) { setErr("저장 실패: " + e.message); }
     setBusy(false);
   }
@@ -123,6 +126,7 @@ export default function Review() {
           <button tabIndex={-1} className="chk" onClick={openNote} disabled={!key || busy}>점검 <kbd>Space</kbd></button>
           <button tabIndex={-1} onClick={() => go(at - 1)} disabled={at <= 0}>← 이전</button>
           <button tabIndex={-1} onClick={() => go(at + 1)} disabled={at < 0 || at >= rows.length - 1}>다음 →</button>
+          {row?.changed && <span className="now"><span className="tag stale">판정 뒤 바뀜</span><button tabIndex={-1} className="small" onClick={() => decide(null)} title="전 판정을 지운다">전 판정 지우기</button></span>}
           {row && status !== "대기" && <span className="now">판정 <StatusTag s={status} />{row.note && <span className="small"> {row.note}</span>}
             <button tabIndex={-1} className="small" onClick={() => decide(null)}>대기로</button></span>}
           <span className="prog">

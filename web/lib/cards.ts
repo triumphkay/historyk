@@ -13,7 +13,10 @@ export const IMG = path.join(DP, "sources/images");
 
 // 대기: 판정 없음 · 확인: 이상 없음 · 점검: 나중에 다시 볼 것(메모) · 수정: 점검한 것을 고침
 export type Status = "대기" | "확인" | "점검" | "수정";
-export type Decision = { status: Exclude<Status, "대기">; note?: string; options?: string[]; year_options?: string[]; question?: string; year_question?: string };
+// seen: 판정할 때 K 가 본 것 (HANDOFF H-7) — 보기에 나온 오답 이름·연도 오답 날짜·질문 문구. 웹이 쓰고 웹만 읽는다(생성기는 읽지 않는다)
+export type Seen = { options?: string[]; year_options?: string[]; question?: string; year_question?: string };
+export type Decision = { status: Exclude<Status, "대기">; note?: string; options?: string[]; year_options?: string[]; question?: string; year_question?: string; seen?: Seen };
+export type Changed = { what: string; before: string; now: string };
 export type Opt = { name: string; display: string; source: string };
 export type YearOpt = { date: string; display: string; source: string };
 export type Source = { exam: number; no: number; place: string; line: number; step: number; side: string; score: number; how: string };
@@ -28,10 +31,12 @@ export type CardRow = {
   dates: string[]; answerSources: string[]; frontB: string | null;
   multi: boolean; answers: Ans[];   // answer·display 는 첫 정답 (display 는 복수 정답이면 `장인환, 전명운`), answers 는 정답 모두
   reasons: string[]; reasonKinds: string[]; status: Status; note?: string;
+  // 판정 뒤 카드가 바뀐 장 (H-7): 판정 때 본 것(seen)과 지금 DB 가 다르다 — status 는 대기로 돌리고, 전 판정은 was, 바뀐 것은 changed
+  was?: Exclude<Status, "대기">; changed?: Changed[];
   priority: 1 | 2 | null;   // 검토 우선순위 (DB review.priority, H-5): 1 K 가 직접 확인할 것 · 2 AI 가 채운 오답·모호한 기출
   group: 1 | 2 | 3;   // 1 검토 사유 있는 학습 대상 · 2 검토 사유 있는 학습 제외 · 3 나머지. 검토 순서는 우선순위 띠(lib/review.ts band) → group
 };
-type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "group"> & { reviewKey: string | null };
+type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "group" | "was" | "changed"> & { reviewKey: string | null };
 type Detail = { frontB: string[]; sources: Source[]; images: string[]; accept: Record<string, string[]>; options: Record<string, Opt[]>;
   year: Record<string, { question: string; date: string; display: string }>; yearOptions: Record<string, YearOpt[]> };
 export type CardList = { version: string; builtAt: string; rows: CardRow[]; error?: string };
@@ -71,6 +76,7 @@ export function writeDecision(key: string, d: Decision | null): string | null {
       const v = d[k];
       if (Array.isArray(v) ? v.length : typeof v === "string" && v.trim()) clean[k] = typeof v === "string" ? v.trim() : v;
     }
+    clean.seen = seenNow(row, row.answers.length, d);
     j["판정"][row.key] = clean as Decision;
   } else delete j["판정"][row.key];
   fs.writeFileSync(DEC, JSON.stringify(j, null, 2) + "\n", "utf8");
@@ -84,6 +90,30 @@ let cache: CardList | null = null;
 let index = new Map<string, CardRow>();   // 판정 키(옛 키 포함) → 장
 let baseError: string | undefined;
 export function findRow(key: string) { getCards(); return index.get(key) ?? null; }
+
+// 지금 카드에 보이는 것 (H-7): 보기에 나온 오답 이름(앞 4개, 복수 정답 카드는 앞 5 − 정답 수 개) · 연도 오답 날짜(앞 4개) · 질문 문구.
+// 판정이 고친 값(수정의 K 지정)은 고친 것이 곧 본 것이다 — 다시 만들기 전이라 DB 가 아직 옛 값이어도
+function seenNow(r: { id: string; answer: string; question: string | null }, nAnswers: number, d?: Decision): Seen {
+  const det = base?.detail[r.id];
+  const yr = det?.year?.[r.answer];
+  const s: Seen = { options: (d?.options ?? (det?.options?.[r.answer] ?? []).map((o) => o.name)).slice(0, 5 - nAnswers) };
+  const q = d?.question ?? r.question; if (q) s.question = q;
+  if (yr || d?.year_options) s.year_options = (d?.year_options ?? (det?.yearOptions?.[r.answer] ?? []).map((o) => o.date)).slice(0, 4);
+  const yq = d?.year_question ?? yr?.question; if (yq) s.year_question = yq;
+  return s;
+}
+// 판정 때 본 것과 지금을 맞춰 본다. 오답은 이름 모음으로 — 순서만 바뀐 것은 같다. seen 이 없는 옛 판정은 맞춰 보지 않는다
+function diffSeen(seen: Seen | undefined, now: Seen): Changed[] {
+  if (!seen) return [];
+  const out: Changed[] = [];
+  const set = (what: string, a: string[] = [], b: string[] = []) => {
+    if (a.length !== b.length || [...a].sort().join("\n") !== [...b].sort().join("\n")) out.push({ what, before: a.join(", ") || "(없음)", now: b.join(", ") || "(없음)" });
+  };
+  const str = (what: string, a = "", b = "") => { if (a !== b) out.push({ what, before: a || "(없음)", now: b || "(없음)" }); };
+  set("오답", seen.options, now.options); str("질문", seen.question, now.question);
+  set("연도 오답", seen.year_options, now.year_options); str("연도 문제", seen.year_question, now.year_question);
+  return out;
+}
 
 function loadBase() {
   const at = mtime(DB);
@@ -122,8 +152,12 @@ export function getCards(): CardList {
     // (확인·수정한 정답은 다시 만든 DB 에서 사유가 지워지므로)
     const has = reasons.some((w) => w !== "K 점검") || !!d;
     const ps = grp.map((x) => x.priority).filter((p): p is 1 | 2 => p != null);
+    // 판정 뒤 카드가 바뀌었으면 판정 없음으로 다룬다 (H-7) — 검토 대상에는 그대로 남는다
+    const changed = d ? diffSeen(d.seen, seenNow(r, grp.length, d)) : [];
+    const stale = changed.length > 0;
     rows.push({ ...r, key: keyOf(grp[0]), keys: [...new Set(keys)], answers: grp.map((x) => ({ answer: x.answer, display: x.display, key: keyOf(x) })),
-      display: grp.map((x) => x.display).join(", "), reasons, reasonKinds: [...new Set(reasons.map(reasonKind))], status: normStatus(d?.status), note: d?.note,
+      display: grp.map((x) => x.display).join(", "), reasons, reasonKinds: [...new Set(reasons.map(reasonKind))], status: stale ? "대기" : normStatus(d?.status), note: d?.note,
+      ...(stale ? { was: normStatus(d!.status) as Exclude<Status, "대기">, changed } : {}),
       priority: ps.length ? (Math.min(...ps) as 1 | 2) : null, group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"] });
   }
   // 검토 순서 (H-5): 우선순위 1 → 2 → 우선순위 없는 검토 대상 → 나머지. 같은 띠 안은 그전 순서 — 학습 대상 → 학습 제외, 형 · 제시 · 조건
