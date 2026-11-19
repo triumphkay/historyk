@@ -225,6 +225,9 @@ RKEY.update({rk:(c['card_id'],nm) for c in icards for nm,rk in c.get('review_key
 for rk,qq in QN.get('카드 질문',{}).items():   # K 11-18: 카드 하나의 질문을 K 가 정한 문구로 (question-names.json `카드 질문`)
     cid,nm=RKEY.get(rk,(None,None))
     if nm in OUT.get(cid,{}): OUT[cid][nm].update(question=qq,source='K 지정'); R['K 지정 (카드 질문)']+=1
+for rk,qq in QN.get('연도 질문',{}).items():   # K 11-19: 카드 하나의 연도 문제 문구 (question-names.json `연도 질문`)
+    cid,nm=RKEY.get(rk,(None,None))
+    if OUT.get(cid,{}).get(nm,{}).get('year'): OUT[cid][nm]['year']['question']=qq; R['K 지정 (연도 질문)']+=1
 for k,d in json.load(open('hardcodes/review-decisions.json',encoding='utf-8'))['판정'].items():
     cid,nm=RKEY.get(k) or k.partition('|')[::2]   # review_key(K 11-17) 또는 옛 키 card_id|정답
     if d.get('question') and nm in OUT.get(cid,{}): OUT[cid][nm].update(question=d['question'],source='K 지정'); R['K 지정']+=1
