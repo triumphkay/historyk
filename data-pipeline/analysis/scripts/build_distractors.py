@@ -136,7 +136,10 @@ NOOPT=SUPP.get('보기 뺌',{}); NOOPT_USED=set()
 YSPAN=SUPP.get('연도 기간',{}); KPICK=SUPP.get('오답 지정',{})   # K 11-18: 연도 오답에서 뺄 기간 · 카드 오답을 K 가 정한 이름으로
 _qj='output/questions.json'   # K 11-18: 2형 질문이 왕·정부를 바로 묻는 꼴(`~한 왕은?`·`관련된 정부는?`·`당시 대한민국 정부는?` — `어느` 가 없는 것)이면 시기·나라 오답을 내지 않는다
 QJ=json.load(open(_qj,encoding='utf-8'))['cards'] if os.path.exists(_qj) else {}   # build_all 이 질문을 먼저 한 번 만든다 (build_questions → build_distractors → build_questions). 2형 질문은 오답과 상관없이 정해진다
-def ruler_q(cid,nm): q=QJ.get(cid,{}).get(nm,{}).get('question') or ''; return KIND.get(nm)=='RULER' and bool(q) and '어느' not in q
+def ruler_q(cid,nm):
+    q=QJ.get(cid,{}).get(nm,{}).get('question') or ''
+    if not (KIND.get(nm)=='RULER' and q and '어느' not in q): return False
+    return '정부' if q.rstrip('?').endswith('정부는') else ('왕' if q.rstrip('?').endswith('왕은') else True)   # K 11-19: 무엇을 묻는지도 돌려준다
 PERSONX={'스티븐스 외교 고문'}   # 고유키워드지만 사람 (K 11-18)
 def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
 BROADAGE={'조선 후기':{'조선 세도정치기','조선 흥선대원군 섭정기'},'고려 후기':{'고려 원간섭기'}}   # K 11-18 G3: 교과서의 큰 시기가 시대표의 좁은 구간을 품는다 — 그 구간이 정답이면 큰 시기를 오답으로 내지 않는다   # K 11-18: 보기 중 또 맞는 답 — 그 카드에서만 뺀다 (키 review_key)
@@ -280,6 +283,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if nat and cond!='상대' and KIND.get(ans)=='TOP' and not KIND.get(x): return False   # 우리 나라가 정답이면 상대국(몽골·여진·거란·당나라 …)은 오답으로 내지 않는다 (K 11-18 점검: 경시서·고구려 계승·관영 상점)
         if form!='2형' and not C0.startswith('고유키워드') and is_person(x)!=is_person(ans): return False   # K 11-18 교차 검증: 1형 보기에 사람과 사람 아닌 것(사건·단체·건축물)을 섞지 않는다 — 기출 보기도 뺀다. 고유키워드 카드는 1형으로 내지 않으므로 그대로
         if form!='2형' and KIND.get(x)=='AGE' and not KIND.get(ans): return False   # 같은 뜻: 시대값이 아닌 정답(사건 등)에 시기(흥선대원군 섭정기 …)를 오답으로 내지 않는다
+        if rq=='왕' and x.endswith('정부') or rq=='정부' and KIND.get(x)=='RULER' and not x.endswith('정부'): return False   # K 11-19: `왕은?` 에 정부, `정부는?` 에 왕을 섞지 않는다
         if rq and KIND.get(x)!='RULER': return False   # K 11-18: `~한 왕은?`·`정부는?` 질문이면 왕·정부만 — 시기(흥선대원군 섭정기·일제강점기 …)·나라·미군정기는 내지 않는다 (11-16 의 `기출이면 섞어 쓴다` 보다 앞선다)
         if form=='2형' and x in BROADAGE and (AGEOF.get(ans) or ans) in BROADAGE[x]: return False   # K 11-18 G3
         if cond=='상대' and (KIND.get(x)=='TOP')!=(KIND.get(ans)=='TOP'): return False   # 상대가 외국이면 오답도 외국 (고려·조선 같은 우리 쪽 나라는 내지 않는다)
@@ -460,8 +464,12 @@ for c in icards:
             bad={nm}|ALIAS.get(nm,set())|ban; picked=[]; names=set()
             def add(x,src):
                 if len(picked)<N and x and x not in bad and x not in names: picked.append(dict(name=x,display=x,source=src)); names.add(x)
+            spec=(REG.get(nm) or '').count(' > ')>=2; later=[]   # K 11-19: 세부 분류(불상·탑·그림 …)가 있는 카드
             for k in qkeys:
-                for x in QIMG.get(k,[]): add(x,'기출')
+                for x in QIMG.get(k,[]):
+                    if spec and REG.get(x) and REG.get(x)!=REG.get(nm): continue   # 분류가 다른 기출 보기는 쓰지 않는다
+                    if spec and not REG.get(x): later.append(x); continue   # 분류 없는 기출 이름은 같은 분류 풀 뒤로
+                    add(x,'기출')
             C=c['category'] or '문화 > 유산'; lvl=C
             if not FILL: pass
             elif REG.get(nm):
@@ -472,6 +480,7 @@ for c in icards:
                 hop2=sorted({x for v in QIMG.values() if hop1&set(v) for x in v})   # 기출 보기와 함께 나온 이미지(같은 갈래일 가능성이 높다)부터
                 for x in hop2: add(x,'상위 분류')
                 for x in near_sort(sorted({x for v in QIMG.values() for x in v}),YEAR.get(nm),c['card_id']): add(x,'상위 분류')
+            for x in later: add(x,'기출')
             while GOUP and FILL and len(picked)<N and ' > ' in lvl:
                 lvl=lvl.rsplit(' > ',1)[0]
                 pool=sorted({x for v in QIMG.values() for x in v if (REG.get(x) or '').startswith(lvl)}|{n for n in POOLNAME if (REG.get(n) or '').startswith(lvl)})
