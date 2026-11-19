@@ -60,10 +60,12 @@ def clean(n): n=DATE.sub('',n.strip()).strip(); return SPLIT.get(n,(n,))[0]
 QANS=collections.defaultdict(list); QIMG=collections.defaultdict(list)
 import json_category as JC; CPATH=JC._cpath()
 QL=collections.defaultdict(list)   # (회차,번호) → [(자리, 줄번호, 분류, [정답 — 줄여 쓰지 않은 그대로])] — 분류 = 그 줄의 @꼬리, 없으면 문항 type (K 11-16)
+REGTAG='(레지스트리)'
 def line_tag(left,t):
     tg=JC.right_tags(left)   # 2단 앞 자리 꼬리는 줄 끝 정답의 분류가 아니다 (4.2)
     if tg:
         ps=CPATH.get(tg[-1].strip(),[]); return ps[0] if len(ps)==1 else '@'+tg[-1].strip()
+    if t=='고유키워드': return REGTAG   # K 11-19: 고유키워드 문항은 선택지마다 종류가 달라, 꼬리 없는 줄은 이름마다 레지스트리 분류로 본다
     return '시대' if t.startswith('시대') else t
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
@@ -225,6 +227,7 @@ LANS={(k,pl,ln):set(an) for k,L in QL.items() for pl,ln,tg,an in L}   # 줄 오�
 def is_inner(k,s,a):   # 카드 정답이 줄 오른쪽이 아니라 괄호 안(2단 [A > B] 의 B)에서 왔나 — how 가 '2단 A' 가 아니어도(꼬리 등) 그렇다
     return s['how']=='2단 A' or not (set(a['accept'])|{a['name']})&LANS.get((k,s['place'],s['line']),set())
 SLOT=collections.defaultdict(list); COVER=set()
+RAWREG={(k,pl,ln) for (k,pl,ln),tg in LTAG.items() if tg==REGTAG}   # 고유키워드 문항의 꼬리 없는 줄 — 정답이 고유키워드인 카드는 지금처럼 이 줄들을 모두 기출로 쓴다 (K 11-19)
 for c in cards:
     for a in c['answers']:
         for s in c['sources']:
@@ -232,15 +235,17 @@ for c in cards:
             k=(s['exam'],s['no'])
             inner=is_inner(k,s,a)
             tg='시대' if c['form']=='2형' else (c['category'] if inner else LTAG.get((k,s['place'],s['line'])))
+            if tg==REGTAG: tg=c['category']
             SLOT[k].append((c['card_id'],s['place'],s['line'],tg,a['name']))
             if not inner: COVER.add((k,s['place'],s['line']))
 for k,L in QL.items():
     for pl,ln,tg,an in L:
         if (k,pl,ln) not in COVER:
-            for x in an: SLOT[k].append((None,pl,ln,tg,x))
+            for x in an: SLOT[k].append((None,pl,ln,(REG.get(x) or '고유키워드') if tg==REGTAG else tg,x))
 def slot_tag(s,form,category,a):
     k=(s['exam'],s['no'])
-    return '시대' if form=='2형' else (category if is_inner(k,s,a) else LTAG.get((k,s['place'],s['line'])))
+    tg='시대' if form=='2형' else (category if is_inner(k,s,a) else LTAG.get((k,s['place'],s['line'])))
+    return category if tg==REGTAG else tg
 def exam_up(srcs,cid,lvl):
     """같은 문항의 다른 정답 중 위 분류 lvl 에 드는 것 (K 11-17: 65-33 의 정미의병 카드 — 같은 문항의 의열단·대한광복회·독립의군부).
     같은 분류 오답이 모자라 위 분류로 올라갈 때, 연도가 가까운 아무 이름보다 시험이 함께 낸 이름을 먼저 쓴다"""
@@ -257,7 +262,7 @@ def exam_of(srcs,cid=None,form=None,category=None,a=None):
         tag=slot_tag(s,form,category,a) if a else None
         for ocid,pl,ln,tg,x in SLOT.get((s['exam'],s['no']),[]):
             if ocid is not None and ocid==cid: continue
-            if tag is not None and tg!=tag: continue
+            if tag is not None and tg!=tag and not (tag=='고유키워드' and ((s['exam'],s['no']),pl,ln) in RAWREG): continue
             out.append(x)
     return list(dict.fromkeys(out))
 def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,front=None,ask=None,srcs=None,ansobj=None,rq=False):
