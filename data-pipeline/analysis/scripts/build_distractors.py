@@ -454,8 +454,10 @@ for c in icards:
     qkeys=[(s['exam'],s['no']) for s in c['sources']]
     e=OUT[c['card_id']]=dict(kind='이미지',form='3형',answers={})
     for nm in c['answers']:
+        ban=set(NOOPT.get(c.get('review_keys',{}).get(nm),[]))   # K 11-19: 이미지 카드도 `보기 뺌`
+        if ban: NOOPT_USED.add(c['review_keys'][nm])
         if c['ask']=='이름':
-            bad={nm}|ALIAS.get(nm,set()); picked=[]; names=set()
+            bad={nm}|ALIAS.get(nm,set())|ban; picked=[]; names=set()
             def add(x,src):
                 if len(picked)<N and x and x not in bad and x not in names: picked.append(dict(name=x,display=x,source=src)); names.add(x)
             for k in qkeys:
@@ -478,10 +480,10 @@ for c in icards:
             opts=picked
         else:
             tc=OUT.get(c.get('text_card') or '',{}).get('answers',{}).get(nm)
-            if tc: opts,why=tc['options'],list(tc['review'])
+            if tc: opts,why=[o for o in tc['options'] if o['name'] not in ban],list(tc['review'])
             else:
                 form='2형' if KIND.get(nm) in ('RULER','AGE','PRE') else '1형'
-                opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm},c['card_id'],rq=form=='2형' and ruler_q(c['card_id'],nm))
+                opts,why=build(c['card_id'],nm,nm,form,c['category'],qkeys,{nm}|ban,c['card_id'],rq=form=='2형' and ruler_q(c['card_id'],nm))
         k,d=dec_get(c['card_id'],nm,c.get('review_keys',{}).get(nm)); st=None; pre=list(why)
         if d:
             DEC_USED.add(k); st={'통과':'확인'}.get(d.get('status'),d.get('status'))
