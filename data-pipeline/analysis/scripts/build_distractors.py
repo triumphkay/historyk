@@ -272,7 +272,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     """ans 하나의 오답 보기. 반환 (options, review 사유)"""
     K=KIND.get(ans); picked=[]; why=[]; names=set()
     nat=(qnoun(category or REG.get(ans,''))=='나라') if form!='2형' else (K=='TOP' and QTIME.get(ans,QTIME['TOP'])=='나라')   # 질문 낱말이 `나라` 인 카드
-    comb=combined_age(display,ans) if form=='2형' and K=='RULER' else None
+    comb=combined_age(display,ans) if form=='2형' and K=='RULER' and not rq else None   # K 11-19: `왕은?` 질문이면 합친 값을 쓰지 않는다
     C0=category or REG.get(ans,'')
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
@@ -383,6 +383,7 @@ def year_opts(cid,a,seed):
         for y in sorted({y for y,_ in oth},key=lambda y:(abs(y-Y),y)): add(y,None,'기출 연도')
         if FILL and len(out)<N and sp and None not in sp:
             rng=random.Random(seed); cand=[y for y in range(int(sp[0]),int(sp[1])+1) if y!=0]; rng.shuffle(cand)
+            cand.sort(key=lambda y:abs(y-Y)>30)   # K 11-19: 정답 ±30년 안을 먼저 (그 안의 순서는 무작위 그대로)
             for y in cand:
                 if inspan(y,None) or int(sp[0])<=y<=int(sp[1]): add(y,None,'연도 자동')
     else:
@@ -422,7 +423,8 @@ for c in cards:
             if st in ('확인','수정'): why,yw=[],[]                       # K 가 보고 끝낸 것
             elif st=='점검' and not why+yw: why=['K 점검']              # 사유가 없던 카드도 점검 목록에 남긴다
             elif st not in ('점검',None): DEC_BAD.append(f"{k}: status {d.get('status')}")
-        e['answers'][a['name']]=dict(display=a['display'],options=opts,year_options=yo,review=why+yw,review_all=(pre if st in ('확인','수정') else why+yw),decision=st,note=(d or {}).get('note',''))
+        rq_=c['form']=='2형' and ruler_q(c['card_id'],a['name'])
+        e['answers'][a['name']]=dict(display=a['name'] if rq_ and a['display']!=a['name'] else a['display'],options=opts,year_options=yo,review=why+yw,review_all=(pre if st in ('확인','수정') else why+yw),decision=st,note=(d or {}).get('note',''))
     need=NMIN
     if c.get('multi'):   # 복수 정답 카드 (PROJECT.md 5.1, K 11-17): 보기 5개 = 정답 모두 + 오답 (5 − 정답 수). 오답·검토 사유는 카드에 한 벌 — 모든 정답 줄에 같은 오답, 사유는 첫 정답 줄에만
         need=5-len(c['answers']); e['multi']=True
