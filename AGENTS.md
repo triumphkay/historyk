@@ -2,11 +2,11 @@
 
 한능검 키워드 학습 시스템이다. 카드는 `제시 키워드(또는 이미지) + 조건 → 정답` 꼴이다. **기준 문서는 [PROJECT.md](PROJECT.md).**
 
-## 세션 사이 일 주고받기 — HANDOFF.md
+## 맡는 세션과 HANDOFF.md
 
-**시작할 때 [HANDOFF.md](HANDOFF.md) 부터 읽는다.** 이 저장소는 두 Claude 세션(데이터 · 웹)이 함께 맡고, 서로 직접 연결되지 않아 그 파일로 일을 넘기고 결과를 적는다. `대기` 인 항목 중 자기 몫을 하고, 끝나면 그 항목의 `결과` 에 한 일·커밋·남은 문제를 적는다. 상대 세션의 파일은 고치지 않고 요청란에 적는다.
+**2026-11-19 부터 Claude Code 한 세션이 데이터·웹을 모두 맡는다 (K).** 11-16~18 에는 Cowork 데이터 세션(json·생성기·DB, 컨트롤 타워)과 Claude Code 웹 세션(`web/`)이 나눠 맡았다 — 그 기록은 HANDOFF.md 와 PROJECT.md 문서 이력에 있다.
 
-**데이터 세션(Cowork)이 컨트롤 타워다 (K 11-18).** 웹 세션(Claude Code)에 시킬 일이 생기면 데이터 세션이 HANDOFF 에 항목을 적고, Claude Code 에 붙여 넣을 프롬프트를 정해 K 에게 준다. K 가 그 프롬프트를 건넨다.
+**시작할 때 [HANDOFF.md](HANDOFF.md) 부터 읽는다.** 이제 남은 일 목록이다 — `대기` 항목을 위에서부터 하고, 끝나면 그 항목의 `결과` 에 한 일·커밋·남은 문제를 적는다.
 
 ## 매번 지킬 것
 
@@ -22,6 +22,18 @@
 - **K 가 확인할 것은 표로 보여 준다 (K 11-16).** 목록·문단으로 늘어놓지 않는다. 오답풀·사유처럼 판단에 필요한 것은 표 칸에 다 넣는다 — tsv·json 을 열어 보라고 하지 않는다.
 - **K 확인용 파일은 이미 만든 것을 고친다.** 같은 주제로 새 파일·사본을 만들지 않는다. 바뀐 내용은 그 파일에 반영하고 어느 파일인지만 알린다.
 - 유산 이름에서 불필요한 지역 접두사는 뺀다 (`안동 봉정사 극락전` → `봉정사 극락전`).
+
+## K 와 일하는 방식 (K 가 정한 것)
+
+- **짧고 실용적으로**, 단계마다 확인받으며 진행한다. 자세한 설명은 K 가 물을 때만
+- **새 용어는 처음 쓸 때 뜻을 먼저 말한다.** 나만 아는 줄임말로 말하지 않는다
+- **문제는 무엇이 틀렸는지 먼저 말하고, 고칠 방법은 짧게**
+- **구조·규칙을 바꿀 때 함께 바뀌어야 할 것(연쇄 영향)** 은 묻기 전에 정리하거나 먼저 알린다
+- **애매하면 묻는다** — 지시가 무엇을 가리키는지 확실하지 않을 때도. 임의로 판단해 처리하지 않는다
+- **이미 정한 것을 다시 묻지 않는다.** 묻기 전에 PROJECT.md 를 확인하고, 반복되는 판단은 규칙으로 적어 자동으로 적용되게 한다
+- 표에는 판단에 필요한 칸만 넣고 **추천은 굵게** 표시한다
+- **AI 몫의 일은 할 일이 분명하면 묻지 말고 처리한 뒤 결과를 알린다.** 애매한 판단만 표로 확정받는다
+- **K 가 `확인` 한 카드가 규칙을 바꿔 달라지면 표로 알린다** — 검토 웹의 `판정 뒤 바뀜` 이 못 잡는 것(옛 판정의 예비 오답)도
 
 ## json 의 키워드는 K 가 정한다 (K 11-18)
 
@@ -43,7 +55,7 @@
 `data-pipeline/sources/handchecked/57~79.json` 이 정본이다. 카드·오답·질문·앱 DB 는 결과물이고 직접 고치지 않는다.
 
 ```sh
-sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 오답 → 질문 → output/historyk.db
+sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 질문(2형 꼴) → 오답 → 질문 → output/historyk.db
 ```
 
 - 결과물: `data-pipeline/output/{cards,image_cards,distractors,questions}.json` · `historyk.db` (규격 [data-pipeline/CARDS.md](data-pipeline/CARDS.md) 0장)
@@ -87,8 +99,8 @@ sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 오답 
 
 ## git
 
-마운트 폴더에서 git 이 자기 lock 파일을 지우지 못한다. 명령 전후로
-`mv .git/index.lock .git/stale-index-<시각>` 처럼 옮긴다. `_waste` 안으로 옮겨도 된다.
+**Cowork 의 마운트 폴더에서만:** git 이 자기 lock 파일을 지우지 못한다. 명령 전후로
+`mv .git/index.lock .git/stale-index-<시각>` 처럼 옮긴다. `_waste` 안으로 옮겨도 된다. Mac 에서 바로 돌리는 Claude Code 에서는 해당 없다.
 
 ## 검사
 
@@ -97,18 +109,19 @@ sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 오답 
 - `python3 analysis/scripts/verify_{fields,excerpt,years,type,rules,match}.py` — 값 제약 · 발췌↔원문 · 연도↔재위 · type↔분류 · 규칙 묶음 · 지문↔선택지 정답 (`data-pipeline/` 에서)
 - 분류가 바뀌면 `build_registry_{a,b,c}.py` 를 차례로 돌려 키워드 목록표를 다시 세운다
 
-## 데이터 세션 작업 순서 (11-18)
+## 데이터 작업 순서 (11-18 데이터 세션 방식, 11-19 부터 Claude Code)
 
-**새 채팅에서 이어 할 때:** 이 파일 → [HANDOFF.md](HANDOFF.md) → [PROJECT.md](PROJECT.md) 8장 `지금 여기`·작업 현황표 → 맨 끝 `문서 이력` 의 최근 항목을 읽는다. 대화 기록은 다음 채팅으로 넘어가지 않는다 — 남길 것은 모두 이 문서들에 적는다.
+**새 세션에서 이어 할 때:** 이 파일 → [HANDOFF.md](HANDOFF.md) → [PROJECT.md](PROJECT.md) 8장 `지금 여기`·작업 현황표 → 맨 끝 `문서 이력` 의 최근 항목을 읽는다. 대화 기록은 다음 세션으로 넘어가지 않는다 — 남길 것은 모두 이 문서들에 적는다.
 
-도구는 `data-pipeline/analysis/scripts/` 에 있다. Cowork 에서 이 폴더는 `$HOME/mnt/historyk` 로 보인다 (아래 `R=$HOME/mnt/historyk`).
+도구는 `data-pipeline/analysis/scripts/` 에 있다. 아래 명령은 저장소 뿌리(historyk)에서 돌린다.
 
-1. **복사본에서 먼저 시험한다** — `sh $R/data-pipeline/analysis/scripts/sim_copy.sh simZ` → `$HOME/simZ/data-pipeline` 을 고치고 `sh $HOME/simZ/data-pipeline/analysis/scripts/run_full.sh $HOME/simZ/data-pipeline /tmp/out_Z`
-2. **바뀐 것을 본다** — `python3 $R/data-pipeline/analysis/scripts/cmp_opts.py $R/data-pipeline/output /tmp/out_Z $R/data-pipeline/hardcodes/review-decisions.json` (바뀐 오답 · K 가 확인한 카드) · `audit_cards.py <data-pipeline 경로>` (카드 점검). 오답이 4개 안 되는 것과 K 가 확인한 카드가 바뀐 것은 K 에게 표로 알린다
-3. **진짜 폴더에 같은 고침을 적용**하고 `run_full.sh $R/data-pipeline /tmp/out_X` — output 이 복사본과 같은지 본다
-4. **빌드 뒤** `analysis/c3-carry.json` 은 HEAD 것으로 되돌린다 (`git show HEAD:data-pipeline/analysis/c3-carry.json > data-pipeline/analysis/c3-carry.json`). 빌드가 매번 새로 만들어 쓰므로 결과는 같다
-5. **문서** — PROJECT.md(규칙 장 · 8장 · 문서 이력)·HANDOFF.md 를 고치고 `python3 $R/data-pipeline/analysis/scripts/doc_check.py PROJECT.md HANDOFF.md`
-6. **커밋** — `hardcodes/review-decisions.json`(검토 웹이 쓰는 파일)·`analysis/distractor-review.tsv` 는 넣지 않는다. 커밋 뒤 `.git` 의 `*.lock`·`tmp_obj_*` 를 `data-pipeline/_waste/<날짜>/git-leftovers/` 로 옮긴다
+1. **복사본에서 먼저 시험한다** — `sh data-pipeline/analysis/scripts/sim_copy.sh simZ` → `/tmp/simZ/data-pipeline` 을 고치고 `sh /tmp/simZ/data-pipeline/analysis/scripts/run_full.sh /tmp/simZ/data-pipeline /tmp/out_Z`
+2. **바뀐 것을 본다** — `python3 data-pipeline/analysis/scripts/cmp_opts.py data-pipeline/output /tmp/out_Z data-pipeline/hardcodes/review-decisions.json` (바뀐 오답 · K 가 확인한 카드) · `python3 data-pipeline/analysis/scripts/audit_cards.py <data-pipeline 경로>` (카드 점검). 오답이 4개 안 되는 것과 K 가 확인한 카드가 바뀐 것은 K 에게 표로 알린다
+3. **진짜 폴더에 같은 고침을 적용**하고 `sh data-pipeline/analysis/scripts/run_full.sh data-pipeline /tmp/out_X` — output 이 복사본과 같은지 본다
+4. **빌드 뒤** `analysis/c3-carry.json` 이 바뀌었으면 HEAD 것으로 되돌린다 (`git show HEAD:data-pipeline/analysis/c3-carry.json > data-pipeline/analysis/c3-carry.json`). 빌드가 매번 새로 만들어 쓰므로 결과는 같다
+5. **문서** — PROJECT.md(규칙 장 · 8장 · 문서 이력)·HANDOFF.md 를 고치고 `python3 data-pipeline/analysis/scripts/doc_check.py PROJECT.md HANDOFF.md`
+6. **커밋** — `hardcodes/review-decisions.json`(검토 웹이 쓰는 K 판정 파일)·`analysis/distractor-review.tsv` 는 넣지 않는다
 
-- 명령이 너무 길면 `spawn E2BIG` 로 실패한다 — 데이터를 파일로 먼저 쓰고 나눠 돌린다
+- 검토 웹에서 K 가 `질문 재검토`·`오답 재검토`(판정 값 `recheck`)를 누른 장은 목록 `/cards/list?status=&rc=있음` 이나 판정 파일의 `recheck` 칸으로 모아 고친다. 고치면 웹이 `판정 뒤 바뀜` 으로 K 에게 다시 보인다 — 판정을 따로 지울 필요는 없다
 - 한 번 쓰고 마는 스크립트는 `analysis/_scratch/` 에 둔다 (11-18 교차 검증 일괄 반영 때 쓴 것: `_scratch/batch-2026-11-18/`)
+- Cowork 에서만: 이 폴더는 `$HOME/mnt/historyk` 로 보이고, 커밋 뒤 `.git` 의 `*.lock`·`tmp_obj_*` 를 `data-pipeline/_waste/<날짜>/git-leftovers/` 로 옮긴다. 명령이 너무 길면 `spawn E2BIG` 로 실패한다 — 데이터를 파일로 먼저 쓰고 나눠 돌린다
