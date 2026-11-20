@@ -8,8 +8,8 @@ import { CrossTag, RecheckTags } from "../CardView";
 
 // 기본은 검토할 것 = 한 장씩 화면이 도는 차례와 같다: 검토 사유 있음 · 대기 · 학습 대상과 제외 모두, 우선순위 1 → 2 순 (H-5)
 // x: 교차 검증 순위 1·2·3 · 없음 (H-8) · rc: 재검토 있음 · 질문 · 오답 (H-8)
-type F = { p: string; x: string; form: string; cond: string; reason: string; status: string; rc: string; ex: string; q: string };
-const DEF: F = { p: "", x: "", form: "", cond: "", reason: "있음", status: "대기", rc: "", ex: "", q: "" };
+type F = { p: string; x: string; form: string; cond: string; reason: string; status: string; rc: string; ex: string; q: string; r: string };
+const DEF: F = { p: "", x: "", form: "", cond: "", reason: "있음", status: "대기", rc: "", ex: "", q: "", r: "" };
 
 function readUrl(): F {
   if (typeof window === "undefined") return DEF;
@@ -26,6 +26,8 @@ function match(r: CardRow, f: F, kinds: Set<string>) {
   if (f.ex === "대상" && r.excluded) return false;
   if (f.ex === "제외" && !r.excluded) return false;
   if (f.status && r.status !== f.status) return false;
+  // r: 회차 — 그 회차 문항에서 나온 정답이 있는 장 (80회 초안 확인용, K 11-20)
+  if (f.r && !r.answerSources.some((s) => s.startsWith(f.r + "-"))) return false;
   if (f.rc === "있음" && !r.recheck?.length) return false;
   if ((f.rc === "질문" || f.rc === "오답") && !r.recheck?.includes(f.rc)) return false;
   // 확인·수정한 정답은 다시 만든 DB 에서 검토 사유가 지워진다 — 판정이 있으면 검토 대상으로 친다 (lib/cards.ts group)
@@ -140,6 +142,10 @@ export default function Cards() {
         </select>
         <select value={f.ex} onChange={set("ex")}>
           <option value="대상">학습 대상</option><option value="제외">학습 제외</option><option value="">학습 대상·제외</option>
+        </select>
+        <select value={f.r} onChange={set("r")} title="회차 — 그 회차 문항에서 나온 정답이 있는 장">
+          <option value="">회차 전체</option>
+          {Array.from({ length: 24 }, (_, i) => String(80 - i)).map((x) => <option key={x} value={x}>{x}회</option>)}
         </select>
         <button onClick={() => setF(DEF)}>기본</button>
         <b>{rows.length.toLocaleString()}장</b>
