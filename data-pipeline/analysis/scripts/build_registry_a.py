@@ -4,7 +4,7 @@ os.makedirs('analysis/_scratch',exist_ok=True)
 dt=re.compile(r'\s(?:-\d{1,4}|\d{3,4})년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 jkw=collections.Counter(); ar=collections.Counter(); ae=collections.Counter(); pre=set(); mid=collections.Counter()
 for f in glob.glob('sources/handchecked/*.json'):
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         if q.get('type')=='수집 제외': continue   # 카드로 만들지 않는 문항
         isp=q.get('type')=='선사시대'
         for fld in ('passage-analyze','analyze'):

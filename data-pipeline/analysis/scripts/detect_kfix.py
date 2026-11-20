@@ -13,7 +13,7 @@ for l in open('analysis/scripts/kfix.tsv',encoding='utf-8').read().splitlines():
 use=collections.defaultdict(list)
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         qid=f"{rd}-{q['number']}"
         for k in ('passage-analyze','analyze'):
             for i,s in enumerate(q.get(k) or []):

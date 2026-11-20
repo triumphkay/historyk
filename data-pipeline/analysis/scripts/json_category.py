@@ -19,7 +19,7 @@ def uses(split=None):
     CP=_cpath(); split=split or {}; U=collections.defaultdict(list)
     for f in sorted(glob.glob(_B+'/sources/handchecked/*.json')):
         rd=re.search(r'(\d+)\.json$',f).group(1)
-        for q in json.load(open(f,encoding='utf-8')):
+        for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
             t=q.get('type') or ''
             for k in ('passage-analyze','analyze'):
                 for i,s in enumerate(q.get(k) or []):

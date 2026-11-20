@@ -8,6 +8,7 @@ def write_marks(prefix,marks):
     changed=0
     for f in sorted(glob.glob('sources/handchecked/*.json')):
         rd=os.path.basename(f)[:-5]; txt=open(f,encoding='utf-8').read(); qs=json.loads(txt)
+        if not all('check' in q for q in qs): continue  # check 블록이 없는 문항이 있는 회차(분석 전 골조)는 표시하지 않음 (K 11-20)
         blocks=list(re.finditer(r'"check": \{\n(.*?)\n    \}',txt,re.S)); assert len(blocks)==len(qs),(f,len(blocks),len(qs))
         out=[];pos=0
         for q,m in zip(qs,blocks):

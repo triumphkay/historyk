@@ -73,7 +73,7 @@ def excerpt(s):
 slots=[]
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         if q.get('type')=='수집 제외': continue
         for c,rel,how,cat in AC.assign(q):
             k,i,pi,j,kw,a,tail,isA=c

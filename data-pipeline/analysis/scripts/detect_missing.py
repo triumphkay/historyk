@@ -34,7 +34,7 @@ for l in open('analysis/scripts/missing_ok.tsv',encoding='utf-8').read().splitli
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         Q[f"{rd}-{q['number']}"]=q
 pool=collections.defaultdict(lambda: collections.defaultdict(set))
 for qid,q in Q.items():

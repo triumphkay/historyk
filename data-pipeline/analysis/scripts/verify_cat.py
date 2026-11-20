@@ -22,7 +22,7 @@ def ok(t,c): return c==t or c.startswith(t+' > ') or t.startswith(c+' > ')
 use=collections.defaultdict(list); QN={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=re.search(r'(\d+)\.json$',f).group(1)
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         t=q.get('type') or ''
         if not t or t.startswith(SKIP) or q.get('req')=='시기' or q.get('form') in ('순서형식','연표형식'): continue
         for k in ('passage-analyze','analyze'):

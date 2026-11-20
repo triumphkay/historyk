@@ -31,7 +31,7 @@ bad=[]; n=0; unknown=set()
 pat=re.compile(r'^(.*?)\s+(-\d{1,4}|\d{3,4})년')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=f[-7:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         for k in ('passage-analyze','analyze'):
             for i,s in enumerate(q.get(k) or []):
                 s=str(s)

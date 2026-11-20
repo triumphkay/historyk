@@ -9,7 +9,7 @@ def nosp(x): return re.sub(r'\s+','',x)
 TAIL=re.compile(r'(:[가-힣]+|@[^,]+)$')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=f[-7:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         src_o=q.get('statements') if q.get('form')=='보기형식' else (q.get('timeline') if q.get('form')=='연표형식' else (q.get('options') or []))
         ptxt=' '.join(x if isinstance(x,str) else json.dumps(x,ensure_ascii=False) for x in (q.get('passage') or [])) + ' ' + ' '.join(q.get('timeline') or [])
         for k in ('passage-analyze','analyze'):

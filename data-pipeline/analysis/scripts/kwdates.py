@@ -7,7 +7,7 @@ W=collections.defaultdict(list); D=collections.defaultdict(set)
 DRE=re.compile(r'(-?\d{1,4})년(?:\s*(\d{1,2})월)?(?:\s*(\d{1,2})일)?\s*$')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=re.search(r'(\d+)\.json$',f).group(1)
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         if q.get('type')=='수집 제외': continue
         qid=f"{rd}-{q['number']}"
         for k in ('passage-analyze','analyze'):          # `…[] - X` 줄(이름만 확인하는 줄)의 X 도 그 문항에 나온 것

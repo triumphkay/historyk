@@ -58,7 +58,7 @@ def auto():
         seen=collections.defaultdict(set)
         for f in sorted(glob.glob('sources/handchecked/*.json')):
             rd=re.search(r'(\d+)\.json$',f).group(1)
-            for q in json.load(open(f,encoding='utf-8')):
+            for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
                 for k,i,pi,j,kw,a,tail,isA in cards(q):
                     if tail in DETAIL: seen[(split.get(kw,(kw,))[0],a)].add((tail,f"{rd}-{q['number']}"))
         _AUTO={}; CONFLICT={}
@@ -88,7 +88,7 @@ if __name__=='__main__':
     C=collections.Counter(); P=[]; OFF=collections.Counter()
     for f in sorted(glob.glob('sources/handchecked/*.json')):
         rd=re.search(r'(\d+)\.json$',f).group(1)
-        for q in json.load(open(f,encoding='utf-8')):
+        for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
             qid=f"{rd}-{q['number']}"
             if q.get('req') and q['req'] not in COND and q['type']!='수집 제외': P.append((qid,'','','req 가 목록 밖',q['req'],'','',''))
             for c,rel,how,cat in assign(q):

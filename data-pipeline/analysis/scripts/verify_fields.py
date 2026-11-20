@@ -30,6 +30,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
     nums=[q.get('number') for q in qs]
     if len(set(nums))!=len(nums): err(rd,'number','중복')
     if sum(q.get('score',0) for q in qs)!=100: err(rd,'score',f'합계 {sum(q.get("score",0) for q in qs)}')
+    qs=[q for q in qs if q.get('type')]  # type 없는 문항 = 분석 전 골조 — 번호·배점 합만 보고 나머지는 건너뜀 (K 11-20)
     for q in qs:
         qid=f"{rd}-{q.get('number')}"
         if not isinstance(q.get('number'),int) or not 1<=q['number']<=50: err(qid,'number','범위')

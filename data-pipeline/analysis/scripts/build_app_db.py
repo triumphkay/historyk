@@ -96,7 +96,7 @@ for c in icards:
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
     for q in L(f):
-        if q.get('type')=='수집 제외': continue
+        if not q.get('type') or q.get('type')=='수집 제외': continue  # type 없음 = 분석 전 골조 (K 11-20)
         x('INSERT INTO exam_questions VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)',(rd,q['number'],q['form'],q.get('score'),q.get('type'),q.get('req'),q['question'],J(q['passage']),J(q['options']),q.get('answer'),
             J(q.get('actual-answer')) if q.get('actual-answer') else None,J(q.get('timeline')) if q.get('timeline') else None,J(q.get('statements')) if q.get('statements') else None))
         t=q['question']

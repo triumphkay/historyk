@@ -36,7 +36,7 @@ def same(a,b):
 rows=[]; n=0; skip=0; nopa=0
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=f[-7:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         if q['type']=='수집 제외' or q['form'] in ('순서형식','연표형식') or q.get('req')=='순서' or re.search(r'사이|이후|이전|직후|앞서|뒤에|않은|들어갈',q['question']): skip+=1; continue
         pa=[a for l in (q.get('passage-analyze') or []) for a in answers(str(l))]
         pa+=[dt.sub('',str(l).rpartition(' - ')[2].strip()) for l in (q.get('passage-analyze') or []) if '[] - ' in str(l)]   # [] 줄도 정답 이름은 쓴다

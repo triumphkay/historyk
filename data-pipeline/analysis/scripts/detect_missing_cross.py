@@ -49,7 +49,7 @@ rep=lambda k: split.get(k,k)
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')): Q[f"{rd}-{q['number']}"]=q
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]: Q[f"{rd}-{q['number']}"]=q
 def src_lines(q):
     """(칸, 줄번호, 원문, 분석줄) — 선택지/보기/연표 줄과 지문 한 덩어리"""
     form=q.get('form')

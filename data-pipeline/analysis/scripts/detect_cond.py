@@ -11,7 +11,7 @@ for l in open('analysis/scripts/cond_plan.tsv',encoding='utf-8').read().splitlin
 marks=collections.defaultdict(list); n=0
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         qid=f"{rd}-{q['number']}"
         for c,rel,how,cat in ac.assign(q):
             k,i,pi,j,kw,a,tail,isA=c

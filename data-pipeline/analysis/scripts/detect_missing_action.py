@@ -10,7 +10,7 @@ for l in open('analysis/scripts/action_ok.tsv',encoding='utf-8').read().splitlin
 hit=[]
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         opts=q.get('options') or []; stm=q.get('statements') or []
         for fld in ('passage-analyze','analyze'):
             src=(stm if q.get('form')=='보기형식' else opts) if fld=='analyze' else []

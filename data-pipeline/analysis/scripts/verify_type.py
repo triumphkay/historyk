@@ -28,7 +28,7 @@ def ok(t,c,req):
 st=collections.Counter(); rows=[]
 for f in sorted(glob.glob(B+'/sources/handchecked/*.json')):
     rd=os.path.basename(f)[:-5]
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         t=q.get('type'); req=q.get('req',''); a=q.get('answer'); az=q.get('analyze') or []
         if t=='수집 제외': st['A 수집 제외']+=1; continue
         if q.get('form') in ('순서형식','연표형식'): st['B 순서·연표 (정답이 키워드가 아님)']+=1; continue

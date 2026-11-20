@@ -26,7 +26,7 @@ chk('review_key 빠진 정답',all(a.get('review_key') for c in cl for a in c['a
 JL={}
 for f in glob.glob('sources/handchecked/*.json'):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         for i,l in enumerate(q.get('passage-analyze') or []): JL[(rd,q['number'],'지문',i+1)]=l
         for i,l in enumerate(q.get('analyze') or []): JL[(rd,q['number'],f'선택지{i+1}',i+1)]=l
 for c in cl:

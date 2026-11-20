@@ -55,7 +55,7 @@ T2C={'왕':'인물 > 왕','인물':'인물','국가':'단체 > 국가','사건':
 votes=collections.defaultdict(collections.Counter)
 TV=collections.defaultdict(collections.Counter)   # 정답 선택지의 type 표
 for f in glob.glob('sources/handchecked/*.json'):
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         t=q.get('type')
         if t=='수집 제외': continue
         # type 은 정답 선택지의 분류다 — 정답 선택지 줄에만 표를 준다. 시대 갈래는 2형용이라 1형 분류에 넣지 않는다

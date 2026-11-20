@@ -69,7 +69,7 @@ def line_tag(left,t):
     return '시대' if t.startswith('시대') else t
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         key=(rd,q['number'])
         for k_,arr in (('지문',q.get('passage-analyze') or []),('선택지',q.get('analyze') or [])):
             for i_,s_ in enumerate(arr):

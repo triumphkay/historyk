@@ -15,7 +15,7 @@ for l in open('analysis/scripts/act_plan.tsv',encoding='utf-8').read().splitline
     p=l.split('\t'); done[p[0]]=(set(a.strip() for a in p[1].split('/')),p[2])
 use=collections.Counter()
 for f in glob.glob('sources/handchecked/*.json'):
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         for k in ('passage-analyze','analyze'):
             for s in q.get(k) or []:
                 s=str(s)

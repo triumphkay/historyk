@@ -11,7 +11,7 @@ dt=re.compile(r'\s(-\d{1,4}|\d{3,4})년(\s*\d{1,2}월)?(\s*\d{1,2}일)?$')
 def norm(s): return re.sub(r'[\s·\.\(\)「」『』]','',s)
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
-    for q in json.load(open(f,encoding='utf-8')): Q[f"{os.path.basename(f)[:-5]}-{q['number']}"]=q
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]: Q[f"{os.path.basename(f)[:-5]}-{q['number']}"]=q
 def src_text(q,k,i):
     if k=='passage-analyze': return ' '.join(x for x in (q.get('passage') or []) if isinstance(x,str))+' '+' '.join(q.get('timeline') or [])
     s=q.get('statements') if q['form']=='보기형식' else (q.get('timeline') if q['form']=='연표형식' else q['options'])

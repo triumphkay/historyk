@@ -9,7 +9,7 @@ for l in open('analysis/scripts/desc_plan.tsv',encoding='utf-8').read().splitlin
     p=l.split('\t'); plan.append(p+['']*(6-len(p)))
 Q={}
 for f in sorted(glob.glob('sources/handchecked/*.json')):
-    for q in json.load(open(f,encoding='utf-8')): Q[f"{os.path.basename(f)[:-5]}-{q['number']}"]=q
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]: Q[f"{os.path.basename(f)[:-5]}-{q['number']}"]=q
 marks=collections.defaultdict(list); left=0
 for qid,place,kw,kind,a,why in plan:
     if kind=='그대로': continue

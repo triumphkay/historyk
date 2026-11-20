@@ -17,7 +17,7 @@ for c in cards: bykw[nz(c['keyword'])].append(c)
 img=collections.OrderedDict(); miss=[]
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=int(re.search(r'(\d+)\.json$',f).group(1))
-    for q in json.load(open(f,encoding='utf-8')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
         if q.get('form')!='이미지형식' or q.get('type')=='수집 제외': continue
         for i,o in enumerate(q['options']):
             m=re.match(r'(?:\([가-마]\)\s*)?\(이미지 - (.+)\)$',o.strip())   # 68-49 처럼 앞에 (가)~(마) 가 붙은 선택지도 (11-18)
