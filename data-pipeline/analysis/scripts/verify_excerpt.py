@@ -6,7 +6,7 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file_
 def norm(s): return re.sub(r'\s+',' ',s).strip()
 bad=[]; total=0; total_nb=0
 def nosp(x): return re.sub(r'\s+','',x)
-TAIL=re.compile(r'(:[가-힣]+|@[^,]+)$')
+TAIL=re.compile(r'([:@][^,:@]+)+$')
 for f in sorted(glob.glob('sources/handchecked/*.json')):
     rd=f[-7:-5]
     for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
