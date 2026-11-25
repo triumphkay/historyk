@@ -47,7 +47,7 @@ for k,e in img.items():
         R[ask]+=1
     if not bykw.get(k): noname.append(e['name'])
 # D-6 학습 제외·중요도 — 글 카드(build_cards.py)와 같은 규칙. 이미지 카드는 그 이미지가 나온 자리로 센다
-LATEST=79
+LATEST=max(s['exam'] for c in cards for s in c['sources'])   # 글 카드(build_cards.py)와 같은 기준 — 가장 큰 회차 (K 11-25)
 for o in out:
     srcs=o['sources']; qs={(x['exam'],x['no']) for x in srcs}
     o['excluded']='오답으로 한 번만 등장' if len(qs)==1 and all(x['side']=='오답' for x in srcs) else ''
