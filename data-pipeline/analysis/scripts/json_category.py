@@ -14,6 +14,14 @@ def _cpath():
             for ch in v: w(ch,path+[k])
     for t,v in json.load(open(_B+'/hardcodes/categories.json',encoding='utf-8'))['트리'].items(): w(v,[])
     return CP
+def kfk():
+    """kfix.tsv 의 K 판정 — 꼬리 없는 줄에서 문항 type 보다 먼저 쓴다 (H-14 2, K 11-26)"""
+    out={}
+    for l in open(_B+'/analysis/scripts/kfix.tsv',encoding='utf-8').read().splitlines():
+        p=l.split('\t')
+        if len(p)>2 and not l.startswith('#') and p[2]=='K': out[p[0]]=p[1]
+    return out
+KFK=kfk()
 def uses(split=None):
     """이름 → [(분류, '회차-번호', 자리, 꼬리인가, []줄인가)]"""
     CP=_cpath(); split=split or {}; U=collections.defaultdict(list)
@@ -35,7 +43,7 @@ def uses(split=None):
                     if not c: continue
                     for p in right.split(','):
                         n=DATE.sub('',p.strip()).strip()
-                        if n: U[split.get(n,n)].append((c,f"{rd}-{q['number']}",'지문' if k=='passage-analyze' else f'선택지{i+1}',tl,empty))
+                        if n: U[split.get(n,n)].append(((c if tl else KFK.get(n,c)),f"{rd}-{q['number']}",'지문' if k=='passage-analyze' else f'선택지{i+1}',tl,empty))   # 꼬리 없는 줄은 K 판정 먼저 (H-14 2)
     return U
 def right_tags(left):   # 줄 끝 정답에 걸리는 @꼬리만 — 2단 [A@분류 > B] 의 꼬리는 A 카드(정답 B)의 것이다 (PROJECT.md 4.2, K 11-17)
     m=re.search(r'\[([^\]]*)\]\s*$',left); body=m.group(1) if m else left

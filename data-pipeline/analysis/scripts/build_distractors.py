@@ -59,7 +59,7 @@ DATE=re.compile(r'\s*(-\d{1,4}|\d{3,4})년(?:\s*(\d{1,2})월)?(?:\s*(\d{1,2})일
 def clean(n): n=DATE.sub('',n.strip()).strip(); return SPLIT.get(n,(n,))[0]
 QANS=collections.defaultdict(list); QIMG=collections.defaultdict(list)
 import json_category as JC; CPATH=JC._cpath()
-QL=collections.defaultdict(list)   # (회차,번호) → [(자리, 줄번호, 분류, [정답 — 줄여 쓰지 않은 그대로])] — 분류 = 그 줄의 @꼬리, 없으면 문항 type (K 11-16)
+QL=collections.defaultdict(list); QLINE_RAW={}   # (회차,번호) → [(자리, 줄번호, 분류, [정답 — 줄여 쓰지 않은 그대로])] — 분류 = 그 줄의 @꼬리, 없으면 문항 type (K 11-16)
 REGTAG='(레지스트리)'
 def line_tag(left,t):
     tg=JC.right_tags(left)   # 2단 앞 자리 꼬리는 줄 끝 정답의 분류가 아니다 (4.2)
@@ -77,6 +77,7 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
                 if ' - ' not in s_: continue
                 l_,_,r_=s_.rpartition(' - ')
                 an=[DATE.sub('',x.strip()).strip() for x in r_.split(',') if x.strip()]   # 2단 [A > B] 의 B 는 넣지 않는다 — B 는 A 카드의 정답(카드 칸에서 들어간다)
+                QLINE_RAW[(key,'지문' if k_=='지문' else f'선택지{i_+1}',i_+1)]=l_
                 QL[key].append(('지문' if k_=='지문' else f'선택지{i_+1}',i_+1,'시대' if ':시기' in l_ else line_tag(l_,q.get('type') or ''),[x for x in an if x]))
         for s in list(q.get('passage-analyze') or [])+list(q.get('analyze') or []):
             s=str(s)
@@ -226,6 +227,8 @@ def compat(ca,cb):
 #   2형(시대를 묻는) 카드 → '시대' · 2단 [A > B] 의 A 카드 → 그 카드 분류(B 의 분류) · 그 밖 → 그 줄의 @꼬리, 없으면 문항 type
 #   카드가 없는 줄([] 등)은 줄 정답을 그 줄 분류로 넣는다. `:시기` 줄은 '시대'
 LTAG={(k,pl,ln):tg for k,L in QL.items() for pl,ln,tg,an in L}
+QLINE=QLINE_RAW
+
 LANS={(k,pl,ln):set(an) for k,L in QL.items() for pl,ln,tg,an in L}   # 줄 오른쪽(` - ` 뒤) 정답
 def is_inner(k,s,a):   # 카드 정답이 줄 오른쪽이 아니라 괄호 안(2단 [A > B] 의 B)에서 왔나 — how 가 '2단 A' 가 아니어도(꼬리 등) 그렇다
     return s['how']=='2단 A' or not (set(a['accept'])|{a['name']})&LANS.get((k,s['place'],s['line']),set())
@@ -244,7 +247,7 @@ for c in cards:
 for k,L in QL.items():
     for pl,ln,tg,an in L:
         if (k,pl,ln) not in COVER:
-            for x in an: SLOT[k].append((None,pl,ln,(REG.get(x) or '고유키워드') if tg==REGTAG else tg,x))
+            for x in an: SLOT[k].append((None,pl,ln,(REG.get(x) or '고유키워드') if tg==REGTAG else (JC.KFK.get(x,tg) if tg not in ('시대',) and not JC.right_tags(QLINE.get((k,pl,ln),'')) else tg),x))   # 꼬리 없는 줄은 K 판정 먼저 (H-14 2)
 def slot_tag(s,form,category,a):
     k=(s['exam'],s['no'])
     tg='시대' if form=='2형' else (category if is_inner(k,s,a) else LTAG.get((k,s['place'],s['line'])))
