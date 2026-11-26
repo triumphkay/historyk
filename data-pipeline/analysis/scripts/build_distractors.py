@@ -111,8 +111,37 @@ for c in cards:
     if y is None: continue
     for a in c['answers']:
         if a['name'] not in YEAR: _ky[a['name']].append(y)
+# 분석 줄에서 직접 — `[X] - 왕 1592년` 처럼 날짜나 왕·시대값이 붙은 줄의 괄호 이름(2단 B 포함)은 그 연도 (H-14 3, K 11-26).
+# 제시 키워드에서 어림한 연도보다 믿을 만하다 — 진주 대첩이 1885, 우금치 전투가 1947 로 잡히던 것
+_ly=collections.defaultdict(list)
+for f in sorted(glob.glob('sources/handchecked/*.json')):
+    for q in [q for q in json.load(open(f,encoding='utf-8')) if q.get('type')]:
+        for s_ in list(q.get('passage-analyze') or [])+list(q.get('analyze') or []):
+            s_=str(s_)
+            if ' - ' not in s_: continue
+            l_,_,r_=s_.rpartition(' - ')
+            m_=re.search(r'\[([^\]]*)\]\s*$',l_)
+            if not m_: continue
+            ys=[]
+            for x in r_.split(','):
+                dm=DATE.search(x.strip())
+                if dm: ys.append(int(dm.group(1)))
+                else:
+                    nm=DATE.sub('',x.strip()).strip()
+                    if KIND.get(nm) in ('RULER','AGE') and mid(nm) is not None: ys.append(mid(nm))
+            if len(ys)!=1: continue
+            for part in m_.group(1).split(', '):
+                for seg in part.split(' > '):
+                    nm=clean(re.split(r'[:@]',seg)[0])
+                    if nm: _ly[nm].append(ys[0])
+for n,ys in _ly.items():
+    if n in KIND: continue
+    ys.sort(); y=ys[len(ys)//2]
+    if n not in FRONTY: YEAR[n]=y
 LV={n:0 for n,v in YEAR.items() if v is not None}   # 연도의 믿을 만한 정도: 0 시대값·시기 카드 / 1 제시 키워드에서 / 2 함께 나온 이름에서
-for n,ys in _ky.items(): ys.sort(); YEAR[n]=ys[len(ys)//2]; LV[n]=1
+for n,ys in _ky.items():
+    if n in _ly and n not in KIND: LV[n]=0; continue   # 분석 줄에 직접 붙은 연도가 먼저 (H-14 3)
+    ys.sort(); YEAR[n]=ys[len(ys)//2]; LV[n]=1
 # 그래도 모르는 이름은 문항 번호로 어림한다 — 시험지는 1번(선사)부터 50번(현대)까지 시대순이라, 번호가 비슷한(±2) 이름들의 연도 중앙값을 쓴다. 순서를 정하는 데만 쓴다
 _qn=collections.defaultdict(list)
 for (rd,no),names in QANS.items():
@@ -123,6 +152,12 @@ for n,m in _qmed.items():
     if YEAR.get(n) is None:
         ys=sorted(y for q_,y in _known if abs(q_-m)<=2)
         if ys: YEAR[n]=ys[len(ys)//2]; LV[n]=2
+# 이름별 대표 연도 표가 어림보다 먼저 (H-14 3, K 11-26) — 시대표 이름(KIND)·시기 카드 날짜(FRONTY)는 그대로
+for l in open('hardcodes/keyword-years.tsv',encoding='utf-8').read().splitlines():
+    p_=l.split('\t')
+    if l.startswith('#') or len(p_)<2 or p_[0]=='이름' or not p_[1].strip(): continue
+    if p_[0] in KIND or p_[0] in FRONTY: continue
+    YEAR[p_[0]]=float(p_[1]); LV[p_[0]]=0
 USED_RULER={a['name'] for c in cards for a in c['answers'] if KIND.get(a['name'])=='RULER'}
 SAMEREP=collections.defaultdict(set)
 for c in cards:
@@ -174,6 +209,12 @@ def frame(c):
         if c['act'] in TRANS or (not c['act'] and len(t)==2 and t[1] in TRANS): return '주체'
     return '시기'
 top=lambda c:(c or '').split(' > ')[0]
+# 포함 관계 표 (H-14 1, K 11-26) — 한쪽이 정답이면 다른 쪽은 오답으로 쓰지 않는다
+_CT=json.load(open('hardcodes/contains.json',encoding='utf-8'))
+CONTAIN=collections.defaultdict(set)
+for up_,downs_ in _CT['포함'].items():
+    for d_ in downs_: CONTAIN[up_].add(d_); CONTAIN[d_].add(up_)
+for a_,b_ in _CT['같은 것']: CONTAIN[a_].add(b_); CONTAIN[b_].add(a_)
 def near_sort(names,y,seed):
     rng=random.Random(seed); names=sorted(set(names))   # 입력 순서(집합 순서는 실행마다 다르다)에 기대지 않게 먼저 정렬 — 같은 json 이면 늘 같은 오답
     if y is None: return sorted(names,key=lambda n:(-FREQ[n],n))
@@ -279,6 +320,8 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     C0=category or REG.get(ans,'')
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
+        if x in CONTAIN.get(ans,()) or any(x in CONTAIN.get(o['name'],()) for o in picked): return False   # 포함 관계 (H-14 1)
+        if ans in x.split('·') or x in ans.split('·'): return False   # `성균관·향교` 처럼 정답이 이름 조각이면 (H-14 1)
         if KIND.get(x) and KIND.get(ans) and related_time(x,ans): return False
         if KIND.get(x) and any(KIND.get(o['name']) and related_time(x,o['name']) for o in picked): return False   # 오답끼리 상하위면 함께 내지 않는다 — 가야와 대가야·금관가야 (K 11-17)
         if same_person(x,ans) and ask!='시기': return False   # 조선 고종 ↔ 대한제국 고종: 시기를 묻는 문제(`어느 왕 때`)면 내도 된다 (K 11-16). `~한 왕은?`·`관련된 왕은?` 꼴과 1형에서는 뺀다
