@@ -9,9 +9,9 @@ export const reasonKind = (r: string) => r.replace(/\s*\(.*|:.*/, "");
 // 3 은 검토 대상인데 우선순위가 없는 것 — 확인·수정한 정답은 다시 만든 DB 에서 사유와 우선순위가 지워진다 (판정이 있으면 검토 대상으로 친다)
 // 0 은 판정 뒤 카드가 바뀐 장(H-7) — K 가 이미 본 것이 달라졌으니 맨 앞에 (K 11-27)
 export type Band = 0 | 1 | 2 | 3 | 4;
-export const band = (r: Pick<CardRow, "priority" | "group" | "changed">): Band => (r.changed?.length ? 0 : r.priority ?? (r.group < 3 ? 3 : 4));
+export const band = (r: Pick<CardRow, "priority" | "group" | "changed" | "focus">): Band => (r.changed?.length || r.focus ? 0 : r.priority ?? (r.group < 3 ? 3 : 4));
 export const BAND: Record<Band, string> = {
-  0: "판정 뒤 바뀜 — K 가 확인한 뒤 오답·질문이 바뀐 것",
+  0: "다시 볼 것 — 판정 뒤 바뀐 것 · AI 가 규칙으로 고친 것",
   1: "우선순위 1 — K 가 직접 확인할 것",
   2: "우선순위 2 — AI 가 채운 오답·모호한 기출",
   3: "검토 대상 — 우선순위 없음",

@@ -8,6 +8,11 @@ import { band, normRecheck, reasonKind, type Recheck } from "./review";
 export const DP = path.resolve(process.cwd(), "..", "data-pipeline");
 const DB = path.join(DP, "output/historyk.db");
 const DEC = path.join(DP, "hardcodes/review-decisions.json");
+// 다시 볼 카드 (K 11-30): AI 가 규칙을 바꿔 고친 카드 — 판정이 없거나 판정 뒤 바뀌었으면 맨 앞 띠(0)에, 파일에 적은 순서대로
+const FOCUS = path.join(DP, "hardcodes/review-focus.json");
+function readFocus(): Map<string, { why: string; ord: number }> {
+  try { const j = JSON.parse(fs.readFileSync(FOCUS, "utf8"))["카드"] ?? {}; return new Map(Object.entries(j).map(([k, v], i) => [k, { why: String(v), ord: i }])); } catch { return new Map(); }
+}
 const HC = path.join(DP, "sources/handchecked");
 export const IMG = path.join(DP, "sources/images");
 
@@ -37,11 +42,12 @@ export type CardRow = {
   reasons: string[]; reasonKinds: string[]; status: Status; note?: string; recheck?: Recheck[];
   // 판정 뒤 카드가 바뀐 장 (H-7): 판정 때 본 것(seen)과 지금 DB 가 다르다 — status 는 대기로 돌리고, 전 판정은 was, 바뀐 것은 changed
   was?: Exclude<Status, "대기">; changed?: Changed[];
+  focus?: string; focusOrd?: number;   // 다시 볼 카드 (review-focus.json, K 11-30) — 왜 다시 보는지
   priority: 1 | 2 | null;   // 검토 우선순위 (DB review.priority, H-5): 1 K 가 직접 확인할 것 · 2 AI 가 채운 오답·모호한 기출
   group: 1 | 2 | 3;   // 1 검토 사유 있는 학습 대상 · 2 검토 사유 있는 학습 제외 · 3 나머지. 검토 순서는 우선순위 띠(lib/review.ts band) → group
   cross: Cross | null;   // 교차 검증 (H-8). 표가 없는 DB 나 검증하지 않은 장은 null. 복수 정답 카드는 정답 중 가장 앞 순위
 };
-type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "recheck" | "group" | "was" | "changed"> & { reviewKey: string | null };
+type RawRow = Omit<CardRow, "key" | "keys" | "answers" | "reasonKinds" | "status" | "note" | "recheck" | "group" | "was" | "changed" | "focus" | "focusOrd"> & { reviewKey: string | null };
 type Detail = { frontB: string[]; sources: Source[]; images: string[]; accept: Record<string, string[]>; options: Record<string, Opt[]>;
   year: Record<string, { question: string; date: string; display: string }>; yearOptions: Record<string, YearOpt[]> };
 export type CardList = { version: string; builtAt: string; rows: CardRow[]; hasCross: boolean; error?: string };
@@ -58,7 +64,7 @@ const normStatus = (s?: string): Status => (s === "통과" ? "확인" : (s as St
 
 const mtime = (f: string) => { try { return Math.floor(fs.statSync(f).mtimeMs); } catch { return 0; } };
 const hcStamp = () => Math.max(0, ...fs.readdirSync(HC).filter((f) => f.endsWith(".json")).map((f) => mtime(path.join(HC, f))));
-export const getVersion = () => `${mtime(DB)}-${mtime(DEC)}-${rebuild.at}`;
+export const getVersion = () => `${mtime(DB)}-${mtime(DEC)}-${mtime(FOCUS)}-${rebuild.at}`;
 
 // ── 판정 파일 ───────────────────────────────────────────
 function readDecFile(): { 안내?: string; 판정: Record<string, Decision> } {
@@ -164,6 +170,7 @@ export function getCards(): CardList {
   let error = baseError;
   let dec: Record<string, Decision> = {};
   try { dec = readDecisions(); } catch (e: any) { error = (error ? error + "\n" : "") + "판정 파일: " + e.message; }
+  const focus = readFocus();
   const raws = base?.rows ?? [];   // card_id · ord 순
   const rows: CardRow[] = [];
   const keyOf = (x: RawRow) => x.reviewKey || `${x.id}|${x.answer}`;
@@ -185,17 +192,19 @@ export function getCards(): CardList {
     // 판정 뒤 카드가 바뀌었으면 판정 없음으로 다룬다 (H-7) — 검토 대상에는 그대로 남는다
     const changed = d ? diffSeen(d.seen, seenNow(r, grp.length, d)) : [];
     const stale = changed.length > 0;
+    const fk = keys.find((k) => focus.has(k)), fo = fk && (!d || stale) ? focus.get(fk) : undefined;
     // 교차 검증은 정답마다 (review_key) — 복수 정답 카드는 가장 앞 순위
     const cross = grp.reduce<Cross | null>((a, x) => (x.cross && (!a || x.cross.rank < a.rank) ? x.cross : a), null);
     rows.push({ ...r, key: keyOf(grp[0]), keys: [...new Set(keys)], answers: grp.map((x) => ({ answer: x.answer, display: x.display, key: keyOf(x) })),
       display: grp.map((x) => x.display).join(", "), reasons, reasonKinds: [...new Set(reasons.map(reasonKind))], status: stale ? "대기" : normStatus(d?.status), note: d?.note,
       ...(d?.recheck?.length ? { recheck: normRecheck(d.recheck) } : {}),
+      ...(fo ? { focus: fo.why, focusOrd: fo.ord } : {}),
       ...(stale ? { was: normStatus(d!.status) as Exclude<Status, "대기">, changed } : {}),
       priority: ps.length ? (Math.min(...ps) as 1 | 2) : null, group: (has ? (r.excluded ? 2 : 1) : 3) as CardRow["group"], cross });
   }
   // 검토 순서 (H-5): 우선순위 1 → 2 → 우선순위 없는 검토 대상 → 나머지. 같은 띠 안은 그전 순서 — 학습 대상 → 학습 제외, 형 · 제시 · 조건
   const ko = (a: string, b: string) => a.localeCompare(b, "ko");
-  rows.sort((a, b) => band(a) - band(b) || a.group - b.group || ko(formKey(a.form), formKey(b.form)) || ko(a.frontA ?? a.keyword, b.frontA ?? b.keyword) || ko(a.cond, b.cond) || ko(a.id, b.id) || a.ord - b.ord);
+  rows.sort((a, b) => band(a) - band(b) || (a.focusOrd ?? 1e9) - (b.focusOrd ?? 1e9) || a.group - b.group || ko(formKey(a.form), formKey(b.form)) || ko(a.frontA ?? a.keyword, b.frontA ?? b.keyword) || ko(a.cond, b.cond) || ko(a.id, b.id) || a.ord - b.ord);
   index = new Map(rows.flatMap((r) => r.keys.map((k) => [k, r] as const)));
   cache = { version: v, builtAt: new Date().toISOString(), rows, hasCross: !!base?.hasCross, error };
   return cache;

@@ -113,7 +113,8 @@ FLOW=set()
 for fl in json.load(open('hardcodes/keyword-groups.json',encoding='utf-8')).get('흐름 묶음',[]):
     for st in fl['단계']: FLOW|={st['키워드'],*st.get('같은 표기',[])}
 FKEY={(x['rep'],x['act']) for x in slots if x['kw'] in FLOW}
-flow_only=[x for x in slots if x['cond']=='시기' and not x['isA'] and (x['rep'],x['act']) in FKEY]
+# K 11-30: 단, json 에 연도가 적힌 자리는 남긴다 — 흐름은 순서 문제로, 연도는 연도 질문으로 배운다
+flow_only=[x for x in slots if x['cond']=='시기' and not x['isA'] and (x['rep'],x['act']) in FKEY and not any(d for _,d in x['answers'])]
 fo=set(map(id,flow_only)); slots=[x for x in slots if id(x) not in fo]
 # 5 묶기 — 신원은 대표|행위|조건|정답 분류 (시기 카드는 분류 없음). 분류가 다르면 다른 질문이다 (PROJECT.md 2.4 "분류로 가른다")
 def catof(x,nm):

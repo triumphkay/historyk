@@ -40,6 +40,7 @@ export function QuizCard({ c }: { c: CardDetail }) {
         {r.excluded && <span className="tag warn">학습 제외</span>}
         {!r.asked && <span className="tag warn" title="양쪽 당사자 카드의 적게 나온 쪽 (D-11)">문제로 안 냄</span>}
         {r.changed && <span className="tag stale" title="판정한 뒤 카드의 보기·질문이 바뀌었다 — 다시 판정한다 (HANDOFF H-7)">판정 뒤 바뀜 · 전 판정 {r.was}</span>}
+        {r.focus && <span className="tag stale" title="AI 가 규칙을 바꿔 고친 카드 — 다시 판정한다 (review-focus.json)">다시 볼 것 · {r.focus}</span>}
         {r.recheck && <span className="small dim">재검토</span>}<RecheckTags r={r.recheck} />
         <span className="reasons">{r.reasons.map((w, i) => <span key={i} className="tag reason" title={w}>{w.length > 30 ? w.slice(0, 30) + "…" : w}</span>)}</span>
       </div>

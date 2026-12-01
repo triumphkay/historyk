@@ -100,7 +100,7 @@ export default function Review() {
       const j = await res.json();
       if (!res.ok) throw new Error(j.error ?? res.statusText);
       const w: Decision | null = j.decision;
-      const rs = all.map((r) => r.key === key ? { ...r, status: w?.status ?? "대기", note: w?.note, recheck: w?.recheck, was: undefined, changed: undefined } as CardRow : r);
+      const rs = all.map((r) => r.key === key ? { ...r, status: w?.status ?? "대기", note: w?.note, recheck: w?.recheck, was: undefined, changed: undefined, focus: w ? undefined : r.focus } as CardRow : r);
       setList((l) => l && { ...l, rows: rs });
       pre.current.delete(key);
       setNote(null);

@@ -48,6 +48,7 @@ PERSONX=set(QN.get('등록 밖 인물',[]))|{'스티븐스 외교 고문'}
 def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
 ADV={'최초':'최초로','처음':'처음'}
 PASSIVE={'전사','처벌','유폐'}   # 사람이 당한 일 — `~이 ~한` 꼴로 쓰지 않는다
+PASSIVE_OK=TRANS-{'주도'}   # K 11-30: 시기 카드를 `X는 어느 시기에 ~되었는가?` 로 — `주도되었는가` 는 어색해 뺀다
 def person_act(c):
     """K 11-18 (4-1): 사람 + 행위 → (사람, 앞말, 행위). `일연 편찬` → ('일연','','편찬') · `조광조 폐지 건의` → ('조광조','폐지를 ','건의') · `주세붕 최초 설립` → ('주세붕','최초로 ','설립')"""
     if c['act']:
@@ -103,6 +104,7 @@ def gen_2(c,a,country):
     if c['ask']=='관련' and REL.match(F): return f"{j_eun(F)}?"
     if c['ask']=='관련' and REL2.match(F): m=REL2.match(F); return f"{j_ga(m.group(1))} {m.group(2)}인 {X}{j_eun(W)}?"
     if c['ask']=='관련' and W in ('왕','정부'): return f"{j_wa(F)} 관련된 {X}{j_eun(W)}?"
+    if W=='시기' and v and v[1].split(' ')[-1] in PASSIVE_OK: return f"{j_eun(v[0])} 어느 시기에 {v[1]}되었는가?"   # K 11-30: `호포제는 어느 시기에 시행되었는가?`
     if W=='시기': return f"{j_eun(F)} 어느 시기의 일인가?"
     return f"{j_eun(F)} {X}어느 {W} 때의 일인가?"   # 주체인데 동사 꼴을 만들 수 없으면 이 틀 (옛 확인 문구 `사비 천도는 어느 왕 때의 일인가?` 와 같다)
 DESC_END=set(QN['서술구 끝말'])
