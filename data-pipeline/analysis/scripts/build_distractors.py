@@ -318,6 +318,8 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
     nat=(qnoun(category or REG.get(ans,''))=='나라') if form!='2형' else (K=='TOP' and QTIME.get(ans,QTIME['TOP'])=='나라')   # 질문 낱말이 `나라` 인 카드
     comb=combined_age(display,ans) if form=='2형' and K=='RULER' and not rq else None   # K 11-19: `왕은?` 질문이면 합친 값을 쓰지 않는다
     C0=category or REG.get(ans,'')
+    _m=re.search(r'(\S+)의 어느 왕 때',QJ.get(cid,{}).get(ans,{}).get('question') or '')
+    natq=_m.group(1) if _m and KIND.get(_m.group(1))=='TOP' else None   # K 12-02: 질문에 나라를 넣어 묻는 카드(`고구려의 어느 왕 때` — 양쪽 당사자, D-11)는 그 나라 왕만 보기에 낸다
     def ok(x):
         if not x or x==ans or x in bad or x in names or x in ALIAS.get(ans,()): return False
         if x in CONTAIN.get(ans,()) or any(x in CONTAIN.get(o['name'],()) for o in picked): return False   # 포함 관계 (H-14 1)
@@ -329,6 +331,7 @@ def build(cid,ans,display,form,category,qkeys,bad,seed,yhint=None,cond=None,fron
         if nat and cond!='상대' and KIND.get(ans)=='TOP' and not KIND.get(x): return False   # 우리 나라가 정답이면 상대국(몽골·여진·거란·당나라 …)은 오답으로 내지 않는다 (K 11-18 점검: 경시서·고구려 계승·관영 상점)
         if form!='2형' and not C0.startswith('고유키워드') and is_person(x)!=is_person(ans): return False   # K 11-18 교차 검증: 1형 보기에 사람과 사람 아닌 것(사건·단체·건축물)을 섞지 않는다 — 기출 보기도 뺀다. 고유키워드 카드는 1형으로 내지 않으므로 그대로
         if form!='2형' and KIND.get(x)=='AGE' and not KIND.get(ans): return False   # 같은 뜻: 시대값이 아닌 정답(사건 등)에 시기(흥선대원군 섭정기 …)를 오답으로 내지 않는다
+        if natq and topof(x)!=natq: return False   # K 12-02
         if rq=='왕' and x.endswith('정부') or rq=='정부' and KIND.get(x)=='RULER' and not x.endswith('정부'): return False   # K 11-19: `왕은?` 에 정부, `정부는?` 에 왕을 섞지 않는다
         if rq and KIND.get(x)!='RULER': return False   # K 11-18: `~한 왕은?`·`정부는?` 질문이면 왕·정부만 — 시기(흥선대원군 섭정기·일제강점기 …)·나라·미군정기는 내지 않는다 (11-16 의 `기출이면 섞어 쓴다` 보다 앞선다)
         if form=='2형' and x in BROADAGE and (AGEOF.get(ans) or ans) in BROADAGE[x]: return False   # K 11-18 G3
