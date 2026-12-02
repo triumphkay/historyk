@@ -215,9 +215,13 @@ for c in icards:
 # 연도 문제 (K 11-16, 12-02): json 에서 연도가 필요해 줄 끝에 날짜를 적은 정답은 카드에서 연도만 묻는다 (year_only). 연만 있으면 `몇 년`, 월까지 있으면 `언제`(연·월)
 def _dp(d):
     neg=d.startswith('-'); p=d.lstrip('-').split('-'); return (-int(p[0]) if neg else int(p[0])),(int(p[1]) if len(p)>1 else None)
+# K 12-02: 흐름 묶음(순서 문제)의 단계에 딸린 카드는 연도를 묻지 않는다 — 앞뒤는 순서 문제로 배우고, 남은 카드(판정표 `주체`)는 누가 했는지만 묻는다
+FLOWKW=set()
+for _fl in json.load(open('hardcodes/keyword-groups.json',encoding='utf-8')).get('흐름 묶음',[]):
+    for _st in _fl['단계']: FLOWKW|={_st['키워드'],*_st.get('같은 표기',[])}
 for c in cards:
     for a in c['answers']:
-        if not a['dates']: continue
+        if not a['dates'] or c['keyword'] in FLOWKW or c['front_a'] in FLOWKW: continue
         y,m=_dp(a['dates'][0]); F=c['front_a']
         OUT[c['card_id']][a['name']]['year']=dict(question=f"{j_eun(F)} 언제의 일인가?" if m else f"{j_eun(F)} 몇 년의 일인가?",
             date=(f"{y}-{m:02d}" if m else str(y)),display=(f"기원전 {-y}년" if y<0 else f"{y}년")+(f" {m}월" if m else '')); R['연도 문제']+=1

@@ -460,7 +460,7 @@ for c in cards:
         if a.get('review_key') in NOOPT: NOOPT_USED.add(a['review_key'])
         opts,why=build(c['card_id'],a['name'],a['display'],c['form'],c['category'],qkeys,bad|nocard|set(NOOPT.get(a.get('review_key'),[])),c['card_id']+a['name'],c['front_a'] if c['front_a'] in FRONTY else c['keyword'],c['cond'],c['front_a'],frame(c),srcs=[s for s in c['sources'] if f"{s['exam']}-{s['no']}" in a['sources']],ansobj=a,rq=c['form']=='2형' and ruler_q(c['card_id'],a['name']))
         yo,yw=year_opts(c['card_id'],a,c['card_id']+a['name'])
-        if a.get('dates'): why=[]   # K 12-02: 연도만 묻는 정답 — 왕·시기 질문은 내지 않으므로 그 오답의 검토 사유는 달지 않는다 (연도 오답 사유 yw 는 그대로)
+        if QJ.get(c['card_id'],{}).get(a['name'],{}).get('year_only'): why=[]   # K 12-02: 연도만 묻는 정답 — 왕·시기 질문은 내지 않으므로 그 오답의 검토 사유는 달지 않는다 (연도 오답 사유 yw 는 그대로)
         hd=[h for h in HAND.get(c['card_id'],[]) if h[0] not in {b['name'] for b in c['answers']}]
         if hd: why.append('손 지정 — 정답 바뀜: '+', '.join(f"{h[0]}→{h[1]}" for h in hd))
         if a.get('review_key') in KPICK: opts=[dict(name=x,display=x,source='K 지정') for x in KPICK[a['review_key']]]   # K 11-18 점검 메모 (오답 지정)
