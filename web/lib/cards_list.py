@@ -9,7 +9,7 @@ G = collections.defaultdict
 rows = Q("""
 SELECT c.card_id AS id, c.kind, c.form, c.keyword, c.act, c.front_a AS frontA, c.cond, c.category, c.excluded, c.no_quiz AS noQuiz,
        c.importance, c.exam_count AS examCount, c.text_card AS textCard, c.multi, a.ord, a.answer, a.display, a.question, a.question_source AS questionSource,
-       a.asked, a.dates, a.sources AS answerSources, a.review_key AS reviewKey,
+       a.asked, a.year_only AS yearOnly, a.dates, a.sources AS answerSources, a.review_key AS reviewKey,
        (SELECT group_concat(text, ' / ') FROM card_front_b b WHERE b.card_id = c.card_id) AS frontB,
        (SELECT json_group_array(reason) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS reasons,
        (SELECT min(priority) FROM review r WHERE r.card_id = c.card_id AND r.answer = a.answer) AS priority   -- 검토 우선순위 1·2 (H-5). 한 정답의 줄은 모두 같은 값
@@ -21,7 +21,7 @@ cross = {x.pop("review_key"): x for x in Q("SELECT * FROM crosscheck")} if has_c
 for x in cross.values(): x["qids"] = [q for q in (x["qids"] or "").split(",") if q]
 for r in rows:
     r["reasons"] = [w for w in json.loads(r["reasons"]) if w is not None]
-    r["asked"] = bool(r["asked"]); r["multi"] = bool(r["multi"]); r["dates"] = json.loads(r["dates"] or "[]"); r["answerSources"] = json.loads(r["answerSources"] or "[]")
+    r["asked"] = bool(r["asked"]); r["yearOnly"] = bool(r["yearOnly"]); r["multi"] = bool(r["multi"]); r["dates"] = json.loads(r["dates"] or "[]"); r["answerSources"] = json.loads(r["answerSources"] or "[]")
     r["cross"] = cross.get(r["reviewKey"])
 detail = G(lambda: dict(frontB=[], sources=[], images=[], accept=G(list), options=G(list), year=G(dict), yearOptions=G(list)))
 for r in Q("SELECT * FROM card_front_b ORDER BY card_id, ord"): detail[r["card_id"]]["frontB"].append(r["text"])

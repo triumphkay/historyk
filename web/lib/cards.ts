@@ -37,6 +37,7 @@ export type CardRow = {
   id: string; kind: "글" | "이미지"; form: string; keyword: string; act: string | null; frontA: string | null; cond: string;
   category: string | null; excluded: string | null; noQuiz: string | null; importance: number; examCount: number; textCard: string | null;
   ord: number; answer: string; display: string; question: string | null; questionSource: string | null; asked: boolean;
+  yearOnly: boolean;   // 연도만 묻는 정답 (K 12-02) — 연도 문제만 내고 question(왕·시기 질문)은 내지 않는다
   dates: string[]; answerSources: string[]; frontB: string | null;
   multi: boolean; answers: Ans[];   // answer·display 는 첫 정답 (display 는 복수 정답이면 `장인환, 전명운`), answers 는 정답 모두
   reasons: string[]; reasonKinds: string[]; status: Status; note?: string; recheck?: Recheck[];

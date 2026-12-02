@@ -60,6 +60,20 @@ export function QuizCard({ c }: { c: CardDetail }) {
           이미지 카드는 그림이 곧 문제라 카드에 남긴다 */}
       {r.kind === "이미지" && <div className="qimgs">{c.images.map((f) => <img key={f} src={img(f)} alt="" />)}</div>}
 
+      {/* 연도만 묻는 정답 (K 12-02) — 연도 문제가 이 카드의 문제다. 왕·시기 질문은 내지 않고 답 확인에만 보인다 */}
+      {r.yearOnly && c.year && (
+        <div className="yearq">
+          <div className="qq qmain">{c.year.question}</div>
+          <div className="ychips">
+            <span className="chip right">{NUM[0]} {c.year.display} ✔</span>
+            {c.yearOptions.slice(0, 4).map((o, i) => <span key={i} className={"chip s-" + srcClass(o.source)}>{NUM[i + 1]} {o.display} <Src s={o.source} /></span>)}
+            {ySpare.length > 0 && <span className="ysep">예비</span>}
+            {ySpare.map((o, i) => <span key={"s" + i} className={"chip sp s-" + srcClass(o.source)}>{o.display} <Src s={o.source} /></span>)}
+          </div>
+          <div className="dim small" title="연도가 적힌 정답은 연도만 묻는다 (K 12-02) — 아래 질문과 오답은 문제로 내지 않는다">묻지 않음 (답 확인에만 보임): {r.question} → {r.display}</div>
+        </div>
+      )}
+      {!r.yearOnly && <>
       <div className={"qq" + (r.kind === "이미지" ? "" : " qmain")}>{r.question ?? <span className="dim">(질문 없음)</span>}{r.questionSource && <span className="src">{r.questionSource}</span>}</div>
       {/* 예비 오답도 앞 오답과 같은 크기·같은 꼴 — 앱은 문제마다 오답 중 4개를 무작위로 쓰므로 예비도 문제에 나온다 (PROJECT.md 3.2, H-8 2번).
           옅은 구분선과 점선 테두리로만 가른다 */}
@@ -82,6 +96,7 @@ export function QuizCard({ c }: { c: CardDetail }) {
           </div>
         </div>
       )}
+      </>}
 
       {/* 교차 검증 1·2 (H-8 4번) — astra(정답을 모르고 푼 다른 AI)·Claude 가 적은 문제를 카드 밑에 펼쳐 둔다 */}
       {r.cross && r.cross.rank < 3 && (

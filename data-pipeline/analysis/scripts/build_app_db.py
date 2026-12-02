@@ -39,6 +39,7 @@ CREATE TABLE card_answers (          -- 카드의 정답 (복수 정답이면 �
   display TEXT,                      -- 보이는 값 (합친 값 `조선 후기 숙종`)
   question TEXT, question_source TEXT,   -- 질문 문구와 출처 (옛 문구 / 생성 / 생성 (기준 나라) / 생성 (이미지))
   asked INTEGER,                     -- 1 문제로 낸다 / 0 내지 않는다 (양쪽 당사자 카드의 적게 나온 쪽 — 답 확인에 덧붙인다, D-11)
+  year_only INTEGER,                 -- 1 = 연도만 묻는다 (K 12-02): year_questions 의 연도 문제만 내고 question(왕·시기 질문)은 내지 않는다 — 정답은 답 확인에 보인다
   dates TEXT,                        -- JSON 배열 (연도를 묻는 줄의 날짜)
   sources TEXT,                      -- JSON 배열 `회차-번호`
   review_key TEXT,                   -- K 판정 키 (hardcodes/review-decisions.json). `제시|조건|정답`, 이미지 `img|그림|묻는 것|정답` — 분류가 바뀌어 card_id 가 바뀌어도 그대로 (K 11-17)
@@ -53,7 +54,7 @@ CREATE TABLE distractors (           -- 오답 보기 (D-7). rank 순서대로 �
   card_id TEXT, answer TEXT, rank INTEGER, option TEXT, display TEXT,
   source TEXT,                       -- 기출 / 손 지정 / 보충 / 분류 / 상위 분류 / 인접 / 선사 / K 지정(검토 판정)
   PRIMARY KEY (card_id, answer, rank));
-CREATE TABLE year_questions (card_id TEXT, answer TEXT, question TEXT, date TEXT, display TEXT, PRIMARY KEY (card_id, answer));   -- 연도 문제 (json 줄 끝에 날짜가 있는 정답만). 그 카드의 `어느 왕 때` 문제와 따로 낸다
+CREATE TABLE year_questions (card_id TEXT, answer TEXT, question TEXT, date TEXT, display TEXT, PRIMARY KEY (card_id, answer));   -- 연도 문제 (json 줄 끝에 날짜가 있는 정답만). 그 정답은 이 문제만 낸다 (card_answers.year_only, K 12-02)
 CREATE TABLE year_options (card_id TEXT, answer TEXT, rank INTEGER, date TEXT, display TEXT, source TEXT, PRIMARY KEY (card_id, answer, rank));   -- 연도를 물을 때의 오답 연도 (기출 연도 / 연도 자동)
 CREATE TABLE review (card_id TEXT, answer TEXT, reason TEXT, status TEXT, note TEXT, priority INTEGER);   -- priority: 1 K 가 직접 확인(모자람·의심) / 2 AI 가 채운 오답·모호한 기출 (K 11-17) —   -- K 검토(D-8) 대상. status: 대기 / 점검 / 확인 / 수정 — 확인·수정한 정답도 판정 전 사유와 우선순위로 남는다 (11-17). 판정 내용은 hardcodes/review-decisions.json
 CREATE TABLE exam_questions (exam INTEGER, no INTEGER, form TEXT, score INTEGER, type TEXT, req TEXT,
@@ -72,7 +73,7 @@ R=collections.Counter()
 def put_answers(cid,answers):
     for i,a in enumerate(answers):
         q=QS.get(cid,{}).get(a['name'],{})
-        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),1 if q.get('asked',True) else 0,J(a.get('dates',[])),J(a.get('sources',[])),a.get('review_key')))
+        x('INSERT INTO card_answers VALUES (?,?,?,?,?,?,?,?,?,?,?)',(cid,i+1,a['name'],a.get('display',a['name']),q.get('question'),q.get('source'),1 if q.get('asked',True) else 0,1 if q.get('year_only') else 0,J(a.get('dates',[])),J(a.get('sources',[])),a.get('review_key')))
         for v in a.get('accept',[a['name']]): x('INSERT OR IGNORE INTO card_accept VALUES (?,?,?)',(cid,a['name'],v))
         d=DIS.get(cid,{}).get('answers',{}).get(a['name'],{})
         for r,o in enumerate(d.get('options',[])): x('INSERT INTO distractors VALUES (?,?,?,?,?,?)',(cid,a['name'],r+1,o['name'],o['display'],o['source'])); R['오답']+=1
