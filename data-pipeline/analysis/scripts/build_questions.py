@@ -44,6 +44,7 @@ def j_eun(w): return J(w,'은','는')
 def j_eul(w): return J(w,'을','를')
 def j_wa(w): return J(w,'과','와')
 def j_ga(w): return J(w,'이','가')
+HO=set(QN.get('호',[])); PAINT=set(QN.get('그림',[]))   # K 12-07
 PERSONX=set(QN.get('등록 밖 인물',[]))|{'스티븐스 외교 고문'}
 def is_person(n): return (REG.get(n) or '').startswith('인물') or n in PERSONX or (KIND.get(n)=='RULER' and not n.endswith('정부'))
 ADV={'최초':'최초로','처음':'처음'}
@@ -125,6 +126,9 @@ def gen_1(c):
     pa=person_act(c) if cd in ('관련','주체','대상') and not any(is_person(a['name']) for a in c['answers']) else None
     if pa: return f"{j_ga(pa[0])} {pa[1]}{pa[2]}한 {j_eun(N)}?"   # K 11-18 (4-1): `일연이 편찬한 역사서는?`
     if cd=='관련' and (REL.match(F)): return f"{j_eun(F)}?"   # K 11-18 (4-3)
+    if cd=='관련' and all(is_person(x['name']) for x in c['answers']):
+        if F in HO: return f"{F}{'이' if has_batchim(F) else ''}라고 불린 인물은?"   # K 12-07: 호(號) — `추사라고 불린 인물은?`
+        if F in PAINT or REG.get(F,'').startswith('문화 > 유산 > 그림'): return f"{j_eul(F)} 그린 인물은?"   # K 12-07: `영통동구도를 그린 인물은?`
     dv=desc_verb(F) if cd=='관련' else None
     if dv: return f"{dv} {j_eun(N)}?"   # `김원봉이 우한에서 결성한 군사 조직은?`
     if cd=='관련':
@@ -209,7 +213,7 @@ for c in icards:
         if c['ask']=='이름': q=f"이 {N}의 이름은?"
         elif c['ask']=='국가': q=f"이 {j_eun(N)} 어느 나라의 것인가?"
         elif c['ask']=='시대': q=f"이 {j_eun(N)} 어느 시기의 것인가?" if time_word(nm)=='시기' else f"이 {j_eun(N)} 어느 {time_word(nm)} 때의 것인가?"
-        elif c['ask']=='인물': q='이 그림을 그린 사람은?' if N=='그림' else f"이 {j_wa(N)} 관련된 인물은?"
+        elif c['ask']=='인물': q='이 그림을 그린 사람은?' if N=='그림' else '이 작품을 제작한 인물은?'   # K 12-07: 이미지 인물 카드는 모두 작품(그림·글씨)이다
         else: q=f"이 {j_wa(N)} 관련된 것은?"
         e[nm]=dict(question=q,source='생성 (이미지)',asked=True); R['이미지']+=1
 # 연도 문제 (K 11-16, 12-02): json 에서 연도가 필요해 줄 끝에 날짜를 적은 정답은 카드에서 연도만 묻는다 (year_only). 연만 있으면 `몇 년`, 월까지 있으면 `언제`(연·월)
