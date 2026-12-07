@@ -28,6 +28,11 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
             e['sources'].append(dict(exam=rd,no=q['number'],option=i+1,side='정답' if i+1==q.get('answer') else '오답',score=q.get('score') or 1))
             if os.path.exists('sources/images/'+fn): e['files'].append(fn)
             else: miss.append(f"{rd}-{q['number']} ⑤{i+1} {nm} {fn}")
+# H-18 (K 12-07): 같은 유물의 똑같은 사진은 한 장으로 합친다 — hardcodes/image-same.json (각 묶음의 첫 파일이 대표)
+SAME=json.load(open('hardcodes/image-same.json',encoding='utf-8'))['묶음']
+for e in img.values():
+    rep={f:g[0] for g in SAME.get(e['name'],[]) for f in g}
+    e['files']=list(dict.fromkeys(rep.get(f,f) for f in e['files']))
 out=[]; R=collections.Counter(); noname=[]
 for k,e in img.items():
     cat=REG.get(e['name']) or None   # 이름 카드의 분류는 이름 자신의 것 — 글 카드 정답의 분류(국가·인물)를 쓰면 안 된다 (11-13)
