@@ -2,6 +2,8 @@
 
 > K가 정한 판단 기준이다. 작업 절차는 [CLAUDE.md](CLAUDE.md)를 따른다.
 
+**처음 읽는다면:** 폴더 지도는 [README.md](README.md). 이 문서의 **1~7장이 현재 규칙**(1 목적·용어 / 2 문항 분석 / 3 카드 정리 / 4 조건과 세 형식 / 5 학습 서비스 / 6 json 규격 / 7 참조 파일), **8장이 현황**, 맨 끝 `문서 이력`(1343줄~)은 시간순 기록이라 규칙을 찾을 때는 읽지 않아도 된다. 끝난 옛 문서는 `docs/archive/`.
+
 ## 1. 목적과 용어
 
 한국사능력검정시험의 출제 문항에서 핵심 단서를 찾고, 그 단서로 정답을 추측하는 학습 시스템이다. **가급적 적은 키워드로 학습량을 줄인다.** 제시하는 쪽과 정답 쪽 모두 기존 키워드로 수렴시키는 것을 우선한다.
@@ -1391,3 +1393,4 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 조건은 `�
 - **2026-12-17 (K 검수):** 미륵사지 석탑 대표 사진을 i800304 로 정했다(`image-same.json`). 나머지 교체는 K 가 확인해 그대로 적용.
 - **2026-12-17 사진 형식 통일 방법 보관:** 새 회차 이미지가 생기면 다시 쓰도록 `data-pipeline/analysis/image-style/`(스타일 참고 그림·코덱스 지시문 3종·순서 README)와 `analysis/scripts/image_review.py`(검수표 생성)를 저장소에 두었다. 검수용 html·시트는 `_scratch/` 에 있고 커밋하지 않는다.
 - **2026-12-17 정리 1단계 — 출력 자동 검사:** 개선 브랜치 `feature/cleanup-2026-12`(기준 태그 `before-cleanup-2026-12-17` = `fc7c9b2`). `analysis/scripts/verify_output.py` 를 `build_all.sh` 맨 끝에 붙였다 — card_id 중복·정답 없음·오답/질문 항목 누락·오답 4개 미만(선사 4시대는 3개 허용)·정답이 오답에 섞임·이미지 파일 누락·DB 무결성·DB↔json 카드 수를 검사하고, `analysis/output-baseline.json` 과 5% 넘게 달라지면 경고한다(`--update-baseline` 로 갱신). 일부러 깨 보아 실패 코드 1 이 나는 것을 확인했다. 앱 연결 평가(읽기만): 앱(`app/`)은 `assets/data.json`(옛 키워드 2620개, 10-28) 을 읽고 `expo-sqlite` 를 쓰지 않는다 — 새 카드·오답·질문·이미지를 쓰려면 데이터 층과 퀴즈 화면(1·2·3형)을 새로 만들어야 한다.
+- **2026-12-17 정리 2~8단계 (K "일단 다 해보고 결과만 알려줘", 잘못되면 되돌린다):** 브랜치 `feature/cleanup-2026-12`. ① 루트 `README.md` 를 폴더 지도(정본·결과물·앱·웹·보관)로 다시 썼다. ② 옛 `data-pipeline/TODO.md`·`CHANGELOG.md` 를 `docs/archive/pipeline-*-2026-10.md` 로 옮기고 링크를 고쳤다(CLAUDE.md·AGENTS.md 포함). ③ `analysis/scripts/README.md` 로 스크립트를 필수·검사·탐지기·판정표로 분류했다(파일 위치는 안 옮김 — 문서가 경로를 직접 부른다). ④ `analysis/scripts/release.sh` — 결과 DB 사본을 `release/`(DB 는 `.gitignore`, `MANIFEST.tsv` 만 커밋)에 남긴다. ⑤ `analysis/scripts/backup_decisions.sh` — K 판정 파일을 저장소 밖 `~/historyk-decisions-backup/` 에 날짜별로 복사한다(한 번 돌림). ⑥ `docs/cleanup-candidates.md` — 정리 후보와 크기(`_waste` 1.1G·`temp` 393M·`backups` 637M·옛 DB 4.6M 등), 지우는 것은 K 가 한다. ⑦ `app/`·`archives-app/` README 머리에 상태를 적었다. ⑧ 웹 재빌드 잠금은 이미 있었다(`startRebuild` — 실행 중이면 `again` 만 켬). PROJECT.md 머리에 읽는 순서 안내를 달았다(규칙·이력 파일 분리는 CLAUDE.md 가 "맨 끝 문서 이력" 을 부르고 있어 하지 않음).

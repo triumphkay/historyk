@@ -61,3 +61,6 @@ _waste/
 
 # 일회용 산출물 — 커밋하지 않는다
 data-pipeline/analysis/_scratch/
+
+# 결과물 사본(DB)은 git 에 넣지 않고 MANIFEST.tsv 만 커밋한다
+release/*.db

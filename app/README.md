@@ -1,3 +1,5 @@
+> **상태: 스토어 배포본, 아직 옛 데이터(`assets/data.json`, 2026-10-28)를 읽는다.** 새 카드(`data-pipeline/output/historyk.db`)와는 연결되지 않았다 — 데이터 층과 1·2·3형 퀴즈 화면을 새로 만들어야 한다([PROJECT.md](../PROJECT.md) 문서 이력 `정리 1단계`).
+
 # History Keyword Quiz
 
 한국 역사 키워드를 학습하고 테스트하는 모바일 애플리케이션입니다. React Native와 Expo를 기반으로 개발되었으며, 다양한 형식의 퀴즈를 통해 역사 지식을 향상시킬 수 있습니다.

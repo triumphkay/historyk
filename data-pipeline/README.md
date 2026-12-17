@@ -10,7 +10,7 @@
 - 카드 수정: `python3 data-pipeline/review-web/server.py` → <http://127.0.0.1:8765>
 - 문제 원문 수정: `sources/handchecked/57~77.json` 한 벌
 - 원본 확인: `sources/pdf/` · 사진 파일: `sources/images/`
-- 규격: [CARDS.md](CARDS.md) · 남은 일: [TODO.md](TODO.md) · 작업 이력: [CHANGELOG.md](CHANGELOG.md)
+- 규격: [CARDS.md](CARDS.md) · 남은 일: [옛 TODO](../docs/archive/pipeline-TODO-2026-10.md) · [옛 작업 이력](../docs/archive/pipeline-CHANGELOG-2026-10.md)
 
 ## 저장과 내보내기
 

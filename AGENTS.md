@@ -14,7 +14,7 @@
 
 - `PROJECT.md` 8장 — 작업 현황표(남은 일·상태). 맨 끝 `문서 이력` — 한 일과 K 결정. 규칙이 정해지면 해당 장에 적는다.
 - 한 묶음의 작업이 끝날 때마다 갱신한다. 세션이 끊겨도 이어서 할 수 있어야 한다.
-- (`data-pipeline/CHANGELOG.md`·`TODO.md` 는 2026-10 까지의 옛 기록이다.)
+- (`docs/archive/pipeline-CHANGELOG-2026-10.md`·`pipeline-TODO-2026-10.md` 는 2026-10 까지의 옛 기록이다.)
 
 ## 말과 글
 

@@ -1,3 +1,5 @@
+> **상태: 중단(2026-07 이후 변경 없음).** 지금 쓰는 것은 `app/`(앱)과 `web/`(검토 웹)이다. 처음 만든 Next.js 기본 안내만 남아 있다.
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started

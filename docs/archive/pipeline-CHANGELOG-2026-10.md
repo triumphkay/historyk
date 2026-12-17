@@ -51,7 +51,7 @@
 - 최신 78회 1~50번의 지문과 제시 키워드를 대조했다. 문맥 수정 권장 2건, 단서 표현 권장 5건. 77회 1~10번도 확인해 시점 1건과 정규화 범위 1건을 기록했다. 문항별 판단은 [검토 기록](analysis/passage-review.md)에 누적한다.
 
 
-카드 데이터·파이프라인을 바꾼 기록이다. **지금의 규격은 [CARDS.md](CARDS.md), 지금의 사용법은
+카드 데이터·파이프라인을 바꾼 기록이다. **지금의 규격은 [CARDS.md](../../data-pipeline/CARDS.md), 지금의 사용법은
 [README.md](sources/original/README.md) 를 본다.** 여기 적힌 수치는 모두 그 시점의 값이며 현재 값이 아니다.
 
 옛 `sources/original/README.md` 의 `§8 남은 일` 과 날짜별 절을 그대로 옮긴 것이다 (2026-10-07 분리).
@@ -1011,7 +1011,7 @@ python3 analysis/scripts/check_axis.py --csv ~/hk/78.csv  회차 CSV
 남은 D6·D7 62자리는 `임진왜란 의병`·`문벌 귀족`·`권문세족`·`신진 사대부`·`노비환천법`·`금강`·`경대승` 처럼 실재하는 말이라 오답으로 두는 것이 맞다.
 
 
-### 그때의 남은 일 목록 (2026-09-23 기준 · 현재 목록은 [TODO.md](TODO.md))
+### 그때의 남은 일 목록 (2026-09-23 기준 · 현재 목록은 [TODO](pipeline-TODO-2026-10.md))
 
 1. **타입 미정** — 지금 0건. 새로 생기면 `typereview.py` 로 `TYPE_REVIEW.html` 을 만들어 하나씩 고른다 → "CSV 저장" → `TYPE_REVIEW_checked.csv` 로 이 폴더에 넣으면 Claude 가 반영한다.
 2. ~~원인·결과 판정~~ — 2026-09-23 완료. 287장을 원인/결과/전개/관련으로 갈랐다 (`analysis/REQSUB_TRIGGER_2026-09-23.md`, 판정은 `req_hand.json`).

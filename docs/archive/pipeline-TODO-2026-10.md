@@ -5,7 +5,7 @@
 57~79회 전체 완료. [검토 기록](analysis/passage-review.md)
 
 
-끝난 것은 지우고 [CHANGELOG.md](CHANGELOG.md) 로 넘긴다. 규격은 [CARDS.md](CARDS.md).
+끝난 것은 지우고 [CHANGELOG](pipeline-CHANGELOG-2026-10.md) 로 넘긴다. 규격은 [CARDS.md](../../data-pipeline/CARDS.md).
 마지막 정리: 2026-10-28
 
 ## 지금 여기 — 2026-10-28
@@ -60,7 +60,7 @@
 
 ## 지난 것 — 2026-10-22
 
-판단이 필요한 것부터 적는다. 지난 작업 내역은 [CHANGELOG.md](CHANGELOG.md) 의 10-19~10-22 절.
+판단이 필요한 것부터 적는다. 지난 작업 내역은 [CHANGELOG](pipeline-CHANGELOG-2026-10.md) 의 10-19~10-22 절.
 
 ### K 판단 대기
 
