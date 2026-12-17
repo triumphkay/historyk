@@ -32,7 +32,12 @@ for f in sorted(glob.glob('sources/handchecked/*.json')):
 SAME=json.load(open('hardcodes/image-same.json',encoding='utf-8'))['묶음']
 for e in img.values():
     rep={f:g[0] for g in SAME.get(e['name'],[]) for f in g}
-    e['files']=list(dict.fromkeys(rep.get(f,f) for f in e['files']))
+    def top(f):  # 묶음이 겹치면(나중 묶음이 우선) 대표를 끝까지 따라간다
+        for _ in range(10):
+            if rep.get(f,f)==f: break
+            f=rep[f]
+        return f
+    e['files']=list(dict.fromkeys(top(f) for f in e['files']))
 out=[]; R=collections.Counter(); noname=[]
 for k,e in img.items():
     cat=REG.get(e['name']) or None   # 이름 카드의 분류는 이름 자신의 것 — 글 카드 정답의 분류(국가·인물)를 쓰면 안 된다 (11-13)
