@@ -1187,7 +1187,7 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 조건은 `�
 | D-8 | **K 오답 검토 목록·카드 단위 화면.** 기출 밖 오답(인접·연도 자동·상위 분류)이 든 카드, 보충이 필요한 카드 (3.2) | — | **목록** 11-13 — `analysis/distractor-review.tsv` 618정답 (학습 대상 410). 카드 단위 화면은 G-2 |
 | D-9 | **질문 문구.** 카드마다 `ask`(주체/시기/관련…)와 C-3 의 옛 문구로 질문을 정한다. 양쪽 당사자 카드는 기준 나라를 넣는다(2.4) | 2,458장 | **초안** 11-13 — `build_questions.py` → `output/questions.json`: 옛 문구(손질한 것만) 109 · 생성 2,210 · 이미지 140. 분류별 이름 `hardcodes/question-names.json` (제안) |
 | D-11 | **양쪽 당사자 카드는 어느 쪽을 물을지 정한다 (K 11-13, 카드를 다 만든 뒤).** 정답이 양쪽 나라의 왕인 카드(`평양성 전투 → 백제 근초고왕(11줄), 고구려 고국원왕(1줄)` · 황산벌 · 관산성 · 고구려의 신라 구원 …)는 한 장이고 질문에 기준 나라를 넣어 한쪽만 묻는다(2.4). 낼 때마다 어느 쪽을 물을지 — 번갈아 / 기출 비율대로 / 많이 나온 쪽만(다른 쪽은 답 확인에 덧붙임) — 를 목록을 보고 K 가 정한다 | — | **완료** 11-16 (K) — **많이 나온 쪽만 묻는다.** 2장: `평양성 전투` 는 백제 근초고왕(10문항), `고구려의 신라 구원` 은 고구려 광개토대왕(7문항). 다른 쪽은 `asked=0` 으로 문제로 내지 않고 답 확인에 덧붙인다 |
-| D-10 | **앱 DB 로 묶기.** 새 카드(1형·2형·3형)·순서 묶음·오답을 `output/historyk.db` 로 — 지금 DB 는 옛 카드 DB(`canonical/cards.sqlite3`)에서 내보낸 것 | — | **완료** 11-13 — `build_app_db.py` → `output/historyk.db` (새 표 구조, 옛 DB 는 `backups/before-D10-2026-11-13/` — 11-16 에 `_waste/old-pipeline-2026-11-16/` 로 옮겼다). 전체 다시 만들기 `analysis/scripts/build_all.sh` |
+| D-10 | **앱 DB 로 묶기.** 새 카드(1형·2형·3형)·순서 묶음·오답을 `output/historyk.db` 로 — 지금 DB 는 옛 카드 DB(`canonical/cards.sqlite3`)에서 내보낸 것 | — | **완료** 11-13 — `build_app_db.py` → `output/historyk.db` (새 표 구조, 옛 DB 는 `backups/before-D10-2026-11-13/` — 11-16 에 `_archive/old-pipeline-2026-11-16/` 로 옮겼다). 전체 다시 만들기 `analysis/scripts/build_all.sh` |
 
 ### E. 회차 투입
 
@@ -1297,7 +1297,7 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 조건은 `�
 
 ### 옛 파이프라인 — 11-16 에 치웠다
 
-옛 검토 웹을 쓰지 않기로 해(K 11-16) 옛 카드 DB 와 그것을 만들던 도구를 `data-pipeline/_waste/old-pipeline-2026-11-16/` 로 옮겼다 (1.1GB, K 가 직접 지운다).
+옛 검토 웹을 쓰지 않기로 해(K 11-16) 옛 카드 DB 와 그것을 만들던 도구를 `_archive/old-pipeline-2026-11-16/` 로 옮겼다 (1.1GB, K 가 직접 지운다).
 
 | 옮긴 것 | 무엇이었나 |
 |---|---|
@@ -1305,7 +1305,7 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 조건은 `�
 | `review-web/` | 옛 검토 웹 |
 | `analysis/scripts/` 의 `run_all.sh` · `build_db.py` · `distpool.py` · `quiz.py` · `qrules.py` · `norm.py` | 옛 오답풀·DB 생성 |
 | `analysis/` 의 `act_hand.json` · `review_edits.json` · `distractors.json` · `card_questions.json` · `reviewed_valid_answers.json` · `ban_options.json` · `verified/` | 옛 검토 웹의 입력 |
-| `backups/before-D10-2026-11-13/historyk.db` | 옛 구조의 앱 DB |
+| `_archive/backups/before-D10-2026-11-13/historyk.db` | 옛 구조의 앱 DB |
 
 **옛 카드에서 물려받는 값은 `analysis/old-cards-snapshot.json` 에 떠 두었다** (카드 2,681장의 칸·출처 자리·손 지정 오답·검토 상태). `c3_carry.py`(옛 손 지정 오답·손질 문구 이관)와 `build_registry_b.py`(분류 승계)가 이 파일을 읽는다 — 옮기기 전후 결과가 같음을 확인했다. 이 파일은 고치지 않는다.
 
@@ -1394,3 +1394,4 @@ A는 B를 가리키는 단서나 세부 내용이다. 첫 카드의 조건은 `�
 - **2026-12-17 사진 형식 통일 방법 보관:** 새 회차 이미지가 생기면 다시 쓰도록 `data-pipeline/analysis/image-style/`(스타일 참고 그림·코덱스 지시문 3종·순서 README)와 `analysis/scripts/image_review.py`(검수표 생성)를 저장소에 두었다. 검수용 html·시트는 `_scratch/` 에 있고 커밋하지 않는다.
 - **2026-12-17 정리 1단계 — 출력 자동 검사:** 개선 브랜치 `feature/cleanup-2026-12`(기준 태그 `before-cleanup-2026-12-17` = `fc7c9b2`). `analysis/scripts/verify_output.py` 를 `build_all.sh` 맨 끝에 붙였다 — card_id 중복·정답 없음·오답/질문 항목 누락·오답 4개 미만(선사 4시대는 3개 허용)·정답이 오답에 섞임·이미지 파일 누락·DB 무결성·DB↔json 카드 수를 검사하고, `analysis/output-baseline.json` 과 5% 넘게 달라지면 경고한다(`--update-baseline` 로 갱신). 일부러 깨 보아 실패 코드 1 이 나는 것을 확인했다. 앱 연결 평가(읽기만): 앱(`app/`)은 `assets/data.json`(옛 키워드 2620개, 10-28) 을 읽고 `expo-sqlite` 를 쓰지 않는다 — 새 카드·오답·질문·이미지를 쓰려면 데이터 층과 퀴즈 화면(1·2·3형)을 새로 만들어야 한다.
 - **2026-12-17 정리 2~8단계 (K "일단 다 해보고 결과만 알려줘", 잘못되면 되돌린다):** 브랜치 `feature/cleanup-2026-12`. ① 루트 `README.md` 를 폴더 지도(정본·결과물·앱·웹·보관)로 다시 썼다. ② 옛 `data-pipeline/TODO.md`·`CHANGELOG.md` 를 `docs/archive/pipeline-*-2026-10.md` 로 옮기고 링크를 고쳤다(CLAUDE.md·AGENTS.md 포함). ③ `analysis/scripts/README.md` 로 스크립트를 필수·검사·탐지기·판정표로 분류했다(파일 위치는 안 옮김 — 문서가 경로를 직접 부른다). ④ `analysis/scripts/release.sh` — 결과 DB 사본을 `release/`(DB 는 `.gitignore`, `MANIFEST.tsv` 만 커밋)에 남긴다. ⑤ `analysis/scripts/backup_decisions.sh` — K 판정 파일을 저장소 밖 `~/historyk-decisions-backup/` 에 날짜별로 복사한다(한 번 돌림). ⑥ `docs/cleanup-candidates.md` — 정리 후보와 크기(`_waste` 1.1G·`temp` 393M·`backups` 637M·옛 DB 4.6M 등), 지우는 것은 K 가 한다. ⑦ `app/`·`archives-app/` README 머리에 상태를 적었다. ⑧ 웹 재빌드 잠금은 이미 있었다(`startRebuild` — 실행 중이면 `again` 만 켬). PROJECT.md 머리에 읽는 순서 안내를 달았다(규칙·이력 파일 분리는 CLAUDE.md 가 "맨 끝 문서 이력" 을 부르고 있어 하지 않음).
+- **2026-12-17 저장소 정리 (K: 되돌릴 수 없는 것은 보관 폴더에, 나머지는 삭제 · 작업 브랜치는 `dev`):** 정리 브랜치를 `dev` 에 합치고(앞으로 당김) 옛 브랜치 `feature/keyword-graph`·`feature/cleanup-2026-12` 를 지웠다. 깃에 없는 `backups/`·`temp/`·옛 파이프라인(`_waste/old-pipeline-2026-11-16/`)은 루트 `_archive/`(git 제외, 2.1GB)로 옮겼다 — 문서의 옛 경로도 `_archive/…` 로 고쳤다. 깃 이력에 있는 `archives-app/` 과 `temp/` 추적 파일 5개는 지웠다. `data-pipeline/database/`·`scripts/` 는 지금 배포된 앱의 데이터 생성 도구라 남겼다. 결과는 `docs/cleanup-candidates.md`.

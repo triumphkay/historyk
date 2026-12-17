@@ -63,7 +63,7 @@ sh data-pipeline/analysis/scripts/build_all.sh   # 검사 → 카드 → 질문(
 - 결과물: `data-pipeline/output/{cards,image_cards,distractors,questions}.json` · `historyk.db` (규격 [data-pipeline/CARDS.md](data-pipeline/CARDS.md) 0장)
 - K 가 쓰는 입력: `hardcodes/` (분류 트리·시대표·순서 묶음·오답 보충·질문 이름), `analysis/scripts/*.tsv` (판정표)
 - SQLite 는 마운트 폴더에서 임시 파일을 지우지 못해 죽는다 — DB 는 폴더 밖에서 만들어 복사한다 (`build_app_db.py` 가 그렇게 한다)
-- **옛 파이프라인**(`canonical/cards.sqlite3` · `review-web/` · `run_all.sh`)은 2026-11-16 에 `data-pipeline/_waste/old-pipeline-2026-11-16/` 로 옮겼다. 쓰지 않는다. 옛 카드에서 물려받는 값은 `analysis/old-cards-snapshot.json` 에 떠 두었다
+- **옛 파이프라인**(`canonical/cards.sqlite3` · `review-web/` · `run_all.sh`)은 2026-11-16 에 `_archive/old-pipeline-2026-11-16/` 로 옮겼다. 쓰지 않는다. 옛 카드에서 물려받는 값은 `analysis/old-cards-snapshot.json` 에 떠 두었다
 
 ## json 을 고치는 법
 

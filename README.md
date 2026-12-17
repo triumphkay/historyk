@@ -14,9 +14,9 @@
 | `data-pipeline/output/` | **결과물**(카드·오답·질문·`historyk.db`) — 직접 고치지 않는다. git 에는 없고 [release/](release/MANIFEST.tsv) 에 이력만 남긴다 | 빌드로 다시 만듦 |
 | `web/` | 검토 웹(카드 확인·판정) | 사용 중 |
 | `app/` | 모바일 앱(Expo) — **아직 옛 데이터(`assets/data.json`, 10-28)** 를 읽는다 | 연결 대기 |
-| `archives-app/` | 옛 Next.js 시험 프로젝트 | 중단 |
 | `docs/archive/` | 옛 문서(이력·완료 항목·옛 TODO/CHANGELOG) | 보관 |
-| `_waste/` 계열 · `temp/` · `backups/` | 옮겨 둔 것·임시·옛 백업 — K 가 직접 지운다 ([정리 후보](docs/cleanup-candidates.md)) | 정리 대상 |
+| `_archive/` | 깃에 없어 되돌릴 수 없는 옛 것(옛 백업·임시 덤프·옛 파이프라인, 2.1GB) — git 제외 | 보관 |
+| `data-pipeline/_waste/<날짜>/` | 작업 중 옮겨 둔 것 — K 가 직접 지운다 | 계속 |
 
 ## 빌드와 검사
 
